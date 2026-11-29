@@ -1,63 +1,64 @@
 {
   "format_version": 1,
-  "generated_at": "2026-11-28T04:55:00Z",
+  "generated_at": "2026-11-29T04:14:32Z",
   "options": [
     {
-      "id": "mcp-tools-in-genie-agent",
-      "title": "Een Genie Agent met eigen tools: wanneer koppel je een MCP-server?",
-      "question": "Wat verandert er als een Genie Agent naast je tabellen en metric views ook externe MCP-tools uit Unity Gateway mag aanroepen, wanneer is dat zinvol, en hoe houd je rechten en controle in de hand?",
-      "why": "MCP-tools in Genie Agents zijn sinds week 47 algemeen beschikbaar; het sluit aan op de verdieping over vakkennis bij analyse door een agent.",
+      "id": "datakwaliteit-monitoren",
+      "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
+      "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, en wat biedt Databricks daar zelf voor?",
+      "why": "Genie ZeroOps en de trend 'Agents worden beter door controles en metingen' laten zien dat automatisch bewaken steeds belangrijker wordt naast je vaste dbt-tests.",
       "topics": [
-        "ai_on_data_platform",
-        "ai_agents_rag",
-        "veilige_agents"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "unique-constraints-en-rely",
-      "title": "Sleutels in Databricks: wat UNIQUE en RELY wel en niet afdwingen",
-      "question": "Wat betekenen primaire sleutels en UNIQUE-constraints in Unity Catalog als Databricks ze niet controleert bij het schrijven, wanneer zet je RELY aan, en hoe zorg je met dbt-tests dat die belofte ook echt klopt?",
-      "why": "Databricks voegde UNIQUE-constraints toe (Public Preview); met RELY slaat de optimizer volgens Databricks joins en DISTINCT over, maar een foute belofte geeft dan foute uitkomsten.",
-      "topics": [
+        "data_quality_observability",
         "databricks_data_engineering",
-        "data_architecture_modeling",
         "dbt_analytics_engineering"
       ],
       "area": "data_engineering"
     },
     {
-      "id": "agent-eval-onderhouden",
-      "title": "Een agent-test die eerlijk blijft: verifiers, valsspelen en pass^k",
-      "question": "Hoe bouw je een test voor een agent die de eindtoestand controleert in plaats van wat de agent zegt, hoe vang je valsspelen af, en wanneer kijk je naar pass@k en wanneer naar pass^k?",
-      "why": "Past bij de trend 'Agents worden beter door controles en metingen, niet door meer uitleg'; Hugging Face publiceerde op 23 november een stappenplan voor het bouwen en onderhouden van agent-evals.",
+      "id": "identiteit-koppelen-na-silver",
+      "title": "Records samenvoegen tot één persoon: identiteit koppelen tussen Silver en Gold",
+      "question": "Hoe koppel je records uit verschillende bronnen aan één vaste id, wat is het verschil tussen harde regels en kansberekening, en waar in de medaillonlagen hoort die stap?",
+      "why": "Databricks schreef deze week over datamodellen voor agents: koppel identiteit één keer, na Silver en vóór Gold, met een koppeltabel die zegt waarom twee records bij elkaar horen.",
       "topics": [
-        "ai_evaluation_observability",
-        "ai_agents_rag"
+        "data_architecture_modeling",
+        "ai_on_data_platform",
+        "data_quality_observability"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "databricks-app-als-voorkant",
+      "title": "Een Databricks App als voorkant voor je AI-toepassing op Gold-data",
+      "question": "Wat is een Databricks App, hoe laat je hem veilig Gold-tabellen of een agent gebruiken, en hoe houd je rechten en kosten in de hand?",
+      "why": "Een artikel van deze week liet zien hoe een app alleen aangaat als iemand hem gebruikt; het past bij je kerninteresse om AI-toepassingen aan te bieden met data uit je medaillonlagen.",
+      "topics": [
+        "ai_on_data_platform",
+        "databricks_data_engineering"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "ontologie-als-agent-context",
+      "title": "Ontologie als context: wat voegt Genie Ontology toe aan metric views?",
+      "question": "Wat is een ontologie (een kennismodel van begrippen en hun relaties), hoe verschilt die van een semantische laag met metric views, en wanneer heeft een agent beide nodig?",
+      "why": "De trend 'Context voor AI-agents komt in het dataplatform zelf': Genie Ontology is algemeen beschikbaar en ook via MCP bruikbaar voor Claude.",
+      "topics": [
+        "ai_context_engineering",
+        "metadata_lineage_catalogs",
+        "ai_on_data_platform"
       ],
       "area": "context_agents"
     },
     {
-      "id": "code-mode-voor-tools",
-      "title": "Code Mode: waarom een agent tools via een stukje code aanroept",
-      "question": "Wat is het verschil tussen een agent die tools één voor één aanroept en een agent die code schrijft die de tools aanroept, wat levert dat op en waar zitten de risico's?",
-      "why": "Claude Code kreeg half november een experimentele Code Mode waarin Claude zijn tools via JavaScript aanroept.",
+      "id": "claude-sporen-in-mlflow",
+      "title": "Sporen van je Claude-agent als tabel in Unity Catalog: wat log je en waarom?",
+      "question": "Wat zijn traces van een agent, wat komt er via OpenTelemetry in MLflow en Unity Catalog terecht, en hoe gebruik je die tabellen om je agent te verbeteren?",
+      "why": "Past bij de trend 'Agents worden beter door controles en metingen': Claude kan zijn sporen nu zelf naar Databricks MLflow sturen (publieke bèta).",
       "topics": [
         "claude_ai_development",
-        "ai_agents_rag"
+        "ai_evaluation_observability"
       ],
       "area": "claude"
-    },
-    {
-      "id": "fabric-semantic-views-stapelen",
-      "title": "Fabric semantic views: modellen stapelen zonder iets te kopiëren",
-      "question": "Wat zijn Fabric semantic views, hoe combineer je er twee tot één Power BI-model met een nieuwe maatstaf, en hoe verhoudt dat zich tot metric views in Unity Catalog?",
-      "why": "Chris Webb liet op 22 november zien hoe je semantic views in YAML op elkaar stapelt; een nieuwe manier om maatstaven één keer vast te leggen.",
-      "topics": [
-        "powerbi_semantic_models",
-        "data_architecture_modeling"
-      ],
-      "area": "powerbi"
     }
   ],
   "history": [
@@ -154,63 +155,6 @@
         "ai_agents_rag"
       ],
       "area": "claude"
-    },
-    {
-      "id": "context-vooraf-in-het-warehouse",
-      "title": "Context vooraf in het warehouse: waarom een agent dan minder tokens nodig heeft",
-      "question": "Waar gaan de tokens van een data-agent naartoe, en hoe verlaag je de kosten door context vooraf in dbt-modellen en tabellen uit te werken in plaats van alles via MCP-tools op te halen?",
-      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': dbt Labs zegt (11 november) meer dan de helft aan tokens te besparen door context eerst in het warehouse uit te werken.",
-      "topics": [
-        "ai_context_engineering",
-        "dbt_analytics_engineering",
-        "ai_agents_rag"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "ai-functies-als-job-taak",
-      "title": "AI-functies als taak in een job: alleen nieuwe rijen door het model",
-      "question": "Hoe zet je ai_classify, ai_extract of ai_parse_document als vaste taak in een Lakeflow-job die alleen nieuwe of gewijzigde invoer verwerkt, en wanneer kies je dat in plaats van een AI-functie in een dbt-model?",
-      "why": "Databricks heeft sinds 4 november AI Function-taken voor jobs in bèta, en AI-functies in SQL werken vanaf januari 2027 alleen op Runtime 17.3 LTS en hoger; je gaf eerder een duim aan 'alleen nieuwe rijen naar het taalmodel'.",
-      "topics": [
-        "ai_on_data_platform",
-        "databricks_data_engineering"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "claude-model-en-effort-kiezen",
-      "title": "Zwaarder model of meer denktijd? Zo kies je model en effort bij Claude",
-      "question": "Wat doet de effort-instelling precies, wanneer zet je die hoger in plaats van een zwaarder model te kiezen, en wanneer geef je werk aan een subagent op een klein model?",
-      "why": "Addy Osmani adviseert (9 november) om bij problemen eerst de effort hoger te zetten en pas daarna een zwaarder model te kiezen; dat raakt hoe je Claude Code inzet voor je dbt-werk.",
-      "topics": [
-        "claude_ai_development",
-        "ai_agents_rag"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "bewakend-model-voor-agents",
-      "title": "Een controleur vóór de verzendknop: agents met een bewakend model",
-      "question": "Hoe werkt een tweede model dat elke actie of elk uitgaand bericht van een agent controleert vóórdat het weggaat, en wanneer is dat genoeg en wanneer moet er toch een mens meekijken?",
-      "why": "Zorgverzekeraar Curative laat een Claude-agent contracten onderhandelen waarbij een klein 'rechter'-model elk uitgaand bericht vóór verzending leest; een concreet patroon voor agents in de zorg.",
-      "topics": [
-        "ai_in_healthcare",
-        "ai_agents_rag"
-      ],
-      "area": "new_tech"
-    },
-    {
-      "id": "toegang-op-attributen",
-      "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
-      "question": "Hoe regel je toegang tot gevoelige kolommen op basis van classificatie-tags in plaats van per tabel, en hoe ziet dat eruit voor zorgdata zonder echte data te gebruiken?",
-      "why": "Bij je project AI in de zorg is de open vraag welke data naar welke omgeving mag; toegang op basis van tags is de manier om dat per kolom vast te leggen, ook voor agents die data lezen.",
-      "topics": [
-        "data_governance_privacy",
-        "metadata_lineage_catalogs",
-        "ai_in_healthcare"
-      ],
-      "area": "data_engineering"
     },
     {
       "id": "agent-geheugen-in-lagen",
@@ -756,6 +700,63 @@
         "data_architecture_modeling"
       ],
       "area": "ai_op_data"
+    },
+    {
+      "id": "mcp-tools-in-genie-agent",
+      "title": "Een Genie Agent met eigen tools: wanneer koppel je een MCP-server?",
+      "question": "Wat verandert er als een Genie Agent naast je tabellen en metric views ook externe MCP-tools uit Unity Gateway mag aanroepen, wanneer is dat zinvol, en hoe houd je rechten en controle in de hand?",
+      "why": "MCP-tools in Genie Agents zijn sinds week 47 algemeen beschikbaar; het sluit aan op de verdieping over vakkennis bij analyse door een agent.",
+      "topics": [
+        "ai_on_data_platform",
+        "ai_agents_rag",
+        "veilige_agents"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "unique-constraints-en-rely",
+      "title": "Sleutels in Databricks: wat UNIQUE en RELY wel en niet afdwingen",
+      "question": "Wat betekenen primaire sleutels en UNIQUE-constraints in Unity Catalog als Databricks ze niet controleert bij het schrijven, wanneer zet je RELY aan, en hoe zorg je met dbt-tests dat die belofte ook echt klopt?",
+      "why": "Databricks voegde UNIQUE-constraints toe (Public Preview); met RELY slaat de optimizer volgens Databricks joins en DISTINCT over, maar een foute belofte geeft dan foute uitkomsten.",
+      "topics": [
+        "databricks_data_engineering",
+        "data_architecture_modeling",
+        "dbt_analytics_engineering"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "agent-eval-onderhouden",
+      "title": "Een agent-test die eerlijk blijft: verifiers, valsspelen en pass^k",
+      "question": "Hoe bouw je een test voor een agent die de eindtoestand controleert in plaats van wat de agent zegt, hoe vang je valsspelen af, en wanneer kijk je naar pass@k en wanneer naar pass^k?",
+      "why": "Past bij de trend 'Agents worden beter door controles en metingen, niet door meer uitleg'; Hugging Face publiceerde op 23 november een stappenplan voor het bouwen en onderhouden van agent-evals.",
+      "topics": [
+        "ai_evaluation_observability",
+        "ai_agents_rag"
+      ],
+      "area": "context_agents"
+    },
+    {
+      "id": "code-mode-voor-tools",
+      "title": "Code Mode: waarom een agent tools via een stukje code aanroept",
+      "question": "Wat is het verschil tussen een agent die tools één voor één aanroept en een agent die code schrijft die de tools aanroept, wat levert dat op en waar zitten de risico's?",
+      "why": "Claude Code kreeg half november een experimentele Code Mode waarin Claude zijn tools via JavaScript aanroept.",
+      "topics": [
+        "claude_ai_development",
+        "ai_agents_rag"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "fabric-semantic-views-stapelen",
+      "title": "Fabric semantic views: modellen stapelen zonder iets te kopiëren",
+      "question": "Wat zijn Fabric semantic views, hoe combineer je er twee tot één Power BI-model met een nieuwe maatstaf, en hoe verhoudt dat zich tot metric views in Unity Catalog?",
+      "why": "Chris Webb liet op 22 november zien hoe je semantic views in YAML op elkaar stapelt; een nieuwe manier om maatstaven één keer vast te leggen.",
+      "topics": [
+        "powerbi_semantic_models",
+        "data_architecture_modeling"
+      ],
+      "area": "powerbi"
     }
   ]
 }
