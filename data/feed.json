@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
- "generated_at": "2026-11-29T09:29:26.408673Z",
+ "generated_at": "2026-11-29T09:59:52.458303Z",
  "mode": "live",
- "mode_note": "Alle feeds zijn opgehaald.",
+ "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-11-28T03:40:00Z",
  "last_successful_update": "2026-11-29T09:29:26.408673Z",
  "groups": [
@@ -522,7 +522,7 @@
     "recency": 0.49,
     "source": 0.68,
     "quality": 0.73,
-    "feedback": 0.03,
+    "feedback": 0.02,
     "fit": 0.35,
     "project": 0.08
    },
@@ -618,7 +618,7 @@
     "id": "681080ea70e4",
     "v": 1,
     "s": 70,
-    "pts": 3
+    "pts": 2
    },
    "project_ref": {
     "fase": 5,
@@ -766,7 +766,7 @@
    "relevance_score": 96,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.52,
+    "recency": 0.51,
     "source": 1.0,
     "quality": 0.65,
     "feedback": -0.03,
@@ -1158,9 +1158,10 @@
    "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.77,
+    "recency": 0.76,
     "source": 0.51,
     "quality": 0.63,
+    "feedback": -0.01,
     "fit": 0.25,
     "project": 0.05
    },
@@ -1214,6 +1215,11 @@
     "claude-code-mcp-taken",
     "human-in-the-loop"
    ],
+   "fb_why": {
+    "by": "kind",
+    "name": "aankondiging",
+    "pts": -1
+   },
    "project_ref": {
     "fase": 7,
     "quote": "Voor Dataflow is dit interessant voor fase 7",
@@ -1810,7 +1816,7 @@
    "relevance_score": 90,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.52,
+    "recency": 0.51,
     "source": 0.8,
     "quality": 0.62,
     "feedback": 0.02,
@@ -2728,7 +2734,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.52,
+    "recency": 0.51,
     "source": 0.51,
     "quality": 0.72,
     "feedback": 0.01,
@@ -2931,93 +2937,6 @@
     "fase": 7,
     "quote": "Voor Dataflow is dit een voorbeeld voor fase 7: dbt-beschrijvingen en de DAG als context voor je eigen agent",
     "why": "Fase 7 gebruikt dbt-artifacts als context voor een eigen data-agent."
-   }
-  },
-  {
-   "id": "67b79f31be0e",
-   "title": "Why a semantic layer is the difference between a 96% and an 80% accurate AI analyst",
-   "url": "https://www.getdbt.com/blog/semantic-layer-ai-analyst-accuracy",
-   "source_id": "dbt_labs_blog",
-   "published_at": "2026-10-27T17:46:00Z",
-   "fetched_at": "2026-10-28T20:21:53.503248Z",
-   "summary": "Op dbt Summit vertelde Alex Noonan dat AI via een semantische laag 96 tot 100% goed antwoordde, tegen 80 tot 91% met losse SQL. Hoe dat gemeten is, staat er niet bij.",
-   "personal_relevance": "Onderbouwt waarom je AI-contextlaag op vaste definities moet steunen in plaats van op losse tabellen.",
-   "experiment": "Stel tien vragen over een openbare dataset twee keer aan een AI-assistent: één keer met alleen het schema, één keer met een paar vastgelegde maatstaven erbij. Tel hoe vaak het antwoord klopt.",
-   "limitations": [
-    "Het cijfer komt van dbt Labs zelf, zonder beschreven opzet; behandel het als indicatie.",
-    "Een samenvatting van een praatje, geen gepubliceerd onderzoek.",
-    "Een semantische laag helpt alleen bij vragen over maatstaven die erin staan."
-   ],
-   "availability_status": "onbekend",
-   "topics": [
-    "ai_context_engineering",
-    "dbt_analytics_engineering",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "dbt",
-    "agents"
-   ],
-   "relevance_score": 86,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.2,
-    "source": 0.85,
-    "quality": 0.5,
-    "feedback": 0.02,
-    "fit": 0.35
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-01T03:45:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Noonan: met een semantische laag rekent een AI-analist veel minder vaak mis",
-   "story": [
-    "Alex Noonan werkt bij dbt Labs en sprak op dbt Summit over AI die vragen over bedrijfsdata beantwoordt. Zijn team liet een model dezelfde vragen op twee manieren beantwoorden. Via een semantische laag met vaste maatstaven was 96 tot 100% goed. Met zelfgeschreven SQL op het schema was dat 80 tot 91%.",
-    "Volgens Noonan is het taalprobleem opgelost: een taalmodel begrijpt je woorden. Wat overblijft is verankering (grounding): weten wat 'omzet' of 'actieve klant' in jouw organisatie betekent. Elke procent verschil is voor hem een fout antwoord dat met stelligheid bij een collega belandt.",
-    "Hij noemt drie routes die naar elkaar toe groeien: een semantische laag met vaste maatstaven, een ontologie met begrippen en hun relaties, en een contextlaag die per vraag de juiste context bij elkaar zoekt. Daarnaast maakt hij onderscheid tussen vaste context die weinig verandert, zoals definities en skills, en zoekbare context voor grote hoeveelheden tekst, zoals tickets.",
-    "De rest van zijn verhaal gaat over de basis: tests, versheid, documentatie die ook een machine kan lezen, en een consistent model. Twee praktische tips: laat collega's de AI in een openbaar kanaal gebruiken, zodat fouten zichtbaar worden. En wees voorzichtig met een taalmodel als beoordelaar (LLM-as-judge), want die heeft dezelfde blinde vlekken.",
-    "Voor je AI-contextlaag bevestigt dit de lijn van eerdere artikelen: leg maatstaven vast in metric views of de dbt semantic layer en laat de assistent daaruit kiezen. Het cijfer zelf is wel een eigen meting van de leverancier, zonder uitleg over de opzet."
-   ],
-   "key_facts": [
-    "Noonan (senior developer experience advocate, dbt Labs): via een semantische laag 96–100% juiste antwoorden, met losse SQL op het schema 80–91%.",
-    "Welk model, hoeveel vragen en hoe er gescoord is, staat niet in het artikel.",
-    "Drie routes voor verankering: semantische laag, ontologie, en een contextlaag voor agents (waaraan Fivetran en dbt samen werken).",
-    "Tips: gebruik de AI in een openbaar kanaal zoals Slack; wees voorzichtig met LLM-as-judge.",
-    "Volgens het State of Analytics Engineering-rapport bouwt ongeveer de helft van de dbt-gebruikers aan vraag-en-antwoord met AI."
-   ],
-   "article_type": "opinie",
-   "author": "Alex Noonan, senior developer experience advocate bij dbt Labs",
-   "terms": [
-    {
-     "term": "verankering",
-     "explanation": "Een AI-antwoord laten steunen op vastgelegde kennis van jouw organisatie, zoals definities en bronnen, in plaats van op wat het model zelf denkt."
-    },
-    {
-     "term": "ontologie",
-     "explanation": "Een vastgelegd overzicht van begrippen en hoe ze samenhangen, zoals 'een opname hoort bij één patiënt en één afdeling'. Een AI kan zo verbanden opzoeken."
-    },
-    {
-     "term": "LLM-as-judge",
-     "explanation": "Een taalmodel dat de antwoorden van een ander model beoordeelt. Handig bij veel antwoorden, maar het kan dezelfde fouten maken."
-    }
-   ],
-   "soort": "mening",
-   "fit": {
-    "score": 0.85,
-    "why": "Je gaf deze opinie over de semantische laag een duim omhoog."
-   },
-   "labels": [
-    "semantische-laag-ai",
-    "dbt-semantic-layer"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "ai_context_engineering",
-    "pts": 2
    }
   },
   {
@@ -3451,6 +3370,93 @@
    }
   },
   {
+   "id": "67b79f31be0e",
+   "title": "Why a semantic layer is the difference between a 96% and an 80% accurate AI analyst",
+   "url": "https://www.getdbt.com/blog/semantic-layer-ai-analyst-accuracy",
+   "source_id": "dbt_labs_blog",
+   "published_at": "2026-10-27T17:46:00Z",
+   "fetched_at": "2026-10-28T20:21:53.503248Z",
+   "summary": "Op dbt Summit vertelde Alex Noonan dat AI via een semantische laag 96 tot 100% goed antwoordde, tegen 80 tot 91% met losse SQL. Hoe dat gemeten is, staat er niet bij.",
+   "personal_relevance": "Onderbouwt waarom je AI-contextlaag op vaste definities moet steunen in plaats van op losse tabellen.",
+   "experiment": "Stel tien vragen over een openbare dataset twee keer aan een AI-assistent: één keer met alleen het schema, één keer met een paar vastgelegde maatstaven erbij. Tel hoe vaak het antwoord klopt.",
+   "limitations": [
+    "Het cijfer komt van dbt Labs zelf, zonder beschreven opzet; behandel het als indicatie.",
+    "Een samenvatting van een praatje, geen gepubliceerd onderzoek.",
+    "Een semantische laag helpt alleen bij vragen over maatstaven die erin staan."
+   ],
+   "availability_status": "onbekend",
+   "topics": [
+    "ai_context_engineering",
+    "dbt_analytics_engineering",
+    "ai_evaluation_observability"
+   ],
+   "groups": [
+    "ai_context",
+    "dbt",
+    "agents"
+   ],
+   "relevance_score": 85,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.2,
+    "source": 0.85,
+    "quality": 0.5,
+    "feedback": 0.02,
+    "fit": 0.35
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-01T03:45:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Noonan: met een semantische laag rekent een AI-analist veel minder vaak mis",
+   "story": [
+    "Alex Noonan werkt bij dbt Labs en sprak op dbt Summit over AI die vragen over bedrijfsdata beantwoordt. Zijn team liet een model dezelfde vragen op twee manieren beantwoorden. Via een semantische laag met vaste maatstaven was 96 tot 100% goed. Met zelfgeschreven SQL op het schema was dat 80 tot 91%.",
+    "Volgens Noonan is het taalprobleem opgelost: een taalmodel begrijpt je woorden. Wat overblijft is verankering (grounding): weten wat 'omzet' of 'actieve klant' in jouw organisatie betekent. Elke procent verschil is voor hem een fout antwoord dat met stelligheid bij een collega belandt.",
+    "Hij noemt drie routes die naar elkaar toe groeien: een semantische laag met vaste maatstaven, een ontologie met begrippen en hun relaties, en een contextlaag die per vraag de juiste context bij elkaar zoekt. Daarnaast maakt hij onderscheid tussen vaste context die weinig verandert, zoals definities en skills, en zoekbare context voor grote hoeveelheden tekst, zoals tickets.",
+    "De rest van zijn verhaal gaat over de basis: tests, versheid, documentatie die ook een machine kan lezen, en een consistent model. Twee praktische tips: laat collega's de AI in een openbaar kanaal gebruiken, zodat fouten zichtbaar worden. En wees voorzichtig met een taalmodel als beoordelaar (LLM-as-judge), want die heeft dezelfde blinde vlekken.",
+    "Voor je AI-contextlaag bevestigt dit de lijn van eerdere artikelen: leg maatstaven vast in metric views of de dbt semantic layer en laat de assistent daaruit kiezen. Het cijfer zelf is wel een eigen meting van de leverancier, zonder uitleg over de opzet."
+   ],
+   "key_facts": [
+    "Noonan (senior developer experience advocate, dbt Labs): via een semantische laag 96–100% juiste antwoorden, met losse SQL op het schema 80–91%.",
+    "Welk model, hoeveel vragen en hoe er gescoord is, staat niet in het artikel.",
+    "Drie routes voor verankering: semantische laag, ontologie, en een contextlaag voor agents (waaraan Fivetran en dbt samen werken).",
+    "Tips: gebruik de AI in een openbaar kanaal zoals Slack; wees voorzichtig met LLM-as-judge.",
+    "Volgens het State of Analytics Engineering-rapport bouwt ongeveer de helft van de dbt-gebruikers aan vraag-en-antwoord met AI."
+   ],
+   "article_type": "opinie",
+   "author": "Alex Noonan, senior developer experience advocate bij dbt Labs",
+   "terms": [
+    {
+     "term": "verankering",
+     "explanation": "Een AI-antwoord laten steunen op vastgelegde kennis van jouw organisatie, zoals definities en bronnen, in plaats van op wat het model zelf denkt."
+    },
+    {
+     "term": "ontologie",
+     "explanation": "Een vastgelegd overzicht van begrippen en hoe ze samenhangen, zoals 'een opname hoort bij één patiënt en één afdeling'. Een AI kan zo verbanden opzoeken."
+    },
+    {
+     "term": "LLM-as-judge",
+     "explanation": "Een taalmodel dat de antwoorden van een ander model beoordeelt. Handig bij veel antwoorden, maar het kan dezelfde fouten maken."
+    }
+   ],
+   "soort": "mening",
+   "fit": {
+    "score": 0.85,
+    "why": "Je gaf deze opinie over de semantische laag een duim omhoog."
+   },
+   "labels": [
+    "semantische-laag-ai",
+    "dbt-semantic-layer"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "ai_context_engineering",
+    "pts": 2
+   }
+  },
+  {
    "id": "412d4b1345c3",
    "title": "How to put generative AI directly into a dbt pipeline with plain SQL",
    "url": "https://www.getdbt.com/blog/bigquery-generative-ai-dbt-sql-functions",
@@ -3493,7 +3499,6 @@
     "recency": 0.2,
     "source": 0.85,
     "quality": 0.57,
-    "feedback": 0.01,
     "fit": 0.35
    },
    "decision": "included",
@@ -3539,12 +3544,7 @@
    "labels": [
     "ai-functies-in-sql",
     "incrementele-modellen"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "dbt_analytics_engineering",
-    "pts": 1
-   }
+   ]
   },
   {
    "id": "ee8f41fce441",
@@ -3921,118 +3921,6 @@
    }
   },
   {
-   "id": "e355f3b1aafd",
-   "title": "dbt v1.13.0b1",
-   "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.13.0b1",
-   "source_id": "dbt_core_releases",
-   "published_at": "2026-10-14T07:41:52Z",
-   "fetched_at": "2026-10-28T20:21:52.729187Z",
-   "summary": "De eerste bèta van dbt 1.13 zet vlaggen uit 1.9 en 1.10 standaard aan. Ook zit dbt State er nu in, en je kunt de nieuwe v2-parser proberen.",
-   "personal_relevance": "Je gebruikt dbt Core, en de nieuwe standaardvlaggen kunnen gedrag van je project veranderen.",
-   "experiment": "Installeer dbt 1.13.0b1 in een losse virtuele omgeving en draai dbt parse en dbt compile op een kopie van je project. Vergelijk de waarschuwingen en de gecompileerde SQL met je huidige versie.",
-   "limitations": [
-    "Dit is een bèta; gebruik hem niet in productie.",
-    "De release noemt niet welke vlaggen precies omgaan; dat moet je in de changelog nazoeken.",
-    "Het artikel zegt niet hoeveel dbt State oplevert op Databricks."
-   ],
-   "availability_status": "preview",
-   "official_docs": [
-    {
-     "label": "Release dbt v1.13.0b1",
-     "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.13.0b1"
-    },
-    {
-     "label": "Upgraden naar v1.13",
-     "url": "https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.13"
-    },
-    {
-     "label": "dbt State",
-     "url": "https://docs.getdbt.com/docs/deploy/dbt-state-about"
-    }
-   ],
-   "topics": [
-    "dbt_analytics_engineering"
-   ],
-   "groups": [
-    "dbt"
-   ],
-   "relevance_score": 84,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.1,
-    "source": 0.8,
-    "quality": 0.6,
-    "feedback": 0.04,
-    "fit": 0.15
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-10-29T06:45:00Z",
-   "reading_minutes": 2,
-   "also_reported_by": [
-    {
-     "source_id": "dbt_core_releases",
-     "title": "dbt v1.13.0rc1",
-     "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.13.0rc1",
-     "published_at": "2026-11-04T11:47:03Z",
-     "reason": "zelfde ontwikkeling"
-    }
-   ],
-   "format_version": 2,
-   "headline": "dbt 1.13 bèta zet oude vlaggen aan en brengt dbt State naar v1",
-   "story": [
-    "dbt Labs heeft op 14 oktober de eerste bèta van dbt 1.13 uitgebracht. De belangrijkste wijziging is een breuk: vlaggen die in 1.9 en 1.10 zijn ingevoerd, staan nu standaard aan. Gedrag waar je tot nu toe zelf voor koos, wordt dus de norm.",
-    "Daarnaast zit dbt State nu standaard in dbt 1.13. Daarmee slaat dbt modellen over waarvan logica en data niet zijn veranderd. Je zet het zelf aan met --manage-state. Het is alsof je alleen de kamers schoonmaakt waar iemand is geweest.",
-    "Een derde nieuwtje is de optie --use-v2-parser. Daarmee laat dbt 1.13 het inlezen van je project over aan de parser van dbt v2. Zo kun je proeven aan de nieuwe engine, zonder meteen helemaal over te stappen.",
-    "Voor jouw project is vooral de breuk belangrijk. Draai je dbt Core met eigen generatorscripts, test dan of de nieuwe standaardvlaggen iets veranderen. Er staat ook een fix in voor valse waarschuwingen bij Databricks-instellingen."
-   ],
-   "key_facts": [
-    "dbt v1.13.0b1 (dbt-core 1.13.0-b1) is een bèta (pre-release) van 14 oktober 2026.",
-    "Breuk: vlaggen uit 1.9 en 1.10 staan nu standaard op true.",
-    "De dbt-state-plugin is meegebundeld en werkt opt-in via --manage-state, DBT_ENGINE_MANAGE_STATE of manage_state in de configuratie.",
-    "Nieuwe optie --use-v2-parser laat de v2-parser het project inlezen.",
-    "Nieuw: een dbt login-commando en een instelbare limiet voor seed-grootte (MAXIMUM_SEED_SIZE_MIB).",
-    "Fix: Databricks-adapterinstellingen geven geen valse deprecation-waarschuwingen meer."
-   ],
-   "terms": [
-    {
-     "term": "dbt State",
-     "explanation": "Een functie van dbt die bijhoudt wat er veranderd is, in code of brondata, zodat alleen die modellen opnieuw worden gebouwd."
-    },
-    {
-     "term": "dbt v2",
-     "explanation": "De herschreven versie van dbt met een nieuwe engine die je SQL begrijpt en sneller werkt."
-    },
-    {
-     "term": "vlaggen",
-     "explanation": "Instellingen waarmee je nieuw gedrag van dbt al vooraf aanzet. In een latere versie wordt dat gedrag de standaard."
-    },
-    {
-     "term": "parser",
-     "explanation": "Het onderdeel van dbt dat je projectbestanden inleest en omzet in een overzicht van modellen en hun verbanden, voordat er iets draait."
-    }
-   ],
-   "soort": "release",
-   "fit": {
-    "score": 0.65,
-    "why": "dbt-release in je eigen stack, maar een bèta zonder AI-hoek."
-   },
-   "labels": [
-    "dbt-release",
-    "dbt-state",
-    "dbt-v2"
-   ],
-   "fb_why": {
-    "by": "similar",
-    "title": "dbt v2 is klaar: een nieuwe engine die je SQL begrijpt",
-    "id": "681080ea70e4",
-    "v": 1,
-    "s": 70,
-    "pts": 4
-   }
-  },
-  {
    "id": "a68aede0b61b",
    "title": "How Checkr cut an hours-long metrics investigation to minutes by engineering AI context on dbt and Omni",
    "url": "https://www.getdbt.com/blog/checkr-ai-context-metrics-investigation",
@@ -4309,108 +4197,6 @@
     "id": "6df581b9d8ed",
     "v": 1,
     "s": 82,
-    "pts": 2
-   }
-  },
-  {
-   "id": "53acc8538264",
-   "title": "Claude Code: wat is er nieuw in week 45 (v2.1.317 t/m v2.1.319)",
-   "url": "https://github.com/anthropics/claude-code/releases?week=2026-W45",
-   "source_id": "claude_code_releases",
-   "published_at": "2026-11-08T23:59:59Z",
-   "fetched_at": "2026-11-10T20:23:14.559963Z",
-   "summary": "In week 45 kreeg Claude Code MCP-taken die op de achtergrond doorlopen, een instelling om te weigeren in plaats van te vragen, en extra controles op wat er het netwerk op gaat.",
-   "personal_relevance": "Lange MCP-aanroepen naar Databricks hoeven je sessie niet meer te blokkeren, en geplande taken kun je strenger afschermen.",
-   "experiment": "Zet in een testproject permissions.denyInsteadOfPrompting aan en laat Claude Code een niet-toegestane actie proberen, om te zien hoe hij reageert.",
-   "limitations": [
-    "De release notes geven geen voorbeeld van hoe je een MCP-taak start of welke MCP-servers het ondersteunen.",
-    "Alleen de belangrijkste wijzigingen staan hier; de volledige lijst staat in de release notes."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "Release v2.1.317",
-     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.317"
-    },
-    {
-     "label": "Release v2.1.318",
-     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.318"
-    },
-    {
-     "label": "Release v2.1.319",
-     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.319"
-    }
-   ],
-   "topics": [
-    "claude_ai_development",
-    "ai_agents_rag"
-   ],
-   "groups": [
-    "claude",
-    "agents"
-   ],
-   "relevance_score": 84,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.36,
-    "source": 0.8,
-    "quality": 0.53,
-    "feedback": 0.02,
-    "fit": 0.15
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-11T03:34:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Claude Code laat lange MCP-taken op de achtergrond lopen",
-   "story": [
-    "De grootste verandering van deze week zit in versie 2.1.319. Claude Code ondersteunt nu MCP-taken (MCP tasks) in de terminal. Zo'n taak gaat naar de achtergrond en meldt zich als hij klaar is. Je hoeft dus niet te wachten op een trage tool, zoals een lange query via een MCP-server.",
-    "In dezelfde versie kwam de instelling permissions.denyInsteadOfPrompting. Normaal vraagt Claude Code om toestemming als een actie niet vooraf is toegestaan. Met deze instelling weigert hij zo'n actie meteen. Dat is handig als niemand meekijkt, bijvoorbeeld bij een geplande taak: dan blijft hij niet hangen op een vraag.",
-    "Versie 2.1.317 bracht twee controles op wat er naar buiten gaat. Claude Code vraagt eerst toestemming voordat een web- of shell-tool je e-mailadres naar het netwerk stuurt. En /schedule waarschuwt als een nieuwe geplande taak in de cloud connectoren krijgt waar je niet om vroeg, met uitleg hoe je ze weghaalt.",
-    "Voor wie zelf agents bouwt met de Agent SDK: een hook-callback kan nu onFailure: \"block\" krijgen. Gaat de hook zelf mis, dan wordt de actie tegengehouden in plaats van doorgelaten. Bij dbt- of data-engineeringwerk is dat een veilige standaard voor een hook die bijvoorbeeld schrijfacties naar productie moet tegenhouden."
-   ],
-   "key_facts": [
-    "v2.1.319 (6 november): ondersteuning voor MCP-taken in de terminal; ze gaan naar de achtergrond en melden het resultaat als ze klaar zijn.",
-    "v2.1.319: nieuwe instelling permissions.denyInsteadOfPrompting en omgevingsvariabele CLAUDE_CODE_DISABLE_FEATURE_FLAGS.",
-    "v2.1.319: auto mode zonder telemetrie of feature flags (ook achter LLM-gateways) vraagt of weigert aanroepen die de server niet kan controleren, zonder terug te vallen op de ingebouwde classifier.",
-    "v2.1.317 (3 november): /schedule waarschuwt voor ongevraagde connectoren; Claude Code vraagt toestemming voordat een web- of shell-tool je e-mailadres naar het netwerk stuurt.",
-    "v2.1.317: onFailure: \"block\" voor hook-callbacks in de Agent SDK.",
-    "v2.1.318 (4 november): deniedMcpServers met een URL blokkeert ook passende servers die Anthropic zelf levert."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "MCP-taken",
-     "explanation": "Aanroepen van een MCP-tool die lang mogen duren: ze lopen op de achtergrond door en melden zich als het resultaat klaar is."
-    },
-    {
-     "term": "MCP-server",
-     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
-    },
-    {
-     "term": "Agent SDK",
-     "explanation": "Een programmeerbibliotheek van Anthropic om zelf agents te bouwen met dezelfde bouwstenen als Claude Code, zoals tools en hooks."
-    },
-    {
-     "term": "hook",
-     "explanation": "Een stukje code dat automatisch draait op een vast moment, bijvoorbeeld vlak voordat een AI-assistent een tool gebruikt."
-    }
-   ],
-   "soort": "release",
-   "fit": {
-    "score": 0.65,
-    "why": "Claude Code-release over veiligheid en werkwijze, zoals je duim voor de sandbox-release."
-   },
-   "labels": [
-    "claude-code-mcp-taken",
-    "claude-code-permissies",
-    "claude-code-sandbox"
-   ],
-   "fb_why": {
-    "by": "label",
-    "name": "claude-code-sandbox",
     "pts": 2
    }
   },
@@ -4896,6 +4682,118 @@
    }
   },
   {
+   "id": "e355f3b1aafd",
+   "title": "dbt v1.13.0b1",
+   "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.13.0b1",
+   "source_id": "dbt_core_releases",
+   "published_at": "2026-10-14T07:41:52Z",
+   "fetched_at": "2026-10-28T20:21:52.729187Z",
+   "summary": "De eerste bèta van dbt 1.13 zet vlaggen uit 1.9 en 1.10 standaard aan. Ook zit dbt State er nu in, en je kunt de nieuwe v2-parser proberen.",
+   "personal_relevance": "Je gebruikt dbt Core, en de nieuwe standaardvlaggen kunnen gedrag van je project veranderen.",
+   "experiment": "Installeer dbt 1.13.0b1 in een losse virtuele omgeving en draai dbt parse en dbt compile op een kopie van je project. Vergelijk de waarschuwingen en de gecompileerde SQL met je huidige versie.",
+   "limitations": [
+    "Dit is een bèta; gebruik hem niet in productie.",
+    "De release noemt niet welke vlaggen precies omgaan; dat moet je in de changelog nazoeken.",
+    "Het artikel zegt niet hoeveel dbt State oplevert op Databricks."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "Release dbt v1.13.0b1",
+     "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.13.0b1"
+    },
+    {
+     "label": "Upgraden naar v1.13",
+     "url": "https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.13"
+    },
+    {
+     "label": "dbt State",
+     "url": "https://docs.getdbt.com/docs/deploy/dbt-state-about"
+    }
+   ],
+   "topics": [
+    "dbt_analytics_engineering"
+   ],
+   "groups": [
+    "dbt"
+   ],
+   "relevance_score": 83,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.1,
+    "source": 0.8,
+    "quality": 0.6,
+    "feedback": 0.03,
+    "fit": 0.15
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-10-29T06:45:00Z",
+   "reading_minutes": 2,
+   "also_reported_by": [
+    {
+     "source_id": "dbt_core_releases",
+     "title": "dbt v1.13.0rc1",
+     "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.13.0rc1",
+     "published_at": "2026-11-04T11:47:03Z",
+     "reason": "zelfde ontwikkeling"
+    }
+   ],
+   "format_version": 2,
+   "headline": "dbt 1.13 bèta zet oude vlaggen aan en brengt dbt State naar v1",
+   "story": [
+    "dbt Labs heeft op 14 oktober de eerste bèta van dbt 1.13 uitgebracht. De belangrijkste wijziging is een breuk: vlaggen die in 1.9 en 1.10 zijn ingevoerd, staan nu standaard aan. Gedrag waar je tot nu toe zelf voor koos, wordt dus de norm.",
+    "Daarnaast zit dbt State nu standaard in dbt 1.13. Daarmee slaat dbt modellen over waarvan logica en data niet zijn veranderd. Je zet het zelf aan met --manage-state. Het is alsof je alleen de kamers schoonmaakt waar iemand is geweest.",
+    "Een derde nieuwtje is de optie --use-v2-parser. Daarmee laat dbt 1.13 het inlezen van je project over aan de parser van dbt v2. Zo kun je proeven aan de nieuwe engine, zonder meteen helemaal over te stappen.",
+    "Voor jouw project is vooral de breuk belangrijk. Draai je dbt Core met eigen generatorscripts, test dan of de nieuwe standaardvlaggen iets veranderen. Er staat ook een fix in voor valse waarschuwingen bij Databricks-instellingen."
+   ],
+   "key_facts": [
+    "dbt v1.13.0b1 (dbt-core 1.13.0-b1) is een bèta (pre-release) van 14 oktober 2026.",
+    "Breuk: vlaggen uit 1.9 en 1.10 staan nu standaard op true.",
+    "De dbt-state-plugin is meegebundeld en werkt opt-in via --manage-state, DBT_ENGINE_MANAGE_STATE of manage_state in de configuratie.",
+    "Nieuwe optie --use-v2-parser laat de v2-parser het project inlezen.",
+    "Nieuw: een dbt login-commando en een instelbare limiet voor seed-grootte (MAXIMUM_SEED_SIZE_MIB).",
+    "Fix: Databricks-adapterinstellingen geven geen valse deprecation-waarschuwingen meer."
+   ],
+   "terms": [
+    {
+     "term": "dbt State",
+     "explanation": "Een functie van dbt die bijhoudt wat er veranderd is, in code of brondata, zodat alleen die modellen opnieuw worden gebouwd."
+    },
+    {
+     "term": "dbt v2",
+     "explanation": "De herschreven versie van dbt met een nieuwe engine die je SQL begrijpt en sneller werkt."
+    },
+    {
+     "term": "vlaggen",
+     "explanation": "Instellingen waarmee je nieuw gedrag van dbt al vooraf aanzet. In een latere versie wordt dat gedrag de standaard."
+    },
+    {
+     "term": "parser",
+     "explanation": "Het onderdeel van dbt dat je projectbestanden inleest en omzet in een overzicht van modellen en hun verbanden, voordat er iets draait."
+    }
+   ],
+   "soort": "release",
+   "fit": {
+    "score": 0.65,
+    "why": "dbt-release in je eigen stack, maar een bèta zonder AI-hoek."
+   },
+   "labels": [
+    "dbt-release",
+    "dbt-state",
+    "dbt-v2"
+   ],
+   "fb_why": {
+    "by": "similar",
+    "title": "dbt v2 is klaar: een nieuwe engine die je SQL begrijpt",
+    "id": "681080ea70e4",
+    "v": 1,
+    "s": 70,
+    "pts": 3
+   }
+  },
+  {
    "id": "6d403bbe9379",
    "title": "Building agents: When to fold subagents into your main agent loop",
    "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
@@ -5254,6 +5152,111 @@
     "by": "kind",
     "name": "praktijk",
     "pts": -5
+   }
+  },
+  {
+   "id": "53acc8538264",
+   "title": "Claude Code: wat is er nieuw in week 45 (v2.1.317 t/m v2.1.319)",
+   "url": "https://github.com/anthropics/claude-code/releases?week=2026-W45",
+   "source_id": "claude_code_releases",
+   "published_at": "2026-11-08T23:59:59Z",
+   "fetched_at": "2026-11-10T20:23:14.559963Z",
+   "summary": "In week 45 kreeg Claude Code MCP-taken die op de achtergrond doorlopen, een instelling om te weigeren in plaats van te vragen, en extra controles op wat er het netwerk op gaat.",
+   "personal_relevance": "Lange MCP-aanroepen naar Databricks hoeven je sessie niet meer te blokkeren, en geplande taken kun je strenger afschermen.",
+   "experiment": "Zet in een testproject permissions.denyInsteadOfPrompting aan en laat Claude Code een niet-toegestane actie proberen, om te zien hoe hij reageert.",
+   "limitations": [
+    "De release notes geven geen voorbeeld van hoe je een MCP-taak start of welke MCP-servers het ondersteunen.",
+    "Alleen de belangrijkste wijzigingen staan hier; de volledige lijst staat in de release notes."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Release v2.1.317",
+     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.317"
+    },
+    {
+     "label": "Release v2.1.318",
+     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.318"
+    },
+    {
+     "label": "Release v2.1.319",
+     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.319"
+    }
+   ],
+   "topics": [
+    "claude_ai_development",
+    "ai_agents_rag"
+   ],
+   "groups": [
+    "claude",
+    "agents"
+   ],
+   "relevance_score": 83,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.36,
+    "source": 0.8,
+    "quality": 0.53,
+    "feedback": 0.01,
+    "fit": 0.15
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-11T03:34:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Claude Code laat lange MCP-taken op de achtergrond lopen",
+   "story": [
+    "De grootste verandering van deze week zit in versie 2.1.319. Claude Code ondersteunt nu MCP-taken (MCP tasks) in de terminal. Zo'n taak gaat naar de achtergrond en meldt zich als hij klaar is. Je hoeft dus niet te wachten op een trage tool, zoals een lange query via een MCP-server.",
+    "In dezelfde versie kwam de instelling permissions.denyInsteadOfPrompting. Normaal vraagt Claude Code om toestemming als een actie niet vooraf is toegestaan. Met deze instelling weigert hij zo'n actie meteen. Dat is handig als niemand meekijkt, bijvoorbeeld bij een geplande taak: dan blijft hij niet hangen op een vraag.",
+    "Versie 2.1.317 bracht twee controles op wat er naar buiten gaat. Claude Code vraagt eerst toestemming voordat een web- of shell-tool je e-mailadres naar het netwerk stuurt. En /schedule waarschuwt als een nieuwe geplande taak in de cloud connectoren krijgt waar je niet om vroeg, met uitleg hoe je ze weghaalt.",
+    "Voor wie zelf agents bouwt met de Agent SDK: een hook-callback kan nu onFailure: \"block\" krijgen. Gaat de hook zelf mis, dan wordt de actie tegengehouden in plaats van doorgelaten. Bij dbt- of data-engineeringwerk is dat een veilige standaard voor een hook die bijvoorbeeld schrijfacties naar productie moet tegenhouden."
+   ],
+   "key_facts": [
+    "v2.1.319 (6 november): ondersteuning voor MCP-taken in de terminal; ze gaan naar de achtergrond en melden het resultaat als ze klaar zijn.",
+    "v2.1.319: nieuwe instelling permissions.denyInsteadOfPrompting en omgevingsvariabele CLAUDE_CODE_DISABLE_FEATURE_FLAGS.",
+    "v2.1.319: auto mode zonder telemetrie of feature flags (ook achter LLM-gateways) vraagt of weigert aanroepen die de server niet kan controleren, zonder terug te vallen op de ingebouwde classifier.",
+    "v2.1.317 (3 november): /schedule waarschuwt voor ongevraagde connectoren; Claude Code vraagt toestemming voordat een web- of shell-tool je e-mailadres naar het netwerk stuurt.",
+    "v2.1.317: onFailure: \"block\" voor hook-callbacks in de Agent SDK.",
+    "v2.1.318 (4 november): deniedMcpServers met een URL blokkeert ook passende servers die Anthropic zelf levert."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "MCP-taken",
+     "explanation": "Aanroepen van een MCP-tool die lang mogen duren: ze lopen op de achtergrond door en melden zich als het resultaat klaar is."
+    },
+    {
+     "term": "MCP-server",
+     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    },
+    {
+     "term": "Agent SDK",
+     "explanation": "Een programmeerbibliotheek van Anthropic om zelf agents te bouwen met dezelfde bouwstenen als Claude Code, zoals tools en hooks."
+    },
+    {
+     "term": "hook",
+     "explanation": "Een stukje code dat automatisch draait op een vast moment, bijvoorbeeld vlak voordat een AI-assistent een tool gebruikt."
+    }
+   ],
+   "soort": "release",
+   "fit": {
+    "score": 0.65,
+    "why": "Claude Code-release over veiligheid en werkwijze, zoals je duim voor de sandbox-release."
+   },
+   "labels": [
+    "claude-code-mcp-taken",
+    "claude-code-permissies",
+    "claude-code-sandbox"
+   ],
+   "fb_why": {
+    "by": "similar",
+    "title": "Claude Code kan nu nergens meer schrijven buiten je projectmap",
+    "id": "6df581b9d8ed",
+    "v": 1,
+    "s": 82,
+    "pts": 1
    }
   },
   {
@@ -6947,7 +6950,7 @@
    "relevance_score": 80,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.54,
+    "recency": 0.53,
     "source": 0.85,
     "quality": 0.53,
     "feedback": -0.04,
@@ -7053,7 +7056,7 @@
     "recency": 0.07,
     "source": 0.51,
     "quality": 0.67,
-    "feedback": 0.02,
+    "feedback": 0.01,
     "fit": 0.15
    },
    "decision": "included",
@@ -7111,7 +7114,7 @@
    "fb_why": {
     "by": "label",
     "name": "claude-code-sandbox",
-    "pts": 2
+    "pts": 1
    }
   },
   {
@@ -16738,15 +16741,15 @@
  ],
  "feedback": {
   "topics": {
-   "dbt_analytics_engineering": 0.96,
-   "cicd_data_deployment": 0.35,
+   "dbt_analytics_engineering": 0.98,
+   "cicd_data_deployment": 0.6,
    "ai_on_data_platform": 0.96,
    "databricks_data_engineering": 0.62,
    "powerbi_semantic_models": 0.61,
    "data_governance_privacy": 0.36,
    "data_architecture_modeling": 0.59,
-   "ai_context_engineering": 0.96,
-   "claude_ai_development": 0.66,
+   "ai_context_engineering": 0.97,
+   "claude_ai_development": 0.71,
    "ai_agents_rag": 0.85,
    "data_ingestion": 0.2,
    "ai_evaluation_observability": 0.07
@@ -16755,27 +16758,27 @@
    "dbt_labs_blog": 0.85,
    "databricks_blog": 0.95,
    "powerbi_blog": 0.26,
-   "dbt_developer_blog": 0.62,
+   "dbt_developer_blog": 0.78,
    "claude_code_releases": 0.24,
    "azure_databricks_release_notes": 0.52,
    "fabric_blog": -0.07,
-   "claude_blog": 0.45,
+   "claude_blog": 0.52,
    "chris_webb": 0.06,
    "simon_whiteley": 0.15
   },
   "kinds": {
    "praktijk": 0.57,
-   "praktisch": 0.59,
+   "praktisch": 0.77,
    "achtergrond": 0.62,
-   "aankondiging": 0.95,
+   "aankondiging": 0.96,
    "mening": 0.36,
    "release": 0.57
   },
-  "votes": 24,
-  "reads": 18,
+  "votes": 25,
+  "reads": 19,
   "offset": 0.0,
   "weight": 1.0,
-  "updated_at": "2026-11-25T19:07:37.957873Z",
+  "updated_at": "2026-11-29T09:59:50.676559Z",
   "levels": {
    "label": {
     "power-bi-oap": 1,
@@ -16827,7 +16830,7 @@
   },
   "deviation": {
    "now": 5,
-   "n": 19,
+   "n": 20,
    "before": 0,
    "n_before": 1
   },
@@ -16840,7 +16843,7 @@
  },
  "repo": "tomasr91/data-ai-radar",
  "quality_report": {
-  "fetched_items": 480,
+  "fetched_items": 816,
   "unique_after_dedupe": 755,
   "merged_duplicates": 54,
   "shown": 73,
@@ -17375,26 +17378,6 @@
     ]
    },
    {
-    "title": "Databricks-provided MCP connectors in Genie One and Genie Code will soon be enabled by default for workspaces with the compliance security profile enabled",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#databricks-provided-mcp-connectors-in-genie-one-and-genie-code-will-soon-be-enabled-by-default-for-workspaces-with-the-compliance-security-profile-enabled",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Allow partner platforms in context-based ingress policies",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#allow-partner-platforms-in-context-based-ingress-policies",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Unity Catalog wikis are in Beta",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#unity-catalog-wikis-are-in-beta",
@@ -17487,9 +17470,29 @@
     "excluded_by": []
    },
    {
+    "title": "Databricks-provided MCP connectors in Genie One and Genie Code will soon be enabled by default for workspaces with the compliance security profile enabled",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#databricks-provided-mcp-connectors-in-genie-one-and-genie-code-will-soon-be-enabled-by-default-for-workspaces-with-the-compliance-security-profile-enabled",
+    "relevance_score": 76,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
     "title": "Dashboard enhancements and bug fixes",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#dashboard-enhancements-and-bug-fixes",
+    "relevance_score": 76,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Allow partner platforms in context-based ingress policies",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#allow-partner-platforms-in-context-based-ingress-policies",
     "relevance_score": 76,
     "decision": "excluded",
     "excluded_by": [
