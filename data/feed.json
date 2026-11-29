@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-11-29T05:15:50.522458Z",
+ "generated_at": "2026-11-29T06:34:25.073999Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-11-28T03:40:00Z",
@@ -2934,6 +2934,93 @@
    }
   },
   {
+   "id": "67b79f31be0e",
+   "title": "Why a semantic layer is the difference between a 96% and an 80% accurate AI analyst",
+   "url": "https://www.getdbt.com/blog/semantic-layer-ai-analyst-accuracy",
+   "source_id": "dbt_labs_blog",
+   "published_at": "2026-10-27T17:46:00Z",
+   "fetched_at": "2026-10-28T20:21:53.503248Z",
+   "summary": "Op dbt Summit vertelde Alex Noonan dat AI via een semantische laag 96 tot 100% goed antwoordde, tegen 80 tot 91% met losse SQL. Hoe dat gemeten is, staat er niet bij.",
+   "personal_relevance": "Onderbouwt waarom je AI-contextlaag op vaste definities moet steunen in plaats van op losse tabellen.",
+   "experiment": "Stel tien vragen over een openbare dataset twee keer aan een AI-assistent: één keer met alleen het schema, één keer met een paar vastgelegde maatstaven erbij. Tel hoe vaak het antwoord klopt.",
+   "limitations": [
+    "Het cijfer komt van dbt Labs zelf, zonder beschreven opzet; behandel het als indicatie.",
+    "Een samenvatting van een praatje, geen gepubliceerd onderzoek.",
+    "Een semantische laag helpt alleen bij vragen over maatstaven die erin staan."
+   ],
+   "availability_status": "onbekend",
+   "topics": [
+    "ai_context_engineering",
+    "dbt_analytics_engineering",
+    "ai_evaluation_observability"
+   ],
+   "groups": [
+    "ai_context",
+    "dbt",
+    "agents"
+   ],
+   "relevance_score": 86,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.2,
+    "source": 0.85,
+    "quality": 0.5,
+    "feedback": 0.02,
+    "fit": 0.35
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-01T03:45:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Noonan: met een semantische laag rekent een AI-analist veel minder vaak mis",
+   "story": [
+    "Alex Noonan werkt bij dbt Labs en sprak op dbt Summit over AI die vragen over bedrijfsdata beantwoordt. Zijn team liet een model dezelfde vragen op twee manieren beantwoorden. Via een semantische laag met vaste maatstaven was 96 tot 100% goed. Met zelfgeschreven SQL op het schema was dat 80 tot 91%.",
+    "Volgens Noonan is het taalprobleem opgelost: een taalmodel begrijpt je woorden. Wat overblijft is verankering (grounding): weten wat 'omzet' of 'actieve klant' in jouw organisatie betekent. Elke procent verschil is voor hem een fout antwoord dat met stelligheid bij een collega belandt.",
+    "Hij noemt drie routes die naar elkaar toe groeien: een semantische laag met vaste maatstaven, een ontologie met begrippen en hun relaties, en een contextlaag die per vraag de juiste context bij elkaar zoekt. Daarnaast maakt hij onderscheid tussen vaste context die weinig verandert, zoals definities en skills, en zoekbare context voor grote hoeveelheden tekst, zoals tickets.",
+    "De rest van zijn verhaal gaat over de basis: tests, versheid, documentatie die ook een machine kan lezen, en een consistent model. Twee praktische tips: laat collega's de AI in een openbaar kanaal gebruiken, zodat fouten zichtbaar worden. En wees voorzichtig met een taalmodel als beoordelaar (LLM-as-judge), want die heeft dezelfde blinde vlekken.",
+    "Voor je AI-contextlaag bevestigt dit de lijn van eerdere artikelen: leg maatstaven vast in metric views of de dbt semantic layer en laat de assistent daaruit kiezen. Het cijfer zelf is wel een eigen meting van de leverancier, zonder uitleg over de opzet."
+   ],
+   "key_facts": [
+    "Noonan (senior developer experience advocate, dbt Labs): via een semantische laag 96–100% juiste antwoorden, met losse SQL op het schema 80–91%.",
+    "Welk model, hoeveel vragen en hoe er gescoord is, staat niet in het artikel.",
+    "Drie routes voor verankering: semantische laag, ontologie, en een contextlaag voor agents (waaraan Fivetran en dbt samen werken).",
+    "Tips: gebruik de AI in een openbaar kanaal zoals Slack; wees voorzichtig met LLM-as-judge.",
+    "Volgens het State of Analytics Engineering-rapport bouwt ongeveer de helft van de dbt-gebruikers aan vraag-en-antwoord met AI."
+   ],
+   "article_type": "opinie",
+   "author": "Alex Noonan, senior developer experience advocate bij dbt Labs",
+   "terms": [
+    {
+     "term": "verankering",
+     "explanation": "Een AI-antwoord laten steunen op vastgelegde kennis van jouw organisatie, zoals definities en bronnen, in plaats van op wat het model zelf denkt."
+    },
+    {
+     "term": "ontologie",
+     "explanation": "Een vastgelegd overzicht van begrippen en hoe ze samenhangen, zoals 'een opname hoort bij één patiënt en één afdeling'. Een AI kan zo verbanden opzoeken."
+    },
+    {
+     "term": "LLM-as-judge",
+     "explanation": "Een taalmodel dat de antwoorden van een ander model beoordeelt. Handig bij veel antwoorden, maar het kan dezelfde fouten maken."
+    }
+   ],
+   "soort": "mening",
+   "fit": {
+    "score": 0.85,
+    "why": "Je gaf deze opinie over de semantische laag een duim omhoog."
+   },
+   "labels": [
+    "semantische-laag-ai",
+    "dbt-semantic-layer"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "ai_context_engineering",
+    "pts": 2
+   }
+  },
+  {
    "id": "c63f36899b14",
    "title": "Have dbt skills been bitter lesson’d?",
    "url": "https://docs.getdbt.com/blog/do-coding-agents-still-need-dbt-skills",
@@ -3364,24 +3451,25 @@
    }
   },
   {
-   "id": "67b79f31be0e",
-   "title": "Why a semantic layer is the difference between a 96% and an 80% accurate AI analyst",
-   "url": "https://www.getdbt.com/blog/semantic-layer-ai-analyst-accuracy",
+   "id": "a68aede0b61b",
+   "title": "How Checkr cut an hours-long metrics investigation to minutes by engineering AI context on dbt and Omni",
+   "url": "https://www.getdbt.com/blog/checkr-ai-context-metrics-investigation",
    "source_id": "dbt_labs_blog",
-   "published_at": "2026-10-27T17:46:00Z",
+   "published_at": "2026-10-27T18:16:00Z",
    "fetched_at": "2026-10-28T20:21:53.503248Z",
-   "summary": "Op dbt Summit vertelde Alex Noonan dat AI via een semantische laag 96 tot 100% goed antwoordde, tegen 80 tot 91% met losse SQL. Hoe dat gemeten is, staat er niet bij.",
-   "personal_relevance": "Onderbouwt waarom je AI-contextlaag op vaste definities moet steunen in plaats van op losse tabellen.",
-   "experiment": "Stel tien vragen over een openbare dataset twee keer aan een AI-assistent: één keer met alleen het schema, één keer met een paar vastgelegde maatstaven erbij. Tel hoe vaak het antwoord klopt.",
+   "summary": "Checkr gaf zijn AI-agent naast dbt-modellen en een semantische laag een aparte laag met zakelijke betekenis. Die laag groeit via een vaste lus van evals, voorstellen en review.",
+   "personal_relevance": "Dit is een concreet ontwerp voor je AI-contextlaag: welke velden je per kolom vastlegt, en hoe je met evals bepaalt waar context nodig is.",
+   "experiment": "Neem één openbaar of verzonnen datamodel en schrijf voor drie kolommen de vijf contextvelden uit. Stel vijf testvragen op en kijk met en zonder die context of Claude de juiste query schrijft.",
    "limitations": [
-    "Het cijfer komt van dbt Labs zelf, zonder beschreven opzet; behandel het als indicatie.",
-    "Een samenvatting van een praatje, geen gepubliceerd onderzoek.",
-    "Een semantische laag helpt alleen bij vragen over maatstaven die erin staan."
+    "Geen gemeten resultaten: de winst rust op één anekdote.",
+    "De context staat in Omni, niet in dbt of Unity Catalog; het artikel zegt niet hoe dbt-metadata daarheen gaat.",
+    "Bij zorgdata horen voorbeeldwaarden nooit echte persoonsgegevens te zijn."
    ],
    "availability_status": "onbekend",
    "topics": [
     "ai_context_engineering",
     "dbt_analytics_engineering",
+    "ai_agents_rag",
     "ai_evaluation_observability"
    ],
    "groups": [
@@ -3394,60 +3482,65 @@
     "topic": 1.0,
     "recency": 0.2,
     "source": 0.85,
-    "quality": 0.5,
-    "feedback": 0.02,
-    "fit": 0.35
+    "quality": 0.72,
+    "feedback": -0.04,
+    "fit": 0.4
    },
    "decision": "included",
    "processing_status": "enriched",
    "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-01T03:45:00Z",
+   "processed_at": "2026-10-31T16:20:00Z",
    "reading_minutes": 3,
    "format_version": 2,
-   "headline": "Noonan: met een semantische laag rekent een AI-analist veel minder vaak mis",
+   "headline": "Geef een AI-agent per veld synoniemen, voorbeeldwaarden en regels",
    "story": [
-    "Alex Noonan werkt bij dbt Labs en sprak op dbt Summit over AI die vragen over bedrijfsdata beantwoordt. Zijn team liet een model dezelfde vragen op twee manieren beantwoorden. Via een semantische laag met vaste maatstaven was 96 tot 100% goed. Met zelfgeschreven SQL op het schema was dat 80 tot 91%.",
-    "Volgens Noonan is het taalprobleem opgelost: een taalmodel begrijpt je woorden. Wat overblijft is verankering (grounding): weten wat 'omzet' of 'actieve klant' in jouw organisatie betekent. Elke procent verschil is voor hem een fout antwoord dat met stelligheid bij een collega belandt.",
-    "Hij noemt drie routes die naar elkaar toe groeien: een semantische laag met vaste maatstaven, een ontologie met begrippen en hun relaties, en een contextlaag die per vraag de juiste context bij elkaar zoekt. Daarnaast maakt hij onderscheid tussen vaste context die weinig verandert, zoals definities en skills, en zoekbare context voor grote hoeveelheden tekst, zoals tickets.",
-    "De rest van zijn verhaal gaat over de basis: tests, versheid, documentatie die ook een machine kan lezen, en een consistent model. Twee praktische tips: laat collega's de AI in een openbaar kanaal gebruiken, zodat fouten zichtbaar worden. En wees voorzichtig met een taalmodel als beoordelaar (LLM-as-judge), want die heeft dezelfde blinde vlekken.",
-    "Voor je AI-contextlaag bevestigt dit de lijn van eerdere artikelen: leg maatstaven vast in metric views of de dbt semantic layer en laat de assistent daaruit kiezen. Het cijfer zelf is wel een eigen meting van de leverancier, zonder uitleg over de opzet."
+    "Een operations-manager bij Checkr vroeg welke wachtrijen de reactietijd onder de 90 procent duwden. De AI-agent vond de slechte week, splitste naar wachtrij en kanaal, en sloot de verdachte grote wachtrij uit. Volgens hem kostte dat minuten in plaats van uren. Eerst ging dat mis: een agent die rechtstreeks via MCP op Snowflake keek, gaf op dezelfde vraag steeds andere, foute antwoorden.",
+    "Het team onderscheidt drie lagen. Het warehouse is de voorraadkast. De semantische laag legt vast welke joins en berekeningen kloppen. De derde laag is AI-context: wat betekent iets voor het bedrijf. Die slaan de meeste teams over, zegt staff analytics engineer Sarah Fischbach.",
+    "Die context staat bij Checkr in de BI-tool Omni, in vijf vaste velden per veld of model. Synoniemen koppelen bedrijfstaal aan veldnamen. Voorbeeldwaarden helpen de agent goede filters te maken. Daarnaast zijn er veldbeschrijvingen (vaak al in dbt), vrije aanwijzingen voor uitzonderingen en kant-en-klare voorbeeldquery's. Het idee: haal die kennis uit wat er al is, zoals Confluence en vergaderverslagen.",
+    "Onderhoud loopt via een lus. Een gouden set echte vragen met de juiste query draait tegen Omni. Een agent met Claude groepeert de fouten. Een tweede skill zoekt bedrijfskennis op en stelt een fix voor, een derde draait de mislukte evals opnieuw. Een vakexpert keurt de wijziging goed.",
+    "Een waarschuwing uit de zaal: een ander team voegde overal context toe zonder concrete fout. Hun agent werd trager, verbruikte ongeveer twee keer zoveel tokens en werd niet nauwkeuriger. Het advies: voeg alleen context toe waar een eval aantoonbaar faalt."
    ],
    "key_facts": [
-    "Noonan (senior developer experience advocate, dbt Labs): via een semantische laag 96–100% juiste antwoorden, met losse SQL op het schema 80–91%.",
-    "Welk model, hoeveel vragen en hoe er gescoord is, staat niet in het artikel.",
-    "Drie routes voor verankering: semantische laag, ontologie, en een contextlaag voor agents (waaraan Fivetran en dbt samen werken).",
-    "Tips: gebruik de AI in een openbaar kanaal zoals Slack; wees voorzichtig met LLM-as-judge.",
-    "Volgens het State of Analytics Engineering-rapport bouwt ongeveer de helft van de dbt-gebruikers aan vraag-en-antwoord met AI."
+    "Verslag van een dbt Summit 2026-sessie met Sarah Fischbach (Checkr) en Chris Merrick (CTO van Omni); laatst bewerkt op 27 oktober 2026.",
+    "Checkr heeft meer dan 6.000 dbt-modellen in Snowflake; een klein centraal team ondersteunt ongeveer 50 analisten.",
+    "Vijf contextvelden in Omni: synoniemen, voorbeeldwaarden, veldbeschrijvingen, vrije gedragsaanwijzingen en voorbeeldquery's.",
+    "Onderhoudslus: gouden eval-set, een Claude-agent die fouten clustert, een skill die een fix voorstelt uit een vectoropslag met bedrijfskennis, een skill die de evals opnieuw draait, en review door een vakexpert.",
+    "Een team van OutSchool zag na breed toevoegen van context een tragere agent, ongeveer verdubbelde tokenkosten en geen betere nauwkeurigheid.",
+    "Het artikel noemt geen nauwkeurigheidscijfers; 'uren naar minuten' is de ervaring van één gebruiker."
    ],
-   "article_type": "opinie",
-   "author": "Alex Noonan, senior developer experience advocate bij dbt Labs",
+   "article_type": "nieuws",
    "terms": [
     {
-     "term": "verankering",
-     "explanation": "Een AI-antwoord laten steunen op vastgelegde kennis van jouw organisatie, zoals definities en bronnen, in plaats van op wat het model zelf denkt."
+     "term": "MCP",
+     "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
     },
     {
-     "term": "ontologie",
-     "explanation": "Een vastgelegd overzicht van begrippen en hoe ze samenhangen, zoals 'een opname hoort bij één patiënt en één afdeling'. Een AI kan zo verbanden opzoeken."
+     "term": "semantische laag",
+     "explanation": "Een laag waarin maatstaven zoals omzet één keer vastliggen, met de juiste berekening en joins. Tools en AI vragen het getal daar op in plaats van zelf SQL te schrijven."
     },
     {
-     "term": "LLM-as-judge",
-     "explanation": "Een taalmodel dat de antwoorden van een ander model beoordeelt. Handig bij veel antwoorden, maar het kan dezelfde fouten maken."
+     "term": "evals",
+     "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
+    },
+    {
+     "term": "tokens",
+     "explanation": "De stukjes tekst waarin een taalmodel rekent. Meer tokens betekent meer kosten en vaak een tragere agent."
     }
    ],
-   "soort": "mening",
+   "soort": "praktijk",
    "fit": {
-    "score": 0.85,
-    "why": "Je gaf deze opinie over de semantische laag een duim omhoog."
+    "score": 0.9,
+    "why": "Je gaf dit stuk een duim omhoog met 'meer hiervan'."
    },
    "labels": [
+    "agent-context-laag",
     "semantische-laag-ai",
-    "dbt-semantic-layer"
+    "agent-evals"
    ],
    "fb_why": {
-    "by": "topic",
-    "name": "ai_context_engineering",
-    "pts": 2
+    "by": "kind",
+    "name": "praktijk",
+    "pts": -4
    }
   },
   {
@@ -3493,6 +3586,7 @@
     "recency": 0.2,
     "source": 0.85,
     "quality": 0.57,
+    "feedback": 0.01,
     "fit": 0.35
    },
    "decision": "included",
@@ -3538,7 +3632,12 @@
    "labels": [
     "ai-functies-in-sql",
     "incrementele-modellen"
-   ]
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "dbt_analytics_engineering",
+    "pts": 1
+   }
   },
   {
    "id": "ee8f41fce441",
@@ -4024,99 +4123,6 @@
     "v": 1,
     "s": 70,
     "pts": 4
-   }
-  },
-  {
-   "id": "a68aede0b61b",
-   "title": "How Checkr cut an hours-long metrics investigation to minutes by engineering AI context on dbt and Omni",
-   "url": "https://www.getdbt.com/blog/checkr-ai-context-metrics-investigation",
-   "source_id": "dbt_labs_blog",
-   "published_at": "2026-10-27T18:16:00Z",
-   "fetched_at": "2026-10-28T20:21:53.503248Z",
-   "summary": "Checkr gaf zijn AI-agent naast dbt-modellen en een semantische laag een aparte laag met zakelijke betekenis. Die laag groeit via een vaste lus van evals, voorstellen en review.",
-   "personal_relevance": "Dit is een concreet ontwerp voor je AI-contextlaag: welke velden je per kolom vastlegt, en hoe je met evals bepaalt waar context nodig is.",
-   "experiment": "Neem één openbaar of verzonnen datamodel en schrijf voor drie kolommen de vijf contextvelden uit. Stel vijf testvragen op en kijk met en zonder die context of Claude de juiste query schrijft.",
-   "limitations": [
-    "Geen gemeten resultaten: de winst rust op één anekdote.",
-    "De context staat in Omni, niet in dbt of Unity Catalog; het artikel zegt niet hoe dbt-metadata daarheen gaat.",
-    "Bij zorgdata horen voorbeeldwaarden nooit echte persoonsgegevens te zijn."
-   ],
-   "availability_status": "onbekend",
-   "topics": [
-    "ai_context_engineering",
-    "dbt_analytics_engineering",
-    "ai_agents_rag",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "dbt",
-    "agents"
-   ],
-   "relevance_score": 84,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.2,
-    "source": 0.85,
-    "quality": 0.72,
-    "feedback": -0.04,
-    "fit": 0.4
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-10-31T16:20:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Geef een AI-agent per veld synoniemen, voorbeeldwaarden en regels",
-   "story": [
-    "Een operations-manager bij Checkr vroeg welke wachtrijen de reactietijd onder de 90 procent duwden. De AI-agent vond de slechte week, splitste naar wachtrij en kanaal, en sloot de verdachte grote wachtrij uit. Volgens hem kostte dat minuten in plaats van uren. Eerst ging dat mis: een agent die rechtstreeks via MCP op Snowflake keek, gaf op dezelfde vraag steeds andere, foute antwoorden.",
-    "Het team onderscheidt drie lagen. Het warehouse is de voorraadkast. De semantische laag legt vast welke joins en berekeningen kloppen. De derde laag is AI-context: wat betekent iets voor het bedrijf. Die slaan de meeste teams over, zegt staff analytics engineer Sarah Fischbach.",
-    "Die context staat bij Checkr in de BI-tool Omni, in vijf vaste velden per veld of model. Synoniemen koppelen bedrijfstaal aan veldnamen. Voorbeeldwaarden helpen de agent goede filters te maken. Daarnaast zijn er veldbeschrijvingen (vaak al in dbt), vrije aanwijzingen voor uitzonderingen en kant-en-klare voorbeeldquery's. Het idee: haal die kennis uit wat er al is, zoals Confluence en vergaderverslagen.",
-    "Onderhoud loopt via een lus. Een gouden set echte vragen met de juiste query draait tegen Omni. Een agent met Claude groepeert de fouten. Een tweede skill zoekt bedrijfskennis op en stelt een fix voor, een derde draait de mislukte evals opnieuw. Een vakexpert keurt de wijziging goed.",
-    "Een waarschuwing uit de zaal: een ander team voegde overal context toe zonder concrete fout. Hun agent werd trager, verbruikte ongeveer twee keer zoveel tokens en werd niet nauwkeuriger. Het advies: voeg alleen context toe waar een eval aantoonbaar faalt."
-   ],
-   "key_facts": [
-    "Verslag van een dbt Summit 2026-sessie met Sarah Fischbach (Checkr) en Chris Merrick (CTO van Omni); laatst bewerkt op 27 oktober 2026.",
-    "Checkr heeft meer dan 6.000 dbt-modellen in Snowflake; een klein centraal team ondersteunt ongeveer 50 analisten.",
-    "Vijf contextvelden in Omni: synoniemen, voorbeeldwaarden, veldbeschrijvingen, vrije gedragsaanwijzingen en voorbeeldquery's.",
-    "Onderhoudslus: gouden eval-set, een Claude-agent die fouten clustert, een skill die een fix voorstelt uit een vectoropslag met bedrijfskennis, een skill die de evals opnieuw draait, en review door een vakexpert.",
-    "Een team van OutSchool zag na breed toevoegen van context een tragere agent, ongeveer verdubbelde tokenkosten en geen betere nauwkeurigheid.",
-    "Het artikel noemt geen nauwkeurigheidscijfers; 'uren naar minuten' is de ervaring van één gebruiker."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "MCP",
-     "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
-    },
-    {
-     "term": "semantische laag",
-     "explanation": "Een laag waarin maatstaven zoals omzet één keer vastliggen, met de juiste berekening en joins. Tools en AI vragen het getal daar op in plaats van zelf SQL te schrijven."
-    },
-    {
-     "term": "evals",
-     "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
-    },
-    {
-     "term": "tokens",
-     "explanation": "De stukjes tekst waarin een taalmodel rekent. Meer tokens betekent meer kosten en vaak een tragere agent."
-    }
-   ],
-   "soort": "praktijk",
-   "fit": {
-    "score": 0.9,
-    "why": "Je gaf dit stuk een duim omhoog met 'meer hiervan'."
-   },
-   "labels": [
-    "agent-context-laag",
-    "semantische-laag-ai",
-    "agent-evals"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "praktijk",
-    "pts": -4
    }
   },
   {
@@ -6351,7 +6357,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.29,
+    "recency": 0.28,
     "source": 0.85,
     "quality": 0.73,
     "feedback": -0.05,
@@ -6591,7 +6597,7 @@
    "relevance_score": 81,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.29,
+    "recency": 0.28,
     "source": 0.85,
     "quality": 0.68,
     "feedback": -0.04,
@@ -8427,7 +8433,7 @@
    "relevance_score": 73,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.32,
+    "recency": 0.31,
     "source": 0.51,
     "quality": 0.4,
     "feedback": 0.02,
@@ -16626,22 +16632,36 @@
      "inspiratie": 0
     }
    },
+   "inhalen": {
+    "status": "deels",
+    "summary": "Uitleggen ontbrak en is opnieuw geprobeerd; de 2 Fabric-artikelen op de werklijst waren nog steeds niet te openen, dus er is niets uitgelegd.",
+    "finished_at": "2026-11-29T06:34:06Z",
+    "problems": [
+     "Uitleggen: 9f74702ac72e en 3c6506d1a8d8 niet bereikbaar (PROVENANCE_REQUIRED, geen zoekresultaat naar hetzelfde artikel); ze blijven op de werklijst."
+    ],
+    "counts": {
+     "ontbrak": 1,
+     "ingehaald": 0,
+     "uitgelegd": 0,
+     "niet_bereikbaar": 2
+    }
+   },
    "uitleggen": {
     "status": "deels",
-    "summary": "0 artikelen uitgelegd: de 2 artikelen op de werklijst (Fabric-blog over OneLake en Fabric IQ) waren niet te openen en blijven staan.",
-    "finished_at": "2026-11-29T03:30:31Z",
+    "summary": "Ingehaald door de inhaaltaak: opnieuw 0 artikelen uitgelegd, want de 2 Fabric-artikelen op de werklijst (OneLake en Fabric IQ) zijn nog steeds niet te openen en blijven staan.",
+    "finished_at": "2026-11-29T06:34:06Z",
     "problems": [
-     "Vers ophalen aangevraagd; de feed werd pas na ruim 10 minuten bijgewerkt (2026-11-29T03:14Z) door een mislukte git pull aan mijn kant, daarna verwerkt.",
-     "9f74702ac72e (OneLake: The unified foundation for data, context, governance, and AI): WebFetch weigerde de url (PROVENANCE_REQUIRED); de link uit WebSearch gaf een fout bij de site (client_error). Blijft op de werklijst.",
-     "3c6506d1a8d8 (Bringing trusted Fabric IQ context to wherever people and agents work): WebFetch weigerde de url (PROVENANCE_REQUIRED); de link uit WebSearch gaf een fout bij de site (client_error). Blijft op de werklijst.",
-     "Toevoegen van tomasr91/personal-data-platform met add_repo kon niet (tool niet beschikbaar), maar de repository stond al in de toegang en clonen lukte; Dataflow-voortgang is bijgewerkt."
+     "9f74702ac72e (OneLake: The unified foundation for data, context, governance, and AI): WebFetch weigerde de url (PROVENANCE_REQUIRED) en WebSearch gaf geen link naar hetzelfde artikel. Blijft op de werklijst.",
+     "3c6506d1a8d8 (Bringing trusted Fabric IQ context to wherever people and agents work): WebFetch weigerde de url (PROVENANCE_REQUIRED) en WebSearch gaf geen link naar hetzelfde artikel. Blijft op de werklijst.",
+     "Feed en Dataflow-voortgang waren vannacht al bijgewerkt (03:14Z); niet opnieuw gedaan. Eerste run van vannacht (03:13Z) had hetzelfde resultaat."
     ],
     "counts": {
      "uitgelegd": 0,
      "overgeslagen": 0,
      "met_voorbeeld": 0,
      "via_websearch": 0,
-     "niet_bereikbaar": 2
+     "niet_bereikbaar": 2,
+     "aangevuld": 0
     }
    },
    "overzicht": {
@@ -16773,6 +16793,7 @@
     "power-bi-oap": 1,
     "fabric-netwerkbeveiliging": 1,
     "semantische-laag-ai": 1,
+    "dbt-semantic-layer": 1,
     "claude-code-sandbox": 1,
     "claude-code-subagents": 1,
     "genie-one": 1,
@@ -16818,9 +16839,9 @@
   },
   "deviation": {
    "now": 5,
-   "n": 20,
-   "before": null,
-   "n_before": 0
+   "n": 19,
+   "before": 0,
+   "n_before": 1
   },
   "surprises": [],
   "effect": {
@@ -17216,6 +17237,14 @@
     "excluded_by": []
    },
    {
+    "title": "How Sigma runs a 2,883-model semantic layer on dbt and Dagster",
+    "source_id": "dbt_labs_blog",
+    "url": "https://www.getdbt.com/blog/sigma-dbt-dagster-semantic-layer",
+    "relevance_score": 79,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
     "title": "dbt without the warehouse (or the bill): DuckDB end to end",
     "source_id": "dbt_labs_blog",
     "url": "https://www.getdbt.com/blog/dbt-duckdb-warehouse-free-data-transformation",
@@ -17302,6 +17331,16 @@
     ]
    },
    {
+    "title": "dbt v1.11.17",
+    "source_id": "dbt_core_releases",
+    "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.11.17",
+    "relevance_score": 78,
+    "decision": "excluded",
+    "excluded_by": [
+     "minor_builds"
+    ]
+   },
+   {
     "title": "v2.1.325",
     "source_id": "claude_code_releases",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.325",
@@ -17311,14 +17350,6 @@
      "minor_builds",
      "weekoverzicht"
     ]
-   },
-   {
-    "title": "How Sigma runs a 2,883-model semantic layer on dbt and Dagster",
-    "source_id": "dbt_labs_blog",
-    "url": "https://www.getdbt.com/blog/sigma-dbt-dagster-semantic-layer",
-    "relevance_score": 78,
-    "decision": "source_cap",
-    "excluded_by": []
    },
    {
     "title": "dbt Charts: a new open-source language for dashboards that live inside your dbt repo",
@@ -17422,16 +17453,6 @@
     "decision": "excluded",
     "excluded_by": [
      "weekoverzicht"
-    ]
-   },
-   {
-    "title": "dbt v1.11.17",
-    "source_id": "dbt_core_releases",
-    "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.11.17",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "minor_builds"
     ]
    },
    {
