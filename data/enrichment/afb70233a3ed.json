@@ -1,0 +1,53 @@
+{
+ "format_version": 2,
+ "article_id": "afb70233a3ed",
+ "url": "https://github.com/anthropics/claude-code/releases?week=2026-W48",
+ "headline": "Claude Code haalt skills nu ook uit MCP-servers",
+ "summary": "In week 48 kan Claude Code in bèta skills laden die een MCP-server aanbiedt. Een nieuwe hook kan de shellopdrachten in een skill tegenhouden, en plugins kunnen optionele afhankelijkheden meebrengen.",
+ "story": [
+  "Claude Code kan in versie 2.1.332 skills ophalen uit MCP-servers, nu nog in bèta. Zo'n skill staat in het /-menu als server:skill, dus met de naam van de server ervoor. Je eigen skills houden gewoon hun naam. Een MCP-server levert dan niet alleen tools, maar ook de werkinstructie om ze goed te gebruiken.",
+  "Daar hoort een nieuwe controle bij. De hook PreSkillShellCommand draait als een skill of commando wordt geladen, en kan de shellopdrachten die erin staan weigeren. Het werkt als een portier bij de deur: de skill komt binnen, maar een opdracht die je niet vertrouwt niet. Dat is handig nu skills ook van buiten kunnen komen. Let op: een settingsbestand dat deze hook noemt, geeft in versie 2.1.331 en ouder een melding bij het starten.",
+  "Versie 2.1.331 bracht vooral iets voor plugins en grote omgevingen. Een plugin kan nu optionele afhankelijkheden (optionalDependencies) noemen. Die worden mee geïnstalleerd, maar je kunt ze los uitzetten of verwijderen. Verder werkt Code Mode nu ook in terminalsessies op Amazon Bedrock, Google Cloud, Microsoft Foundry en Claude Platform on AWS.",
+  "Voor teams die meten hoe Claude wordt gebruikt, is er een nieuw OpenTelemetry-event voor de tekst die Claude als bericht stuurt. Dat event komt alleen als je antwoordlogging aanzet met OTEL_LOG_ASSISTANT_RESPONSES=1. Bij dbt-werk kan een team zo een skill met vaste werkwijzen via één MCP-server aan iedereen geven, en met de hook bepalen welke opdrachten die skill mag draaien."
+ ],
+ "key_facts": [
+  "v2.1.332: skills uit MCP-servers (beta); ze staan in het /-menu als server:skill, andere skills houden hun naam.",
+  "v2.1.332: nieuwe hook-event PreSkillShellCommand, die de inline shellopdrachten van een skill of commando kan weigeren; een settingsbestand dat dit event noemt, toont in v2.1.331 en ouder een dialoog bij het starten.",
+  "v2.1.332: OpenTelemetry-event assistant_response voor tekst die via SendUserMessage of de berichttool van Cowork wordt gestuurd, alleen met OTEL_LOG_ASSISTANT_RESPONSES=1.",
+  "v2.1.331: plugin-manifesten kunnen optionalDependencies noemen; die worden met de plugin geïnstalleerd en zijn los uit te zetten of te verwijderen.",
+  "v2.1.331: Code Mode ondersteund in terminalsessies op Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry en Claude Platform on AWS.",
+  "v2.1.331: aangekondigd dat plugin-marketplaces in een release op of na 30 november 2026 veranderen; de details staan niet in de gelezen tekst."
+ ],
+ "personal_relevance": "Skills uit een MCP-server maken het makkelijker om één set dbt-werkafspraken aan het hele team te geven, met een hook als controle.",
+ "experiment": "Schrijf een kleine PreSkillShellCommand-hook die elke shellopdracht in een skill alleen logt, en laad een eigen proefskill met één onschuldige opdracht. Kijk wanneer de hook afgaat, in een testmap zonder werkdata.",
+ "limitations": [
+  "Skills uit MCP-servers zijn nog bèta.",
+  "De officiële release-pagina's waren niet te openen; dit overzicht komt uit een overzichtssite die de changelog van Anthropic overneemt.",
+  "Wat er precies met plugin-marketplaces verandert, staat niet in de gelezen tekst."
+ ],
+ "availability_status": "preview",
+ "official_docs": [
+  {"label": "Claude Code v2.1.331", "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331"},
+  {"label": "Claude Code v2.1.332", "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332"}
+ ],
+ "topics": ["claude_ai_development", "ai_context_engineering", "veilige_agents"],
+ "quality": {"depth": 0.5, "practicality": 0.6, "novelty": 0.6},
+ "development_key": "claude-code-week-48-2026",
+ "date_note": "De releases vallen in week 48 van 2026; een overzichtssite zag v2.1.331 op 24 november en v2.1.332 op 25 november 2026 voor het eerst.",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "release",
+ "fit": {"score": 0.65, "why": "Claude Code-release over skills en hooks, zoals je duim bij het artikel over schrijven buiten je projectmap."},
+ "labels": ["claude-code-skills", "claude-code-hooks", "claude-code-plugins"],
+ "project_ref": null,
+ "terms": [
+  {"term": "MCP-servers", "explanation": "Programma's die via het Model Context Protocol tools en databronnen aanbieden aan een AI-assistent, zoals een stekker die op veel apparaten past."},
+  {"term": "hook", "explanation": "Een stukje code dat automatisch draait op een vast moment, bijvoorbeeld vlak voordat een AI-assistent een tool gebruikt."},
+  {"term": "Code Mode", "explanation": "Een experimentele modus in Claude Code waarin Claude een stukje JavaScript schrijft dat zijn tools aanroept, in plaats van elke tool apart aan te roepen."},
+  {"term": "OpenTelemetry", "explanation": "Een open standaard om meetgegevens, logs en sporen (traces) van software te versturen, zodat elk monitoringhulpmiddel ze kan lezen."},
+  {"term": "optionele afhankelijkheden", "explanation": "Extra plugins die een plugin meebrengt bij het installeren, maar die je zelf los kunt uitzetten of verwijderen."}
+ ],
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-11-30T03:45:00Z",
+ "prompt_version": "taak-v3"
+}

@@ -1,0 +1,63 @@
+{
+ "format_version": 2,
+ "article_id": "f4ce43f9b4bd",
+ "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W48",
+ "headline": "Unity Catalog laat zien wat breekt als je een tabel wijzigt",
+ "summary": "In week 48 krijgt Unity Catalog in bèta een impactanalyse op de lineage. Genie Migrate zet T-SQL nu algemeen beschikbaar om naar Lakeflow-pipelines, en oude OpenSharing-tokens verlopen op 25 februari 2027.",
+ "story": [
+  "Eerst iets waar je zelf op moet letten. Deel je tabellen met OpenSharing via een token voor open ontvangers, dan verlopen oude tokens vanzelf op 25 februari 2027. Het gaat om tokens van vóór 25 februari 2026 zonder einddatum of met een latere einddatum. Eerder lag die grens op 8 december 2026. Databricks raadt aan zulke tokens vóór die datum te vervangen (roteren); nieuwe tokens krijgen een eigen adres per ontvanger.",
+  "Het grootste nieuws voor jouw werk is de impactanalyse (impact analysis) in de lineage van Unity Catalog, nu in bèta. Kies een tabel of kolom en je ziet welke tabellen, views en andere objecten verderop ervan afhangen. Bij elk object staat hoe zwaar het geraakt wordt en wie de eigenaar is. Het werkt als een stamboom die je naar beneden volgt: verander je de grootouder, dan zie je meteen alle kleinkinderen. Genie Code kan die impact samenvatten en een CSV met de eigenaren maken, zodat je weet wie je moet waarschuwen.",
+  "Ook Genie Migrate gaat een stap verder. Het zet T-SQL-scripts uit SQL Server en Azure Synapse om naar Lakeflow-pipelines, en dat is nu algemeen beschikbaar (GA). Je kiest Spark Declarative Pipelines als doel, groepeert je bestanden en kiest per groep een catalogus en schema. Elke groep wordt één serverless pipeline, die eerst met een proefrun (dry run) wordt gecontroleerd.",
+  "Voor AI op je eigen data zijn er twee bèta's met Genie. Genie Search kan nu bestanden uit SharePoint Online indexeren, zodat Genie One die samen met je andere bronnen doorzoekt. Gebruikers zien alleen bestanden die ze in SharePoint al mogen openen. En een alert kan Genie Code laten onderzoeken waarom hij afging, zodra hij op Triggered of Error springt.",
+  "Tot slot twee dingen voor het platform. Artifact Registry is algemeen beschikbaar: je bewaart containerimages als objecten in Unity Catalog, met rechten zoals bij een tabel. En vanaf januari 2027 staat versie 2 van ai_forecast standaard aan in werkruimten met het compliance security profile, de extra beveiligde instelling voor strenge regels. Die versie gebruikt een foundation model voor de voorspelling."
+ ],
+ "key_facts": [
+  "Actie: legacy OpenSharing open recipient tokens van vóór 25 februari 2026, zonder einddatum of met een einddatum na 25 februari 2027, verlopen nu automatisch op 25 februari 2027 in plaats van 8 december 2026. Roteren vóór die datum; geroteerde tokens gebruiken het nieuwe recipient-specifieke adres.",
+  "Beta: Impact analysis in Unity Catalog lineage toont de downstream objecten die van een tabel of kolom afhangen, met impactniveau en eigenaar; Genie Code kan de impact samenvatten en een CSV met eigenaren exporteren.",
+  "GA: Genie Migrate zet T-SQL-scripts uit SQL Server en Azure Synapse dedicated SQL pools om naar Lakeflow-pipelines; doel Spark Declarative Pipelines, per groep een catalogus en schema, elke groep wordt één serverless pipeline die met een dry run wordt gevalideerd.",
+  "Beta: Genie Search indexeert SharePoint Online-bestanden voor Genie One; gebruikers zien alleen bestanden waar ze in SharePoint al toegang toe hebben. Beta: Genie Code-analyse voor alerts start een onderzoek als een alert naar Triggered of Error gaat (vereist de Alertv2 Genie Analysis-preview).",
+  "GA: Artifact Registry bewaart containerimages als governed assets in Unity Catalog, te bekijken in Catalog Explorer en te beheren met de databricks software-artifacts-commando's.",
+  "Aangekondigd: vanaf januari 2027 is ai_forecast versie 2 (gebruikt een foundation model) standaard beschikbaar in werkruimten met het compliance security profile."
+ ],
+ "personal_relevance": "Met de impactanalyse zie je vóór een wijziging in Silver of Gold welke modellen en dashboards erop leunen en wie de eigenaar is.",
+ "experiment": "Zet in een proefwerkruimte de impactanalyse aan en kies een Silver-tabel uit een openbare dataset. Vergelijk de lijst met wat dbt docs als downstream modellen toont, en kijk of Genie Code een bruikbare samenvatting met eigenaren geeft.",
+ "limitations": [
+  "Impactanalyse, Genie Search voor SharePoint en Genie Code voor alerts zijn nog bèta.",
+  "Dit overzicht is gemaakt uit de korte teksten van de release notes en de release notes van Databricks zelf; details per functie staan in de documentatie.",
+  "Of deze functies in Databricks Free Edition werken, staat niet in de release notes."
+ ],
+ "availability_status": "preview",
+ "official_docs": [
+  {"label": "Azure Databricks release notes (week 48)", "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W48"},
+  {"label": "Impact analysis in Unity Catalog lineage", "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/impact-analysis"},
+  {"label": "OpenSharing: token roteren", "url": "https://docs.databricks.com/aws/en/opensharing/create-recipient-token#rotate-token"},
+  {"label": "Artifact Registry", "url": "https://docs.databricks.com/aws/en/artifact-registry/"}
+ ],
+ "topics": ["metadata_lineage_catalogs", "ai_on_data_platform", "databricks_data_engineering", "data_governance_privacy"],
+ "quality": {"depth": 0.55, "practicality": 0.7, "novelty": 0.6},
+ "development_key": "databricks-week-48-2026",
+ "date_note": "De meldingen vallen in week 48 (23–29 november 2026); de release notes van Databricks dateren ze op 23 en 24 november 2026.",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "release",
+ "fit": {"score": 0.7, "why": "Weekoverzicht met lineage- en Genie-nieuws, zoals je duim bij het vorige Databricks-weekoverzicht."},
+ "labels": ["databricks-weekoverzicht", "impactanalyse-lineage", "genie-migrate", "opensharing"],
+ "project_ref": null,
+ "showcase": {
+  "caption": "Het idee achter impactanalyse: volg de lineage naar beneden en zie alles wat van silver.metingen afhangt, met het aantal stappen ertussen.",
+  "language": "sql",
+  "code": "WITH RECURSIVE afhankelijk AS (\n  SELECT doel, 1 AS stap FROM lineage WHERE bron = 'silver.metingen'\n  UNION ALL\n  SELECT l.doel, a.stap + 1 FROM lineage l JOIN afhankelijk a ON l.bron = a.doel\n)\nSELECT doel, min(stap) AS stappen_verderop\nFROM afhankelijk GROUP BY doel ORDER BY stappen_verderop, doel;",
+  "result": {"columns": ["doel", "stappen_verderop"], "rows": [["gold.dag_temperatuur", 1], ["gold.maand_neerslag", 1], ["dashboard.weer", 2]]},
+  "note": "Zo werkt het idee in gewone SQL op een eigen lineage-tabel; Unity Catalog toont de impactanalyse in de lineage-weergave, met impactniveau en eigenaar erbij."
+ },
+ "terms": [
+  {"term": "impactanalyse", "explanation": "Een overzicht van alles wat verderop afhangt van een tabel of kolom, zodat je vóór een wijziging ziet wat kan breken en wie je moet waarschuwen."},
+  {"term": "OpenSharing", "explanation": "Het open deelprotocol van Databricks waarmee je tabellen en nu ook skills aan een ander deelt zonder kopie te maken."},
+  {"term": "Spark Declarative Pipelines", "explanation": "Een manier om een pipeline te beschrijven als welke tabellen er moeten komen en hoe, waarna Spark zelf de volgorde en verwerking regelt."},
+  {"term": "Genie Code", "explanation": "De AI-assistent in Databricks die in notebooks, dashboards en de editor code en objecten voor je maakt en aanpast."},
+  {"term": "compliance security profile", "explanation": "Een instelling voor een Databricks-werkruimte met extra beveiliging en controles voor strenge regels, zoals HIPAA voor zorgdata."}
+ ],
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-11-30T03:40:00Z",
+ "prompt_version": "taak-v3"
+}
