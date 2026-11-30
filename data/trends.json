@@ -1,12 +1,13 @@
 {
  "format_version": 1,
- "generated_at": "2026-11-29T05:22:00Z",
+ "generated_at": "2026-11-30T05:20:00Z",
  "trends": [
   {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
-   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: definities in Genie Ontology en metric views, vaste werkwijzen als skill in Unity Catalog, en context in het warehouse waarmee dbt Labs naar eigen zeggen de helft van de tokens bespaarde. In een test van Databricks beantwoordde Genie One met vaste definities én teamagents 95% van de vragen goed, tegen 64% met alleen tabellen; met Tag Exchange (bèta) gaan tags uit Unity Catalog via Iceberg mee naar andere tools. Nieuwste stuk: een MCP-server kan nu zelf skills meeleveren aan Claude (publieke bèta), zodat werkinstructies met de server mee worden bijgewerkt en Claude ze pas inleest als de taak erom vraagt.",
+   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: definities in Genie Ontology en metric views, vaste werkwijzen als skill in Unity Catalog, en context in het warehouse waarmee dbt Labs naar eigen zeggen de helft van de tokens bespaarde. In een test van Databricks beantwoordde Genie One met vaste definities én teamagents 95% van de vragen goed, tegen 64% met alleen tabellen. Nieuw deze week: Claude Code (versie 2.1.332, bèta) haalt skills nu ook uit MCP-servers, zodat een server naast tools ook de werkinstructie meelevert; met de hook PreSkillShellCommand kun je shellopdrachten in zo'n skill weigeren.",
    "article_ids": [
+    "afb70233a3ed",
     "44f76c8bfa0f",
     "a53e25c34fef",
     "9cdcaec08381",
@@ -27,21 +28,18 @@
    ]
   },
   {
-   "id": "veilige-agents-sandbox-en-gateway",
-   "title": "Agents veilig laten werken: eigen sandbox, strakke rechten en één gateway",
-   "summary": "Anthropic en Databricks werken aan dezelfde vraag: hoe laat je een agent zelfstandig werken zonder dat hij te veel mag? Claude Code weigert met denyInsteadOfPrompting acties die niet vooraf zijn toegestaan, Genie werkt met de rechten van de gebruiker, en Unity Gateway Insights zet de sporen van coding agents als tabel in Unity Catalog. Nieuw deze week: een gids van Anthropic raadt harde grenzen in lagen aan (Deny-regels, hooks en een verplichte sandbox), en hooks kunnen met onFailure \"block\" een actie tegenhouden als de hook zelf misgaat.",
+   "id": "genie-onderzoekt-storingen",
+   "title": "Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat",
+   "summary": "Databricks laat Genie steeds meer beheerwerk doen: Genie ZeroOps (publieke bèta) bewaakt jobs, pipelines en tabellen, zoekt bij een fout de oorzaak in logs, code en lineage, test een oplossing eerst in een sandbox en wijzigt niets zonder jouw goedkeuring. Volgens Databricks vroeg meer dan de helft van 80.000 problemen kennis die alleen het eigen bedrijf heeft, dus je kunt de agent eigen instructies meegeven. Nieuw deze week: een alert kan Genie Code laten onderzoeken waarom hij afging (bèta), en de nieuwe impactanalyse in de lineage van Unity Catalog (bèta) laat zien wat verderop breekt als je een tabel of kolom wijzigt.",
    "article_ids": [
-    "89fabf4c9972",
-    "e7332a78bea8",
-    "233bf8a439eb",
-    "3e9bbba1efea",
-    "ad991551648f",
-    "53acc8538264"
+    "f4ce43f9b4bd",
+    "408df9c189db",
+    "905562b7af62"
    ],
    "topics": [
-    "claude_ai_development",
-    "ai_agents_rag",
-    "data_governance_privacy"
+    "databricks_data_engineering",
+    "data_quality_observability",
+    "ai_on_data_platform"
    ]
   },
   {
@@ -53,8 +51,7 @@
     "6fd4c32fe34a",
     "9fa51654bab7",
     "069078b2b4e3",
-    "ea585dd9c0fa",
-    "d5f14a6242b0"
+    "ea585dd9c0fa"
    ],
    "topics": [
     "ai_evaluation_observability",
