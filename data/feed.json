@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-01T04:14:44.971598Z",
+ "generated_at": "2026-12-01T05:14:07.098768Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-11-30T03:22:00Z",
@@ -3971,7 +3971,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.74,
+    "recency": 0.73,
     "source": 0.68,
     "quality": 0.47,
     "feedback": 0.01,
@@ -5564,7 +5564,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.55,
+    "recency": 0.54,
     "source": 0.85,
     "quality": 0.63,
     "feedback": -0.04,
@@ -5709,7 +5709,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.57,
+    "recency": 0.56,
     "source": 0.85,
     "quality": 0.62,
     "feedback": -0.03,
@@ -5830,7 +5830,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.63,
+    "recency": 0.62,
     "source": 0.51,
     "quality": 0.53,
     "feedback": 0.02,
@@ -5929,7 +5929,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.07,
+    "recency": 0.06,
     "source": 0.51,
     "quality": 0.77,
     "feedback": 0.02,
@@ -6981,102 +6981,6 @@
    }
   },
   {
-   "id": "b943cf926a94",
-   "title": "Talk to your clinical data: unlocking AWS HealthLake with OpenSharing and Genie One",
-   "url": "https://www.databricks.com/blog/talk-your-clinical-data-unlocking-aws-healthlake-opensharing-and-genie-one",
-   "source_id": "databricks_blog",
-   "published_at": "2026-11-16T18:30:00Z",
-   "fetched_at": "2026-11-17T03:14:09.981133Z",
-   "summary": "Databricks bouwde een brug van AWS HealthLake naar Unity Catalog: een eigen OpenSharing-server als Databricks App. Daarna kun je de klinische tabellen in gewone taal bevragen met Genie One.",
-   "personal_relevance": "Een concreet patroon voor AI op klinische data met toegang via Unity Catalog, dicht bij je werk in de zorg.",
-   "experiment": "Bekijk de repository healthlake-opensharing en schets voor jezelf hoe hetzelfde patroon (data blijft staan, Unity Catalog regelt toegang, Genie erboven) eruit zou zien met openbare of synthetische FHIR-data.",
-   "limitations": [
-    "Alleen voor AWS HealthLake; geen kant-en-klare functie maar een referentie-implementatie die je zelf onderhoudt.",
-    "Geen cijfers over juistheid, prestaties of kosten; of de voorbeelddata synthetisch is, staat er niet bij."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "healthlake-opensharing op GitHub",
-     "url": "https://github.com/databricks-industry-solutions/healthlake-opensharing"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "data_governance_privacy",
-    "ai_in_healthcare"
-   ],
-   "groups": [
-    "ai_context",
-    "kwaliteit",
-    "zorg"
-   ],
-   "relevance_score": 80,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.49,
-    "source": 0.85,
-    "quality": 0.53,
-    "feedback": -0.04,
-    "fit": 0.1
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-17T03:45:41Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Klinische FHIR-data uit AWS HealthLake bevragen met Genie One",
-   "story": [
-    "Zorgorganisaties op AWS bewaren klinische data vaak in AWS HealthLake, volgens de standaard FHIR. HealthLake zet die data ook als Iceberg-tabellen klaar, maar in een opslagbak die alleen de dienst zelf beheert. Unity Catalog kan daar niet zomaar bij.",
-    "Databricks bouwde daarom een tussenstuk: een eigen OpenSharing-server die als Databricks App draait. Bij elke tabelvraag haalt die tijdelijke sleutels op via Lake Formation, zoekt de actuele versie van de Iceberg-tabel en geeft vooraf ondertekende links naar de bestanden terug. De compute van Databricks leest de bestanden dan direct uit S3. De server is dus een loket dat toegang regelt, geen doorgeefluik voor de data zelf.",
-    "In Databricks verschijnt de share als een gedeelde catalogus in Unity Catalog. Rechten en audit werken daar zoals bij andere tabellen. Daarboven maak je een Genie Agent met de belangrijkste klinische tabellen, beschrijvingen en uitleg van begrippen zoals HbA1c. Een vraag als 'hoe ontwikkelt het gemiddelde A1C zich per maand?' levert dan SQL, een tabel en een grafiek op.",
-    "Voor jou is vooral het patroon interessant: zorgdata blijft waar hij staat, Unity Catalog regelt toegang en een AI-laag maakt hem bevraagbaar. Het is wel een AWS-oplossing die je zelf uitrolt en onderhoudt. Het artikel zegt niets over beperkingen, prestaties of hoe goed de antwoorden zijn."
-   ],
-   "key_facts": [
-    "Blog van Databricks, 16 november 2026.",
-    "AWS HealthLake bewaart analysetabellen als Apache Iceberg in een S3-bucket van de dienst zelf; directe toegang kan alleen met tijdelijke Lake Formation-credentials.",
-    "Een eigen OpenSharing-server draait als Databricks App, regelt credentials, de actuele Iceberg-snapshot en vooraf ondertekende links; de data gaat direct van S3 naar Databricks-compute.",
-    "AWS vertrouwt de identiteit van de app via OIDC-federatie.",
-    "De share wordt een gedeelde catalogus in Unity Catalog; daarop werken grants, ABAC en audit.",
-    "Uitrollen gaat als Declarative Automation Bundle uit github.com/databricks-industry-solutions/healthlake-opensharing; het artikel noemt geen status (GA of preview)."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "FHIR",
-     "explanation": "Een internationale standaard om zorggegevens uit te wisselen, met vaste bouwstenen zoals patiënt, observatie en contact."
-    },
-    {
-     "term": "Iceberg-tabellen",
-     "explanation": "Tabellen in het open formaat Apache Iceberg, een tegenhanger van Delta: bestanden in cloudopslag plus metadata over versies en schema."
-    },
-    {
-     "term": "OpenSharing-server",
-     "explanation": "Een server die tabellen volgens het open deelprotocol van Databricks beschikbaar maakt, zodat een ander platform ze kan lezen zonder kopie."
-    },
-    {
-     "term": "Databricks App",
-     "explanation": "Een eigen webtoepassing of dienst die binnen Databricks draait, met de identiteit en rechten van Databricks."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.6,
-    "why": "Zorg en AI op eigen data, zoals je duim bij 'Databricks geeft AI-assistenten zorgkennis mee'; wel AWS en geen eigen stack."
-   },
-   "labels": [
-    "ai-in-de-zorg",
-    "opensharing",
-    "genie-agents"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -4
-   }
-  },
-  {
    "id": "873de8dc3ad7",
    "title": "As Humans Write Less Code: Workloads Shift from Human to Agent Verification with Iterative Test Suites",
    "url": "https://www.ssp.sh/blog/humans-write-less-code/",
@@ -7582,6 +7486,102 @@
     "by": "topic",
     "name": "claude_ai_development",
     "pts": 1
+   }
+  },
+  {
+   "id": "b943cf926a94",
+   "title": "Talk to your clinical data: unlocking AWS HealthLake with OpenSharing and Genie One",
+   "url": "https://www.databricks.com/blog/talk-your-clinical-data-unlocking-aws-healthlake-opensharing-and-genie-one",
+   "source_id": "databricks_blog",
+   "published_at": "2026-11-16T18:30:00Z",
+   "fetched_at": "2026-11-17T03:14:09.981133Z",
+   "summary": "Databricks bouwde een brug van AWS HealthLake naar Unity Catalog: een eigen OpenSharing-server als Databricks App. Daarna kun je de klinische tabellen in gewone taal bevragen met Genie One.",
+   "personal_relevance": "Een concreet patroon voor AI op klinische data met toegang via Unity Catalog, dicht bij je werk in de zorg.",
+   "experiment": "Bekijk de repository healthlake-opensharing en schets voor jezelf hoe hetzelfde patroon (data blijft staan, Unity Catalog regelt toegang, Genie erboven) eruit zou zien met openbare of synthetische FHIR-data.",
+   "limitations": [
+    "Alleen voor AWS HealthLake; geen kant-en-klare functie maar een referentie-implementatie die je zelf onderhoudt.",
+    "Geen cijfers over juistheid, prestaties of kosten; of de voorbeelddata synthetisch is, staat er niet bij."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "healthlake-opensharing op GitHub",
+     "url": "https://github.com/databricks-industry-solutions/healthlake-opensharing"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "data_governance_privacy",
+    "ai_in_healthcare"
+   ],
+   "groups": [
+    "ai_context",
+    "kwaliteit",
+    "zorg"
+   ],
+   "relevance_score": 79,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.49,
+    "source": 0.85,
+    "quality": 0.53,
+    "feedback": -0.04,
+    "fit": 0.1
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-17T03:45:41Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Klinische FHIR-data uit AWS HealthLake bevragen met Genie One",
+   "story": [
+    "Zorgorganisaties op AWS bewaren klinische data vaak in AWS HealthLake, volgens de standaard FHIR. HealthLake zet die data ook als Iceberg-tabellen klaar, maar in een opslagbak die alleen de dienst zelf beheert. Unity Catalog kan daar niet zomaar bij.",
+    "Databricks bouwde daarom een tussenstuk: een eigen OpenSharing-server die als Databricks App draait. Bij elke tabelvraag haalt die tijdelijke sleutels op via Lake Formation, zoekt de actuele versie van de Iceberg-tabel en geeft vooraf ondertekende links naar de bestanden terug. De compute van Databricks leest de bestanden dan direct uit S3. De server is dus een loket dat toegang regelt, geen doorgeefluik voor de data zelf.",
+    "In Databricks verschijnt de share als een gedeelde catalogus in Unity Catalog. Rechten en audit werken daar zoals bij andere tabellen. Daarboven maak je een Genie Agent met de belangrijkste klinische tabellen, beschrijvingen en uitleg van begrippen zoals HbA1c. Een vraag als 'hoe ontwikkelt het gemiddelde A1C zich per maand?' levert dan SQL, een tabel en een grafiek op.",
+    "Voor jou is vooral het patroon interessant: zorgdata blijft waar hij staat, Unity Catalog regelt toegang en een AI-laag maakt hem bevraagbaar. Het is wel een AWS-oplossing die je zelf uitrolt en onderhoudt. Het artikel zegt niets over beperkingen, prestaties of hoe goed de antwoorden zijn."
+   ],
+   "key_facts": [
+    "Blog van Databricks, 16 november 2026.",
+    "AWS HealthLake bewaart analysetabellen als Apache Iceberg in een S3-bucket van de dienst zelf; directe toegang kan alleen met tijdelijke Lake Formation-credentials.",
+    "Een eigen OpenSharing-server draait als Databricks App, regelt credentials, de actuele Iceberg-snapshot en vooraf ondertekende links; de data gaat direct van S3 naar Databricks-compute.",
+    "AWS vertrouwt de identiteit van de app via OIDC-federatie.",
+    "De share wordt een gedeelde catalogus in Unity Catalog; daarop werken grants, ABAC en audit.",
+    "Uitrollen gaat als Declarative Automation Bundle uit github.com/databricks-industry-solutions/healthlake-opensharing; het artikel noemt geen status (GA of preview)."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "FHIR",
+     "explanation": "Een internationale standaard om zorggegevens uit te wisselen, met vaste bouwstenen zoals patiënt, observatie en contact."
+    },
+    {
+     "term": "Iceberg-tabellen",
+     "explanation": "Tabellen in het open formaat Apache Iceberg, een tegenhanger van Delta: bestanden in cloudopslag plus metadata over versies en schema."
+    },
+    {
+     "term": "OpenSharing-server",
+     "explanation": "Een server die tabellen volgens het open deelprotocol van Databricks beschikbaar maakt, zodat een ander platform ze kan lezen zonder kopie."
+    },
+    {
+     "term": "Databricks App",
+     "explanation": "Een eigen webtoepassing of dienst die binnen Databricks draait, met de identiteit en rechten van Databricks."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.6,
+    "why": "Zorg en AI op eigen data, zoals je duim bij 'Databricks geeft AI-assistenten zorgkennis mee'; wel AWS en geen eigen stack."
+   },
+   "labels": [
+    "ai-in-de-zorg",
+    "opensharing",
+    "genie-agents"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "databricks_blog",
+    "pts": -4
    }
   },
   {
@@ -12142,7 +12142,7 @@
     "6ded4aa1cdcf",
     "5c7174c45ad1"
    ],
-   "generated_at": "2026-11-30T05:20:00Z",
+   "generated_at": "2026-12-01T05:13:49Z",
    "since": "2026-11-10",
    "last": "2026-11-29",
    "week": 1,
@@ -12163,7 +12163,7 @@
     "408df9c189db",
     "905562b7af62"
    ],
-   "generated_at": "2026-11-30T05:20:00Z",
+   "generated_at": "2026-12-01T05:13:49Z",
    "since": "2026-11-15",
    "last": "2026-11-29",
    "week": 1,
@@ -12187,7 +12187,7 @@
     "069078b2b4e3",
     "ea585dd9c0fa"
    ],
-   "generated_at": "2026-11-30T05:20:00Z",
+   "generated_at": "2026-12-01T05:13:49Z",
    "since": "2026-11-13",
    "last": "2026-11-24",
    "week": 1,
@@ -16543,6 +16543,20 @@
      "keuzes": 5,
      "inspiratie": 1
     }
+   },
+   "overzicht": {
+    "status": "ok",
+    "summary": "Geen nieuwe artikelen sinds gisteren: de 3 trends blijven staan, geen verzoeken voor interesses of toelichtingen, geen begrippen aangevuld.",
+    "finished_at": "2026-12-01T05:13:57Z",
+    "problems": [
+     "Eén kort artikel (5673f63258aa) heeft geen verhaal, dus begrippen kunnen daar niet worden aangewezen."
+    ],
+    "counts": {
+     "trends": 3,
+     "interesses_aangepast": 0,
+     "leerregels": 0,
+     "begrippen_aangevuld": 0
+    }
    }
   }
  },
@@ -17365,17 +17379,6 @@
     ]
    },
    {
-    "title": "v2.1.318",
-    "source_id": "claude_code_releases",
-    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.318",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "minor_builds",
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "dbt v1.11.17",
     "source_id": "dbt_core_releases",
     "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.11.17",
@@ -17405,6 +17408,14 @@
     "excluded_by": [
      "minor_builds"
     ]
+   },
+   {
+    "title": "What a year of building ADBC drivers taught Columnar about zero-copy's non-zero problems",
+    "source_id": "dbt_labs_blog",
+    "url": "https://www.getdbt.com/blog/columnar-adbc-drivers-zero-copy-lessons",
+    "relevance_score": 77,
+    "decision": "source_cap",
+    "excluded_by": []
    }
   ],
   "topics_without_source": [
