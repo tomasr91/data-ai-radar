@@ -1,7 +1,65 @@
 {
   "format_version": 1,
-  "generated_at": "2026-11-30T04:25:00Z",
+  "generated_at": "2026-12-01T04:25:00Z",
   "options": [
+    {
+      "id": "toegang-op-attributen",
+      "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
+      "question": "Hoe regel je toegang tot gevoelige kolommen op basis van tags en classificatie in plaats van per tabel, en wat moet je daarvoor vooraf goed inrichten?",
+      "why": "Tags in Unity Catalog worden steeds belangrijker: ze reizen nu via Tag Exchange mee naar andere tools en dienen als context voor agents.",
+      "topics": [
+        "data_governance_privacy",
+        "metadata_lineage_catalogs"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "alerts-laten-onderzoeken-door-agent",
+      "title": "Een alert die zelf laat uitzoeken waarom hij afging",
+      "question": "Hoe laat je Genie Code onderzoeken waarom een SQL-alert afgaat, wat krijg je dan terug, en hoe ver kun je zo'n onderzoek vertrouwen?",
+      "why": "Trend 'Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat': in week 48 kwam het onderzoeken van alerts in bèta.",
+      "topics": [
+        "ai_on_data_platform",
+        "data_quality_observability"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "databricks-app-zuinig-delen",
+      "title": "Een Databricks App met collega's delen zonder dat hij dag en nacht kost",
+      "question": "Hoe zet je een Databricks App alleen aan als hij gebruikt wordt, en hoe verdeel je de rechten zodat gebruikers hem wel kunnen starten maar niet beheren?",
+      "why": "Een blog van deze week laat zien hoe start- en stopjobs plus een idle-timer de kosten van een app flink verlagen; handig als je een AI-toepassing op Gold wilt aanbieden.",
+      "topics": [
+        "ai_on_data_platform",
+        "databricks_data_engineering",
+        "cicd_data_deployment"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "rag-op-documentatie",
+      "title": "Zoeken in eigen documentatie met RAG: waar het meestal misgaat",
+      "question": "Hoe bouw je een betrouwbare zoek- en antwoordfunctie op interne documentatie (opknippen, hybride zoeken, herrangschikken), en wanneer is RAG niet de juiste keuze?",
+      "why": "Genie Search indexeert sinds week 48 ook SharePoint-bestanden; goed om te weten wat onder zo'n functie zit en wat je zelf moet controleren.",
+      "topics": [
+        "ai_agents_rag",
+        "ai_context_engineering"
+      ],
+      "area": "context_agents"
+    },
+    {
+      "id": "claude-code-gebruik-meten",
+      "title": "Meten hoe je team Claude Code gebruikt, met OpenTelemetry",
+      "question": "Welke gegevens geeft Claude Code via OpenTelemetry door, hoe vang je die op, en wat leer je ervan over kosten, gebruik en kwaliteit zonder privacy te schenden?",
+      "why": "Claude Code kreeg in week 48 een nieuw OpenTelemetry-event voor antwoorden; past bij de trend dat agents beter worden door te meten.",
+      "topics": [
+        "claude_ai_development",
+        "ai_evaluation_observability"
+      ],
+      "area": "claude"
+    }
+  ],
+  "history": [
     {
       "id": "kolom-lineage-impactanalyse",
       "title": "Vooraf zien wat breekt: impactanalyse met lineage in Unity Catalog en dbt",
@@ -59,9 +117,7 @@
         "ai_research_data"
       ],
       "area": "new_tech"
-    }
-  ],
-  "history": [
+    },
     {
       "id": "claude-code-skills-hooks-subagents",
       "title": "Skills, hooks en subagents in Claude Code: wanneer gebruik je wat?",
@@ -701,64 +757,6 @@
         "data_architecture_modeling"
       ],
       "area": "powerbi"
-    },
-    {
-      "id": "datakwaliteit-monitoren",
-      "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
-      "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, en wat biedt Databricks daar zelf voor?",
-      "why": "Genie ZeroOps en de trend 'Agents worden beter door controles en metingen' laten zien dat automatisch bewaken steeds belangrijker wordt naast je vaste dbt-tests.",
-      "topics": [
-        "data_quality_observability",
-        "databricks_data_engineering",
-        "dbt_analytics_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "identiteit-koppelen-na-silver",
-      "title": "Records samenvoegen tot één persoon: identiteit koppelen tussen Silver en Gold",
-      "question": "Hoe koppel je records uit verschillende bronnen aan één vaste id, wat is het verschil tussen harde regels en kansberekening, en waar in de medaillonlagen hoort die stap?",
-      "why": "Databricks schreef deze week over datamodellen voor agents: koppel identiteit één keer, na Silver en vóór Gold, met een koppeltabel die zegt waarom twee records bij elkaar horen.",
-      "topics": [
-        "data_architecture_modeling",
-        "ai_on_data_platform",
-        "data_quality_observability"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "databricks-app-als-voorkant",
-      "title": "Een Databricks App als voorkant voor je AI-toepassing op Gold-data",
-      "question": "Wat is een Databricks App, hoe laat je hem veilig Gold-tabellen of een agent gebruiken, en hoe houd je rechten en kosten in de hand?",
-      "why": "Een artikel van deze week liet zien hoe een app alleen aangaat als iemand hem gebruikt; het past bij je kerninteresse om AI-toepassingen aan te bieden met data uit je medaillonlagen.",
-      "topics": [
-        "ai_on_data_platform",
-        "databricks_data_engineering"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "ontologie-als-agent-context",
-      "title": "Ontologie als context: wat voegt Genie Ontology toe aan metric views?",
-      "question": "Wat is een ontologie (een kennismodel van begrippen en hun relaties), hoe verschilt die van een semantische laag met metric views, en wanneer heeft een agent beide nodig?",
-      "why": "De trend 'Context voor AI-agents komt in het dataplatform zelf': Genie Ontology is algemeen beschikbaar en ook via MCP bruikbaar voor Claude.",
-      "topics": [
-        "ai_context_engineering",
-        "metadata_lineage_catalogs",
-        "ai_on_data_platform"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "claude-sporen-in-mlflow",
-      "title": "Sporen van je Claude-agent als tabel in Unity Catalog: wat log je en waarom?",
-      "question": "Wat zijn traces van een agent, wat komt er via OpenTelemetry in MLflow en Unity Catalog terecht, en hoe gebruik je die tabellen om je agent te verbeteren?",
-      "why": "Past bij de trend 'Agents worden beter door controles en metingen': Claude kan zijn sporen nu zelf naar Databricks MLflow sturen (publieke bèta).",
-      "topics": [
-        "claude_ai_development",
-        "ai_evaluation_observability"
-      ],
-      "area": "claude"
     }
   ]
 }
