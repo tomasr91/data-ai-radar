@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-01T03:21:07.509303Z",
+ "generated_at": "2026-12-01T04:13:56.018536Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-11-30T03:22:00Z",
@@ -909,7 +909,7 @@
    "relevance_score": 97,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.95,
+    "recency": 0.94,
     "source": 1.0,
     "quality": 0.62,
     "feedback": 0.01,
@@ -1524,7 +1524,7 @@
    "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.95,
+    "recency": 0.94,
     "source": 0.8,
     "quality": 0.57,
     "feedback": 0.03,
@@ -5323,7 +5323,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.36,
+    "recency": 0.35,
     "source": 0.68,
     "quality": 0.62,
     "feedback": 0.01,
@@ -8099,7 +8099,7 @@
    "relevance_score": 75,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.29,
+    "recency": 0.28,
     "source": 0.6,
     "quality": 0.57,
     "feedback": -0.03,
@@ -12057,65 +12057,63 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-11-30T04:25:00Z",
+  "generated_at": "2026-12-01T04:25:00Z",
   "options": [
    {
-    "id": "kolom-lineage-impactanalyse",
-    "title": "Vooraf zien wat breekt: impactanalyse met lineage in Unity Catalog en dbt",
-    "question": "Hoe zie je vooraf welke tabellen, views en eigenaren geraakt worden als je een kolom wijzigt, en wat ziet lineage in Unity Catalog en dbt wel en niet?",
-    "why": "In week 48 kwam impactanalyse in de lineage van Unity Catalog in bèta: per object zie je hoe zwaar het geraakt wordt en wie de eigenaar is.",
+    "id": "toegang-op-attributen",
+    "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
+    "question": "Hoe regel je toegang tot gevoelige kolommen op basis van tags en classificatie in plaats van per tabel, en wat moet je daarvoor vooraf goed inrichten?",
+    "why": "Tags in Unity Catalog worden steeds belangrijker: ze reizen nu via Tag Exchange mee naar andere tools en dienen als context voor agents.",
     "topics": [
-     "metadata_lineage_catalogs",
-     "dbt_analytics_engineering",
-     "ai_context_engineering"
+     "data_governance_privacy",
+     "metadata_lineage_catalogs"
     ],
     "area": "data_engineering"
    },
    {
-    "id": "warehouse-first-context-voor-agents",
-    "title": "Context voor agents in het warehouse in plaats van in de prompt",
-    "question": "Wat betekent 'warehouse-first' context voor een AI-agent, waarom bespaart het tokens, en hoe richt je dat in met dbt-modellen en Unity Catalog?",
-    "why": "Dit hoort bij de trend 'Context voor AI-agents komt in het dataplatform zelf'; dbt Labs zegt er meer dan de helft op tokens mee te besparen.",
-    "topics": [
-     "ai_context_engineering",
-     "ai_on_data_platform",
-     "dbt_analytics_engineering"
-    ],
-    "area": "context_agents"
-   },
-   {
-    "id": "databricks-app-als-voorkant",
-    "title": "Een Databricks App als voorkant voor je AI-toepassing op Gold-data",
-    "question": "Wat is een Databricks App, hoe laat je hem veilig Gold-tabellen of een agent gebruiken, en hoe houd je rechten en kosten in de hand?",
-    "why": "Een artikel van deze week liet zien dat een app met twee jobs en een idle-timer van ongeveer 350 naar 30 dollar per maand kan; het past bij je kerninteresse om AI-toepassingen aan te bieden met data uit je medaillonlagen.",
+    "id": "alerts-laten-onderzoeken-door-agent",
+    "title": "Een alert die zelf laat uitzoeken waarom hij afging",
+    "question": "Hoe laat je Genie Code onderzoeken waarom een SQL-alert afgaat, wat krijg je dan terug, en hoe ver kun je zo'n onderzoek vertrouwen?",
+    "why": "Trend 'Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat': in week 48 kwam het onderzoeken van alerts in bèta.",
     "topics": [
      "ai_on_data_platform",
-     "databricks_data_engineering"
+     "data_quality_observability"
     ],
     "area": "ai_op_data"
    },
    {
-    "id": "skills-van-buiten-veilig-toelaten",
-    "title": "Skills uit MCP-servers in Claude Code: handig, maar hoe houd je het veilig?",
-    "question": "Hoe werken skills die een MCP-server meelevert aan Claude Code, en hoe bepaal je met hooks zoals PreSkillShellCommand welke opdrachten uit zo'n skill mogen draaien?",
-    "why": "Claude Code 2.1.332 haalt skills nu ook uit MCP-servers (bèta); dat raakt de trend 'Agents veilig laten werken' omdat werkinstructies nu van buiten kunnen komen.",
+    "id": "databricks-app-zuinig-delen",
+    "title": "Een Databricks App met collega's delen zonder dat hij dag en nacht kost",
+    "question": "Hoe zet je een Databricks App alleen aan als hij gebruikt wordt, en hoe verdeel je de rechten zodat gebruikers hem wel kunnen starten maar niet beheren?",
+    "why": "Een blog van deze week laat zien hoe start- en stopjobs plus een idle-timer de kosten van een app flink verlagen; handig als je een AI-toepassing op Gold wilt aanbieden.",
     "topics": [
-     "claude_ai_development",
-     "veilige_agents"
+     "ai_on_data_platform",
+     "databricks_data_engineering",
+     "cicd_data_deployment"
     ],
-    "area": "claude"
+    "area": "ai_op_data"
    },
    {
-    "id": "synthetische-data-voor-experimenten",
-    "title": "Synthetische data om veilig met AI te experimenteren",
-    "question": "Hoe maak je realistische nepdata om AI-ideeën op je dataplatform te testen zonder patiëntgegevens, en wanneer is dat goed genoeg voor een proef?",
-    "why": "Voor elke proef uit de radar heb je data nodig die geen werk- of patiëntdata is; dit onderwerp uit je ideeënlijst is nog nooit aangeboden.",
+    "id": "rag-op-documentatie",
+    "title": "Zoeken in eigen documentatie met RAG: waar het meestal misgaat",
+    "question": "Hoe bouw je een betrouwbare zoek- en antwoordfunctie op interne documentatie (opknippen, hybride zoeken, herrangschikken), en wanneer is RAG niet de juiste keuze?",
+    "why": "Genie Search indexeert sinds week 48 ook SharePoint-bestanden; goed om te weten wat onder zo'n functie zit en wat je zelf moet controleren.",
     "topics": [
-     "data_governance_privacy",
-     "ai_in_healthcare",
-     "ai_research_data"
+     "ai_agents_rag",
+     "ai_context_engineering"
     ],
-    "area": "new_tech"
+    "area": "context_agents"
+   },
+   {
+    "id": "claude-code-gebruik-meten",
+    "title": "Meten hoe je team Claude Code gebruikt, met OpenTelemetry",
+    "question": "Welke gegevens geeft Claude Code via OpenTelemetry door, hoe vang je die op, en wat leer je ervan over kosten, gebruik en kwaliteit zonder privacy te schenden?",
+    "why": "Claude Code kreeg in week 48 een nieuw OpenTelemetry-event voor antwoorden; past bij de trend dat agents beter worden door te meten.",
+    "topics": [
+     "claude_ai_development",
+     "ai_evaluation_observability"
+    ],
+    "area": "claude"
    }
   ]
  },
@@ -17070,14 +17068,6 @@
     "excluded_by": []
    },
    {
-    "title": "dbt without the warehouse (or the bill): DuckDB end to end",
-    "source_id": "dbt_labs_blog",
-    "url": "https://www.getdbt.com/blog/dbt-duckdb-warehouse-free-data-transformation",
-    "relevance_score": 79,
-    "decision": "source_cap",
-    "excluded_by": []
-   },
-   {
     "title": "Workspace outbound access protection for Power BI semantic models and interactive reports (Generally Available)",
     "source_id": "powerbi_blog",
     "url": "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Workspace-outbound-access-protection-for-Power-BI-semantic/ba-p/5435053",
@@ -17227,6 +17217,14 @@
     "title": "With great context comes great autonomy",
     "source_id": "dbt_labs_blog",
     "url": "https://www.getdbt.com/blog/context-engineering-ai-agents-governed-autonomy",
+    "relevance_score": 78,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
+    "title": "dbt without the warehouse (or the bill): DuckDB end to end",
+    "source_id": "dbt_labs_blog",
+    "url": "https://www.getdbt.com/blog/dbt-duckdb-warehouse-free-data-transformation",
     "relevance_score": 78,
     "decision": "source_cap",
     "excluded_by": []
