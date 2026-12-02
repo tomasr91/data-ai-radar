@@ -8,7 +8,7 @@
   const ROUND = 10;
   const fmtW = w => (Number.isInteger(w) ? w : w.toFixed(1).replace(".", ",")) + "%";
   const pct = x => Math.round(x * 100) + "%";
-  const SHORT = { ccaof: "Associate", ccdvf: "Developer", dbtae: "dbt", dbxdea: "Databricks", dbxgs: "Databricks start", sparkda: "Spark", ccarf: "Architect F", ccarp: "Architect P" };
+  const SHORT = { ccaof: "Associate", ccdvf: "Developer", dbtae: "dbt", dbxdea: "Databricks", dbxgs: "Databricks start", sparkda: "Spark", py: "Python", ccarf: "Architect F", ccarp: "Architect P" };
 
   const ui = { view: "home", scope: null, cur: null, recent: [], round: [], retry: null, retryDone: null, roundMs: [], curMs: [], allWhy: false, pickOpen: false,
     open: {}, confirm: null, importText: "", importMsg: null, exportOpen: false, reportOpen: false, reportText: "", reportDone: null, explain: false };
@@ -96,8 +96,9 @@
   /* ---------------- oefenen ---------------- */
   function setCurrent(q) {
     const prev = C.cs().q[q.id];
-    ui.cur = { qid: q.id, order: C.shuffle(q.o.map((_, i) => i)), sel: [], checked: false, ok: null, guess: false,
+    ui.cur = { qid: q.id, order: q.o ? C.shuffle(q.o.map((_, i) => i)) : [], sel: [], checked: false, ok: null, guess: false,
       status: !prev ? "new" : C.inLearning(prev) || prev.g ? "again" : "", newSub: C.stats(null, { kind: "sub", id: q.s }).seen === 0 };
+    if (q.t === "c") Object.assign(ui.cur, { order: [], code: q.start || "", hints: 0, sol: false, res: null, mode: null, busy: false, rechecked: false });
     ui.reportOpen = false; ui.reportDone = null; ui.reportText = ""; ui.explain = false; ui.explainAbove = false; ui.allWhy = false; ui.curMs = [];
   }
   function newQuestion() {
@@ -121,7 +122,9 @@
   function vPractice() {
     const c = cert(), cur = ui.cur;
     if (!cur) return `${head()}<div class="card"><p>Geen vragen gevonden voor dit onderwerp.</p><button class="btn" data-act="home">Terug</button></div>`;
-    const q = C.qmap(c)[cur.qid], sb = C.subMap(c)[q.s], d = sb.domain, multi = q.t === "m", need = q.a.length;
+    const q = C.qmap(c)[cur.qid], sb = C.subMap(c)[q.s], d = sb.domain;
+    if (q.t === "c") return vCode(c, q, sb, d);
+    const multi = q.t === "m", need = q.a.length;
     const opts = cur.order.map((oi, pos) => {
       const sel = cur.sel.includes(oi), right = q.a.includes(oi);
       if (cur.checked) {
@@ -156,10 +159,11 @@
       <div class="pbar"><button class="btn ghost" data-act="home">← Stoppen</button>${dots()}</div>
       ${ui.retry && ui.retry.i === 0 && !cur.checked ? `<div class="notice">Herkansing: de vragen uit deze ronde die nog niet lukten, nog één keer.</div>` : ""}
       <div class="q">
-        <div class="qmeta"><span>D${d.n} · ${esc(sb.nl || sb.en)}</span>${multi ? '<span class="pill multi">Meerdere antwoorden</span>' : ""}${cur.status === "new" ? '<span class="pill new">Nieuw</span>' : cur.status === "again" ? '<span class="pill again">Herhaling</span>' : ""}${sec && cur.newSub ? `<button class="linkbtn" data-act="explain">${ui.explain ? "Verberg uitleg" : "Nieuw onderwerp: lees de uitleg"}</button>` : ""}</div>
+        <div class="qmeta"><span>D${d.n} · ${esc(sb.nl || sb.en)}</span>${KIND[q.k] ? `<span class="pill kind">${KIND[q.k]}</span>` : ""}${multi ? '<span class="pill multi">Meerdere antwoorden</span>' : ""}${cur.status === "new" ? '<span class="pill new">Nieuw</span>' : cur.status === "again" ? '<span class="pill again">Herhaling</span>' : ""}${sec && cur.newSub ? `<button class="linkbtn" data-act="explain">${ui.explain ? "Verberg uitleg" : "Nieuw onderwerp: lees de uitleg"}</button>` : ""}</div>
 
         ${above ? explainHtml : ""}
         <div class="qtext">${q.q}</div>
+        ${q.code ? `<pre class="code">${esc(q.code)}</pre>` : ""}
         <div class="instr">${multi ? `Kies ${need} antwoorden.` : "Kies één antwoord."}${!cur.checked && multi ? ` <span class="muted" style="font-weight:500">(${cur.sel.length}/${need})</span>` : ""}</div>
         <div class="opts" role="${multi ? "group" : "radiogroup"}">${opts}</div>
         <div class="actions">
@@ -181,6 +185,120 @@
       </div>`;
   }
 
+  /* ---------------- code-opdrachten (Python-cursus) ----------------
+     Velden van een code-vraag (t: "c"): q (opdracht), start (startcode, ____ = invullen), tests (lijst met Python-controles,
+     elk een assert met uitleg; OUT = wat de code print), must/not (optioneel: [regex, uitleg] voor de aanpak),
+     h (3 oplopende hints), sol (voorbeeldoplossing, 4e hint), ex (kernles), x (uitleg), pkgs (bijv. ["pandas"]), k (soort).
+     Telt voor de planning: de eerste keer Controleren. Vanaf hint 2 telt een goed antwoord als gegokt.
+     Uitvoeren en opnieuw controleren daarna tellen niet mee. */
+  const KIND = { out: "Wat doet deze code?", fill: "Vul aan", write: "Schrijf code", bug: "Zoek de fout", improve: "Verbeter de code", case: "Praktijk" };
+  const PYERR = {
+    SyntaxError: "De code is geen geldige Python. Kijk naar haakjes, dubbele punten (:) en aanhalingstekens.",
+    IndentationError: "De inspringing klopt niet. Na een regel die eindigt op : springt de volgende regel 4 spaties in; regels in hetzelfde blok even ver.",
+    NameError: "Je gebruikt een naam die (nog) niet bestaat: een typfout, of een variabele die nog niet is aangemaakt.",
+    TypeError: "Je combineert types die niet samengaan (bijv. tekst + getal), of roept een functie aan met het verkeerde aantal argumenten.",
+    KeyError: "Die sleutel staat niet in de dictionary. Gebruik .get() als een sleutel kan ontbreken.",
+    IndexError: "Die positie bestaat niet in de lijst. Tellen begint bij 0.",
+    AttributeError: "Dit type heeft die methode of eigenschap niet. Controleer het type van de variabele.",
+    ValueError: "Het type klopt, maar de waarde niet, bijvoorbeeld int(\"abc\").",
+    ZeroDivisionError: "Je deelt door nul.",
+    JSONDecodeError: "Dit is geen geldige JSON.",
+    ModuleNotFoundError: "Deze module is hier niet beschikbaar.",
+    UnboundLocalError: "Je gebruikt een variabele in een functie voordat hij daar een waarde heeft."
+  };
+  const PREV_KEY = "leren:code";
+  const prevCode = id => { try { return (JSON.parse(localStorage.getItem(PREV_KEY) || "{}"))[id] || null; } catch (e) { return null; } };
+  const savePrev = (id, code) => { try { const m = JSON.parse(localStorage.getItem(PREV_KEY) || "{}"); m[id] = { code: String(code).slice(0, 6000), at: Date.now() }; localStorage.setItem(PREV_KEY, JSON.stringify(m)); } catch (e) {} };
+  function staticChecks(q, code) {
+    const out = [];
+    if (/_{4,}/.test(code)) out.push({ ok: false, msg: "Er staan nog ____ in je code. Vul die eerst in." });
+    (q.must || []).forEach(([re, msg]) => { if (!new RegExp(re, "m").test(code)) out.push({ ok: false, msg }); });
+    (q.not || []).forEach(([re, msg]) => { if (new RegExp(re, "m").test(code)) out.push({ ok: false, msg }); });
+    return out;
+  }
+  function errBox(err) {
+    if (!err) return "";
+    return `<div class="pyerr"><b>${esc(err.type)}${err.line ? ` (regel ${err.line})` : ""}</b>: ${esc(err.msg)}${PYERR[err.type] ? `<br><span class="small">${PYERR[err.type]}</span>` : ""}</div>`;
+  }
+  function vCode(c, q, sb, d) {
+    const cur = ui.cur, res = cur.res, lines = Math.max(4, Math.min(18, String(cur.code).split("\n").length + 1));
+    const mod = c.modules && c.modules[d.id], sec = mod && mod.sections.find(x => x.sub === q.s);
+    const above = ui.explain && sec && (!cur.checked || ui.explainAbove);
+    const explainHtml = sec ? `<div class="explain${above ? " pre" : ""}"><div class="spread"><span class="eyebrow">Uitleg · ${esc(sec.title)}</span>${above ? `<button class="linkbtn" data-act="explain">Verberg</button>` : ""}</div><div class="prose">${sec.body}</div></div>` : "";
+    const hints = q.h || [], maxH = hints.length + 1;   // laatste niveau = voorbeeldoplossing
+    const prev = !cur.checked && prevCode(q.id);
+    const lastOfRound = !ui.retry && ui.round.length >= ROUND, lastOfRetry = ui.retry && ui.retry.i >= ui.retry.queue.length - 1;
+    const retryN = lastOfRound ? retryList().length : 0;
+    const nextLabel = lastOfRound ? (retryN ? `Herkansing (${retryN}) →` : "Bekijk ronde →") : lastOfRetry ? "Bekijk ronde →" : "Volgende vraag →";
+    let feedback = "";
+    if (cur.busy) feedback = `<div class="runout muted">${A.py && A.py.ready ? "Bezig…" : "Python laden… (eerste keer ongeveer 10 MB, daarna gaat het snel)"}</div>`;
+    else if (res && res.unavailable) feedback = `<div class="notice">Python kon niet laden${res.pkgs ? " (extra pakket)" : ""}, bijvoorbeeld omdat je offline bent. Er is <b>niets uitgevoerd</b> en deze poging telt niet mee. Probeer het later opnieuw; hints en de voorbeeldoplossing werken wel.</div>`;
+    else if (res && res.timeout) feedback = `<div class="pyerr"><b>Gestopt na 8 seconden.</b><br><span class="small">Waarschijnlijk een lus die nooit eindigt, bijv. een while zonder dat de voorwaarde ooit onwaar wordt.</span></div>`;
+    else if (res) {
+      const outHtml = res.out ? `<div class="eyebrow">Uitvoer</div><pre class="code out">${esc(res.out)}</pre>` : (cur.mode === "run" && !res.err ? `<p class="small muted">Geen uitvoer. Gebruik print() om iets te tonen.</p>` : "");
+      if (cur.mode === "run") feedback = outHtml + errBox(res.err);
+      else {
+        const all = res.all || [], good = all.filter(x => x.ok).length;
+        feedback = `${outHtml}${errBox(res.err)}
+          ${all.length ? `<div class="checks"><div class="small"><b>${good} van ${all.length} controles geslaagd</b>${res.pass ? ": je code doet wat er gevraagd wordt." : ""}</div>
+          ${all.filter(x => !x.ok).map(x => `<div class="chk no">✗ ${esc(x.msg)}</div>`).join("")}</div>` : ""}
+          ${cur.rechecked ? `<p class="small muted">Opnieuw gecontroleerd; dit telt niet mee voor je voortgang.</p>` : ""}`;
+      }
+    }
+    const ver = cur.checked ? `<span class="verdict-line ${cur.ok ? (cur.guess ? "guess" : "ok") : "no"}">${cur.ok ? (cur.guess ? "✓ Goed, met hints" : "✓ Goed") : "✗ Nog niet"}</span>` : "";
+    return `${head()}
+      <div class="pbar"><button class="btn ghost" data-act="home">← Stoppen</button>${dots()}</div>
+      <div class="q">
+        <div class="qmeta"><span>D${d.n} · ${esc(sb.nl || sb.en)}</span>${KIND[q.k] ? `<span class="pill kind">${KIND[q.k]}</span>` : ""}${cur.status === "new" ? '<span class="pill new">Nieuw</span>' : cur.status === "again" ? '<span class="pill again">Herhaling</span>' : ""}${sec && cur.newSub ? `<button class="linkbtn" data-act="explain">${ui.explain ? "Verberg uitleg" : "Nieuw onderwerp: lees de uitleg"}</button>` : ""}</div>
+        ${above ? explainHtml : ""}
+        <div class="qtext">${q.q}</div>
+        ${cur.hints ? `<ol class="hints">${hints.slice(0, cur.hints).map(h => `<li>${h}</li>`).join("")}</ol>` : ""}
+        ${cur.hints >= 2 && !cur.checked ? `<p class="small muted">Met deze hints telt een goed antwoord als gegokt; de vraag komt dan nog even terug.</p>` : ""}
+        <textarea class="code-ed" id="codeBox" rows="${lines}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Jouw Python-code">${esc(cur.code)}</textarea>
+        <div class="actions">
+          ${cur.checked ? `${ver}<button class="btn primary" data-act="next">${nextLabel}</button>`
+            : `<span class="hint">${prev ? `<button class="linkbtn" data-act="cprev">Vorige poging laden</button>` : ""}</span><div class="right-actions">${cur.hints < hints.length ? `<button class="linkbtn" data-act="chint">Hint ${cur.hints + 1}/${hints.length}</button>` : ""}${sec && !cur.newSub ? `<button class="linkbtn" data-act="explain">${ui.explain ? "Verberg uitleg" : "Uitleg"}</button>` : ""}<button class="btn" data-act="crun" ${cur.busy ? "disabled" : ""}>▶ Uitvoeren</button><button class="btn primary" data-act="ccheck" ${cur.busy ? "disabled" : ""}>Controleer</button></div>`}
+        </div>
+        ${feedback}
+        ${cur.checked ? `<div class="after">
+          ${ui.curMs.map(m => `<div class="milestone">✓ Mijlpaal: ${msText(m)}</div>`).join("")}
+          ${!cur.ok ? `<p class="small muted">Deze opdracht komt over een paar vragen terug. Je kunt je code hieronder nog aanpassen en opnieuw controleren.</p>` : ""}
+          <div class="lesson"><span class="eyebrow">Kernles</span><span>${esc(q.ex)}</span></div>
+          ${q.x ? `<p class="small xplain">${q.x}</p>` : ""}
+          <div class="row"><button class="btn sm" data-act="crun" ${cur.busy ? "disabled" : ""}>▶ Uitvoeren</button><button class="btn sm" data-act="ccheck" ${cur.busy ? "disabled" : ""}>Opnieuw controleren</button>${cur.hints < hints.length ? `<button class="linkbtn" data-act="chint">Hint ${cur.hints + 1}/${hints.length}</button>` : ""}</div>
+          <details class="more" ${cur.sol ? "open" : ""}><summary>Voorbeeldoplossing</summary><pre class="code">${esc(q.sol)}</pre></details>
+          <div class="extras">${sec ? `<button class="linkbtn" data-act="explain">${ui.explain ? "Verberg uitleg" : "Uitleg over dit onderwerp"}</button>` : ""}<button class="linkbtn" data-act="report">Klopt deze vraag niet?</button></div>
+        </div>` : `${cur.hints >= hints.length && hints.length ? `<p class="small muted">De voorbeeldoplossing (hint ${maxH}) zie je nadat je één keer hebt gecontroleerd.</p>` : ""}`}
+        ${ui.explain && sec && cur.checked && !above ? explainHtml : ""}
+        ${cur.checked && ui.reportOpen ? `<div class="explain"><label class="small" for="reportBox">Wat klopt er niet?</label>
+          <textarea class="input" id="reportBox" style="font-family:var(--display);font-size:0.9rem">${esc(ui.reportText)}</textarea>
+          <div class="row"><button class="btn sm" data-act="sendreport" ${ui.reportText.trim() ? "" : "disabled"}>Verstuur melding</button><button class="btn sm ghost" data-act="report">Annuleer</button></div></div>` : ""}
+        ${ui.reportDone ? `<div class="notice good">${ui.reportDone}</div>` : ""}
+      </div>`;
+  }
+  async function codeRun(mode) {
+    const cur = ui.cur; if (!cur || cur.busy) return;
+    const q = C.qmap(cert())[cur.qid], code = cur.code;
+    cur.busy = true; cur.mode = mode; cur.res = null; render();
+    let res = await A.py.run(code, { tests: mode === "check" ? q.tests : [], pkgs: q.pkgs, mode });
+    if (ui.cur !== cur) return;   // intussen een andere vraag
+    cur.busy = false;
+    if (mode === "check" && !res.unavailable) {
+      const stat = staticChecks(q, code);
+      const tests = res.timeout ? [] : (res.err ? (q.tests || []).map(() => ({ ok: false, msg: "Niet gecontroleerd: de code stopt eerder met een fout." })) : res.checks || []);
+      const all = [...stat, ...tests.map(x => x.ok ? x : { ok: false, msg: x.msg })];
+      res = Object.assign({}, res, { all, pass: !res.timeout && !res.err && all.length > 0 && all.every(x => x.ok) });
+      if (!res.err && !res.timeout && !tests.length) res.all = [...stat, { ok: false, msg: "Geen controles uitgevoerd." }];
+      savePrev(q.id, code);
+      if (!cur.checked) {
+        cur.guess = cur.hints >= 2; cur.ok = C.answer(null, q, res.pass, cur.guess); cur.checked = true;
+        if (ui.retry) ui.retry.res.push(cur.ok && !cur.guess); else ui.round.push({ qid: q.id, ok: cur.ok, guess: cur.guess });
+        ui.curMs = C.newMilestones(); ui.roundMs.push(...ui.curMs);
+      } else cur.rechecked = true;
+    }
+    cur.res = res; render();
+  }
+
   /* ---------------- einde van een ronde ---------------- */
   function vRound() {
     const c = cert(), items = ui.round, ok = items.filter(x => x.ok && !x.guess).length;
@@ -193,7 +311,7 @@
         <div class="ready"><span class="big">${ok} van ${items.length}</span><span>meteen goed${rt ? `<br><span class="small muted">herkansing: ${rt.ok} van ${rt.n} goed</span>` : ""}</span></div>
         ${ui.roundMs.length ? `<div class="mslist">${ui.roundMs.map(m => `<div class="milestone">✓ ${msText(m)}</div>`).join("")}</div>` : ""}
         <p class="small">Er zit nu ${pct(r)} van de stof in.${learning ? ` ${learning === 1 ? "Eén vraag komt" : learning + " vragen komen"} vanzelf nog terug tot ${learning === 1 ? "hij goed zit" : "ze goed zitten"}.` : ""}</p>
-        ${missed.length ? `<details class="more"><summary>Kernlessen van deze ronde (${missed.length})</summary><div class="rlist">${missed.map(id => { const q = C.qmap(c)[id]; return `<div class="ritem"><div class="qt">${q.q}</div>${q.a.map(i => `<div class="ans">${q.o[i]}</div>`).join("")}<div class="small muted">${esc(q.ex)}</div></div>`; }).join("")}</div></details>` : ""}
+        ${missed.length ? `<details class="more"><summary>Kernlessen van deze ronde (${missed.length})</summary><div class="rlist">${missed.map(id => { const q = C.qmap(c)[id]; return `<div class="ritem"><div class="qt">${q.q}</div>${q.t === "c" ? `<pre class="code">${esc(q.sol)}</pre>` : q.a.map(i => `<div class="ans">${q.o[i]}</div>`).join("")}<div class="small muted">${esc(q.ex)}</div></div>`; }).join("")}</div></details>` : ""}
         <div class="row"><button class="btn primary" data-act="nextround">Volgende ronde →</button><button class="btn" data-act="home">Klaar voor nu</button></div>
       </div>`;
   }
@@ -292,6 +410,10 @@
     start: el => start(el.dataset.kind, el.dataset.id),
     toggle: el => { ui.open[el.dataset.id] = !ui.open[el.dataset.id]; render(); },
     check, next, nextround: nextRound,
+    crun: () => codeRun("run"),
+    ccheck: () => codeRun("check"),
+    chint: () => { const c = ui.cur; if (c) { c.hints = Math.min((C.qmap(cert())[c.qid].h || []).length, c.hints + 1); render(); } },
+    cprev: () => { const c = ui.cur, p = c && prevCode(c.qid); if (p) { c.code = p.code; render(); } },
     guess: () => { if (ui.cur && !ui.cur.checked) { ui.cur.guess = !ui.cur.guess; render(); } },
     allwhy: () => { ui.allWhy = true; render(); },
     explain: () => { ui.explain = !ui.explain; if (!(ui.cur && ui.cur.checked)) ui.explainAbove = ui.explain; render(); if (ui.explain) { const ex = document.querySelector(".explain"); if (ex && ui.cur && ui.cur.checked) ex.scrollIntoView({ block: "nearest" }); } },
@@ -340,13 +462,26 @@
   document.addEventListener("input", e => {
     const t = e.target;
     if (t.id === "importBox") { ui.importText = t.value; const b = document.querySelector('[data-what="import"]'); if (b) b.disabled = !t.value.trim(); }
+    if (t.id === "codeBox" && ui.cur) { ui.cur.code = t.value; saveRound(); }
     if (t.id === "reportBox") { ui.reportText = t.value; const b = document.querySelector('[data-act="sendreport"]'); if (b) b.disabled = !t.value.trim(); }
+  });
+  // Editor: Tab = 4 spaties; Enter houdt de inspringing aan (en springt in na een regel die op : eindigt).
+  document.addEventListener("keydown", e => {
+    const t = e.target; if (t.id !== "codeBox" || e.metaKey || e.ctrlKey || e.altKey) return;
+    const put = txt => { const a = t.selectionStart, b = t.selectionEnd; t.setRangeText(txt, a, b, "end"); t.dispatchEvent(new Event("input", { bubbles: true })); };
+    if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); put("    "); }
+    else if (e.key === "Enter") {
+      const before = t.value.slice(0, t.selectionStart), line = before.slice(before.lastIndexOf("\n") + 1);
+      const ind = (line.match(/^ */) || [""])[0] + (/:\s*$/.test(line) ? "    " : "");
+      e.preventDefault(); put("\n" + ind);
+    }
   });
   document.addEventListener("keydown", e => {
     if (e.target.matches("textarea, input[type=text], select") || e.metaKey || e.ctrlKey || e.altKey) return;
     if (ui.view === "round" && e.key === "Enter" && !e.target.matches("button, a, summary")) { e.preventDefault(); nextRound(); return; }
     if (ui.view !== "practice" || !ui.cur) return;
     const cur = ui.cur, q = C.qmap(cert())[cur.qid];
+    if (q.t === "c") { if (e.key === "Enter" && cur.checked && !e.target.matches("button, a, summary")) { e.preventDefault(); next(); } return; }
     const n = parseInt(e.key, 10);
     if (!cur.checked && n >= 1 && n <= cur.order.length) {
       const oi = cur.order[n - 1];
@@ -366,6 +501,8 @@
     el.lastChild.textContent = m === "account" ? (C.store.error ? "Opslaan mislukt, opnieuw proberen…" : "Opgeslagen in je account") : m === "browser" ? "Opgeslagen op dit toestel" : "Niet opgeslagen";
   });
   let h = ""; try { h = (location.hash || "").slice(1); } catch (e) {}
+  // Direct naar één vraag: #cert:vraag-id (handig voor links en tests), bijv. #py:p1-16
+  let direct = null; { const m = h.match(/^(\w+):([\w-]+)$/); if (m && A.certs[m[1]] && C.qmap(A.certs[m[1]])[m[2]]) { direct = m[2]; h = m[1]; } }
   if (h && A.certs[h]) C.state.activeCert = h;
   // Zonder cursus in het adres: eerst het overzicht (bij één cursus direct die cursus).
   if (!(h && A.certs[h]) && courseIds().length > 1) ui.view = "overview";
@@ -373,6 +510,7 @@
   C.init().then(() => {
     ui.ready = true;
     if (h && A.certs[h]) C.state.activeCert = h;
+    if (direct) { const q = C.qmap(cert())[direct]; ui.from = "home"; ui.scope = { kind: "sub", id: q.s }; ui.recent = [q.id]; resetRound(); setCurrent(q); ui.view = "practice"; render(); return; }
     if (restoreRound()) { render(); return; }
     if (ui.view === "overview") { render(); return; }
     if (!A.certs[C.state.activeCert]) C.state.activeCert = "ccaof";

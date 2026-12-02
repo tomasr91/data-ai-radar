@@ -39,6 +39,16 @@ Een nieuw inhoudsbestand moet ook als `<script>` in `index.html` staan, vóór `
 - Code in de vragen is Python (PySpark), net als de voorbeeldvragen in de gids. Bronnen: de examengids-PDF op databricks.com en spark.apache.org/docs.
 - Vragen: `content/sparkda/questions-1.js` (domein 1–2) en `questions-2.js` (domein 3–7); uitleg: `content/sparkda/modules-1.js`.
 
+## Python voor Analytics Engineers (`py`, sinds 2 december 2026)
+
+- Geen examen: eigen leerpad van T (korte dagelijkse sessies), 6 onderwerpen met voorbeelden uit dbt, Databricks, SQL, JSON/YAML en datakwaliteit. `progressive: true`: bij gemengd oefenen gaat een volgend onderwerp open zodra de helft van het vorige gezien is; nieuwe vragen met het laagste niveau (`lv`) komen eerst. Zelf een onderwerp kiezen kan altijd.
+- **Code-opdrachten** (`t: "c"`) draaien echt in de browser met Pyodide (`js/pyrun.js`, laadt pas bij de eerste code-opdracht van de officiële CDN, in een Web Worker met tijdslimiet 8 s). Velden: `q`, `start` (`____` = invullen), `tests` (Python-asserts met uitleg; `OUT` = geprinte uitvoer), optioneel `must`/`not` ([regex, uitleg]), `h` (3 hints), `sol` (voorbeeldoplossing = 4e hint, pas na een poging), `ex`, `x`, `pkgs` (bijv. `["pandas"]`, `["pyyaml"]`), `k` (soort), `lv`.
+- Planning: alleen de eerste keer Controleren telt; vanaf hint 2 telt een goed antwoord als gegokt. Lukt laden niet (offline), dan zegt de app dat er niets is uitgevoerd en telt de poging niet.
+- Meerkeuze met code: veld `code` (getoond als codeblok) en bij "Wat doet deze code?" `out` (verwachte uitvoer).
+- PySpark draait niet in de browser: Spark-vragen zijn lees-, kies- en verbetervragen.
+- Controle: `python3 scripts/check_python_course.py` draait elke voorbeeldoplossing en elke `out`-vraag met echte Python (pandas en PyYAML nodig): 0 fouten. E2E met een lokale Pyodide-kopie: `python3 tests/e2e_python.py <map met pyodide 0.29>`.
+- Vragen: `content/py/questions-1.js` (onderwerp 1–2), `questions-2.js` (3–4), `questions-3.js` (5–6); uitleg: `content/py/modules-1.js`. Link naar één vraag: `#py:p1-16`.
+
 ## Opslag en meldingen
 
 - **Voortgang**: in de browser (`localStorage`, sleutel `cca-academy-v2`). Export/import via "Voortgang en back-up".

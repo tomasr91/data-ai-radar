@@ -205,7 +205,11 @@
     const unseen = cands.filter(q => !info(q));
     const due = cands.filter(q => info(q) && info(q).due <= t);
     if (dueWrong.length && Math.random() < 0.6) return rnd(dueWrong);
-    if (unseen.length && (!due.length || Math.random() < 0.6)) return rnd(unseen);
+    if (unseen.length && (!due.length || Math.random() < 0.6)) {
+      // Cursus met opbouw (Python): eerst de makkelijkste nieuwe vragen (veld lv). Andere cursussen hebben geen lv.
+      const lv = q => q.lv || 1, minLv = Math.min(...unseen.map(lv));
+      return rnd(unseen.filter(q => lv(q) === minLv));
+    }
     if (due.length) { due.sort((a, b) => info(a).b - info(b).b || info(a).due - info(b).due); return rnd(due.slice(0, 4)); }
     // Niets aan de beurt en niets nieuw: eerst de vragen die nog niet beheerst zijn (niet oranje), ook als ze
     // kort geleden kwamen (alleen de laatste 2 overslaan). Anders wacht je lang op die ene vraag (T, 27-11-2026).
@@ -215,12 +219,26 @@
     cands.sort((a, b) => info(a).due - info(b).due);
     return rnd(cands.slice(0, 4));
   }
+  /* Opbouw per onderwerp (alleen cursussen met progressive: true, zoals Python): bij gemengd oefenen
+     gaat het volgende onderwerp open zodra je de helft van de vragen van het vorige hebt gezien.
+     Zelf een onderwerp kiezen kan altijd. */
+  const OPEN_AT = 0.5;
+  function openDomains(c, st) {
+    const out = new Set();
+    for (const d of c.domains) {
+      const dq = c.questions.filter(q => domOf(q) === d.id); if (!dq.length) continue;
+      out.add(d.id);
+      if (dq.filter(q => st.q[q.id]).length / dq.length < OPEN_AT) break;
+    }
+    return out;
+  }
   function next(certId, scope, recent) {
     const c = cert(certId), st = cs(certId); recent = recent || [];
+    const open = c.progressive ? openDomains(c, st) : null;
     const ld = learnDue(pool(c, scope, st), st, recent); if (ld) return ld;
     if (scope && scope.kind === "weak") {
       // Zwakste punten: kies een subonderwerp naar prioriteit (gekwadrateerd, zodat de zwakste duidelijk vaker komen).
-      const pr = priorities(certId).filter(x => x.p > 0);
+      const pr = priorities(certId).filter(x => x.p > 0 && (!open || open.has(x.domain.id)));
       if (!pr.length) return next(certId, { kind: "all" }, recent);
       const w = pr.map(x => x.p * x.p), tot = w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, pick = pr[0];
       for (let i = 0; i < pr.length; i++) { r -= w[i]; if (r <= 0) { pick = pr[i]; break; } }
@@ -228,7 +246,7 @@
     }
     if (!scope || scope.kind === "all") {
       // Kies eerst een domein naar officiële weging, daarna een vraag in dat domein.
-      const doms = c.domains.filter(d => c.questions.some(q => domOf(q) === d.id));
+      const doms = c.domains.filter(d => c.questions.some(q => domOf(q) === d.id) && (!open || open.has(d.id)));
       if (!doms.length) return null;
       const total = doms.reduce((a, d) => a + d.weight, 0); let r = Math.random() * total, pick = doms[0];
       for (const d of doms) { r -= d.weight; if (r <= 0) { pick = d; break; } }
@@ -240,7 +258,7 @@
   // guessed = de gebruiker gaf aan te gokken. Een gegokt goed antwoord telt voor de score als goed,
   // maar voor het herhaalsysteem als 'nog niet gekend': de vraag gaat (weer) de leerfase in.
   function answer(certId, q, sel, guessed) {
-    const st = cs(certId), ok = isCorrect(q, sel), x = st.q[q.id] || { b: 0, due: 0, n: 0, c: 0, last: 0, ok: false };
+    const st = cs(certId), ok = q.t === "c" ? sel === true : isCorrect(q, sel), x = st.q[q.id] || { b: 0, due: 0, n: 0, c: 0, last: 0, ok: false };
     const known = ok && !guessed, t = now();
     st.seq = (st.seq || 0) + 1;
     if (!known) {

@@ -39,11 +39,16 @@ for (const id of A.order) {
     seen.add(q.id);
     if (!subs.has(q.s)) errors.push(`${where}: onbekend subonderwerp '${q.s}'`);
     perSub[q.s] = (perSub[q.s] || 0) + 1;
+    if (q.t === "c") {   // code-opdracht (Python-cursus): inhoud wordt gecontroleerd door scripts/check_python_course.py
+      if (!Array.isArray(q.tests) || !q.tests.length) errors.push(`${where}: code-opdracht zonder tests`);
+      if (!q.sol || !Array.isArray(q.h) || q.h.length < 2 || !q.ex) errors.push(`${where}: code-opdracht mist sol, h (≥2) of ex`);
+      continue;
+    }
     if (!Array.isArray(q.o) || q.o.length < 2) { errors.push(`${where}: te weinig opties`); continue; }
     if (!Array.isArray(q.a) || !q.a.length || q.a.some((i) => !Number.isInteger(i) || i < 0 || i >= q.o.length)) errors.push(`${where}: antwoord-index buiten bereik`);
     if (q.t === "s" && q.a.length !== 1) errors.push(`${where}: t="s" moet precies één juist antwoord hebben`);
     if (q.t === "m" && q.a.length < 2) errors.push(`${where}: t="m" moet minstens twee juiste antwoorden hebben`);
-    if (q.t !== "s" && q.t !== "m") errors.push(`${where}: t moet "s" of "m" zijn`);
+    if (q.t !== "s" && q.t !== "m" && q.t !== "c") errors.push(`${where}: t moet "s" of "m" zijn`);
     if (!Array.isArray(q.w) || q.w.length !== q.o.length) errors.push(`${where}: w moet even lang zijn als o`);
     if (q.t === "s") {
       single++;

@@ -264,6 +264,19 @@ details.pick[open] > summary, .foot details.more[open] > summary { color: var(--
 /* In de Radar staat de app in een venster onder de Radar-kop: minder ruimte boven en onder. */
 .wrap { padding-block: 14px 40px; }
 
+/* Python-cursus: codeblokken, editor en uitvoer */
+pre.code { font-family: var(--mono); font-size: 0.82rem; line-height: 1.5; background: var(--sunk); border-radius: 8px; padding: 10px 12px; margin: 0; overflow-x: auto; white-space: pre; tab-size: 4; }
+pre.code.out { border-left: 3px solid var(--accent); }
+.code-ed { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: 16px; line-height: 1.45; background: var(--sunk); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; resize: vertical; white-space: pre; overflow-x: auto; tab-size: 4; }
+.code-ed:focus { outline: none; border-color: var(--accent); }
+.pyerr { background: var(--bad-bg); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; line-height: 1.45; }
+.checks { display: grid; gap: 4px; }
+.chk.no { color: var(--bad); font-size: 0.88rem; }
+.runout { font-size: 0.88rem; }
+ol.hints { margin: 0; padding: 10px 12px 10px 2em; background: var(--sunk); border-radius: 8px; display: grid; gap: 6px; font-size: 0.9rem; line-height: 1.45; }
+.pill.kind { background: var(--sunk); color: var(--accent); }
+.xplain { margin: 0; line-height: 1.5; }
+.prose pre { font-family: var(--mono); font-size: 0.8rem; background: var(--sunk); border-radius: 8px; padding: 10px 12px; margin: 0; overflow-x: auto; }
 </style>
 
 <div class="wrap" id="app"></div>
@@ -297,7 +310,12 @@ details.pick[open] > summary, .foot details.more[open] > summary { color: var(--
 <script src="content/sparkda/modules-1.js"></script>
 <script src="content/sparkda/questions-1.js"></script>
 <script src="content/sparkda/questions-2.js"></script>
+<script src="content/py/modules-1.js"></script>
+<script src="content/py/questions-1.js"></script>
+<script src="content/py/questions-2.js"></script>
+<script src="content/py/questions-3.js"></script>
 <script src="js/core.js"></script>
+<script src="js/pyrun.js"></script>
 <script src="js/app.js"></script>
 
 </body></html>

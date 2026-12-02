@@ -376,4 +376,47 @@
         sb("d7.1", "Pandas API on Spark and Pandas UDFs", "Pandas API en Pandas UDF's")] }
     ]
   });
+
+  /* Python voor Analytics Engineers (geen examen). Eigen leerpad van T (2 december 2026): korte dagelijkse sessies,
+     voorbeelden uit dbt, Databricks, SQL, JSON/YAML en datakwaliteit. Code-opdrachten draaien echt (Pyodide, js/pyrun.js).
+     progressive: bij gemengd oefenen gaat het volgende onderwerp open zodra je de helft van het vorige hebt gezien. */
+  Academy.defineCert({
+    id: "py", status: "active", code: "Python", name: "Python voor Analytics Engineers", short: "Python", progressive: true,
+    audience: "Analytics- en data-engineers die Python kunnen lezen en het zelf willen leren schrijven.",
+    exam: {}, guideVersion: "Eigen leerpad (geen examen), versie 2 december 2026", verifiedOn: "2 december 2026",
+    sources: [
+      { label: "Python-documentatie", url: "https://docs.python.org/3/" },
+      { label: "pandas-documentatie", url: "https://pandas.pydata.org/docs/" },
+      { label: "dbt-artefacten", url: "https://docs.getdbt.com/reference/artifacts/dbt-artifacts" },
+      { label: "PySpark-documentatie", url: "https://spark.apache.org/docs/latest/api/python/" }
+    ],
+    domains: [
+      { id: "d1", n: 1, name: "Python Fundamentals", nl: "Basis", weight: 17, subs: [
+        sb("d1.1", "Variables, strings and numbers", "Variabelen, tekst en getallen"),
+        sb("d1.2", "Lists, dictionaries, tuples and sets", "Lists, dictionaries, tuples en sets"),
+        sb("d1.3", "If/else and loops", "If/else en loops"),
+        sb("d1.4", "Functions and imports", "Functies en imports")] },
+      { id: "d2", n: 2, name: "Reading and writing Python", nl: "Python begrijpen en schrijven", weight: 17, subs: [
+        sb("d2.1", "Reading code step by step", "Code lezen, stap voor stap"),
+        sb("d2.2", "Comprehensions and functions", "Comprehensions en functies"),
+        sb("d2.3", "Errors, debugging and try/except", "Fouten, debuggen en try/except"),
+        sb("d2.4", "Improving code", "Code verbeteren")] },
+      { id: "d3", n: 3, name: "Python for data", nl: "Python voor data", weight: 17, subs: [
+        sb("d3.1", "CSV, JSON and YAML files", "Bestanden: CSV, JSON en YAML"),
+        sb("d3.2", "pandas: filter and group", "pandas: filteren en groeperen"),
+        sb("d3.3", "Joins, missing values, types and dates", "Joins, lege waarden, types en datums")] },
+      { id: "d4", n: 4, name: "Python for dbt", nl: "Python voor dbt", weight: 17, subs: [
+        sb("d4.1", "manifest.json and model metadata", "manifest.json en modelmetadata"),
+        sb("d4.2", "run_results.json and test results", "run_results.json en testresultaten"),
+        sb("d4.3", "Dependencies, logging and reports", "Afhankelijkheden, logging en rapporten")] },
+      { id: "d5", n: 5, name: "Python for Databricks", nl: "Python voor Databricks", weight: 16, subs: [
+        sb("d5.1", "PySpark and Spark DataFrames", "PySpark en Spark DataFrames"),
+        sb("d5.2", "Transformations, joins and SQL from Python", "Transformaties, joins en SQL vanuit Python"),
+        sb("d5.3", "Databricks API concepts", "Databricks-API")] },
+      { id: "d6", n: 6, name: "Professional Python", nl: "Professioneel Python", weight: 16, subs: [
+        sb("d6.1", "Structure, packages and environments", "Structuur, packages en omgevingen"),
+        sb("d6.2", "Logging and testing with pytest", "Logging en testen met pytest"),
+        sb("d6.3", "APIs, Git, reusable scripts and performance", "API's, Git, herbruikbare scripts en snelheid")] }
+    ]
+  });
 })();
