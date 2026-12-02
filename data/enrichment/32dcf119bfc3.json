@@ -1,0 +1,109 @@
+{
+ "format_version": 2,
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-02T03:28:41Z",
+ "prompt_version": "taak-v2",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "article_id": "32dcf119bfc3",
+ "url": "https://www.databricks.com/blog/make-your-agents-experts-databricks-marketplace-skills",
+ "headline": "Skills van leveranciers installeer je nu als object in je eigen catalogus",
+ "summary": "Databricks Marketplace biedt nu skills aan: werkinstructies voor agents die je in Unity Catalog installeert, met rechten en audit. Ook Claude Code kan ze gebruiken. NVIDIA levert de eerste.",
+ "story": [
+  "Een agent kan SQL schrijven, maar weet niet hoe de tabellen van een leverancier bij elkaar horen. Databricks wil dat oplossen met skills op Databricks Marketplace. Naast tabellen, notebooks, modellen en MCP-servers kun je daar nu ook skills vinden en installeren. NVIDIA is de eerste aanbieder.",
+  "Een skill is een map met een SKILL.md en eventueel extra bestanden, volgens de open standaard Agent Skills. Een agent laadt een skill pas als een taak erom vraagt. Zo kan één agent veel skills kennen zonder dat zijn context volloopt. Vergelijk het met een handboek in de kast: je pakt het pas als je die klus doet.",
+  "Het nieuwe zit in het beheer. Je installeert een skill met een paar klikken in je eigen Unity Catalog. Daar is hij een object (securable) met dezelfde rechten, tags en audit als een tabel. Elke keer dat iemand hem gebruikt, staat in de auditlog. Werkt de leverancier de skill bij, dan krijg jij de update vanzelf. De leverancier kan de toegang ook weer intrekken.",
+  "Gebruiken kan in Genie en Genie Code: je zet de skill aan en Genie past hem toe. Externe coding agents zoals Claude Code, Codex en GitHub Copilot koppel je via de Unity Gateway CLI. De skill laadt dan live via MCP of je downloadt hem. De rechten uit Unity Catalog gelden bij elke aanroep.",
+  "Interessant is het idee van skills naast data. Een dataleverancier kan uitleggen hoe zijn tabellen samenhangen, zodat de agent meteen goede query's schrijft. Voor Dataflow is dit iets om in fase 6 uit te zoeken: of je zo vanuit Claude Code skills uit Unity Catalog kunt laden. Het artikel zegt niet of dit in Free Edition werkt."
+ ],
+ "key_facts": [
+  "Blog van Databricks van 1 december 2026.",
+  "Skills zijn een nieuw soort asset op Databricks Marketplace, naast tabellen, volumes, notebooks, AI-modellen, MCP-servers en apps; NVIDIA is de eerste aanbieder.",
+  "Een skill is een map met een SKILL.md en optionele referentiebestanden, volgens de open Agent Skills-specificatie; agents laden hem alleen als een taak erom vraagt.",
+  "Skills zijn gebouwd op Unity Gateway Skills (Beta); elke skill is een Unity Catalog-securable met rechten, tags en auditlogs; updates van de aanbieder komen vanzelf binnen.",
+  "Werkt in Genie en Genie Code, en via de Unity Gateway CLI in Claude Code, Codex, Gemini CLI, OpenCode en GitHub Copilot (live via MCP of lokaal gedownload).",
+  "Aanbieders worden door Databricks beoordeeld voordat ze publiceren. NVIDIA levert o.a. skills voor NeMo AutoModel en voor inference engineering."
+ ],
+ "personal_relevance": "Skills als beheerd object in Unity Catalog is een manier om werkinstructies voor agents net zo te beheren als je tabellen.",
+ "experiment": "Schrijf een eigen SKILL.md die uitlegt hoe twee openbare tabellen (bijv. weer en bevolking per provincie) samenhangen, en kijk of Claude Code daarmee betere query's schrijft dan zonder.",
+ "limitations": [
+  "Unity Gateway Skills staat in Beta; het artikel noemt geen GA-datum.",
+  "Het artikel geeft geen installatiecommando's en zegt niet of het in Free Edition werkt.",
+  "De eerste skills (NVIDIA) gaan over GPU-training en inference, niet over analytics."
+ ],
+ "availability_status": "preview",
+ "official_docs": [
+  {
+   "label": "Unity Gateway Skills",
+   "url": "https://docs.databricks.com/aws/en/agents/uc-skills/"
+  },
+  {
+   "label": "Unity Gateway CLI (GitHub)",
+   "url": "https://github.com/databricks/unity-gateway"
+  },
+  {
+   "label": "Agent Skills-specificatie",
+   "url": "https://agentskills.io/"
+  },
+  {
+   "label": "Skills op Marketplace",
+   "url": "https://marketplace.databricks.com/?asset=Agent%20skills&sortBy=popularity"
+  }
+ ],
+ "topics": [
+  "ai_context_engineering",
+  "ai_agents_rag",
+  "metadata_lineage_catalogs",
+  "claude_ai_development"
+ ],
+ "quality": {
+  "depth": 0.55,
+  "practicality": 0.6,
+  "novelty": 0.6
+ },
+ "development_key": "marketplace-skills-dec-2026",
+ "soort": "aankondiging",
+ "fit": {
+  "score": 0.7,
+  "why": "Skills in Unity Catalog, zoals je duim bij 'Leer Genie One je vaste werkwijze met een skill'."
+ },
+ "labels": [
+  "agent-skills",
+  "skills-standaard",
+  "unity-ai-gateway"
+ ],
+ "project_ref": {
+  "fase": 6,
+  "quote": "Voor Dataflow is dit iets om in fase 6 uit te zoeken",
+  "why": "Fase 6 onderzoekt wat Claude Code en MCP met Databricks kunnen."
+ },
+ "terms": [
+  {
+   "term": "SKILL.md",
+   "explanation": "Het bestand in een skillmap met de naam, een korte beschrijving en de instructies van de skill."
+  },
+  {
+   "term": "Agent Skills",
+   "explanation": "Een open standaard voor skills: een map met een SKILL.md en hulpbestanden, die verschillende AI-assistenten kunnen lezen."
+  },
+  {
+   "term": "securable",
+   "explanation": "Een object in Unity Catalog waar je rechten op kunt geven, zoals een tabel, een volume of nu ook een skill."
+  },
+  {
+   "term": "Unity Gateway CLI",
+   "explanation": "Een opdrachtregelprogramma van Databricks waarmee externe coding agents zoals Claude Code skills en tools uit Unity Catalog kunnen gebruiken."
+  },
+  {
+   "term": "MCP",
+   "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
+  }
+ ],
+ "showcase": {
+  "caption": "Zo ziet een kleine skill eruit: bovenaan naam en beschrijving, daaronder de instructies. Een agent leest eerst alleen de beschrijving en laadt de rest als de vraag erbij past.",
+  "language": "text",
+  "code": "---\nname: weer-en-bevolking\ndescription: Gebruik bij vragen over weer per provincie\n  in combinatie met inwonertallen.\n---\n# Weer en bevolking koppelen\n\n1. Weerstations staan in dim_station; elk station\n   hoort bij precies één provincie.\n2. Koppel fct_weer_dag via station_id aan dim_station.\n3. Inwoners per provincie staan in dim_provincie.\n   Tel nooit inwoners op over maanden heen.\n4. Controleer: elke provincie komt één keer voor.",
+  "note": "De opbouw volgt de open Agent Skills-standaard. Hoe je een skill in Unity Catalog of op Marketplace zet, staat in de documentatie van Unity Gateway Skills."
+ }
+}

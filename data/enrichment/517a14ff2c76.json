@@ -1,0 +1,105 @@
+{
+ "format_version": 2,
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-02T03:28:41Z",
+ "prompt_version": "taak-v2",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "article_id": "517a14ff2c76",
+ "url": "https://docs.getdbt.com/blog/advent-of-dbt",
+ "headline": "Advent of dbt: zestien dagen puzzels om dbt v2 echt te leren kennen",
+ "summary": "dbt Labs houdt tot 16 december elke werkdag een puzzel over nieuwe functies van dbt v2. Je werkt lokaal met DuckDB, zonder cloudaccount, ongeveer een kwartier tot een half uur per dag.",
+ "story": [
+  "dbt Labs start Advent of dbt, een puzzelkalender naar het voorbeeld van Advent of Code. Van 1 tot en met 16 december komt er elke werkdag een puzzel bij. Elke puzzel leert je een nieuwe of minder bekende functie van dbt v2.",
+  "Zo werkt het. Je bouwt op je laptop één dbt-project dat elke dag groeit, met DuckDB als database. Een cloudaccount of warehouse heb je niet nodig. Elke dag heeft twee delen, en elk deel eindigt met een kruimel: een getal of woord dat je vindt door dbt te draaien. Die vul je in op de site en je hoort meteen of het klopt.",
+  "De onderwerpen sluiten aan op wat er in dbt v2 nieuw is. Week één gaat over statische analyse (static analysis), de dbt Information Schema, dbt format en dbt lint, unit tests, kolomlineage, dbt check en dbt-project-evaluator. Later volgen de Semantic Layer, dbt Charts, OpenTelemetry en Iceberg-catalogi.",
+  "Dag 1 laat zien hoe statische analyse een fout vindt voordat er een query naar de database gaat. Dat lijkt op een dbt-test, maar dan vóór het draaien: dbt v2 leest je SQL en ziet zelf dat een kolom niet bestaat.",
+  "Je hebt dbt v2 vanaf versie 2.0.13 nodig, git en een editor. Voor latere dagen ook Python en een containertool zoals Docker. Voor Dataflow is dit handig om je fase 4 nog eens langs te lopen met de nieuwe controles van dbt v2."
+ ],
+ "key_facts": [
+  "Blog van dbt Labs (Benoit Perigaud) van 1 december 2026.",
+  "Een puzzel per werkdag van 1 tot en met 16 december 2026, rond 8:00 uur Nederlandse tijd; elke dag 15 tot 30 minuten.",
+  "Lokaal dbt-project met DuckDB; per dag 2 delen, in totaal 24 kruimels (antwoorden).",
+  "Week 1: statische analyse, dbt Information Schema, dbt format en dbt lint, unit tests, kolomlineage, dbt check en dbt-project-evaluator; later Semantic Layer, dbt Charts, OpenTelemetry en Iceberg-catalogi.",
+  "Vereist dbt v2 vanaf 2.0.13, git en een editor (bijv. VS Code met de dbt-extensie); later ook Python (uv) en Docker, Colima of Podman.",
+  "De oplossing van elke dag verschijnt samen met de puzzel van de volgende dag."
+ ],
+ "personal_relevance": "In korte stukjes de nieuwe controles van dbt v2 oefenen, op je eigen laptop en zonder werkdata.",
+ "experiment": "Doe dag 1 en 2 van Advent of dbt en noteer welke controle van dbt v2 (statische analyse, lint, check) je in je eigen projecten zou willen inzetten.",
+ "limitations": [
+  "Draait op dbt v2 en DuckDB; hoe het werkt met dbt-databricks laat het niet zien.",
+  "Sommige dagen vragen extra software, zoals Docker.",
+  "Na 16 december blijven de puzzels staan, maar de community-draad loopt af."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Advent of dbt",
+   "url": "https://dbt-labs.github.io/advent-of-dbt/"
+  },
+  {
+   "label": "Repository advent-of-dbt",
+   "url": "https://github.com/dbt-labs/advent-of-dbt"
+  },
+  {
+   "label": "Statische analyse in dbt v2",
+   "url": "https://docs.getdbt.com/reference/resource-configs/static-analysis?version=2"
+  },
+  {
+   "label": "dbt Information Schema",
+   "url": "https://docs.getdbt.com/docs/build/dbt-information-schema?version=2"
+  },
+  {
+   "label": "dbt v2 installeren",
+   "url": "https://docs.getdbt.com/docs/local/install-dbt?version=2"
+  }
+ ],
+ "topics": [
+  "dbt_analytics_engineering",
+  "data_quality_observability"
+ ],
+ "quality": {
+  "depth": 0.5,
+  "practicality": 0.75,
+  "novelty": 0.6
+ },
+ "development_key": "advent-of-dbt-2026",
+ "soort": "praktisch",
+ "fit": {
+  "score": 0.7,
+  "why": "Praktisch dbt v2-oefenen, zoals je duim bij 'dbt State invoeren in acht stappen'."
+ },
+ "labels": [
+  "dbt-v2",
+  "dbt-lint",
+  "dbt-unit-tests"
+ ],
+ "project_ref": {
+  "fase": 4,
+  "quote": "handig om je fase 4 nog eens langs te lopen",
+  "why": "Fase 4 is klaar; de puzzels laten nieuwe dbt-controles zien voor je modellen."
+ },
+ "terms": [
+  {
+   "term": "statische analyse",
+   "explanation": "Code controleren zonder hem te draaien. dbt v2 leest je SQL en ziet zo fouten, zoals een kolom die niet bestaat, voordat er een query naar de database gaat."
+  },
+  {
+   "term": "dbt Information Schema",
+   "explanation": "Een set views over de bestanden die dbt na elke run maakt (zoals de manifest). Een agent kan daarin snel opzoeken welke modellen, kolommen en tests er zijn."
+  },
+  {
+   "term": "dbt lint",
+   "explanation": "Het ingebouwde controlecommando van dbt v2 dat SQL-code naloopt op stijl- en lintregels, zoals vaste tabelnamen in plaats van ref()."
+  },
+  {
+   "term": "dbt-project-evaluator",
+   "explanation": "Een dbt-package dat je project naloopt op goede gewoontes, zoals of elk model getest en beschreven is."
+  },
+  {
+   "term": "DuckDB",
+   "explanation": "Een kleine database die als bestand op je laptop draait, handig om SQL en dbt lokaal te proberen zonder server."
+  }
+ ]
+}

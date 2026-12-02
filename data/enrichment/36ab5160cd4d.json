@@ -1,0 +1,78 @@
+{
+ "format_version": 2,
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-02T03:28:41Z",
+ "prompt_version": "taak-v2",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "article_id": "36ab5160cd4d",
+ "url": "https://www.databricks.com/blog/aurasell-runs-millisecond-ai-sales-agents-lakehousert",
+ "headline": "Agents vragen hun data direct op de lakehouse, in honderden milliseconden",
+ "summary": "Aurasell laat verkoopagents en dashboards honderden query's per seconde doen op tabellen in Unity Catalog, via Lakehouse//RT. Zonder aparte real-time database ertussen.",
+ "story": [
+  "Aurasell bouwt AI-agents voor verkoopteams. Ze zoeken klanten, volgen signalen, houden deals bij en stellen offertes op. Die agents en de dashboards erbij doen samen 300 tot 400 query's per seconde, dag en nacht. Op een gewoon cloud-datawarehouse duurde een query gemiddeld 1 tot 2 seconden.",
+  "De gebruikelijke oplossing is de veelgebruikte data kopiëren naar een aparte snelle database. Aurasell deed dat bewust niet. Een tweede kopie betekent extra pipelines, een tweede manier van beheer en het risico dat agents verschillende antwoorden krijgen. Dat is als twee prijslijsten bijhouden: vroeg of laat lopen ze uit elkaar.",
+  "Ze gebruiken Lakehouse//RT, de real-time laag van de Databricks-lakehouse. Die voert snelle query's met veel tegelijk direct uit op tabellen in Unity Catalog. Volgens het artikel daalde de gemiddelde tijd naar 200 tot 300 milliseconden, en eenvoudige opzoekingen naar 50 tot 60. Eén warehouse verwerkt zo'n 300 query's tegelijk, en het serveren is ongeveer 7 keer goedkoper. Dit zijn cijfers van Aurasell en Databricks zelf.",
+  "Een tweede onderdeel is Unity Gateway. Aurasell gebruikt geen vast model, maar laat de gateway per taak het model kiezen op kwaliteit, snelheid en kosten. Valt een aanbieder uit, dan schakelt de gateway over. Unity Catalog regelt wie welke data mag zien, ook voor de agents.",
+  "Het patroon is voor jou het interessante deel: agents lezen uit dezelfde beheerde tabellen als je rapporten, zonder kopie. Dat past bij het idee van Gold als bron voor AI. Of Lakehouse//RT al algemeen beschikbaar is, zegt dit artikel niet."
+ ],
+ "key_facts": [
+  "Blog van Databricks van 1 december 2026 over Aurasell, een AI-platform voor verkoop (go-to-market).",
+  "Agents en dashboards doen 300 tot 400 query's per seconde; op een cloud-datawarehouse duurde een query gemiddeld 1 tot 2 seconden.",
+  "Met Lakehouse//RT: gemiddeld 200 tot 300 ms, eenvoudige opzoekingen 50 tot 60 ms, ongeveer 300 gelijktijdige query's op één warehouse en ongeveer 7 keer lagere serveerkosten.",
+  "Meer dan 80% van de query's van de analyse- en zoekagents gaat nu naar Lakehouse//RT; getest zonder datamigratie of nieuwe infrastructuur.",
+  "Unity Gateway routeert elke agenttaak naar een model op kwaliteit, snelheid en kosten en schakelt over bij storingen; Unity Catalog beheert de toegang.",
+  "De datafundering begon in januari 2025 en ging in mei in productie, met één engineer."
+ ],
+ "personal_relevance": "Laat zien hoe agents rechtstreeks op beheerde lakehouse-tabellen kunnen draaien, zonder aparte kopie voor AI.",
+ "experiment": "Zet twee query's op een openbare dataset in een SQL-warehouse (een opzoeking en een aggregatie) en meet de tijd bij tien keer achter elkaar. Zo voel je wat 'snel genoeg voor een agent' betekent.",
+ "limitations": [
+  "De cijfers komen van Aurasell en Databricks zelf; er is geen onafhankelijke meting.",
+  "Het artikel zegt niet of Lakehouse//RT preview of GA is, en noemt geen prijzen.",
+  "Hoe de agents precies met de data omgaan (welke tabellen, welke controles) staat er niet in."
+ ],
+ "availability_status": "onbekend",
+ "official_docs": [
+  {
+   "label": "Lakehouse//RT",
+   "url": "https://www.databricks.com/product/lakehouse/real-time-lakehouse"
+  },
+  {
+   "label": "Unity Gateway",
+   "url": "https://www.databricks.com/product/artificial-intelligence/unity-gateway"
+  }
+ ],
+ "topics": [
+  "ai_on_data_platform",
+  "ai_agents_rag",
+  "databricks_data_engineering"
+ ],
+ "quality": {
+  "depth": 0.6,
+  "practicality": 0.45,
+  "novelty": 0.55
+ },
+ "development_key": "lakehouse-rt-2026",
+ "soort": "praktijk",
+ "fit": {
+  "score": 0.45,
+  "why": "Klantverhaal over agents, zoals 'Goede tools maken een agent 13 keer goedkoper' waar je duim omlaag ging."
+ },
+ "labels": [
+  "lakehouse-rt",
+  "gold-als-ai-bron",
+  "unity-ai-gateway"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "Lakehouse//RT",
+   "explanation": "De real-time laag van Databricks: snelle query's met veel gebruikers tegelijk, direct op tabellen in Unity Catalog, zonder aparte snelle database."
+  },
+  {
+   "term": "Unity Gateway",
+   "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd."
+  }
+ ]
+}
