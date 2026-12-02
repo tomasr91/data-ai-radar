@@ -58,7 +58,8 @@ def passes(q, code):
 
 def main():
     cert = sys.argv[1] if len(sys.argv) > 1 else "py"
-    qs = json.loads(subprocess.check_output(["node", os.path.join(ROOT, "scripts", "dump_leren.js"), cert]))
+    data = json.loads(subprocess.check_output(["node", os.path.join(ROOT, "scripts", "dump_leren.js"), cert, "all"]))
+    qs = data["questions"]
     errors, n_code, n_out = [], 0, 0
     for q in qs:
         if q.get("t") == "c":
@@ -81,6 +82,31 @@ def main():
             r = run(q["code"], [])
             if r["err"] or r["out"] != q["out"]:
                 errors.append(f"{q['id']}: code print {r['out']!r} {r['err'] or ''}, verwacht {q['out']!r}")
+    # Uitlegkaartjes: voorbeeld moet precies 'out' printen; een 'fout' met een fouttype moet die fout echt geven.
+    ids, n_card = {q["id"] for q in qs}, 0
+    for k in data["cards"]:
+        n_card += 1
+        if k.get("code"):
+            r = run(k["code"], [])
+            if r["err"] or (k.get("out") is not None and r["out"] != k["out"]):
+                errors.append(f"kaartje {k['id']}: print {r['out']!r} {r['err'] or ''}, verwacht {k.get('out')!r}")
+        f = k.get("fout") or {}
+        m = re.match(r"(\w+(Error|Exception))\b", f.get("err") or "")
+        if f.get("code") and m:
+            r = run(f["code"], [])
+            if not (r["err"] and r["err"].split(":")[0] == m.group(1)):
+                errors.append(f"kaartje {k['id']}: fout-voorbeeld geeft {r['err']!r}, verwacht {m.group(1)}")
+        for t in k.get("terms", []):
+            if t not in data["terms"]:
+                errors.append(f"kaartje {k['id']}: begrip {t!r} staat niet in de begrippenlijst")
+    subs = {q["s"] for q in qs}
+    for s_ in subs:
+        if not any(k["s"] == s_ for k in data["cards"]):
+            errors.append(f"onderwerp {s_}: geen uitlegkaartje")
+    for qid in data["walks"]:
+        if qid not in ids:
+            errors.append(f"uitleg voor onbekende vraag {qid}")
+    print(f"{n_card} uitlegkaartjes, {len(data['walks'])} vraaguitleggen, {len(data['terms'])} begrippen gecontroleerd")
     for e in errors:
         print("FOUT", e)
     print(f"{cert}: {n_code} code-opdrachten en {n_out} 'wat doet deze code'-vragen gecontroleerd, {len(errors)} fouten")

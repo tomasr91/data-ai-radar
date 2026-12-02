@@ -99,7 +99,9 @@
     ui.cur = { qid: q.id, order: q.o ? C.shuffle(q.o.map((_, i) => i)) : [], sel: [], checked: false, ok: null, guess: false,
       status: !prev ? "new" : C.inLearning(prev) || prev.g ? "again" : "", newSub: C.stats(null, { kind: "sub", id: q.s }).seen === 0 };
     if (q.t === "c") Object.assign(ui.cur, { order: [], code: q.start || "", hints: 0, sol: false, res: null, mode: null, busy: false, rechecked: false });
-    ui.reportOpen = false; ui.reportDone = null; ui.reportText = ""; ui.explain = false; ui.explainAbove = false; ui.allWhy = false; ui.curMs = [];
+    ui.reportOpen = false; ui.reportDone = null; ui.reportText = ""; ui.explain = false; ui.explainAbove = false; ui.allWhy = false; ui.curMs = []; ui.cardShow = null;
+    // Python-cursus: bij het eerste nieuwe begrip eerst de uitlegkaartjes, dan de vraag (T, 2-12-2026)
+    const cc = C.cert(); if (ui.cur.newSub && (cc.cards || []).some(k => k.s === q.s)) { ui.explain = true; ui.explainAbove = true; }
   }
   function newQuestion() {
     if (ui.retry) { setCurrent(C.qmap(cert())[ui.retry.queue[ui.retry.i]]); return; }
@@ -141,7 +143,7 @@
     const mod = c.modules && c.modules[d.id], sec = mod && mod.sections.find(x => x.sub === q.s);
     // Radar: uitleg die vóór het antwoorden is geopend, blijft na controleren boven de vraag staan (scherm verspringt niet).
     const above = ui.explain && sec && (!cur.checked || ui.explainAbove);
-    const explainHtml = sec ? `<div class="explain${above ? " pre" : ""}"><div class="spread"><span class="eyebrow">Uitleg · ${esc(sec.title)}</span>${above ? `<button class="linkbtn" data-act="explain">Verberg</button>` : ""}</div><div class="prose">${sec.body}</div></div>` : "";
+    const explainHtml = sec ? `<div class="explain${above ? " pre" : ""}"><div class="spread"><span class="eyebrow">Uitleg · ${esc(sec.title)}</span>${above ? `<button class="linkbtn" data-act="explain">Verberg</button>` : ""}</div>${secBody(c, q, sec)}</div>` : "";
     const lastOfRound = !ui.retry && ui.round.length >= ROUND, lastOfRetry = ui.retry && ui.retry.i >= ui.retry.queue.length - 1;
     const retryN = lastOfRound ? retryList().length : 0;
     const nextLabel = lastOfRound ? (retryN ? `Herkansing (${retryN}) →` : "Bekijk ronde →") : lastOfRetry ? "Bekijk ronde →" : "Volgende vraag →";
@@ -175,6 +177,7 @@
           ${banner[0] !== "ok" ? `<p class="small muted">${banner[1]}</p>` : ""}
           <div class="lesson"><span class="eyebrow">Kernles</span><span>${esc(q.ex)}</span></div>
           ${whyList ? `<ul class="whylist">${whyList}</ul>` : ""}
+          ${walkHtml(c, q)}
           <div class="extras">${!ui.allWhy && hiddenWhy ? `<button class="linkbtn" data-act="allwhy">Uitleg bij alle opties</button>` : ""}${sec ? `<button class="linkbtn" data-act="explain">${ui.explain ? "Verberg uitleg" : "Uitleg over dit onderwerp"}</button>` : ""}<button class="linkbtn" data-act="report">Klopt deze vraag niet?</button></div>
         </div>` : ""}
         ${ui.explain && sec && cur.checked && !above ? explainHtml : ""}
@@ -191,6 +194,49 @@
      h (3 oplopende hints), sol (voorbeeldoplossing, 4e hint), ex (kernles), x (uitleg), pkgs (bijv. ["pandas"]), k (soort).
      Telt voor de planning: de eerste keer Controleren. Vanaf hint 2 telt een goed antwoord als gegokt.
      Uitvoeren en opnieuw controleren daarna tellen niet mee. */
+  /* ---------- uitlegkaartjes (Python-cursus) ----------
+     Kaartje: { id, s, title, what, sql (brug naar SQL/dbt), code, out (uitvoer), pkgs, trace {cols, rows}, fout {code, err, text}, terms }.
+     Elk voorbeeld heeft "▶ Probeer": aanpassen en uitvoeren met dezelfde Python als de opdrachten. */
+  const trace = t => t ? `<div class="trace"><table><thead><tr>${t.cols.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  function cardHtml(k) {
+    const t = (ui.tries || {})[k.id];
+    const res = t && t.res;
+    const tryOut = !t ? "" : t.busy ? `<div class="runout muted">${A.py && A.py.ready ? "Bezig…" : "Python laden…"}</div>`
+      : res && res.unavailable ? `<div class="notice">Python kon niet laden (offline?); er is niets uitgevoerd.</div>`
+      : res && res.timeout ? `<div class="pyerr"><b>Gestopt na 8 seconden</b> (lus die niet eindigt?)</div>`
+      : res ? `${res.out ? `<pre class="code out">${esc(res.out)}</pre>` : (!res.err ? `<p class="small muted">Geen uitvoer.</p>` : "")}${errBox(res.err, true)}` : "";
+    return `<div class="ccard" id="card-${k.id}">
+      <div class="ct">${esc(k.title)}</div>
+      <p>${k.what}</p>
+      ${k.sql ? `<p class="bridge"><span>SQL/dbt</span> ${k.sql}</p>` : ""}
+      ${k.code ? (t ? `<textarea class="code-ed try-ed" data-card="${k.id}" rows="${Math.max(3, Math.min(14, String(t.code).split("\n").length + 1))}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off">${esc(t.code)}</textarea>
+          <div class="row"><button class="btn sm" data-act="tryrun" data-id="${k.id}" ${t.busy ? "disabled" : ""}>▶ Uitvoeren</button><button class="linkbtn" data-act="tryreset" data-id="${k.id}">Terug naar voorbeeld</button></div>${tryOut}`
+        : `<pre class="code">${esc(k.code)}</pre>${k.out != null ? `<div class="outrow"><span class="eyebrow">Uitvoer</span><pre class="code out">${esc(k.out)}</pre></div>` : ""}<button class="linkbtn" data-act="try" data-id="${k.id}">▶ Probeer zelf</button>`) : ""}
+      ${trace(k.trace)}
+      ${k.fout ? `<div class="mistake"><b>Veelgemaakte fout</b><p>${k.fout.text}</p>${k.fout.code ? `<pre class="code">${esc(k.fout.code)}</pre>` : ""}${k.fout.err ? `<span class="small">→ <code>${esc(k.fout.err)}</code></span>` : ""}</div>` : ""}
+    </div>`;
+  }
+  function secBody(c, q, sec) {
+    const cards = (c.cards || []).filter(k => k.s === q.s);
+    if (!cards.length) return `<div class="prose">${sec.body}</div>`;
+    const terms = c.terms || {}, used = [...new Set(cards.flatMap(k => k.terms || []))].filter(t => terms[t]);
+    return `<div class="cards">${cards.map(cardHtml).join("")}</div>
+      ${used.length ? `<details class="more"><summary>Begrippen (${used.length})</summary><dl class="terms">${used.map(t => `<dt>${esc(t)}</dt><dd>${terms[t]}</dd>`).join("")}</dl></details>` : ""}
+      <details class="more"><summary>Spiekbriefje</summary><div class="prose">${sec.body}</div></details>`;
+  }
+  // Bij een Python-fout: link naar het kaartje dat erover gaat (T, 2-12-2026)
+  const ERRCARD = { KeyError: "c-dict", IndexError: "c-list", TypeError: "c-types", NameError: "c-var", IndentationError: "c-indent", SyntaxError: "c-if", UnboundLocalError: "c-scope", ValueError: "c-try", AttributeError: "c-methods" };
+  async function tryRun(id) {
+    const t = ui.tries[id], k = cert().cards.find(x => x.id === id); if (!t || t.busy) return;
+    t.busy = true; t.res = null; render();
+    const res = await A.py.run(t.code, { pkgs: k.pkgs, mode: "run" });
+    t.busy = false; t.res = res; render();
+  }
+  function walkHtml(c, q) {
+    const w = c.walks && c.walks[q.id]; if (!w) return "";
+    const steps = (w.steps || []).map(([code, txt]) => `<li>${code ? `<code class="wl">${esc(code)}</code>` : ""}<span>${txt}</span></li>`).join("");
+    return `<div class="walk"><span class="eyebrow">${q.t === "c" ? "Zo werkt de oplossing" : "Zo loopt de code"}</span>${steps ? `<ol>${steps}</ol>` : ""}${trace(w.trace)}${w.note ? `<p class="small">${w.note}</p>` : ""}</div>`;
+  }
   const KIND = { out: "Wat doet deze code?", fill: "Vul aan", write: "Schrijf code", bug: "Zoek de fout", improve: "Verbeter de code", case: "Praktijk" };
   const PYERR = {
     SyntaxError: "De code is geen geldige Python. Kijk naar haakjes, dubbele punten (:) en aanhalingstekens.",
@@ -216,15 +262,16 @@
     (q.not || []).forEach(([re, msg]) => { if (new RegExp(re, "m").test(code)) out.push({ ok: false, msg }); });
     return out;
   }
-  function errBox(err) {
+  function errBox(err, noLink) {
     if (!err) return "";
-    return `<div class="pyerr"><b>${esc(err.type)}${err.line ? ` (regel ${err.line})` : ""}</b>: ${esc(err.msg)}${PYERR[err.type] ? `<br><span class="small">${PYERR[err.type]}</span>` : ""}</div>`;
+    const cid = !noLink && ERRCARD[err.type], k = cid && (cert().cards || []).find(x => x.id === cid);
+    return `<div class="pyerr"><b>${esc(err.type)}${err.line ? ` (regel ${err.line})` : ""}</b>: ${esc(err.msg)}${PYERR[err.type] ? `<br><span class="small">${PYERR[err.type]}</span>` : ""}${k ? `<br><button class="linkbtn" data-act="showcard" data-id="${k.id}">${ui.cardShow === k.id ? "Verberg uitleg" : "Uitleg: " + esc(k.title)}</button>` : ""}</div>${k && ui.cardShow === k.id ? cardHtml(k) : ""}`;
   }
   function vCode(c, q, sb, d) {
     const cur = ui.cur, res = cur.res, lines = Math.max(4, Math.min(18, String(cur.code).split("\n").length + 1));
     const mod = c.modules && c.modules[d.id], sec = mod && mod.sections.find(x => x.sub === q.s);
     const above = ui.explain && sec && (!cur.checked || ui.explainAbove);
-    const explainHtml = sec ? `<div class="explain${above ? " pre" : ""}"><div class="spread"><span class="eyebrow">Uitleg · ${esc(sec.title)}</span>${above ? `<button class="linkbtn" data-act="explain">Verberg</button>` : ""}</div><div class="prose">${sec.body}</div></div>` : "";
+    const explainHtml = sec ? `<div class="explain${above ? " pre" : ""}"><div class="spread"><span class="eyebrow">Uitleg · ${esc(sec.title)}</span>${above ? `<button class="linkbtn" data-act="explain">Verberg</button>` : ""}</div>${secBody(c, q, sec)}</div>` : "";
     const hints = q.h || [], maxH = hints.length + 1;   // laatste niveau = voorbeeldoplossing
     const prev = !cur.checked && prevCode(q.id);
     const lastOfRound = !ui.retry && ui.round.length >= ROUND, lastOfRetry = ui.retry && ui.retry.i >= ui.retry.queue.length - 1;
@@ -266,7 +313,7 @@
           <div class="lesson"><span class="eyebrow">Kernles</span><span>${esc(q.ex)}</span></div>
           ${q.x ? `<p class="small xplain">${q.x}</p>` : ""}
           <div class="row"><button class="btn sm" data-act="crun" ${cur.busy ? "disabled" : ""}>▶ Uitvoeren</button><button class="btn sm" data-act="ccheck" ${cur.busy ? "disabled" : ""}>Opnieuw controleren</button>${cur.hints < hints.length ? `<button class="linkbtn" data-act="chint">Hint ${cur.hints + 1}/${hints.length}</button>` : ""}</div>
-          <details class="more" ${cur.sol ? "open" : ""}><summary>Voorbeeldoplossing</summary><pre class="code">${esc(q.sol)}</pre></details>
+          <details class="more" ${cur.sol ? "open" : ""}><summary>Voorbeeldoplossing</summary><pre class="code">${esc(q.sol)}</pre>${walkHtml(c, q)}</details>
           <div class="extras">${sec ? `<button class="linkbtn" data-act="explain">${ui.explain ? "Verberg uitleg" : "Uitleg over dit onderwerp"}</button>` : ""}<button class="linkbtn" data-act="report">Klopt deze vraag niet?</button></div>
         </div>` : `${cur.hints >= hints.length && hints.length ? `<p class="small muted">De voorbeeldoplossing (hint ${maxH}) zie je nadat je één keer hebt gecontroleerd.</p>` : ""}`}
         ${ui.explain && sec && cur.checked && !above ? explainHtml : ""}
@@ -411,6 +458,10 @@
     toggle: el => { ui.open[el.dataset.id] = !ui.open[el.dataset.id]; render(); },
     check, next, nextround: nextRound,
     crun: () => codeRun("run"),
+    try: el => { const k = cert().cards.find(x => x.id === el.dataset.id); ui.tries = ui.tries || {}; ui.tries[k.id] = { code: k.code, res: null, busy: false }; tryRun(k.id); },
+    tryrun: el => tryRun(el.dataset.id),
+    tryreset: el => { const k = cert().cards.find(x => x.id === el.dataset.id); ui.tries[k.id] = { code: k.code, res: null, busy: false }; render(); },
+    showcard: el => { ui.cardShow = ui.cardShow === el.dataset.id ? null : el.dataset.id; render(); },
     ccheck: () => codeRun("check"),
     chint: () => { const c = ui.cur; if (c) { c.hints = Math.min((C.qmap(cert())[c.qid].h || []).length, c.hints + 1); render(); } },
     cprev: () => { const c = ui.cur, p = c && prevCode(c.qid); if (p) { c.code = p.code; render(); } },
@@ -463,11 +514,12 @@
     const t = e.target;
     if (t.id === "importBox") { ui.importText = t.value; const b = document.querySelector('[data-what="import"]'); if (b) b.disabled = !t.value.trim(); }
     if (t.id === "codeBox" && ui.cur) { ui.cur.code = t.value; saveRound(); }
+    if (t.matches(".try-ed") && ui.tries && ui.tries[t.dataset.card]) ui.tries[t.dataset.card].code = t.value;
     if (t.id === "reportBox") { ui.reportText = t.value; const b = document.querySelector('[data-act="sendreport"]'); if (b) b.disabled = !t.value.trim(); }
   });
   // Editor: Tab = 4 spaties; Enter houdt de inspringing aan (en springt in na een regel die op : eindigt).
   document.addEventListener("keydown", e => {
-    const t = e.target; if (t.id !== "codeBox" || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target; if (!t.matches(".code-ed") || e.metaKey || e.ctrlKey || e.altKey) return;
     const put = txt => { const a = t.selectionStart, b = t.selectionEnd; t.setRangeText(txt, a, b, "end"); t.dispatchEvent(new Event("input", { bubbles: true })); };
     if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); put("    "); }
     else if (e.key === "Enter") {

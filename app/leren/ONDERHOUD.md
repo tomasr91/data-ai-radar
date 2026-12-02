@@ -47,7 +47,14 @@ Een nieuw inhoudsbestand moet ook als `<script>` in `index.html` staan, vóór `
 - Meerkeuze met code: veld `code` (getoond als codeblok) en bij "Wat doet deze code?" `out` (verwachte uitvoer).
 - PySpark draait niet in de browser: Spark-vragen zijn lees-, kies- en verbetervragen.
 - Controle: `python3 scripts/check_python_course.py` draait elke voorbeeldoplossing en elke `out`-vraag met echte Python (pandas en PyYAML nodig): 0 fouten. E2E met een lokale Pyodide-kopie: `python3 tests/e2e_python.py <map met pyodide 0.29>`.
-- Vragen: `content/py/questions-1.js` (onderwerp 1–2), `questions-2.js` (3–4), `questions-3.js` (5–6); uitleg: `content/py/modules-1.js`. Link naar één vraag: `#py:p1-16`.
+- **Uitleg** (sinds 2 december 2026):
+  - `content/py/cards-1.js` en `cards-2.js`: 55 uitlegkaartjes, één per begrip, met `what`, `sql` (brug naar SQL/dbt), `code` + `out` (met ▶ Probeer), optioneel `trace` (stap-voor-stap-tabel) en `fout` (veelgemaakte fout, met `err`), en `terms`.
+  - In hetzelfde bestand staat de begrippenlijst (`Academy.addTerms`).
+  - Bij de eerste vraag van een nieuw onderwerp staan de kaartjes vóór de vraag. Het oude blok uit `modules-1.js` staat eronder als "Spiekbriefje".
+  - Een Python-fout linkt naar het kaartje erover (`ERRCARD` in `js/app.js`).
+  - `content/py/walks.js`: "Zo werkt de oplossing" en "Zo loopt de code" per vraag (`steps`, `trace`, `note`), getoond na het controleren.
+  - De controle draait elk kaartje: het voorbeeld moet precies `out` printen, en elk fout-voorbeeld moet de genoemde fout geven.
+- Vragen: `content/py/questions-1.js` (onderwerp 1–2), `questions-2.js` (3–4), `questions-3.js` (5–6). Link naar één vraag: `#py:p1-16`.
 
 ## Opslag en meldingen
 

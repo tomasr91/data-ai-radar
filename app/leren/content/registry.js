@@ -11,7 +11,11 @@
       order.push(def.id);
     },
     addModules(certId, modules) { Object.assign(certs[certId].modules, modules); },
-    addQuestions(certId, qs) { certs[certId].questions.push(...qs); }
+    addQuestions(certId, qs) { certs[certId].questions.push(...qs); },
+    // Python-cursus: uitlegkaartjes per begrip, uitleg per vraag ("zo werkt het") en begrippenlijst
+    addCards(certId, cards) { const c = certs[certId]; c.cards = (c.cards || []).concat(cards); },
+    addWalks(certId, walks) { const c = certs[certId]; c.walks = Object.assign(c.walks || {}, walks); },
+    addTerms(certId, terms) { const c = certs[certId]; c.terms = Object.assign(c.terms || {}, terms); }
   };
 
   const GUIDE_BASE = "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F";

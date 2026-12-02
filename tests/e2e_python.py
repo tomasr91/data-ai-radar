@@ -70,25 +70,61 @@ with sync_playwright() as p:
 
     # Meerkeuze met codeblok
     open_hash(pg, "py:p1-02"); pg.wait_for_selector("pre.code")
-    check("'Wat doet deze code?': codeblok en soortlabel", "12501250" not in pg.locator("pre.code").inner_text() and pg.locator(".pill.kind").inner_text() == "Wat doet deze code?")
+    check("'Wat doet deze code?': codeblok en soortlabel", "12501250" not in pg.locator(".qtext + pre.code").inner_text() and pg.locator(".pill.kind").inner_text() == "Wat doet deze code?")
+
+    # 'Zo loopt de code' na controleren bij een meerkeuzevraag
+    open_hash(pg, "py:p2-01"); pg.wait_for_selector("pre.code")
+    pg.locator(".opt").first.click(); pg.click('[data-act="check"]')
+    check("Meerkeuze: na controleren 'Zo loopt de code' met tabel", pg.locator(".walk .trace").count() == 1)
 
     # Code-opdracht: editor, hints, voorbeeldoplossing pas na een poging
     open_hash(pg, "py:p1-16"); pg.wait_for_selector("#codeBox")
     check("Code-opdracht toont editor met startcode", "def volledige_naam" in pg.locator("#codeBox").input_value())
     pg.click('[data-act="chint"]')
     check("Hint 1 verschijnt", pg.locator("ol.hints li").count() == 1)
-    check("Voorbeeldoplossing nog niet zichtbaar vóór een poging", pg.locator("details.more").count() == 0)
+    check("Voorbeeldoplossing nog niet zichtbaar vóór een poging", pg.locator("details.more summary", has_text="Voorbeeldoplossing").count() == 0)
 
     # Editor: Enter na een regel met : springt in
     pg.locator("#codeBox").fill("def f():")
     pg.locator("#codeBox").press("End"); pg.locator("#codeBox").press("Enter"); pg.keyboard.type("return 1")
     check("Enter na ':' springt 4 spaties in", pg.locator("#codeBox").input_value() == "def f():\n    return 1", repr(pg.locator("#codeBox").input_value()))
 
+    # Uitlegkaartjes: bij een nieuw onderwerp eerst de kaartjes, met brug naar SQL, uitvoer en veelgemaakte fout
+    pg.evaluate("localStorage.removeItem('cca-academy-v2')")
+    open_hash(pg, "py:p1-06"); pg.wait_for_selector(".ccard")
+    first = pg.locator(".explain, .qtext").first.get_attribute("class") or ""
+    check("Nieuw onderwerp: uitlegkaartjes staan vóór de vraag", "explain" in first, first)
+    check("Kaartje heeft SQL-brug, uitvoer en veelgemaakte fout", pg.locator("#card-c-dict .bridge").count() == 1 and pg.locator("#card-c-dict pre.code.out").count() == 1 and pg.locator("#card-c-dict .mistake").count() == 1)
+    check("Begrippen bij het onderwerp", pg.locator("details.more summary", has_text="Begrippen").count() == 1)
+
     if PYO:
+        # Probeer: voorbeeld aanpassen en uitvoeren
+        pg.locator('#card-c-dict [data-act="try"]').click()
+        pg.wait_for_selector("#card-c-dict pre.code.out", timeout=120000)
+        check("Probeer voert het voorbeeld uit", "incremental" in pg.locator("#card-c-dict pre.code.out").inner_text())
+        pg.locator("#card-c-dict .try-ed").fill('mat = {"a": "view"}\nprint(mat["a"].upper())')
+        pg.locator('#card-c-dict [data-act="tryrun"]').click(); pg.wait_for_selector("#card-c-dict pre.code.out", timeout=30000)
+        pg.wait_for_function("document.querySelector('#card-c-dict pre.code.out') && document.querySelector('#card-c-dict pre.code.out').textContent.includes('VIEW')", timeout=30000)
+        check("Aangepast voorbeeld draait", "VIEW" in pg.locator("#card-c-dict pre.code.out").inner_text())
+
+        # Fout → link naar het kaartje
+        open_hash(pg, "py:p1-01"); pg.wait_for_selector("#codeBox")
+        pg.locator("#codeBox").fill('d = {}\nprint(d["x"])')
+        pg.click('[data-act="crun"]'); pg.wait_for_selector(".pyerr", timeout=30000)
+        pg.locator('.pyerr [data-act="showcard"]').click()
+        check("KeyError linkt naar het kaartje over dictionaries", pg.locator(".feedback-card, #card-c-dict").count() >= 1)
+
+        # Zo werkt de oplossing
+        open_hash(pg, "py:p1-13"); pg.wait_for_selector("#codeBox")
+        pg.click('[data-act="ccheck"]'); pg.wait_for_selector(".verdict-line", timeout=30000)
+        pg.locator("details.more summary", has_text="Voorbeeldoplossing").click()
+        check("Na controleren: 'Zo werkt de oplossing' met stappen en tabel", pg.locator(".walk ol li").count() >= 3 and pg.locator(".walk .trace").count() == 1)
+
+        open_hash(pg, "py:p1-16"); pg.wait_for_selector("#codeBox")
         # Uitvoeren: uitvoer zien, telt niet mee
         pg.locator("#codeBox").fill('print("hallo")')
-        pg.click('[data-act="crun"]'); pg.wait_for_selector("pre.code.out", timeout=120000)
-        check("Uitvoeren toont de uitvoer", pg.locator("pre.code.out").inner_text().strip() == "hallo")
+        pg.click('[data-act="crun"]'); pg.wait_for_selector(".q > pre.code.out", timeout=120000)
+        check("Uitvoeren toont de uitvoer", pg.locator(".q > pre.code.out").inner_text().strip() == "hallo")
         check("Uitvoeren telt niet mee (nog niet gecontroleerd)", pg.locator('[data-act="ccheck"]').inner_text() == "Controleer")
 
         # Fout antwoord: geen print maar return vergeten
@@ -128,14 +164,15 @@ with sync_playwright() as p:
         pg.click('[data-act="crun"]'); pg.wait_for_selector("text=Gestopt na 8 seconden", timeout=150000)
         check("Oneindige lus wordt gestopt", True)
         pg.locator("#codeBox").fill('print(1 + 1)')
-        pg.click('[data-act="crun"]'); pg.wait_for_selector("pre.code.out", timeout=150000)
-        check("Na het stoppen werkt Python weer", pg.locator("pre.code.out").inner_text().strip() == "2")
+        pg.click('[data-act="crun"]'); pg.wait_for_selector(".q > pre.code.out", timeout=150000)
+        check("Na het stoppen werkt Python weer", pg.locator(".q > pre.code.out").inner_text().strip() == "2")
 
         # Foutmelding met uitleg
         pg.locator("#codeBox").fill('print("a" + 1)')
         pg.click('[data-act="crun"]'); pg.wait_for_selector(".pyerr", timeout=30000)
         check("Python-fout met uitleg in gewone taal", "TypeError" in pg.locator(".pyerr").inner_text() and "types" in pg.locator(".pyerr").inner_text())
     else:
+        open_hash(pg, "py:p1-16"); pg.wait_for_selector("#codeBox")
         pg.locator("#codeBox").fill('def volledige_naam(schema, model):\n    return f"{schema}.{model}"')
         pg.click('[data-act="ccheck"]'); pg.wait_for_selector("text=niets uitgevoerd", timeout=120000)
         st = pg.evaluate("(JSON.parse(localStorage.getItem('cca-academy-v2') || '{}').certs || {}).py")
