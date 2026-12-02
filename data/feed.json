@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-02T04:15:55.914669Z",
+ "generated_at": "2026-12-02T05:14:05.568260Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-02T03:28:41Z",
@@ -2278,141 +2278,6 @@
    }
   },
   {
-   "id": "9204ea2d5973",
-   "title": "Genie One Accuracy: Why Curated Agents Need Governed Context",
-   "url": "https://www.databricks.com/blog/genie-one-accuracy-why-curated-agents-need-governed-context",
-   "source_id": "databricks_blog",
-   "published_at": "2026-11-19T20:15:41Z",
-   "fetched_at": "2026-11-20T03:13:44.690161Z",
-   "summary": "Databricks testte Genie One op 125 verzekeringsvragen. Alleen tabellen: 64% goed. Met metric views, certificering en teamagents samen: 95%.",
-   "personal_relevance": "Dit onderbouwt met cijfers waarom definities in metric views en Pages horen als je AI wilt laten antwoorden op data uit Gold.",
-   "experiment": "Maak in Free Edition een metric view met twee definities van één maatstaf op verzonnen data. Stel Genie dezelfde vraag met en zonder metric view en tel hoe vaak het antwoord klopt bij drie pogingen.",
-   "limitations": [
-    "Onderzoek door Databricks zelf, op verzonnen data van één soort bedrijf.",
-    "Nauwkeurigheid is bepaald door AI-beoordelaars met vaste regels, niet door mensen.",
-    "Voor de meeste genoemde onderdelen (Pages, domeinen, certificering) noemt het artikel geen status."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "Metric views",
-     "url": "https://docs.databricks.com/uc-semantics/metric-views/"
-    },
-    {
-     "label": "Domeinen en subdomeinen",
-     "url": "https://docs.databricks.com/uc-semantics/domains"
-    },
-    {
-     "label": "Pages",
-     "url": "https://docs.databricks.com/uc-semantics/pages"
-    },
-    {
-     "label": "Genie Ontology-documentatie",
-     "url": "https://docs.databricks.com/aws/en/genie/genie-ontology"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "ai_context_engineering",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "agents"
-   ],
-   "relevance_score": 90,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.54,
-    "source": 0.85,
-    "quality": 0.8,
-    "feedback": -0.05,
-    "fit": 0.35
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-24T03:28:34Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Genie One rekent pas goed met vaste definities én teamagents samen",
-   "story": [
-    "Databricks testte hoe nauwkeurig Genie One is op een verzonnen autoverzekeraar. De vraag: helpen goed ingerichte teamagents, of een beheerde laag met vaste definities in Unity Catalog? Het antwoord: allebei, maar voor verschillende vragen. Met alleen tabellen beantwoordde Genie One 64% van 125 vragen goed. Met agents en de beheerde laag samen was dat 95%.",
-    "De beheerde laag bestond uit vier onderdelen. Gecertificeerde metric views leggen elke maatstaf één keer vast, zoals drie versies van de schadequote (loss ratio). Certificering markeert de echte tabellen en zet kopieën als 'verouderd'. Domeinen en subdomeinen scheiden gedeelde feiten van teamkennis. Pages leggen in gewone taal uit wanneer je welke definitie gebruikt. Daarnaast hadden vier teamagents eigen regels, voorbeeldvragen en pdf's.",
-    "De uitkomsten laten zien wie wat oplost. Bij vragen over definities scoorde de beheerde laag 100%, ook zonder agents. Bij vragen die een document én data nodig hadden, deden de agents het werk: 92% tegen 42% zonder agents. Een valkuil: beantwoordt Genie One een vraag zelf, zonder naar een agent door te sturen, dan gebruikt hij de regels van die agent niet. Bij definities was dat 93% goed via een agent en maar 34% zonder.",
-    "Het sterkste argument zit in onderhoud. Toen het underwritingteam juridische kosten aan de schadequote toevoegde, pasten de onderzoekers één metric view en één zin op een Page aan. Alle 12 betrokken antwoorden veranderden mee. Zonder beheerde laag hadden ze zeven plekken in vier agents moeten aanpassen. Voor je AI-contextlaag is dit een sterk pleidooi om definities in metric views vast te leggen, niet in losse instructies per assistent.",
-    "Wel is dit een test van Databricks zelf, op verzonnen data. Twee AI-beoordelaars van verschillende modelfamilies stelden vast of een antwoord goed was. Een kleinere controle bij een verzonnen winkelketen liet hetzelfde patroon zien: van 54% naar 82%."
-   ],
-   "key_facts": [
-    "Gepubliceerd op 19 november 2026; test met een verzonnen autoverzekeraar (8.000 polissen, 7.482 claims), 125 vragen met antwoorden die los in SQL zijn berekend.",
-    "Nauwkeurigheid over alle 125 vragen: alleen tabellen 64%, teamagents 83%, beheerde laag zonder agents 83%, agents plus beheerde laag 95%.",
-    "Definitievragen: 100% met de beheerde laag (met of zonder agents); vragen met document plus data: 92% met agents, 42% met alleen de beheerde laag, 97% samen.",
-    "Bij definitievragen via een teamagent 93% goed, zonder doorsturen 34%; met de beheerde laag in beide gevallen 100%.",
-    "Na een definitiewijziging (juridische kosten toegevoegd) volstond één aanpassing in een metric view en één zin in een Page; alle 12 betrokken antwoorden volgden.",
-    "Elke vraag is 3 keer gesteld; twee AI-beoordelaars uit verschillende modelfamilies waren het eens over 95 tot 99% van de antwoorden. Genie Ontology is algemeen beschikbaar."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Waarom één vaste definitie telt: dezelfde schadequote, berekend zoals Finance en zoals Underwriting (met juridische kosten). Het getal en de stijging verschillen per definitie.",
-    "language": "sql",
-    "code": "SELECT c.jaar,\n  ROUND(SUM(schade) / SUM(verdiende_premie), 3) AS loss_ratio_finance,\n  ROUND(SUM(schade + juridische_kosten) / SUM(verdiende_premie), 3) AS loss_ratio_underwriting\nFROM claims c\nJOIN premie p USING (jaar, kwartaal)\nGROUP BY c.jaar\nORDER BY c.jaar;",
-    "result": {
-     "columns": [
-      "jaar",
-      "loss_ratio_finance",
-      "loss_ratio_underwriting"
-     ],
-     "rows": [
-      [
-       2024,
-       0.568,
-       0.615
-      ],
-      [
-       2025,
-       0.583,
-       0.659
-      ]
-     ]
-    },
-    "note": "Zo werkt het idee in gewone SQL; in Databricks leg je elke definitie vast als maatstaf in een metric view (YAML), zie de documentatie. De precieze formules uit de test van Databricks staan niet in het artikel."
-   },
-   "terms": [
-    {
-     "term": "Genie One",
-     "explanation": "De algemene Genie-assistent van Databricks die over al je data heen werkt, in plaats van over één afgebakende verzameling tabellen."
-    },
-    {
-     "term": "metric views",
-     "explanation": "Een object in Unity Catalog waarin je maatstaven en dimensies één keer definieert, zodat elk rapport en elke AI hetzelfde getal krijgt."
-    },
-    {
-     "term": "Certificering",
-     "explanation": "Een keurmerk op een tabel of definitie dat zegt: dit is de afgesproken, betrouwbare bron."
-    },
-    {
-     "term": "Pages",
-     "explanation": "Pagina's in Unity Catalog met de officiële uitleg van één bedrijfsbegrip, met eigenaar, synoniemen en gekoppelde tabellen. Genie gebruikt ze als gezaghebbende bron."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.85,
-    "why": "Vaste definities als context voor Genie, met cijfers; lijkt sterk op je duimen bij Noonan, synoniemen per veld en metric views."
-   },
-   "labels": [
-    "genie-one",
-    "metric-views",
-    "vaste-metric-definities",
-    "agent-evals"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -5
-   }
-  },
-  {
    "id": "a53e25c34fef",
    "title": "Sharing catalog metadata across data platforms, engines, and agents",
    "url": "https://www.databricks.com/blog/sharing-catalog-metadata-across-data-platforms-engines-and-agents",
@@ -2655,6 +2520,141 @@
    }
   },
   {
+   "id": "9204ea2d5973",
+   "title": "Genie One Accuracy: Why Curated Agents Need Governed Context",
+   "url": "https://www.databricks.com/blog/genie-one-accuracy-why-curated-agents-need-governed-context",
+   "source_id": "databricks_blog",
+   "published_at": "2026-11-19T20:15:41Z",
+   "fetched_at": "2026-11-20T03:13:44.690161Z",
+   "summary": "Databricks testte Genie One op 125 verzekeringsvragen. Alleen tabellen: 64% goed. Met metric views, certificering en teamagents samen: 95%.",
+   "personal_relevance": "Dit onderbouwt met cijfers waarom definities in metric views en Pages horen als je AI wilt laten antwoorden op data uit Gold.",
+   "experiment": "Maak in Free Edition een metric view met twee definities van één maatstaf op verzonnen data. Stel Genie dezelfde vraag met en zonder metric view en tel hoe vaak het antwoord klopt bij drie pogingen.",
+   "limitations": [
+    "Onderzoek door Databricks zelf, op verzonnen data van één soort bedrijf.",
+    "Nauwkeurigheid is bepaald door AI-beoordelaars met vaste regels, niet door mensen.",
+    "Voor de meeste genoemde onderdelen (Pages, domeinen, certificering) noemt het artikel geen status."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Metric views",
+     "url": "https://docs.databricks.com/uc-semantics/metric-views/"
+    },
+    {
+     "label": "Domeinen en subdomeinen",
+     "url": "https://docs.databricks.com/uc-semantics/domains"
+    },
+    {
+     "label": "Pages",
+     "url": "https://docs.databricks.com/uc-semantics/pages"
+    },
+    {
+     "label": "Genie Ontology-documentatie",
+     "url": "https://docs.databricks.com/aws/en/genie/genie-ontology"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "ai_context_engineering",
+    "ai_evaluation_observability"
+   ],
+   "groups": [
+    "ai_context",
+    "agents"
+   ],
+   "relevance_score": 89,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.54,
+    "source": 0.85,
+    "quality": 0.8,
+    "feedback": -0.05,
+    "fit": 0.35
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-24T03:28:34Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Genie One rekent pas goed met vaste definities én teamagents samen",
+   "story": [
+    "Databricks testte hoe nauwkeurig Genie One is op een verzonnen autoverzekeraar. De vraag: helpen goed ingerichte teamagents, of een beheerde laag met vaste definities in Unity Catalog? Het antwoord: allebei, maar voor verschillende vragen. Met alleen tabellen beantwoordde Genie One 64% van 125 vragen goed. Met agents en de beheerde laag samen was dat 95%.",
+    "De beheerde laag bestond uit vier onderdelen. Gecertificeerde metric views leggen elke maatstaf één keer vast, zoals drie versies van de schadequote (loss ratio). Certificering markeert de echte tabellen en zet kopieën als 'verouderd'. Domeinen en subdomeinen scheiden gedeelde feiten van teamkennis. Pages leggen in gewone taal uit wanneer je welke definitie gebruikt. Daarnaast hadden vier teamagents eigen regels, voorbeeldvragen en pdf's.",
+    "De uitkomsten laten zien wie wat oplost. Bij vragen over definities scoorde de beheerde laag 100%, ook zonder agents. Bij vragen die een document én data nodig hadden, deden de agents het werk: 92% tegen 42% zonder agents. Een valkuil: beantwoordt Genie One een vraag zelf, zonder naar een agent door te sturen, dan gebruikt hij de regels van die agent niet. Bij definities was dat 93% goed via een agent en maar 34% zonder.",
+    "Het sterkste argument zit in onderhoud. Toen het underwritingteam juridische kosten aan de schadequote toevoegde, pasten de onderzoekers één metric view en één zin op een Page aan. Alle 12 betrokken antwoorden veranderden mee. Zonder beheerde laag hadden ze zeven plekken in vier agents moeten aanpassen. Voor je AI-contextlaag is dit een sterk pleidooi om definities in metric views vast te leggen, niet in losse instructies per assistent.",
+    "Wel is dit een test van Databricks zelf, op verzonnen data. Twee AI-beoordelaars van verschillende modelfamilies stelden vast of een antwoord goed was. Een kleinere controle bij een verzonnen winkelketen liet hetzelfde patroon zien: van 54% naar 82%."
+   ],
+   "key_facts": [
+    "Gepubliceerd op 19 november 2026; test met een verzonnen autoverzekeraar (8.000 polissen, 7.482 claims), 125 vragen met antwoorden die los in SQL zijn berekend.",
+    "Nauwkeurigheid over alle 125 vragen: alleen tabellen 64%, teamagents 83%, beheerde laag zonder agents 83%, agents plus beheerde laag 95%.",
+    "Definitievragen: 100% met de beheerde laag (met of zonder agents); vragen met document plus data: 92% met agents, 42% met alleen de beheerde laag, 97% samen.",
+    "Bij definitievragen via een teamagent 93% goed, zonder doorsturen 34%; met de beheerde laag in beide gevallen 100%.",
+    "Na een definitiewijziging (juridische kosten toegevoegd) volstond één aanpassing in een metric view en één zin in een Page; alle 12 betrokken antwoorden volgden.",
+    "Elke vraag is 3 keer gesteld; twee AI-beoordelaars uit verschillende modelfamilies waren het eens over 95 tot 99% van de antwoorden. Genie Ontology is algemeen beschikbaar."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Waarom één vaste definitie telt: dezelfde schadequote, berekend zoals Finance en zoals Underwriting (met juridische kosten). Het getal en de stijging verschillen per definitie.",
+    "language": "sql",
+    "code": "SELECT c.jaar,\n  ROUND(SUM(schade) / SUM(verdiende_premie), 3) AS loss_ratio_finance,\n  ROUND(SUM(schade + juridische_kosten) / SUM(verdiende_premie), 3) AS loss_ratio_underwriting\nFROM claims c\nJOIN premie p USING (jaar, kwartaal)\nGROUP BY c.jaar\nORDER BY c.jaar;",
+    "result": {
+     "columns": [
+      "jaar",
+      "loss_ratio_finance",
+      "loss_ratio_underwriting"
+     ],
+     "rows": [
+      [
+       2024,
+       0.568,
+       0.615
+      ],
+      [
+       2025,
+       0.583,
+       0.659
+      ]
+     ]
+    },
+    "note": "Zo werkt het idee in gewone SQL; in Databricks leg je elke definitie vast als maatstaf in een metric view (YAML), zie de documentatie. De precieze formules uit de test van Databricks staan niet in het artikel."
+   },
+   "terms": [
+    {
+     "term": "Genie One",
+     "explanation": "De algemene Genie-assistent van Databricks die over al je data heen werkt, in plaats van over één afgebakende verzameling tabellen."
+    },
+    {
+     "term": "metric views",
+     "explanation": "Een object in Unity Catalog waarin je maatstaven en dimensies één keer definieert, zodat elk rapport en elke AI hetzelfde getal krijgt."
+    },
+    {
+     "term": "Certificering",
+     "explanation": "Een keurmerk op een tabel of definitie dat zegt: dit is de afgesproken, betrouwbare bron."
+    },
+    {
+     "term": "Pages",
+     "explanation": "Pagina's in Unity Catalog met de officiële uitleg van één bedrijfsbegrip, met eigenaar, synoniemen en gekoppelde tabellen. Genie gebruikt ze als gezaghebbende bron."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.85,
+    "why": "Vaste definities als context voor Genie, met cijfers; lijkt sterk op je duimen bij Noonan, synoniemen per veld en metric views."
+   },
+   "labels": [
+    "genie-one",
+    "metric-views",
+    "vaste-metric-definities",
+    "agent-evals"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -5
+   }
+  },
+  {
    "id": "d380e24c1978",
    "title": "Combining Fabric Semantic Views",
    "url": "https://blog.crossjoin.co.uk/2026/11/22/combining-fabric-semantic-views/",
@@ -2691,7 +2691,7 @@
    "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.63,
+    "recency": 0.62,
     "source": 0.68,
     "quality": 0.7,
     "fit": 0.2
@@ -3125,113 +3125,6 @@
    ]
   },
   {
-   "id": "408df9c189db",
-   "title": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
-   "url": "https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer",
-   "source_id": "databricks_blog",
-   "published_at": "2026-11-19T21:30:00Z",
-   "fetched_at": "2026-11-20T03:13:44.690161Z",
-   "summary": "De agent van Databricks die pipelines bewaakt en reparaties voorstelt, is publieke bèta. Nieuw: een gedeelde inbox, eigen instructies en een pull request met één klik.",
-   "personal_relevance": "Het laat zien welke informatie een agent nodig heeft om pipelinefouten te diagnosticeren: precies de bouwstenen voor je eigen platformagent later.",
-   "experiment": "Kijk in de Previews-pagina van je Free Edition-workspace of Genie ZeroOps erbij staat. Zo ja: laat je KNMI-job bewust falen (bijvoorbeeld een verkeerde kolomnaam) en bekijk welke oorzaak en welk voorstel ZeroOps geeft.",
-   "limitations": [
-    "De cijfers en de werkwijze komen van Databricks zelf; onafhankelijke metingen ontbreken.",
-    "Beschikbaarheid op Azure en in Free Edition is niet bevestigd.",
-    "De les over 80.000 problemen wordt niet verder onderbouwd met een verdeling of voorbeelden."
-   ],
-   "availability_status": "preview",
-   "official_docs": [
-    {
-     "label": "Genie ZeroOps: aan de slag",
-     "url": "https://docs.databricks.com/aws/en/zeroops/get-started"
-    },
-    {
-     "label": "Gegevensverwerking door ZeroOps",
-     "url": "https://docs.databricks.com/aws/en/zeroops/#data-processing"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "databricks_data_engineering",
-    "data_quality_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "databricks",
-    "kwaliteit"
-   ],
-   "relevance_score": 88,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.54,
-    "source": 0.85,
-    "quality": 0.6,
-    "feedback": -0.04,
-    "fit": 0.15,
-    "project": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-24T03:28:34Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta",
-   "story": [
-    "Databricks zette Genie ZeroOps open als publieke bèta. Het is een agent die jobs, pipelines en tabellen bewaakt en bij een probleem zelf de oorzaak zoekt. Volgens Databricks is hij verbeterd op basis van meer dan 80.000 problemen bij klanten in de besloten testfase. De belangrijkste les: meer dan de helft van die problemen vroeg kennis die alleen het eigen bedrijf heeft.",
-    "De agent werkt in vijf stappen. Hij ziet harde fouten in jobs en stille problemen, zoals een tabel die te laat of te leeg is. Dan onderzoekt hij logs, code, metadata van tabellen en herkomst (lineage), en draait SQL-query's om de oorzaak te vinden. Een voorgestelde oplossing test hij eerst in een sandbox met unittests en een proefrun (dry run). Daarna stuurt hij een melding naar Slack, Teams of PagerDuty.",
-    "Nieuw in deze bèta is dat een team samenwerkt in één gedeelde inbox. Je geeft de agent eigen instructies mee, zoals 'deze bron valt vaak even uit' of 'gebruik deze naamgeving'. Bij jobs die in Git staan maakt hij met één klik een pull request. ZeroOps wijzigt nooit zelf code of data zonder jouw goedkeuring, en houdt zich aan de rechten in Unity Catalog.",
-    "Voor Dataflow past dit bij fase 8, waar je monitoring en foutdiagnose van je jobs regelt. Nu je in fase 5 je eerste DAB-job bouwt, is het goed om te weten dat zo'n agent bestaat. Of ZeroOps in Free Edition of op Azure werkt, staat niet in het artikel. De documentatie die het noemt is die voor AWS."
-   ],
-   "key_facts": [
-    "Genie ZeroOps is sinds 19 november 2026 publieke bèta; een workspacebeheerder zet het aan via de Previews-pagina.",
-    "Gebaseerd op meer dan 80.000 echte problemen bij honderden klanten in de besloten testfase; meer dan de helft vroeg organisatie-specifieke kennis.",
-    "Vijf stappen: detecteren, onderzoeken (logs, code, tabelmetadata, lineage, SQL), verifiëren (unittests en dry runs in een sandbox), melden (Slack, Teams, PagerDuty) en herstellen (voorstel, of automatisch een pull request bij Git-jobs).",
-    "Nieuw in de bèta: gedeelde inbox, meldingen met filters, eigen agentinstructies en pull requests met één klik.",
-    "Volgens Databricks wijzigt ZeroOps nooit code of data zonder directe goedkeuring, volgt het de rechten in Unity Catalog en worden persoonsgegevens (PII) uit meldingen gehaald.",
-    "Het artikel noemt geen prijs en zegt niets over Azure of Free Edition; de gelinkte documentatie is die voor AWS."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "Genie ZeroOps",
-     "explanation": "Een Genie-functie in Beta die jobs, pipelines en tabellen bewaakt, bij fouten of kwaliteitsproblemen de oorzaak zoekt en een oplossing voorstelt."
-    },
-    {
-     "term": "dry run",
-     "explanation": "Een proefrun: je laat iets draaien zonder het echt toe te passen, om te zien of het zou werken."
-    },
-    {
-     "term": "sandbox",
-     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
-    },
-    {
-     "term": "lineage",
-     "explanation": "De herkomst van data: uit welke tabellen en stappen een tabel of kolom is ontstaan, en waar hij weer naartoe gaat."
-    }
-   ],
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.65,
-    "why": "Een Genie-agent die zelf werk doet met goedkeuring, zoals je duim omhoog bij Genie als agent voor lange taken."
-   },
-   "labels": [
-    "genie-zeroops",
-    "foutanalyse",
-    "human-in-the-loop"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -4
-   },
-   "project_ref": {
-    "fase": 8,
-    "quote": "Voor Dataflow past dit bij fase 8, waar je monitoring en foutdiagnose van je jobs regelt",
-    "why": "Fase 8 gaat over monitoring en foutdiagnose met een agent."
-   }
-  },
-  {
    "id": "89fabf4c9972",
    "title": "The enterprise guide to securing coding agents",
    "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
@@ -3556,6 +3449,113 @@
     "fase": 7,
     "quote": "Voor Dataflow is dit een voorbeeld voor fase 7: dbt-beschrijvingen en de DAG als context voor je eigen agent",
     "why": "Fase 7 gebruikt dbt-artifacts als context voor een eigen data-agent."
+   }
+  },
+  {
+   "id": "408df9c189db",
+   "title": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
+   "url": "https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer",
+   "source_id": "databricks_blog",
+   "published_at": "2026-11-19T21:30:00Z",
+   "fetched_at": "2026-11-20T03:13:44.690161Z",
+   "summary": "De agent van Databricks die pipelines bewaakt en reparaties voorstelt, is publieke bèta. Nieuw: een gedeelde inbox, eigen instructies en een pull request met één klik.",
+   "personal_relevance": "Het laat zien welke informatie een agent nodig heeft om pipelinefouten te diagnosticeren: precies de bouwstenen voor je eigen platformagent later.",
+   "experiment": "Kijk in de Previews-pagina van je Free Edition-workspace of Genie ZeroOps erbij staat. Zo ja: laat je KNMI-job bewust falen (bijvoorbeeld een verkeerde kolomnaam) en bekijk welke oorzaak en welk voorstel ZeroOps geeft.",
+   "limitations": [
+    "De cijfers en de werkwijze komen van Databricks zelf; onafhankelijke metingen ontbreken.",
+    "Beschikbaarheid op Azure en in Free Edition is niet bevestigd.",
+    "De les over 80.000 problemen wordt niet verder onderbouwd met een verdeling of voorbeelden."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "Genie ZeroOps: aan de slag",
+     "url": "https://docs.databricks.com/aws/en/zeroops/get-started"
+    },
+    {
+     "label": "Gegevensverwerking door ZeroOps",
+     "url": "https://docs.databricks.com/aws/en/zeroops/#data-processing"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "databricks_data_engineering",
+    "data_quality_observability"
+   ],
+   "groups": [
+    "ai_context",
+    "databricks",
+    "kwaliteit"
+   ],
+   "relevance_score": 87,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.54,
+    "source": 0.85,
+    "quality": 0.6,
+    "feedback": -0.04,
+    "fit": 0.15,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-24T03:28:34Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta",
+   "story": [
+    "Databricks zette Genie ZeroOps open als publieke bèta. Het is een agent die jobs, pipelines en tabellen bewaakt en bij een probleem zelf de oorzaak zoekt. Volgens Databricks is hij verbeterd op basis van meer dan 80.000 problemen bij klanten in de besloten testfase. De belangrijkste les: meer dan de helft van die problemen vroeg kennis die alleen het eigen bedrijf heeft.",
+    "De agent werkt in vijf stappen. Hij ziet harde fouten in jobs en stille problemen, zoals een tabel die te laat of te leeg is. Dan onderzoekt hij logs, code, metadata van tabellen en herkomst (lineage), en draait SQL-query's om de oorzaak te vinden. Een voorgestelde oplossing test hij eerst in een sandbox met unittests en een proefrun (dry run). Daarna stuurt hij een melding naar Slack, Teams of PagerDuty.",
+    "Nieuw in deze bèta is dat een team samenwerkt in één gedeelde inbox. Je geeft de agent eigen instructies mee, zoals 'deze bron valt vaak even uit' of 'gebruik deze naamgeving'. Bij jobs die in Git staan maakt hij met één klik een pull request. ZeroOps wijzigt nooit zelf code of data zonder jouw goedkeuring, en houdt zich aan de rechten in Unity Catalog.",
+    "Voor Dataflow past dit bij fase 8, waar je monitoring en foutdiagnose van je jobs regelt. Nu je in fase 5 je eerste DAB-job bouwt, is het goed om te weten dat zo'n agent bestaat. Of ZeroOps in Free Edition of op Azure werkt, staat niet in het artikel. De documentatie die het noemt is die voor AWS."
+   ],
+   "key_facts": [
+    "Genie ZeroOps is sinds 19 november 2026 publieke bèta; een workspacebeheerder zet het aan via de Previews-pagina.",
+    "Gebaseerd op meer dan 80.000 echte problemen bij honderden klanten in de besloten testfase; meer dan de helft vroeg organisatie-specifieke kennis.",
+    "Vijf stappen: detecteren, onderzoeken (logs, code, tabelmetadata, lineage, SQL), verifiëren (unittests en dry runs in een sandbox), melden (Slack, Teams, PagerDuty) en herstellen (voorstel, of automatisch een pull request bij Git-jobs).",
+    "Nieuw in de bèta: gedeelde inbox, meldingen met filters, eigen agentinstructies en pull requests met één klik.",
+    "Volgens Databricks wijzigt ZeroOps nooit code of data zonder directe goedkeuring, volgt het de rechten in Unity Catalog en worden persoonsgegevens (PII) uit meldingen gehaald.",
+    "Het artikel noemt geen prijs en zegt niets over Azure of Free Edition; de gelinkte documentatie is die voor AWS."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "Genie ZeroOps",
+     "explanation": "Een Genie-functie in Beta die jobs, pipelines en tabellen bewaakt, bij fouten of kwaliteitsproblemen de oorzaak zoekt en een oplossing voorstelt."
+    },
+    {
+     "term": "dry run",
+     "explanation": "Een proefrun: je laat iets draaien zonder het echt toe te passen, om te zien of het zou werken."
+    },
+    {
+     "term": "sandbox",
+     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
+    },
+    {
+     "term": "lineage",
+     "explanation": "De herkomst van data: uit welke tabellen en stappen een tabel of kolom is ontstaan, en waar hij weer naartoe gaat."
+    }
+   ],
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.65,
+    "why": "Een Genie-agent die zelf werk doet met goedkeuring, zoals je duim omhoog bij Genie als agent voor lange taken."
+   },
+   "labels": [
+    "genie-zeroops",
+    "foutanalyse",
+    "human-in-the-loop"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "databricks_blog",
+    "pts": -4
+   },
+   "project_ref": {
+    "fase": 8,
+    "quote": "Voor Dataflow past dit bij fase 8, waar je monitoring en foutdiagnose van je jobs regelt",
+    "why": "Fase 8 gaat over monitoring en foutdiagnose met een agent."
    }
   },
   {
@@ -6918,7 +6918,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.6,
+    "recency": 0.59,
     "source": 0.51,
     "quality": 0.53,
     "feedback": 0.02,
@@ -12122,7 +12122,7 @@
   {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
-   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: definities in Genie Ontology en metric views, vaste werkwijzen als skill in Unity Catalog, en context in het warehouse waarmee dbt Labs naar eigen zeggen de helft van de tokens bespaarde. In een test van Databricks beantwoordde Genie One met vaste definities én teamagents 95% van de vragen goed, tegen 64% met alleen tabellen. Nieuw deze week: Claude Code (versie 2.1.332, bèta) haalt skills nu ook uit MCP-servers, zodat een server naast tools ook de werkinstructie meelevert; met de hook PreSkillShellCommand kun je shellopdrachten in zo'n skill weigeren.",
+   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: definities in Genie Ontology en metric views, vaste werkwijzen als skill in Unity Catalog, en context in het warehouse waarmee dbt Labs naar eigen zeggen de helft van de tokens bespaarde. Claude Code haalt skills sinds versie 2.1.332 (bèta) ook uit MCP-servers, zodat een server naast tools ook de werkinstructie meelevert. Nieuw deze week: op Databricks Marketplace kun je skills van leveranciers (eerst NVIDIA) installeren als object in je eigen Unity Catalog, met dezelfde rechten en audit als een tabel, en cellcentric laat een assistent met eigen skills de eerste versie van een dashboard maken.",
    "topics": [
     "ai_context_engineering",
     "ai_on_data_platform",
@@ -12130,6 +12130,8 @@
     "powerbi_semantic_models"
    ],
    "article_ids": [
+    "8e8316a74946",
+    "32dcf119bfc3",
     "afb70233a3ed",
     "a53e25c34fef",
     "44f76c8bfa0f",
@@ -12142,10 +12144,10 @@
     "656e0d953ae9",
     "6ded4aa1cdcf"
    ],
-   "generated_at": "2026-12-01T05:13:49Z",
+   "generated_at": "2026-12-02T05:13:41Z",
    "since": "2026-11-11",
-   "last": "2026-11-29",
-   "week": 1,
+   "last": "2026-12-01",
+   "week": 3,
    "prev_week": 7,
    "status": "speelt"
   },
@@ -12163,7 +12165,7 @@
     "408df9c189db",
     "905562b7af62"
    ],
-   "generated_at": "2026-12-01T05:13:49Z",
+   "generated_at": "2026-12-02T05:13:41Z",
    "since": "2026-11-15",
    "last": "2026-11-29",
    "week": 1,
@@ -12171,28 +12173,26 @@
    "status": "speelt"
   },
   {
-   "id": "agents-verbeteren-door-te-meten",
-   "title": "Agents worden beter door controles en metingen, niet door meer uitleg",
-   "summary": "Simon Späti zegt dat controleren het echte werk wordt als agents de SQL schrijven; in zijn voorbeeld raakte een eerste run 61 procent van de rijen kwijt tot een controle op het jaar dat liet zien. Advancing Analytics vond dat ai_decide lager scoorde bij fijne keuzes, het Claude Code-team laat Claude zijn eigen werk bewijzen met tests, en Hugging Face laat zien hoe je een eerlijke test voor agents bouwt met pass^k als maat. Nieuw: Simon Willison ziet dat coding agents een doel zelf oplossen als ze de juiste tools krijgen; zo bouwde Fable zelf een manier om schermafdrukken te maken om een fout in Safari te vinden.",
+   "id": "grenzen-rond-coding-agents",
+   "title": "Coding agents krijgen harde grenzen: regels, hooks, sandbox en goedkeuring",
+   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er vaste grenzen omheen te zetten: Deny-regels die altijd voorgaan, hooks die een actie tegenhouden en een verplichte sandbox. Claude Code volgt die lijn: sandbox-commando's vragen weer toestemming, een hook kan met onFailure \"block\" een actie stoppen als hij mislukt, en bij Claude Ship keurt PR Steward nooit zelf goed; dat regelt een beleidsbestand in de repository. Nieuw deze week: de hook PreSkillShellCommand (versie 2.1.332) kan shellopdrachten weigeren in een skill die van buiten komt, bijvoorbeeld uit een MCP-server.",
    "topics": [
-    "ai_evaluation_observability",
     "claude_ai_development",
-    "data_quality_observability",
     "ai_agents_rag"
    ],
    "article_ids": [
-    "6ff348e652c9",
-    "6fd4c32fe34a",
-    "9fa51654bab7",
-    "069078b2b4e3",
-    "ea585dd9c0fa"
+    "afb70233a3ed",
+    "89fabf4c9972",
+    "e277391e1ad3",
+    "e7332a78bea8",
+    "3e9bbba1efea"
    ],
-   "generated_at": "2026-12-01T05:13:49Z",
-   "since": "2026-11-13",
-   "last": "2026-11-24",
-   "week": 0,
+   "generated_at": "2026-12-02T05:13:41Z",
+   "since": "2026-11-15",
+   "last": "2026-11-29",
+   "week": 1,
    "prev_week": 3,
-   "status": "zakt af"
+   "status": "speelt"
   }
  ],
  "weekly": {
