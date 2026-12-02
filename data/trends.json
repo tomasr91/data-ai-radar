@@ -1,12 +1,14 @@
 {
  "format_version": 1,
- "generated_at": "2026-12-01T05:13:49Z",
+ "generated_at": "2026-12-02T05:13:41Z",
  "trends": [
   {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
-   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: definities in Genie Ontology en metric views, vaste werkwijzen als skill in Unity Catalog, en context in het warehouse waarmee dbt Labs naar eigen zeggen de helft van de tokens bespaarde. In een test van Databricks beantwoordde Genie One met vaste definities én teamagents 95% van de vragen goed, tegen 64% met alleen tabellen. Nieuw deze week: Claude Code (versie 2.1.332, bèta) haalt skills nu ook uit MCP-servers, zodat een server naast tools ook de werkinstructie meelevert; met de hook PreSkillShellCommand kun je shellopdrachten in zo'n skill weigeren.",
+   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: definities in Genie Ontology en metric views, vaste werkwijzen als skill in Unity Catalog, en context in het warehouse waarmee dbt Labs naar eigen zeggen de helft van de tokens bespaarde. Claude Code haalt skills sinds versie 2.1.332 (bèta) ook uit MCP-servers, zodat een server naast tools ook de werkinstructie meelevert. Nieuw deze week: op Databricks Marketplace kun je skills van leveranciers (eerst NVIDIA) installeren als object in je eigen Unity Catalog, met dezelfde rechten en audit als een tabel, en cellcentric laat een assistent met eigen skills de eerste versie van een dashboard maken.",
    "article_ids": [
+    "32dcf119bfc3",
+    "8e8316a74946",
     "afb70233a3ed",
     "44f76c8bfa0f",
     "a53e25c34fef",
@@ -17,8 +19,7 @@
     "655888c78c57",
     "ee8f41fce441",
     "656e0d953ae9",
-    "6ded4aa1cdcf",
-    "5c7174c45ad1"
+    "6ded4aa1cdcf"
    ],
    "topics": [
     "ai_context_engineering",
@@ -43,20 +44,18 @@
    ]
   },
   {
-   "id": "agents-verbeteren-door-te-meten",
-   "title": "Agents worden beter door controles en metingen, niet door meer uitleg",
-   "summary": "Simon Späti zegt dat controleren het echte werk wordt als agents de SQL schrijven; in zijn voorbeeld raakte een eerste run 61 procent van de rijen kwijt tot een controle op het jaar dat liet zien. Advancing Analytics vond dat ai_decide lager scoorde bij fijne keuzes, het Claude Code-team laat Claude zijn eigen werk bewijzen met tests, en Hugging Face laat zien hoe je een eerlijke test voor agents bouwt met pass^k als maat. Nieuw: Simon Willison ziet dat coding agents een doel zelf oplossen als ze de juiste tools krijgen; zo bouwde Fable zelf een manier om schermafdrukken te maken om een fout in Safari te vinden.",
+   "id": "grenzen-rond-coding-agents",
+   "title": "Coding agents krijgen harde grenzen: regels, hooks, sandbox en goedkeuring",
+   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er vaste grenzen omheen te zetten: Deny-regels die altijd voorgaan, hooks die een actie tegenhouden en een verplichte sandbox. Claude Code volgt die lijn: sandbox-commando's vragen weer toestemming, een hook kan met onFailure \"block\" een actie stoppen als hij mislukt, en bij Claude Ship keurt PR Steward nooit zelf goed; dat regelt een beleidsbestand in de repository. Nieuw deze week: de hook PreSkillShellCommand (versie 2.1.332) kan shellopdrachten weigeren in een skill die van buiten komt, bijvoorbeeld uit een MCP-server.",
    "article_ids": [
-    "6ff348e652c9",
-    "6fd4c32fe34a",
-    "9fa51654bab7",
-    "069078b2b4e3",
-    "ea585dd9c0fa"
+    "afb70233a3ed",
+    "89fabf4c9972",
+    "e277391e1ad3",
+    "e7332a78bea8",
+    "3e9bbba1efea"
    ],
    "topics": [
-    "ai_evaluation_observability",
     "claude_ai_development",
-    "data_quality_observability",
     "ai_agents_rag"
    ]
   }
