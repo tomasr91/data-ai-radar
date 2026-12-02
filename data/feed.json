@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-02T05:14:50.252000Z",
+ "generated_at": "2026-12-02T06:34:33.126701Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-02T03:28:41Z",
@@ -912,7 +912,7 @@
    "relevance_score": 97,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.98,
+    "recency": 0.97,
     "source": 0.85,
     "quality": 0.58,
     "feedback": -0.03,
@@ -1156,7 +1156,7 @@
    "relevance_score": 96,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.67,
+    "recency": 0.66,
     "source": 0.51,
     "quality": 0.63,
     "feedback": 0.04,
@@ -1276,7 +1276,7 @@
    "relevance_score": 96,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.9,
+    "recency": 0.89,
     "source": 1.0,
     "quality": 0.62,
     "feedback": 0.01,
@@ -1671,7 +1671,7 @@
    "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.9,
+    "recency": 0.89,
     "source": 0.8,
     "quality": 0.57,
     "feedback": 0.03,
@@ -3279,7 +3279,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.9,
+    "recency": 0.89,
     "source": 0.51,
     "quality": 0.55,
     "feedback": 0.02,
@@ -5422,130 +5422,6 @@
    }
   },
   {
-   "id": "f49f6dcce187",
-   "title": "Typed Graphs, Checked Types: Graph as Code for Agentic Engineering and Data Quality",
-   "url": "https://www.ssp.sh/blog/context-as-code-typed-graphs-checked/",
-   "source_id": "simon_spati",
-   "published_at": "2026-11-10T06:00:08Z",
-   "fetched_at": "2026-11-15T21:23:09.589085Z",
-   "summary": "Simon Späti stelt voor om kennis voor agents vast te leggen als een graaf met types, gecontroleerde query's en regels, alles als bestanden in Git. Agents schrijven op een branch, mensen beslissen wat klopt.",
-   "personal_relevance": "Raakt aan context als code en kennisgrafen, twee onderwerpen waarin je je wilt verdiepen.",
-   "experiment": "Neem de dbt-manifest van een klein openbaar dbt-project en zet modellen en hun afhankelijkheden als knopen en lijnen in twee tabellen. Leg met constraints vast welke verbanden mogen, en kijk welke fouten je dan vangt.",
-   "limitations": [
-    "Späti leunt op één jonge tool (Omnigraph, versie 0.14) en noemt geen ervaringen uit productie.",
-    "Grafen zijn sterk in verbanden zoeken; voor optellen en aggregeren blijft SQL beter, zegt hij zelf."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Omnigraph op GitHub",
-     "url": "https://github.com/ModernRelay/omnigraph"
-    },
-    {
-     "label": "Omnigraph-documentatie",
-     "url": "https://omnigraph.dev/docs"
-    }
-   ],
-   "topics": [
-    "ai_context_engineering",
-    "data_architecture_modeling",
-    "data_quality_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "architectuur",
-    "kwaliteit"
-   ],
-   "relevance_score": 83,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.34,
-    "source": 0.68,
-    "quality": 0.62,
-    "feedback": 0.01,
-    "fit": 0.1
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-17T03:45:41Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Späti: een getypeerde graaf als code houdt agentdata geldig",
-   "story": [
-    "Agents schrijven sneller data dan mensen kunnen nakijken. Simon Späti, data-engineer en schrijver van een bekende vakblog, zoekt daarom een manier om agentdata in elk geval geldig te houden. Zijn antwoord: een graaf met types, beschreven als code.",
-    "Een graaf slaat verbanden op als losse gegevens: knopen (nodes) en lijnen (edges). Een agent loopt dan van een startpunt langs de lijnen, in plaats van steeds joins te bouwen. Het probleem is dat gewone grafen geen schema hebben. Ze kunnen dus niet zeggen dat een gebruiker een voorstelling maar één keer mag beoordelen. Een getypeerde graaf geeft elke knoop en lijn een vast type, met regels zoals uniek, een bereik en hoeveel verbindingen er mogen zijn.",
-    "Späti gaat nog een stap verder: ook de vragen worden vooraf gecontroleerd. Met de open-sourcetool Omnigraph controleer je een query offline tegen het schema, nog voordat er data is. Foutmeldingen hebben vaste codes, zodat een agent ze zelf kan oplossen. Een goedgekeurde query bewaar je in Git en hergebruiken latere agents. Dat noemt hij 'context als code'.",
-    "Zijn belangrijkste onderscheid is geldig tegenover waar. Types maken data geldig: de juiste vorm en verbanden. Of de omzet echt 4,2 miljoen was, kan alleen een mens zeggen. Daarom werkt elke agent op een eigen branch, en een mens bekijkt de wijziging en voegt hem samen. Dat lijkt op een dbt-pull request met tests, maar dan voor kennis.",
-    "Späti zegt zelf dat getypeerde grafen niet nieuw zijn; standaarden als RDF en GQL bestaan al lang. Nieuw is volgens hem de werkwijze: schema, query's en regels als bestanden in Git, met controles die een agent begrijpt. Let wel: hij leunt sterk op één jonge tool, Omnigraph."
-   ],
-   "key_facts": [
-    "Blog van Simon Späti, 10 november 2026 (bijgewerkt 13 november).",
-    "Kernpunt: types, gecontroleerde query's en regels maken data geldig; alleen mensen beslissen of data waar is. Agents werken op branches, mensen voegen samen.",
-    "Omnigraph (ModernRelay) beschrijft het schema in schema.pg, query's in .gq, en controleert offline met omnigraph lint --query q.gq --schema schema.pg.",
-    "Foutcodes zijn vast: Q voor de parser, T voor de typecontrole, P voor de planner; de diagnose is machineleesbaar.",
-    "Voorbeeld uit het artikel: zoeken met alleen vectoren over de hele graaf gaf The Lion King; eerst langs de graaf filteren op 37 Shakespeare-stukken en dan rangschikken gaf Hamlet.",
-    "DuckDB-voorbeeld: json_transform geeft bij een fout stil NULL, json_transform_strict geeft een foutmelding."
-   ],
-   "article_type": "opinie",
-   "author": "Simon Späti, data-engineer en auteur van de vakblog ssp.sh en het online boek Data Engineering Design Patterns",
-   "showcase": {
-    "caption": "Zo werkt het verschil tussen stil falen en hard falen dat Späti noemt. json_transform zet een fout stil om in NULL; json_transform_strict geeft bij dezelfde rij een foutmelding: Failed to cast value to numerical: \"vier\".",
-    "language": "sql",
-    "code": "CREATE TABLE ruw AS\nSELECT * FROM (VALUES\n  (1, '{\"sterren\": 4}'),\n  (2, '{\"sterren\": \"vier\"}')\n) t(id, json_tekst);\n\nSELECT id,\n  json_transform(json_tekst, '{\"sterren\": \"INTEGER\"}') AS resultaat\nFROM ruw\nORDER BY id;\n\n-- json_transform_strict(...) stopt hier met een foutmelding",
-    "result": {
-     "columns": [
-      "id",
-      "resultaat"
-     ],
-     "rows": [
-      [
-       1,
-       "{'sterren': 4}"
-      ],
-      [
-       2,
-       "{'sterren': NULL}"
-      ]
-     ]
-    },
-    "note": "Dit is DuckDB, niet Omnigraph; het laat alleen het idee van een harde typecontrole zien."
-   },
-   "terms": [
-    {
-     "term": "getypeerde graaf",
-     "explanation": "Een graaf waarin elke knoop en lijn een vast type heeft, met regels zoals welke knopen verbonden mogen zijn en hoe vaak. Vergelijk het met kolomtypes en constraints in een tabel."
-    },
-    {
-     "term": "knopen",
-     "explanation": "De punten in een graaf, zoals een gebruiker of een voorstelling. Lijnen (edges) leggen de verbanden ertussen."
-    },
-    {
-     "term": "branch",
-     "explanation": "Een aparte tak in Git of een database waarop je wijzigt zonder de hoofdversie te raken. Pas na controle voeg je hem samen."
-    },
-    {
-     "term": "RDF",
-     "explanation": "Een oude, open standaard van het W3C om kennis vast te leggen als een graaf van onderwerp, relatie en object."
-    }
-   ],
-   "soort": "mening",
-   "fit": {
-    "score": 0.6,
-    "why": "Context als code voor agents, zoals je duim bij 'dbt Wizard'; wel abstracter en verder van je stack."
-   },
-   "labels": [
-    "context-als-code",
-    "kennisgraaf",
-    "agent-context-laag"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "ai_context_engineering",
-    "pts": 1
-   }
-  },
-  {
    "id": "656e0d953ae9",
    "title": "Announcing GA of Genie Ontology",
    "url": "https://www.databricks.com/blog/announcing-ga-genie-ontology",
@@ -6638,6 +6514,130 @@
     "by": "kind",
     "name": "achtergrond",
     "pts": -5
+   }
+  },
+  {
+   "id": "f49f6dcce187",
+   "title": "Typed Graphs, Checked Types: Graph as Code for Agentic Engineering and Data Quality",
+   "url": "https://www.ssp.sh/blog/context-as-code-typed-graphs-checked/",
+   "source_id": "simon_spati",
+   "published_at": "2026-11-10T06:00:08Z",
+   "fetched_at": "2026-11-15T21:23:09.589085Z",
+   "summary": "Simon Späti stelt voor om kennis voor agents vast te leggen als een graaf met types, gecontroleerde query's en regels, alles als bestanden in Git. Agents schrijven op een branch, mensen beslissen wat klopt.",
+   "personal_relevance": "Raakt aan context als code en kennisgrafen, twee onderwerpen waarin je je wilt verdiepen.",
+   "experiment": "Neem de dbt-manifest van een klein openbaar dbt-project en zet modellen en hun afhankelijkheden als knopen en lijnen in twee tabellen. Leg met constraints vast welke verbanden mogen, en kijk welke fouten je dan vangt.",
+   "limitations": [
+    "Späti leunt op één jonge tool (Omnigraph, versie 0.14) en noemt geen ervaringen uit productie.",
+    "Grafen zijn sterk in verbanden zoeken; voor optellen en aggregeren blijft SQL beter, zegt hij zelf."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Omnigraph op GitHub",
+     "url": "https://github.com/ModernRelay/omnigraph"
+    },
+    {
+     "label": "Omnigraph-documentatie",
+     "url": "https://omnigraph.dev/docs"
+    }
+   ],
+   "topics": [
+    "ai_context_engineering",
+    "data_architecture_modeling",
+    "data_quality_observability"
+   ],
+   "groups": [
+    "ai_context",
+    "architectuur",
+    "kwaliteit"
+   ],
+   "relevance_score": 82,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.34,
+    "source": 0.68,
+    "quality": 0.62,
+    "feedback": 0.01,
+    "fit": 0.1
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-17T03:45:41Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Späti: een getypeerde graaf als code houdt agentdata geldig",
+   "story": [
+    "Agents schrijven sneller data dan mensen kunnen nakijken. Simon Späti, data-engineer en schrijver van een bekende vakblog, zoekt daarom een manier om agentdata in elk geval geldig te houden. Zijn antwoord: een graaf met types, beschreven als code.",
+    "Een graaf slaat verbanden op als losse gegevens: knopen (nodes) en lijnen (edges). Een agent loopt dan van een startpunt langs de lijnen, in plaats van steeds joins te bouwen. Het probleem is dat gewone grafen geen schema hebben. Ze kunnen dus niet zeggen dat een gebruiker een voorstelling maar één keer mag beoordelen. Een getypeerde graaf geeft elke knoop en lijn een vast type, met regels zoals uniek, een bereik en hoeveel verbindingen er mogen zijn.",
+    "Späti gaat nog een stap verder: ook de vragen worden vooraf gecontroleerd. Met de open-sourcetool Omnigraph controleer je een query offline tegen het schema, nog voordat er data is. Foutmeldingen hebben vaste codes, zodat een agent ze zelf kan oplossen. Een goedgekeurde query bewaar je in Git en hergebruiken latere agents. Dat noemt hij 'context als code'.",
+    "Zijn belangrijkste onderscheid is geldig tegenover waar. Types maken data geldig: de juiste vorm en verbanden. Of de omzet echt 4,2 miljoen was, kan alleen een mens zeggen. Daarom werkt elke agent op een eigen branch, en een mens bekijkt de wijziging en voegt hem samen. Dat lijkt op een dbt-pull request met tests, maar dan voor kennis.",
+    "Späti zegt zelf dat getypeerde grafen niet nieuw zijn; standaarden als RDF en GQL bestaan al lang. Nieuw is volgens hem de werkwijze: schema, query's en regels als bestanden in Git, met controles die een agent begrijpt. Let wel: hij leunt sterk op één jonge tool, Omnigraph."
+   ],
+   "key_facts": [
+    "Blog van Simon Späti, 10 november 2026 (bijgewerkt 13 november).",
+    "Kernpunt: types, gecontroleerde query's en regels maken data geldig; alleen mensen beslissen of data waar is. Agents werken op branches, mensen voegen samen.",
+    "Omnigraph (ModernRelay) beschrijft het schema in schema.pg, query's in .gq, en controleert offline met omnigraph lint --query q.gq --schema schema.pg.",
+    "Foutcodes zijn vast: Q voor de parser, T voor de typecontrole, P voor de planner; de diagnose is machineleesbaar.",
+    "Voorbeeld uit het artikel: zoeken met alleen vectoren over de hele graaf gaf The Lion King; eerst langs de graaf filteren op 37 Shakespeare-stukken en dan rangschikken gaf Hamlet.",
+    "DuckDB-voorbeeld: json_transform geeft bij een fout stil NULL, json_transform_strict geeft een foutmelding."
+   ],
+   "article_type": "opinie",
+   "author": "Simon Späti, data-engineer en auteur van de vakblog ssp.sh en het online boek Data Engineering Design Patterns",
+   "showcase": {
+    "caption": "Zo werkt het verschil tussen stil falen en hard falen dat Späti noemt. json_transform zet een fout stil om in NULL; json_transform_strict geeft bij dezelfde rij een foutmelding: Failed to cast value to numerical: \"vier\".",
+    "language": "sql",
+    "code": "CREATE TABLE ruw AS\nSELECT * FROM (VALUES\n  (1, '{\"sterren\": 4}'),\n  (2, '{\"sterren\": \"vier\"}')\n) t(id, json_tekst);\n\nSELECT id,\n  json_transform(json_tekst, '{\"sterren\": \"INTEGER\"}') AS resultaat\nFROM ruw\nORDER BY id;\n\n-- json_transform_strict(...) stopt hier met een foutmelding",
+    "result": {
+     "columns": [
+      "id",
+      "resultaat"
+     ],
+     "rows": [
+      [
+       1,
+       "{'sterren': 4}"
+      ],
+      [
+       2,
+       "{'sterren': NULL}"
+      ]
+     ]
+    },
+    "note": "Dit is DuckDB, niet Omnigraph; het laat alleen het idee van een harde typecontrole zien."
+   },
+   "terms": [
+    {
+     "term": "getypeerde graaf",
+     "explanation": "Een graaf waarin elke knoop en lijn een vast type heeft, met regels zoals welke knopen verbonden mogen zijn en hoe vaak. Vergelijk het met kolomtypes en constraints in een tabel."
+    },
+    {
+     "term": "knopen",
+     "explanation": "De punten in een graaf, zoals een gebruiker of een voorstelling. Lijnen (edges) leggen de verbanden ertussen."
+    },
+    {
+     "term": "branch",
+     "explanation": "Een aparte tak in Git of een database waarop je wijzigt zonder de hoofdversie te raken. Pas na controle voeg je hem samen."
+    },
+    {
+     "term": "RDF",
+     "explanation": "Een oude, open standaard van het W3C om kennis vast te leggen als een graaf van onderwerp, relatie en object."
+    }
+   ],
+   "soort": "mening",
+   "fit": {
+    "score": 0.6,
+    "why": "Context als code voor agents, zoals je duim bij 'dbt Wizard'; wel abstracter en verder van je stack."
+   },
+   "labels": [
+    "context-als-code",
+    "kennisgraaf",
+    "agent-context-laag"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "ai_context_engineering",
+    "pts": 1
    }
   },
   {
@@ -16544,7 +16544,8 @@
      "add_repo was niet beschikbaar in deze sessie; personal-data-platform stond al gekloond en is daarvoor gebruikt (Dataflow: fase 5, stap 5.1).",
      "WebFetch weigerde alle artikeladressen direct (PROVENANCE_REQUIRED); 5 artikelen geopend via links uit WebSearch.",
      "Niet bereikbaar, blijft op de werklijst: 1c8ff3db5d58 (Securing Coding Agents with OpenShell and Databricks Lakewatch, site gaf een fout).",
-     "Niet bereikbaar, blijft op de werklijst: 9f74702ac72e en 3c6506d1a8d8 (Fabric-blog gaf een fout), fb51d8fd084c (On-Demand Billing for OneLake, niet gevonden via WebSearch)."
+     "Niet bereikbaar, blijft op de werklijst: 9f74702ac72e en 3c6506d1a8d8 (Fabric-blog gaf een fout), fb51d8fd084c (On-Demand Billing for OneLake, niet gevonden via WebSearch).",
+     "Inhaalrun 07:28: de 4 onbereikbare artikelen opnieuw geprobeerd (WebFetch direct en WebSearch); geen van de vier was te openen, ze blijven op de werklijst."
     ],
     "counts": {
      "uitgelegd": 5,
@@ -16566,6 +16567,21 @@
      "interesses_aangepast": 0,
      "leerregels": 0,
      "begrippen_aangevuld": 0
+    }
+   },
+   "inhalen": {
+    "status": "deels",
+    "summary": "Uitleggen ontbrak (deels gelukt): de 4 resterende artikelen opnieuw geprobeerd, maar geen enkele was te openen; ze blijven op de werklijst.",
+    "finished_at": "2026-12-02T06:34:13Z",
+    "problems": [
+     "WebFetch weigerde alle artikeladressen (PROVENANCE_REQUIRED).",
+     "WebSearch vond de artikelen zelf niet: 1c8ff3db5d58 (OpenShell en Lakewatch), 9f74702ac72e (OneLake unified foundation), fb51d8fd084c (On-Demand Billing for OneLake), 3c6506d1a8d8 (Fabric IQ context)."
+    ],
+    "counts": {
+     "opnieuw_geprobeerd": 4,
+     "uitgelegd": 0,
+     "overgeslagen": 0,
+     "niet_bereikbaar": 4
     }
    },
    "verdiepen": {
@@ -16649,7 +16665,7 @@
  ],
  "feedback": {
   "topics": {
-   "dbt_analytics_engineering": 0.98,
+   "dbt_analytics_engineering": 0.97,
    "cicd_data_deployment": 0.59,
    "ai_on_data_platform": 0.96,
    "databricks_data_engineering": 0.6,
@@ -16677,7 +16693,7 @@
   "kinds": {
    "praktijk": 0.56,
    "praktisch": 0.75,
-   "achtergrond": 0.61,
+   "achtergrond": 0.6,
    "aankondiging": 0.95,
    "mening": 0.35,
    "release": 0.56
