@@ -1,14 +1,13 @@
 {
  "format_version": 1,
- "generated_at": "2026-12-02T05:13:41Z",
+ "generated_at": "2026-12-03T05:20:00Z",
  "trends": [
   {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
-   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: definities in Genie Ontology en metric views, vaste werkwijzen als skill in Unity Catalog, en context in het warehouse waarmee dbt Labs naar eigen zeggen de helft van de tokens bespaarde. Claude Code haalt skills sinds versie 2.1.332 (bèta) ook uit MCP-servers, zodat een server naast tools ook de werkinstructie meelevert. Nieuw deze week: op Databricks Marketplace kun je skills van leveranciers (eerst NVIDIA) installeren als object in je eigen Unity Catalog, met dezelfde rechten en audit als een tabel, en cellcentric laat een assistent met eigen skills de eerste versie van een dashboard maken.",
+   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities in Unity Catalog, werkwijzen als skill in Genie One en tags die via Iceberg meereizen naar andere tools. Volgens LangChain en Simon Späti bepaalt vastgelegde vakkennis of een agent goede antwoorden geeft, en MCP-servers kunnen sinds kort zelf skills meeleveren aan Claude. Nieuw deze week: op Databricks Marketplace installeer je skills van leveranciers (eerst NVIDIA) als object in je eigen Unity Catalog, met dezelfde rechten en audit als een tabel.",
    "article_ids": [
     "32dcf119bfc3",
-    "8e8316a74946",
     "afb70233a3ed",
     "44f76c8bfa0f",
     "a53e25c34fef",
@@ -18,14 +17,30 @@
     "f4a1778578b7",
     "655888c78c57",
     "ee8f41fce441",
-    "656e0d953ae9",
-    "6ded4aa1cdcf"
+    "9fa51654bab7"
    ],
    "topics": [
     "ai_context_engineering",
     "ai_on_data_platform",
     "dbt_analytics_engineering",
     "powerbi_semantic_models"
+   ]
+  },
+  {
+   "id": "grenzen-rond-coding-agents",
+   "title": "Coding agents krijgen harde grenzen: regels, hooks, sandbox en goedkeuring",
+   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er vaste grenzen omheen te zetten: Deny-regels die altijd voorgaan, hooks die een actie tegenhouden en een verplichte sandbox. Claude Code volgt die lijn met strengere sandbox-toestemming, hooks die bij een fout blokkeren en de hook PreSkillShellCommand voor skills van buiten. Nieuw deze week: Databricks laat zien hoe een agent in de open-source sandbox OpenShell draait met alleen de rechten van zijn gebruiker in Unity Catalog, terwijl Lakewatch geweigerde pogingen na een prompt injection bundelt tot één melding.",
+   "article_ids": [
+    "1c8ff3db5d58",
+    "afb70233a3ed",
+    "89fabf4c9972",
+    "e277391e1ad3",
+    "e7332a78bea8",
+    "3e9bbba1efea"
+   ],
+   "topics": [
+    "claude_ai_development",
+    "ai_agents_rag"
    ]
   },
   {
@@ -41,22 +56,6 @@
     "databricks_data_engineering",
     "data_quality_observability",
     "ai_on_data_platform"
-   ]
-  },
-  {
-   "id": "grenzen-rond-coding-agents",
-   "title": "Coding agents krijgen harde grenzen: regels, hooks, sandbox en goedkeuring",
-   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er vaste grenzen omheen te zetten: Deny-regels die altijd voorgaan, hooks die een actie tegenhouden en een verplichte sandbox. Claude Code volgt die lijn: sandbox-commando's vragen weer toestemming, een hook kan met onFailure \"block\" een actie stoppen als hij mislukt, en bij Claude Ship keurt PR Steward nooit zelf goed; dat regelt een beleidsbestand in de repository. Nieuw deze week: de hook PreSkillShellCommand (versie 2.1.332) kan shellopdrachten weigeren in een skill die van buiten komt, bijvoorbeeld uit een MCP-server.",
-   "article_ids": [
-    "afb70233a3ed",
-    "89fabf4c9972",
-    "e277391e1ad3",
-    "e7332a78bea8",
-    "3e9bbba1efea"
-   ],
-   "topics": [
-    "claude_ai_development",
-    "ai_agents_rag"
    ]
   }
  ]
