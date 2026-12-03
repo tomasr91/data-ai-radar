@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-03T05:14:23.531720Z",
+ "generated_at": "2026-12-03T06:34:13.631939Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-03T03:32:21Z",
@@ -519,7 +519,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.41,
+    "recency": 0.4,
     "source": 0.68,
     "quality": 0.73,
     "feedback": 0.02,
@@ -787,7 +787,7 @@
    "relevance_score": 99,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.9,
+    "recency": 0.89,
     "source": 0.68,
     "quality": 0.62,
     "feedback": 0.05,
@@ -1371,123 +1371,6 @@
    }
   },
   {
-   "id": "9adcbf8bc0d0",
-   "title": "Scaling oncology data extraction with Databricks",
-   "url": "https://www.databricks.com/blog/scaling-oncology-data-extraction-databricks",
-   "source_id": "databricks_blog",
-   "published_at": "2026-12-02T17:00:00Z",
-   "fetched_at": "2026-12-02T19:37:18.331750Z",
-   "summary": "Flatiron Health haalt met taalmodellen onderzoeksvariabelen uit vrije tekst van bijna 2,5 miljoen patiënten. Elke pipeline regelt zijn eigen rekenkracht als code op Databricks, en de uitkomst wordt getoetst aan menselijke labels.",
-   "personal_relevance": "Een concreet voorbeeld van AI op zorgdocumenten met controle tegen menselijke labels, precies het soort toepassing dat je verantwoord wilt verkennen.",
-   "experiment": "Schrijf tien korte, verzonnen pathologie-achtige verslagen en label zelf één veld (bijv. 'tumorgrootte in mm'). Laat een AI-functie binnen Databricks, zoals ai_query, dat veld eruit halen en tel hoe vaak het klopt met jouw labels.",
-   "limitations": [
-    "Het artikel noemt geen modellen en geen nauwkeurigheidscijfers.",
-    "Flatiron gebruikt Bedrock buiten Databricks; dat past niet bij jullie regel voor zorgdata.",
-    "Klantverhaal op de blog van Databricks: de leverancier vertelt het verhaal."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "VALID-raamwerk van Flatiron",
-     "url": "https://resources.flatiron.com/publications/ensuring-reliability-of-curated-ehr-derived-data-the-validation-of-accuracy-for-llm/ml-extracted-information-and-data-valid-framework"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "ai_evaluation_observability",
-    "ai_in_healthcare"
-   ],
-   "groups": [
-    "ai_context",
-    "agents",
-    "zorg"
-   ],
-   "relevance_score": 95,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.98,
-    "source": 0.85,
-    "quality": 0.6,
-    "feedback": -0.07,
-    "fit": 0.15,
-    "project": 0.08
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-03T03:32:21Z",
-   "reading_minutes": 3,
-   "also_reported_by": [
-    {
-     "source_id": "databricks_engineering_blog",
-     "title": "Scaling oncology data extraction with Databricks",
-     "url": "https://www.databricks.com/blog/scaling-oncology-data-extraction-databricks",
-     "published_at": "2026-12-02T17:00:00Z",
-     "reason": "zelfde URL"
-    }
-   ],
-   "format_version": 2,
-   "headline": "Flatiron haalt met taalmodellen kankergegevens uit artsenverslagen",
-   "story": [
-    "Flatiron Health haalt met taalmodellen (LLM's) onderzoeksgegevens uit vrije tekst. Het gaat om pathologieverslagen, notities van artsen, radiologieverslagen en ontslagbrieven. Uit die teksten halen ze bijvoorbeeld de diagnose, de reden voor een behandeling en of de ziekte verder ging. In 2026 deden ze dat voor bijna 2,5 miljoen patiënten.",
-    "Elke pipeline is Python-code die zelf beschrijft welke rekenkracht hij nodig heeft. Bij de start komt er een tijdelijk cluster (ephemeral cluster) op, en na de job gaat het weer uit. Met Ray verdelen ze het werk over veel machines. Die sturen de prompts naar modellen in Bedrock. Eén variabele kan tot een miljoen prompts vragen, van gemiddeld zo'n 20.000 tokens.",
-    "Hoe weten ze of het klopt? Ze vergelijken de uitkomst met labels van ervaren medisch codeurs (abstractors). Dat meten ze met hun eigen, gepubliceerde VALID-raamwerk. Voor een nieuwe variabele maakt een aparte taak eerst gelabelde voorbeelden en test die verschillende versies van de prompt. Pas daarna gaat de variabele naar productie.",
-    "De instellingen van clusters en pipelines staan in code, met de Databricks SDK en Declarative Automation Bundles. Een Databricks-job dient als wachtrij. Voor Dataflow laat dit zien waar bundels uit fase 5 naartoe kunnen: elke pipeline legt zijn eigen rekenkracht vast als code. Zo draait dezelfde code eerst op een paar duizend dossiers en daarna op een hele groep patiënten.",
-    "Voor een zorginstelling is het patroon herkenbaar: documenten als invoer, een taalmodel dat er vaste velden uit haalt, en controle tegen menselijke labels. Let wel op het verschil: Flatiron stuurt de prompts naar Bedrock, buiten Databricks. Bij jou mag zorgdata alleen naar AI binnen Databricks. Het artikel noemt ook geen modellen en geen nauwkeurigheidscijfers."
-   ],
-   "key_facts": [
-    "Blog van Databricks, 2 december 2026, met Flatiron Health, Vlad Marin en Javier Poveda Panter.",
-    "Gebruikte tools: Ray on Databricks, tijdelijke clusters per job, de Databricks SDK, Declarative Automation Bundles, een Databricks-job als wachtrij en Amazon Bedrock voor de modellen.",
-    "Eén variabele kan tot 1 miljoen prompts van gemiddeld ongeveer 20.000 tokens kosten; een run kan dagen duren.",
-    "Vóór de overstap waren projecten beperkt tot groepen van ongeveer 100.000 patiënten; in 2026 dekt LLM-extractie bijna 2,5 miljoen patiënten in vier Panoramic-groepen (borst, prostaat, NSCLC, hematologie).",
-    "Kwaliteit wordt getoetst aan labels van klinische abstractors, volgens het VALID-raamwerk van Flatiron.",
-    "Het team bestond uit drie tot vijf engineers; het artikel noemt niet welke taalmodellen ze gebruiken."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "ephemeral cluster",
-     "explanation": "Een cluster dat alleen voor één job opstart en daarna weer verdwijnt. Je betaalt dus niet voor een cluster dat stilstaat."
-    },
-    {
-     "term": "Ray",
-     "explanation": "Een open-source framework om Python-werk over veel machines tegelijk te verdelen, bijvoorbeeld een miljoen aanroepen van een taalmodel."
-    },
-    {
-     "term": "Bedrock",
-     "explanation": "De dienst van Amazon (AWS) waarmee je taalmodellen zoals Claude in je eigen cloudomgeving gebruikt."
-    },
-    {
-     "term": "abstractors",
-     "explanation": "Medisch geschoolde mensen die gegevens met de hand uit dossiers halen. Hun labels gelden als maatstaf voor wat een model eruit haalt."
-    },
-    {
-     "term": "Declarative Automation Bundles",
-     "explanation": "De nieuwe naam van Databricks Asset Bundles: een Databricks-project, zoals jobs en pipelines, als code beschrijven en naar meerdere omgevingen uitrollen."
-    }
-   ],
-   "soort": "praktijk",
-   "fit": {
-    "score": 0.65,
-    "why": "Zorg en AI zoals je 👍 voor zorgkennis bij AI-assistenten, en concreter dan het klantverhaal dat je te vaag vond."
-   },
-   "labels": [
-    "ai-in-de-zorg",
-    "ai-documentextractie",
-    "ray-op-databricks"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "praktijk",
-    "pts": -7
-   },
-   "project_ref": {
-    "fase": 5,
-    "quote": "Voor Dataflow laat dit zien waar bundels uit fase 5 naartoe kunnen",
-    "why": "Je bouwt nu je eerste bundel-job; Flatiron laat zien hoe ver je rekenkracht als code kunt doortrekken."
-   }
-  },
-  {
    "id": "9fa51654bab7",
    "title": "Business Knowledge Is Still King: Agentic Data Analysis Without a Data Team",
    "url": "https://www.ssp.sh/blog/business-knowledge-still-king/",
@@ -1618,6 +1501,123 @@
     "fase": 6,
     "quote": "Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata",
     "why": "Fase 6 onderzoekt wat Claude met MCP op je eigen openbare data kan; dit stuk doet precies dat."
+   }
+  },
+  {
+   "id": "9adcbf8bc0d0",
+   "title": "Scaling oncology data extraction with Databricks",
+   "url": "https://www.databricks.com/blog/scaling-oncology-data-extraction-databricks",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-02T17:00:00Z",
+   "fetched_at": "2026-12-02T19:37:18.331750Z",
+   "summary": "Flatiron Health haalt met taalmodellen onderzoeksvariabelen uit vrije tekst van bijna 2,5 miljoen patiënten. Elke pipeline regelt zijn eigen rekenkracht als code op Databricks, en de uitkomst wordt getoetst aan menselijke labels.",
+   "personal_relevance": "Een concreet voorbeeld van AI op zorgdocumenten met controle tegen menselijke labels, precies het soort toepassing dat je verantwoord wilt verkennen.",
+   "experiment": "Schrijf tien korte, verzonnen pathologie-achtige verslagen en label zelf één veld (bijv. 'tumorgrootte in mm'). Laat een AI-functie binnen Databricks, zoals ai_query, dat veld eruit halen en tel hoe vaak het klopt met jouw labels.",
+   "limitations": [
+    "Het artikel noemt geen modellen en geen nauwkeurigheidscijfers.",
+    "Flatiron gebruikt Bedrock buiten Databricks; dat past niet bij jullie regel voor zorgdata.",
+    "Klantverhaal op de blog van Databricks: de leverancier vertelt het verhaal."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "VALID-raamwerk van Flatiron",
+     "url": "https://resources.flatiron.com/publications/ensuring-reliability-of-curated-ehr-derived-data-the-validation-of-accuracy-for-llm/ml-extracted-information-and-data-valid-framework"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "ai_evaluation_observability",
+    "ai_in_healthcare"
+   ],
+   "groups": [
+    "ai_context",
+    "agents",
+    "zorg"
+   ],
+   "relevance_score": 94,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.97,
+    "source": 0.85,
+    "quality": 0.6,
+    "feedback": -0.07,
+    "fit": 0.15,
+    "project": 0.08
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-03T03:32:21Z",
+   "reading_minutes": 3,
+   "also_reported_by": [
+    {
+     "source_id": "databricks_engineering_blog",
+     "title": "Scaling oncology data extraction with Databricks",
+     "url": "https://www.databricks.com/blog/scaling-oncology-data-extraction-databricks",
+     "published_at": "2026-12-02T17:00:00Z",
+     "reason": "zelfde URL"
+    }
+   ],
+   "format_version": 2,
+   "headline": "Flatiron haalt met taalmodellen kankergegevens uit artsenverslagen",
+   "story": [
+    "Flatiron Health haalt met taalmodellen (LLM's) onderzoeksgegevens uit vrije tekst. Het gaat om pathologieverslagen, notities van artsen, radiologieverslagen en ontslagbrieven. Uit die teksten halen ze bijvoorbeeld de diagnose, de reden voor een behandeling en of de ziekte verder ging. In 2026 deden ze dat voor bijna 2,5 miljoen patiënten.",
+    "Elke pipeline is Python-code die zelf beschrijft welke rekenkracht hij nodig heeft. Bij de start komt er een tijdelijk cluster (ephemeral cluster) op, en na de job gaat het weer uit. Met Ray verdelen ze het werk over veel machines. Die sturen de prompts naar modellen in Bedrock. Eén variabele kan tot een miljoen prompts vragen, van gemiddeld zo'n 20.000 tokens.",
+    "Hoe weten ze of het klopt? Ze vergelijken de uitkomst met labels van ervaren medisch codeurs (abstractors). Dat meten ze met hun eigen, gepubliceerde VALID-raamwerk. Voor een nieuwe variabele maakt een aparte taak eerst gelabelde voorbeelden en test die verschillende versies van de prompt. Pas daarna gaat de variabele naar productie.",
+    "De instellingen van clusters en pipelines staan in code, met de Databricks SDK en Declarative Automation Bundles. Een Databricks-job dient als wachtrij. Voor Dataflow laat dit zien waar bundels uit fase 5 naartoe kunnen: elke pipeline legt zijn eigen rekenkracht vast als code. Zo draait dezelfde code eerst op een paar duizend dossiers en daarna op een hele groep patiënten.",
+    "Voor een zorginstelling is het patroon herkenbaar: documenten als invoer, een taalmodel dat er vaste velden uit haalt, en controle tegen menselijke labels. Let wel op het verschil: Flatiron stuurt de prompts naar Bedrock, buiten Databricks. Bij jou mag zorgdata alleen naar AI binnen Databricks. Het artikel noemt ook geen modellen en geen nauwkeurigheidscijfers."
+   ],
+   "key_facts": [
+    "Blog van Databricks, 2 december 2026, met Flatiron Health, Vlad Marin en Javier Poveda Panter.",
+    "Gebruikte tools: Ray on Databricks, tijdelijke clusters per job, de Databricks SDK, Declarative Automation Bundles, een Databricks-job als wachtrij en Amazon Bedrock voor de modellen.",
+    "Eén variabele kan tot 1 miljoen prompts van gemiddeld ongeveer 20.000 tokens kosten; een run kan dagen duren.",
+    "Vóór de overstap waren projecten beperkt tot groepen van ongeveer 100.000 patiënten; in 2026 dekt LLM-extractie bijna 2,5 miljoen patiënten in vier Panoramic-groepen (borst, prostaat, NSCLC, hematologie).",
+    "Kwaliteit wordt getoetst aan labels van klinische abstractors, volgens het VALID-raamwerk van Flatiron.",
+    "Het team bestond uit drie tot vijf engineers; het artikel noemt niet welke taalmodellen ze gebruiken."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "ephemeral cluster",
+     "explanation": "Een cluster dat alleen voor één job opstart en daarna weer verdwijnt. Je betaalt dus niet voor een cluster dat stilstaat."
+    },
+    {
+     "term": "Ray",
+     "explanation": "Een open-source framework om Python-werk over veel machines tegelijk te verdelen, bijvoorbeeld een miljoen aanroepen van een taalmodel."
+    },
+    {
+     "term": "Bedrock",
+     "explanation": "De dienst van Amazon (AWS) waarmee je taalmodellen zoals Claude in je eigen cloudomgeving gebruikt."
+    },
+    {
+     "term": "abstractors",
+     "explanation": "Medisch geschoolde mensen die gegevens met de hand uit dossiers halen. Hun labels gelden als maatstaf voor wat een model eruit haalt."
+    },
+    {
+     "term": "Declarative Automation Bundles",
+     "explanation": "De nieuwe naam van Databricks Asset Bundles: een Databricks-project, zoals jobs en pipelines, als code beschrijven en naar meerdere omgevingen uitrollen."
+    }
+   ],
+   "soort": "praktijk",
+   "fit": {
+    "score": 0.65,
+    "why": "Zorg en AI zoals je 👍 voor zorgkennis bij AI-assistenten, en concreter dan het klantverhaal dat je te vaag vond."
+   },
+   "labels": [
+    "ai-in-de-zorg",
+    "ai-documentextractie",
+    "ray-op-databricks"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "praktijk",
+    "pts": -7
+   },
+   "project_ref": {
+    "fase": 5,
+    "quote": "Voor Dataflow laat dit zien waar bundels uit fase 5 naartoe kunnen",
+    "why": "Je bouwt nu je eerste bundel-job; Flatiron laat zien hoe ver je rekenkracht als code kunt doortrekken."
    }
   },
   {
@@ -2581,7 +2581,7 @@
    "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.52,
+    "recency": 0.51,
     "source": 0.85,
     "quality": 0.8,
     "feedback": -0.05,
@@ -2826,7 +2826,7 @@
    "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.64,
+    "recency": 0.63,
     "source": 0.85,
     "quality": 0.63,
     "feedback": -0.02,
@@ -3132,114 +3132,6 @@
     "quote": "Voor Dataflow past dit in fase 7: geef je eigen agent context uit tabellen en dbt-artifacts",
     "why": "Fase 7 bouwt een agent met dbt-artifacts en metadata als context."
    }
-  },
-  {
-   "id": "ea585dd9c0fa",
-   "title": "System One: Jev, ai_decide or Decisions API?",
-   "url": "https://www.advancinganalytics.co.uk/blog/system-one-jev-ai_decide-or-decisions-api",
-   "source_id": "simon_whiteley",
-   "published_at": "2026-11-13T13:35:10Z",
-   "fetched_at": "2026-11-14T03:13:16.753851Z",
-   "summary": "Advancing Analytics vergeleek drie beslismodellen op 300 klantgesprekken. Bij grove keuzes zijn ze even goed; bij fijne keuzes scoren Jev en OpenAI Decisions duidelijk hoger dan ai_decide in Databricks.",
-   "personal_relevance": "Classificeren van vrije tekst binnen Databricks mag met werkdata; dit laat zien waar ai_decide nu wel en niet goed genoeg voor is.",
-   "experiment": "Laat ai_decide op een openbare dataset (bijv. openbare productrecensies) een grove en een fijne categorie kiezen, en vergelijk de uitkomst met een handmatig gelabelde steekproef van 50 rijen.",
-   "limitations": [
-    "Eén nagespeelde dataset met wat rommelige labels; de auteur noemt het zelf een testsjabloon, geen eindoordeel.",
-    "De vragen zijn bijgesteld op fouten van Jev, wat Jev kan bevoordelen.",
-    "De snelheden zijn niet eerlijk te vergelijken: Jev en OpenAI via internet, ai_decide als batch in Databricks."
-   ],
-   "availability_status": "preview",
-   "official_docs": [
-    {
-     "label": "ai_decide (Azure Databricks)",
-     "url": "https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/functions/ai_decide"
-    },
-    {
-     "label": "Artikel",
-     "url": "https://www.advancinganalytics.co.uk/blog/system-one-jev-ai_decide-or-decisions-api"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "ai_evaluation_observability",
-    "databricks_data_engineering"
-   ],
-   "groups": [
-    "ai_context",
-    "agents",
-    "databricks"
-   ],
-   "relevance_score": 88,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.38,
-    "source": 0.85,
-    "quality": 0.72,
-    "fit": 0.2
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-14T03:27:47Z",
-   "reading_minutes": 3,
-   "also_reported_by": [
-    {
-     "source_id": "huggingface_blog",
-     "title": "Decision Models in Hugging Face",
-     "url": "https://huggingface.co/blog/decision",
-     "published_at": "2026-11-10T00:00:00Z",
-     "reason": "zelfde ontwikkeling"
-    }
-   ],
-   "format_version": 2,
-   "headline": "Beslismodellen getest: ai_decide in Databricks blijft achter bij fijne keuzes",
-   "story": [
-    "Er komt een nieuw soort AI-model op: het beslismodel. Zo'n model schrijft geen tekst, maar kiest uit opties die jij vastlegt en zegt hoe zeker het is. Bev Manz van Advancing Analytics zette drie aanbieders naast elkaar: Jev van TypeSafe AI, ai_decide in Databricks en de Decisions API van OpenAI.",
-    "Ze gebruikte een openbare dataset met nagespeelde klantenservicegesprekken van een kledingwinkel. Elk model moest twee dingen doen. Eerst het onderwerp kiezen: grof uit 10 opties, en fijn uit 54. Daarna de volgende stap uit een draaiboek van 30 stappen. Elk model kreeg dezelfde 300 testgesprekken, een keer met alleen de regels (zero-shot) en een keer met vijf vergelijkbare voorbeelden erbij (few-shot).",
-    "Bij de grove keuze zijn de drie gelijk, rond 0,9 goed. Bij de fijne keuzes valt ai_decide terug: 0,70 tegen 0,79 bij de andere twee. Voor de volgende stap scoort ai_decide 0,39, Jev 0,56. Voorbeelden toevoegen helpt Jev het meest: die komt dan op 0,71. Bij ai_decide helpen voorbeelden nauwelijks.",
-    "Wat zit er achter ai_decide? Databricks zegt het niet. Manz zag dat ai_decide bijna altijd hetzelfde antwoordt als OpenJev, een open beslismodel dat Databricks ook aanbiedt. Zij denkt dus dat dat erachter zit. Dat is haar afleiding, geen verklaring van Databricks.",
-    "Voor jou is het verschil in waar de data heen gaat belangrijk. Bij ai_decide blijft de data in de Databricks-werkruimte; bij Jev en OpenAI gaat hij naar buiten. Met werkdata blijft dus alleen ai_decide over. Haar advies: ai_decide is prima voor grove keuzes in een batch-query, maar test fijne keuzes eerst zelf."
-   ],
-   "key_facts": [
-    "Blog van Bev Manz (Advancing Analytics), 13 november 2026.",
-    "Dataset: Action-Based Conversations Dataset (ABCD), ongeveer 10.000 nagespeelde klantenservicegesprekken; 300 testgesprekken per model.",
-    "Fijne onderwerpkeuze (54 opties): Jev 0,79, OpenAI Decisions 0,79, ai_decide 0,70; met voorbeelden 0,87, 0,86 en 0,73.",
-    "Volgende stap (30 opties): Jev 0,56, OpenAI 0,57, ai_decide 0,39; met voorbeelden 0,71, 0,63 en 0,43. Altijd de meest voorkomende stap gokken geeft 0,21.",
-    "ai_decide gaf op 150 gesprekken in 96% (grof) en 89% (fijn) hetzelfde antwoord als OpenJev; dat ai_decide op OpenJev draait is de afleiding van de auteur.",
-    "Kosten per 1.000 aanroepen: Jev $0,06-0,10, OpenAI $0,11-0,20, ai_decide maximaal ongeveer $0,55 als batch-query (ongeveer $3 los per aanroep).",
-    "ai_decide is in Beta, vraagt Databricks Runtime 15.4 LTS of hoger en werkt niet op SQL Classic (officiële documentatie)."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Zo roep je ai_decide aan: je geeft de tekst (de 'state') en vaste vragen met toegestane antwoorden. Je krijgt per vraag de gekozen optie, de kansen en een zekerheid terug.",
-    "language": "sql",
-    "code": "SELECT ai_decide(\n  '{\"name\": \"TrailShell jacket\", \"description\": \"Lightweight waterproof hiking jacket made from recycled polyester.\"}',\n  '{\n    \"category\": {\n      \"type\": \"choice\",\n      \"instructions\": \"Which product category best fits this item?\",\n      \"criteria\": {\n        \"outerwear\": \"Jackets, coats, and other protective outer layers\",\n        \"footwear\": \"Shoes, boots, and sandals\",\n        \"accessories\": \"Bags, hats, and other accessories\"\n      }\n    },\n    \"recycled_materials\": {\n      \"type\": \"noul\",\n      \"instructions\": \"Does the listing state that the product uses recycled materials?\"\n    }\n  }',\n  map('version', '1.0')\n) AS decision;",
-    "note": "Ingekort voorbeeld uit de officiële documentatie van ai_decide (Beta). Het antwoord is een VARIANT; in het voorbeeld daar kiest het model 'outerwear' met kans 0,95. Niet zelf gedraaid."
-   },
-   "terms": [
-    {
-     "term": "beslismodel",
-     "explanation": "Een AI-model dat geen tekst schrijft maar kiest uit vaste opties die jij geeft, met per optie een kans. Handig om tekst snel en goedkoop in te delen."
-    },
-    {
-     "term": "zero-shot",
-     "explanation": "Je geeft het model alleen de opdracht en de regels, zonder voorbeelden van goede antwoorden."
-    },
-    {
-     "term": "few-shot",
-     "explanation": "Je geeft het model naast de opdracht een paar uitgewerkte voorbeelden, zodat het ziet wat een goed antwoord is."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.7,
-    "why": "Toetst een AI-functie in Databricks SQL met cijfers, zoals je duimen voor AI-functies in SQL en evals."
-   },
-   "labels": [
-    "beslismodellen",
-    "ai-functies-in-sql",
-    "agent-evals"
-   ]
   },
   {
    "id": "89fabf4c9972",
@@ -3567,6 +3459,114 @@
     "quote": "Voor Dataflow is dit een voorbeeld voor fase 7: dbt-beschrijvingen en de DAG als context voor je eigen agent",
     "why": "Fase 7 gebruikt dbt-artifacts als context voor een eigen data-agent."
    }
+  },
+  {
+   "id": "ea585dd9c0fa",
+   "title": "System One: Jev, ai_decide or Decisions API?",
+   "url": "https://www.advancinganalytics.co.uk/blog/system-one-jev-ai_decide-or-decisions-api",
+   "source_id": "simon_whiteley",
+   "published_at": "2026-11-13T13:35:10Z",
+   "fetched_at": "2026-11-14T03:13:16.753851Z",
+   "summary": "Advancing Analytics vergeleek drie beslismodellen op 300 klantgesprekken. Bij grove keuzes zijn ze even goed; bij fijne keuzes scoren Jev en OpenAI Decisions duidelijk hoger dan ai_decide in Databricks.",
+   "personal_relevance": "Classificeren van vrije tekst binnen Databricks mag met werkdata; dit laat zien waar ai_decide nu wel en niet goed genoeg voor is.",
+   "experiment": "Laat ai_decide op een openbare dataset (bijv. openbare productrecensies) een grove en een fijne categorie kiezen, en vergelijk de uitkomst met een handmatig gelabelde steekproef van 50 rijen.",
+   "limitations": [
+    "Eén nagespeelde dataset met wat rommelige labels; de auteur noemt het zelf een testsjabloon, geen eindoordeel.",
+    "De vragen zijn bijgesteld op fouten van Jev, wat Jev kan bevoordelen.",
+    "De snelheden zijn niet eerlijk te vergelijken: Jev en OpenAI via internet, ai_decide als batch in Databricks."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "ai_decide (Azure Databricks)",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/functions/ai_decide"
+    },
+    {
+     "label": "Artikel",
+     "url": "https://www.advancinganalytics.co.uk/blog/system-one-jev-ai_decide-or-decisions-api"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "ai_evaluation_observability",
+    "databricks_data_engineering"
+   ],
+   "groups": [
+    "ai_context",
+    "agents",
+    "databricks"
+   ],
+   "relevance_score": 87,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.38,
+    "source": 0.85,
+    "quality": 0.72,
+    "fit": 0.2
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-14T03:27:47Z",
+   "reading_minutes": 3,
+   "also_reported_by": [
+    {
+     "source_id": "huggingface_blog",
+     "title": "Decision Models in Hugging Face",
+     "url": "https://huggingface.co/blog/decision",
+     "published_at": "2026-11-10T00:00:00Z",
+     "reason": "zelfde ontwikkeling"
+    }
+   ],
+   "format_version": 2,
+   "headline": "Beslismodellen getest: ai_decide in Databricks blijft achter bij fijne keuzes",
+   "story": [
+    "Er komt een nieuw soort AI-model op: het beslismodel. Zo'n model schrijft geen tekst, maar kiest uit opties die jij vastlegt en zegt hoe zeker het is. Bev Manz van Advancing Analytics zette drie aanbieders naast elkaar: Jev van TypeSafe AI, ai_decide in Databricks en de Decisions API van OpenAI.",
+    "Ze gebruikte een openbare dataset met nagespeelde klantenservicegesprekken van een kledingwinkel. Elk model moest twee dingen doen. Eerst het onderwerp kiezen: grof uit 10 opties, en fijn uit 54. Daarna de volgende stap uit een draaiboek van 30 stappen. Elk model kreeg dezelfde 300 testgesprekken, een keer met alleen de regels (zero-shot) en een keer met vijf vergelijkbare voorbeelden erbij (few-shot).",
+    "Bij de grove keuze zijn de drie gelijk, rond 0,9 goed. Bij de fijne keuzes valt ai_decide terug: 0,70 tegen 0,79 bij de andere twee. Voor de volgende stap scoort ai_decide 0,39, Jev 0,56. Voorbeelden toevoegen helpt Jev het meest: die komt dan op 0,71. Bij ai_decide helpen voorbeelden nauwelijks.",
+    "Wat zit er achter ai_decide? Databricks zegt het niet. Manz zag dat ai_decide bijna altijd hetzelfde antwoordt als OpenJev, een open beslismodel dat Databricks ook aanbiedt. Zij denkt dus dat dat erachter zit. Dat is haar afleiding, geen verklaring van Databricks.",
+    "Voor jou is het verschil in waar de data heen gaat belangrijk. Bij ai_decide blijft de data in de Databricks-werkruimte; bij Jev en OpenAI gaat hij naar buiten. Met werkdata blijft dus alleen ai_decide over. Haar advies: ai_decide is prima voor grove keuzes in een batch-query, maar test fijne keuzes eerst zelf."
+   ],
+   "key_facts": [
+    "Blog van Bev Manz (Advancing Analytics), 13 november 2026.",
+    "Dataset: Action-Based Conversations Dataset (ABCD), ongeveer 10.000 nagespeelde klantenservicegesprekken; 300 testgesprekken per model.",
+    "Fijne onderwerpkeuze (54 opties): Jev 0,79, OpenAI Decisions 0,79, ai_decide 0,70; met voorbeelden 0,87, 0,86 en 0,73.",
+    "Volgende stap (30 opties): Jev 0,56, OpenAI 0,57, ai_decide 0,39; met voorbeelden 0,71, 0,63 en 0,43. Altijd de meest voorkomende stap gokken geeft 0,21.",
+    "ai_decide gaf op 150 gesprekken in 96% (grof) en 89% (fijn) hetzelfde antwoord als OpenJev; dat ai_decide op OpenJev draait is de afleiding van de auteur.",
+    "Kosten per 1.000 aanroepen: Jev $0,06-0,10, OpenAI $0,11-0,20, ai_decide maximaal ongeveer $0,55 als batch-query (ongeveer $3 los per aanroep).",
+    "ai_decide is in Beta, vraagt Databricks Runtime 15.4 LTS of hoger en werkt niet op SQL Classic (officiële documentatie)."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Zo roep je ai_decide aan: je geeft de tekst (de 'state') en vaste vragen met toegestane antwoorden. Je krijgt per vraag de gekozen optie, de kansen en een zekerheid terug.",
+    "language": "sql",
+    "code": "SELECT ai_decide(\n  '{\"name\": \"TrailShell jacket\", \"description\": \"Lightweight waterproof hiking jacket made from recycled polyester.\"}',\n  '{\n    \"category\": {\n      \"type\": \"choice\",\n      \"instructions\": \"Which product category best fits this item?\",\n      \"criteria\": {\n        \"outerwear\": \"Jackets, coats, and other protective outer layers\",\n        \"footwear\": \"Shoes, boots, and sandals\",\n        \"accessories\": \"Bags, hats, and other accessories\"\n      }\n    },\n    \"recycled_materials\": {\n      \"type\": \"noul\",\n      \"instructions\": \"Does the listing state that the product uses recycled materials?\"\n    }\n  }',\n  map('version', '1.0')\n) AS decision;",
+    "note": "Ingekort voorbeeld uit de officiële documentatie van ai_decide (Beta). Het antwoord is een VARIANT; in het voorbeeld daar kiest het model 'outerwear' met kans 0,95. Niet zelf gedraaid."
+   },
+   "terms": [
+    {
+     "term": "beslismodel",
+     "explanation": "Een AI-model dat geen tekst schrijft maar kiest uit vaste opties die jij geeft, met per optie een kans. Handig om tekst snel en goedkoop in te delen."
+    },
+    {
+     "term": "zero-shot",
+     "explanation": "Je geeft het model alleen de opdracht en de regels, zonder voorbeelden van goede antwoorden."
+    },
+    {
+     "term": "few-shot",
+     "explanation": "Je geeft het model naast de opdracht een paar uitgewerkte voorbeelden, zodat het ziet wat een goed antwoord is."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.7,
+    "why": "Toetst een AI-functie in Databricks SQL met cijfers, zoals je duimen voor AI-functies in SQL en evals."
+   },
+   "labels": [
+    "beslismodellen",
+    "ai-functies-in-sql",
+    "agent-evals"
+   ]
   },
   {
    "id": "408df9c189db",
@@ -4526,7 +4526,7 @@
    "relevance_score": 84,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.17,
+    "recency": 0.16,
     "source": 0.85,
     "quality": 0.8,
     "feedback": -0.04,
@@ -5250,7 +5250,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.14,
+    "recency": 0.13,
     "source": 0.85,
     "quality": 0.8,
     "feedback": -0.05,
@@ -6361,7 +6361,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.17,
+    "recency": 0.16,
     "source": 0.85,
     "quality": 0.65,
     "feedback": -0.05,
@@ -6844,7 +6844,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.57,
+    "recency": 0.56,
     "source": 0.51,
     "quality": 0.53,
     "feedback": 0.02,
@@ -7204,7 +7204,7 @@
    "relevance_score": 80,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.33,
+    "recency": 0.32,
     "source": 0.51,
     "quality": 0.6,
     "feedback": -0.04,
@@ -16590,6 +16590,21 @@
      "keuzes": 5,
      "inspiratie": 1
     }
+   },
+   "inhalen": {
+    "status": "deels",
+    "summary": "Uitleggen ontbrak (deels gelukt): het enige resterende artikel (On-Demand Billing for OneLake) opnieuw geprobeerd, maar het was weer niet te openen; het blijft op de werklijst.",
+    "finished_at": "2026-12-03T06:33:50Z",
+    "problems": [
+     "WebFetch weigerde het artikeladres (PROVENANCE_REQUIRED).",
+     "WebSearch vond het artikel wel op een nieuw adres (community.fabric.microsoft.com/blog/...), maar die link gaf een fout van de site (client_error); fb51d8fd084c blijft op de werklijst."
+    ],
+    "counts": {
+     "opnieuw_geprobeerd": 1,
+     "uitgelegd": 0,
+     "overgeslagen": 0,
+     "niet_bereikbaar": 1
+    }
    }
   }
  },
@@ -17322,16 +17337,6 @@
     ]
    },
    {
-    "title": "Importing Power BI and Tableau files with Genie Code will soon be available by default for workspaces with the compliance security profile enabled",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#importing-power-bi-and-tableau-files-with-genie-code-will-soon-be-available-by-default-for-workspaces-with-the-compliance-security-profile-enabled",
-    "relevance_score": 78,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "dbt v1.12.7",
     "source_id": "dbt_core_releases",
     "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.12.7",
@@ -17439,6 +17444,16 @@
     "title": "Data Classification adds 50 new classes and support for 16 more countries and regions",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/data-classification-tags",
+    "relevance_score": 77,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Transactions support both managed Delta Lake and Apache Iceberg tables",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/en-us/azure/databricks/transactions/",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
