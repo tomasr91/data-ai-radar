@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-03T04:16:44.284273Z",
+ "generated_at": "2026-12-03T05:13:40.114028Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-03T03:32:21Z",
@@ -1533,7 +1533,7 @@
    "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.53,
+    "recency": 0.52,
     "source": 0.68,
     "quality": 0.63,
     "feedback": 0.03,
@@ -2707,7 +2707,7 @@
    "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.6,
+    "recency": 0.59,
     "source": 0.68,
     "quality": 0.7,
     "fit": 0.2
@@ -4345,7 +4345,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.17,
+    "recency": 0.16,
     "source": 0.85,
     "quality": 0.57,
     "feedback": 0.01,
@@ -4824,7 +4824,7 @@
    "relevance_score": 84,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.67,
+    "recency": 0.66,
     "source": 0.68,
     "quality": 0.47,
     "feedback": 0.01,
@@ -6269,7 +6269,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.17,
+    "recency": 0.16,
     "source": 0.85,
     "quality": 0.65,
     "feedback": -0.04,
@@ -12077,7 +12077,7 @@
   {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
-   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: definities in Genie Ontology en metric views, vaste werkwijzen als skill in Unity Catalog, en context in het warehouse waarmee dbt Labs naar eigen zeggen de helft van de tokens bespaarde. Claude Code haalt skills sinds versie 2.1.332 (bèta) ook uit MCP-servers, zodat een server naast tools ook de werkinstructie meelevert. Nieuw deze week: op Databricks Marketplace kun je skills van leveranciers (eerst NVIDIA) installeren als object in je eigen Unity Catalog, met dezelfde rechten en audit als een tabel, en cellcentric laat een assistent met eigen skills de eerste versie van een dashboard maken.",
+   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities in Unity Catalog, werkwijzen als skill in Genie One en tags die via Iceberg meereizen naar andere tools. Volgens LangChain en Simon Späti bepaalt vastgelegde vakkennis of een agent goede antwoorden geeft, en MCP-servers kunnen sinds kort zelf skills meeleveren aan Claude. Nieuw deze week: op Databricks Marketplace installeer je skills van leveranciers (eerst NVIDIA) als object in je eigen Unity Catalog, met dezelfde rechten en audit als een tabel.",
    "topics": [
     "ai_context_engineering",
     "ai_on_data_platform",
@@ -12091,16 +12091,40 @@
     "44f76c8bfa0f",
     "216eab677a97",
     "9cdcaec08381",
+    "9fa51654bab7",
     "9204ea2d5973",
     "f4a1778578b7",
     "655888c78c57",
     "ee8f41fce441"
    ],
-   "generated_at": "2026-12-02T05:13:41Z",
+   "generated_at": "2026-12-03T05:20:00Z",
    "since": "2026-11-16",
    "last": "2026-12-01",
    "week": 2,
-   "prev_week": 6,
+   "prev_week": 7,
+   "status": "speelt"
+  },
+  {
+   "id": "grenzen-rond-coding-agents",
+   "title": "Coding agents krijgen harde grenzen: regels, hooks, sandbox en goedkeuring",
+   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er vaste grenzen omheen te zetten: Deny-regels die altijd voorgaan, hooks die een actie tegenhouden en een verplichte sandbox. Claude Code volgt die lijn met strengere sandbox-toestemming, hooks die bij een fout blokkeren en de hook PreSkillShellCommand voor skills van buiten. Nieuw deze week: Databricks laat zien hoe een agent in de open-source sandbox OpenShell draait met alleen de rechten van zijn gebruiker in Unity Catalog, terwijl Lakewatch geweigerde pogingen na een prompt injection bundelt tot één melding.",
+   "topics": [
+    "claude_ai_development",
+    "ai_agents_rag"
+   ],
+   "article_ids": [
+    "1c8ff3db5d58",
+    "afb70233a3ed",
+    "89fabf4c9972",
+    "e277391e1ad3",
+    "e7332a78bea8",
+    "3e9bbba1efea"
+   ],
+   "generated_at": "2026-12-03T05:20:00Z",
+   "since": "2026-11-15",
+   "last": "2026-12-01",
+   "week": 2,
+   "prev_week": 3,
    "status": "speelt"
   },
   {
@@ -12117,33 +12141,11 @@
     "408df9c189db",
     "905562b7af62"
    ],
-   "generated_at": "2026-12-02T05:13:41Z",
+   "generated_at": "2026-12-03T05:20:00Z",
    "since": "2026-11-15",
    "last": "2026-11-29",
    "week": 1,
    "prev_week": 1,
-   "status": "speelt"
-  },
-  {
-   "id": "grenzen-rond-coding-agents",
-   "title": "Coding agents krijgen harde grenzen: regels, hooks, sandbox en goedkeuring",
-   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er vaste grenzen omheen te zetten: Deny-regels die altijd voorgaan, hooks die een actie tegenhouden en een verplichte sandbox. Claude Code volgt die lijn: sandbox-commando's vragen weer toestemming, een hook kan met onFailure \"block\" een actie stoppen als hij mislukt, en bij Claude Ship keurt PR Steward nooit zelf goed; dat regelt een beleidsbestand in de repository. Nieuw deze week: de hook PreSkillShellCommand (versie 2.1.332) kan shellopdrachten weigeren in een skill die van buiten komt, bijvoorbeeld uit een MCP-server.",
-   "topics": [
-    "claude_ai_development",
-    "ai_agents_rag"
-   ],
-   "article_ids": [
-    "afb70233a3ed",
-    "89fabf4c9972",
-    "e277391e1ad3",
-    "e7332a78bea8",
-    "3e9bbba1efea"
-   ],
-   "generated_at": "2026-12-02T05:13:41Z",
-   "since": "2026-11-15",
-   "last": "2026-11-29",
-   "week": 1,
-   "prev_week": 3,
    "status": "speelt"
   }
  ],
@@ -16547,6 +16549,17 @@
  "runs": {
   "date": "2026-12-03",
   "tasks": {
+   "verdiepen": {
+    "status": "ok",
+    "summary": "Geen verdieping: gisteren is niets gekozen. 5 nieuwe keuzes klaargezet en een inspiratiekaart met 4 ideeën gemaakt.",
+    "finished_at": "2026-12-03T04:15:30Z",
+    "problems": [],
+    "counts": {
+     "verdiepingen": 0,
+     "keuzes": 5,
+     "inspiratie": 1
+    }
+   },
    "uitleggen": {
     "status": "deels",
     "summary": "3 artikelen vol uitgelegd (1 met voorbeeld, alle 3 via WebSearch geopend), 8 overgeslagen (7 zonder openen); het OneLake-artikel bleef onbereikbaar en staat nog op de werklijst.",
@@ -16564,17 +16577,6 @@
      "via_websearch": 3,
      "overgeslagen_zonder_openen": 7,
      "niet_bereikbaar": 1
-    }
-   },
-   "verdiepen": {
-    "status": "ok",
-    "summary": "Geen verdieping: gisteren is niets gekozen. 5 nieuwe keuzes klaargezet en een inspiratiekaart met 4 ideeën gemaakt.",
-    "finished_at": "2026-12-03T04:15:30Z",
-    "problems": [],
-    "counts": {
-     "verdiepingen": 0,
-     "keuzes": 5,
-     "inspiratie": 1
     }
    }
   }
