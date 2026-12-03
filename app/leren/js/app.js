@@ -159,7 +159,7 @@
     const explainHtml = sec ? `<div class="explain${above ? " pre" : ""}"><div class="spread"><span class="eyebrow">Uitleg · ${esc(sec.title)}</span>${above && !cur.newSub ? `<button class="linkbtn" data-act="explain">Verberg</button>` : ""}</div>${secBody(c, q, sec)}</div>` : "";
     const lastOfRound = !ui.retry && ui.round.length >= ROUND, lastOfRetry = ui.retry && ui.retry.i >= ui.retry.queue.length - 1;
     const retryN = lastOfRound ? retryList().length : 0;
-    const nextLabel = lastOfRound ? (retryN ? `Herkansing (${retryN}) →` : "Bekijk ronde →") : lastOfRetry ? "Bekijk ronde →" : "Volgende vraag →";
+    const nextLabel = ui.histIdx != null ? "Verder →" : lastOfRound ? (retryN ? `Herkansing (${retryN}) →` : "Bekijk ronde →") : lastOfRetry ? "Bekijk ronde →" : "Volgende vraag →";
     const partial = multi && cur.sel.some(i => q.a.includes(i));
     const banner = cur.ok && cur.guess ? ["guess", "Goed gegokt. Hij komt nog even terug, zodat je hem echt leert."]
       : cur.ok ? ["ok", "Goed."]
@@ -171,7 +171,7 @@
       return show && w && !/^Juist\.?$/.test(w) ? `<li><span class="key">${LETTERS[pos]}</span> ${q.w[oi]}</li>` : "";
     }).join("") : "";
     return `${head()}
-      <div class="pbar"><button class="btn ghost" data-act="home">← Stoppen</button>${dots()}</div>
+      <div class="pbar"><button class="btn ghost" data-act="home">← Stoppen</button>${backBtn()}${dots()}</div>
       ${ui.retry && ui.retry.i === 0 && !cur.checked ? `<div class="notice">Herkansing: de vragen uit deze ronde die nog niet lukten, nog één keer.</div>` : ""}
       <div class="q">
         <div class="qmeta"><span>D${d.n} · ${esc(sb.nl || sb.en)}</span>${KIND[q.k] ? `<span class="pill kind">${KIND[q.k]}</span>` : ""}${multi ? '<span class="pill multi">Meerdere antwoorden</span>' : ""}${cur.status === "new" ? '<span class="pill new">Nieuw</span>' : cur.status === "again" ? '<span class="pill again">Herhaling</span>' : ""}${sec && cur.newSub ? `<button class="linkbtn" data-act="explain">${ui.explain ? "Verberg uitleg" : "Nieuw onderwerp: lees de uitleg"}</button>` : ""}</div>
@@ -289,7 +289,7 @@
     const prev = !cur.checked && prevCode(q.id);
     const lastOfRound = !ui.retry && ui.round.length >= ROUND, lastOfRetry = ui.retry && ui.retry.i >= ui.retry.queue.length - 1;
     const retryN = lastOfRound ? retryList().length : 0;
-    const nextLabel = lastOfRound ? (retryN ? `Herkansing (${retryN}) →` : "Bekijk ronde →") : lastOfRetry ? "Bekijk ronde →" : "Volgende vraag →";
+    const nextLabel = ui.histIdx != null ? "Verder →" : lastOfRound ? (retryN ? `Herkansing (${retryN}) →` : "Bekijk ronde →") : lastOfRetry ? "Bekijk ronde →" : "Volgende vraag →";
     let feedback = "";
     if (cur.busy) feedback = `<div class="runout muted">${A.py && A.py.ready ? "Bezig…" : "Python laden… (eerste keer ongeveer 10 MB, daarna gaat het snel)"}</div>`;
     else if (res && res.unavailable) feedback = `<div class="notice">Python kon niet laden${res.pkgs ? " (extra pakket)" : ""}, bijvoorbeeld omdat je offline bent. Er is <b>niets uitgevoerd</b> en deze poging telt niet mee. Probeer het later opnieuw; hints en de voorbeeldoplossing werken wel.</div>`;
@@ -307,7 +307,7 @@
     }
     const ver = cur.checked ? `<span class="verdict-line ${cur.ok ? (cur.guess ? "guess" : "ok") : "no"}">${cur.ok ? (cur.guess ? "✓ Goed, met hints" : "✓ Goed") : "✗ Nog niet"}</span>` : "";
     return `${head()}
-      <div class="pbar"><button class="btn ghost" data-act="home">← Stoppen</button>${dots()}</div>
+      <div class="pbar"><button class="btn ghost" data-act="home">← Stoppen</button>${backBtn()}${dots()}</div>
       <div class="q">
         <div class="qmeta"><span>D${d.n} · ${esc(sb.nl || sb.en)}</span>${KIND[q.k] ? `<span class="pill kind">${KIND[q.k]}</span>` : ""}${cur.status === "new" ? '<span class="pill new">Nieuw</span>' : cur.status === "again" ? '<span class="pill again">Herhaling</span>' : ""}${sec && cur.newSub ? `<button class="linkbtn" data-act="explain">${ui.explain ? "Verberg uitleg" : "Nieuw onderwerp: lees de uitleg"}</button>` : ""}</div>
         ${above ? explainHtml : ""}
@@ -385,8 +385,9 @@
     if (!ui.ready) return;   // nog niet hersteld: niets overschrijven
     try {
       if (ui.view !== "practice" && ui.view !== "round") { localStorage.removeItem(ROUND_KEY); return; }
+      if (ui.histIdx != null) return;   // even terugkijken: de lopende vraag niet overschrijven
       localStorage.setItem(ROUND_KEY, JSON.stringify({ at: Date.now(), cert: C.state.activeCert, view: ui.view, from: ui.from, scope: ui.scope, cur: ui.cur,
-        recent: ui.recent, round: ui.round, retry: ui.retry, retryDone: ui.retryDone, roundMs: ui.roundMs }));
+        recent: ui.recent, round: ui.round, retry: ui.retry, retryDone: ui.retryDone, roundMs: ui.roundMs, hist: ui.hist || [] }));
     } catch (e) {}
   }
   function restoreRound() {
@@ -397,7 +398,7 @@
       if (r.view === "practice" && !(r.cur && qm[r.cur.qid])) { localStorage.removeItem(ROUND_KEY); return false; }
       C.state.activeCert = r.cert;
       Object.assign(ui, { view: r.view, from: r.from, scope: r.scope, cur: r.cur, recent: r.recent || [], round: r.round || [], retry: r.retry || null,
-        retryDone: r.retryDone || null, roundMs: r.roundMs || [], curMs: [] });
+        retryDone: r.retryDone || null, roundMs: r.roundMs || [], curMs: [], hist: (r.hist || []).filter(h => qm[h.qid]), histIdx: null, live: null });
       return true;
     } catch (e) { return false; }
   }
@@ -406,7 +407,7 @@
     try { history.replaceState(null, "", "#" + id); } catch (e) {}
     render(); toTop();
   }
-  function resetRound() { ui.round = []; ui.retry = null; ui.retryDone = null; ui.roundMs = []; }
+  function resetRound() { ui.round = []; ui.retry = null; ui.retryDone = null; ui.roundMs = []; ui.hist = []; ui.histIdx = null; ui.live = null; }
   function start(kind, id) {
     ui.from = ui.view === "overview" ? "overview" : "home";   // waar 'Stoppen' naartoe gaat
     ui.scope = kind === "all" || kind === "weak" || kind === "hard" ? { kind } : { kind, id };
@@ -442,7 +443,29 @@
     if (ui.retry) ui.retryDone = { n: ui.retry.queue.length, ok: ui.retry.res.filter(Boolean).length };
     ui.retry = null; ui.view = "round"; ui.cur = null; render(); toTop();
   }
+  /* Terug naar de vorige vraag (T, 3-12-2026): beantwoorde vragen van deze ronde blijven bekijkbaar,
+     met je antwoord en de uitleg. Opnieuw beantwoorden telt niet; "Volgende" gaat terug naar waar je was. */
+  const HIST_MAX = 30;
+  function backBtn() {
+    const n = (ui.hist || []).length, at = ui.histIdx == null ? n : ui.histIdx;
+    return at > 0 ? `<button class="btn ghost sm backq" data-act="prevq" aria-label="Vorige vraag">‹ Vorige</button>` : "";
+  }
+  function prevQ() {
+    const h = ui.hist || []; if (!h.length) return;
+    if (ui.histIdx == null) { ui.live = ui.cur; ui.histIdx = h.length; }
+    if (ui.histIdx <= 0) return;
+    ui.histIdx--; ui.cur = h[ui.histIdx]; ui.explain = false; ui.reportOpen = false; ui.reportDone = null; ui.curMs = [];
+    render(); toTop(".pbar");
+  }
+  function forwardQ() {
+    ui.histIdx++;
+    if (ui.histIdx >= ui.hist.length) { ui.cur = ui.live; ui.live = null; ui.histIdx = null; }
+    else ui.cur = ui.hist[ui.histIdx];
+    ui.explain = false; ui.curMs = []; render(); toTop(".pbar");
+  }
   function next() {
+    if (ui.histIdx != null) return forwardQ();
+    if (ui.cur && ui.cur.checked) { ui.hist = (ui.hist || []).concat([Object.assign({}, ui.cur, { busy: false })]).slice(-HIST_MAX); }
     if (ui.retry) {
       if (ui.retry.i >= ui.retry.queue.length - 1) return showRound();
       ui.retry.i++; newQuestion(); render(); toTop(".pbar"); return;
@@ -471,6 +494,7 @@
     toggle: el => { ui.open[el.dataset.id] = !ui.open[el.dataset.id]; render(); },
     check, next, nextround: nextRound,
     crun: () => codeRun("run"),
+    prevq: prevQ,
     sortmode: () => { ui.sortMode = !ui.sortMode; render(); },
     sortmove: el => {
       const o = currentOrder(), i = o.indexOf(el.dataset.id), j = i + Number(el.dataset.dir);

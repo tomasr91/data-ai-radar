@@ -76,6 +76,15 @@ with sync_playwright() as p:
     open_hash(pg, "py:p2-01"); pg.wait_for_selector("pre.code")
     pg.locator(".opt").first.click(); pg.click('[data-act="check"]')
     check("Meerkeuze: na controleren 'Zo loopt de code' met tabel", pg.locator(".walk .trace").count() == 1)
+    vraag = pg.locator(".qtext").inner_text() + pg.locator(".qtext + pre.code").inner_text()
+    check("Eerste vraag: nog geen knop Vorige", pg.locator('[data-act="prevq"]').count() == 0)
+    pg.click('[data-act="next"]'); pg.wait_for_selector('[data-act="prevq"]')
+    nieuw = pg.locator(".qtext").inner_text()
+    pg.click('[data-act="prevq"]')
+    terug = pg.locator(".qtext").inner_text() + pg.locator(".qtext + pre.code").inner_text()
+    check("Vorige: de vorige vraag met je antwoord en uitleg", terug == vraag and pg.locator(".verdict-line, .verdict").count() >= 1 and pg.locator(".walk").count() == 1)
+    pg.click('[data-act="next"]')
+    check("Verder: terug naar de vraag waar je was", pg.locator(".qtext").inner_text() == nieuw and pg.locator('[data-act="prevq"]').count() == 1)
 
     # Code-opdracht: editor, hints, voorbeeldoplossing pas na een poging
     open_hash(pg, "py:p1-16"); pg.wait_for_selector("#codeBox")
