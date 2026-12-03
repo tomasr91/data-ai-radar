@@ -287,7 +287,13 @@ ol.hints { margin: 0; padding: 10px 12px 10px 2em; background: var(--sunk); bord
 .prose pre { font-family: var(--mono); font-size: 0.8rem; background: var(--sunk); border-radius: 8px; padding: 10px 12px; margin: 0; overflow-x: auto; }
 /* Python-cursus: uitlegkaartjes, stap-voor-stap en begrippen */
 .cards { display: grid; gap: 12px; }
-.ccard { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px; font-size: 0.95rem; line-height: 1.5; }
+.ccard { padding: 14px 0 4px; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 0.95rem; line-height: 1.5; }
+.cards .ccard:first-child { border-top: 0; padding-top: 4px; }
+/* Uitleg met kaartjes: geen kader in een kader, zodat de tekst de volle breedte krijgt (T, 3-12-2026) */
+.explain.pre:has(.cards) { background: transparent; padding: 0; border-radius: 0; }
+.explain:has(.cards) { border-top: 1px solid var(--line); padding-top: 12px; }
+.pyerr + .ccard { border-top: 0; }
+@media (max-width: 480px) { .q { padding: 16px 14px; } }
 .ccard p { margin: 0; }
 .ccard .ct { font-weight: 650; font-size: 1rem; }
 .ccard .linkbtn { justify-self: start; }

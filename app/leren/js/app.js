@@ -156,7 +156,7 @@
     const mod = c.modules && c.modules[d.id], sec = mod && mod.sections.find(x => x.sub === q.s);
     // Radar: uitleg die vóór het antwoorden is geopend, blijft na controleren boven de vraag staan (scherm verspringt niet).
     const above = ui.explain && sec && (!cur.checked || ui.explainAbove);
-    const explainHtml = sec ? `<div class="explain${above ? " pre" : ""}"><div class="spread"><span class="eyebrow">Uitleg · ${esc(sec.title)}</span>${above ? `<button class="linkbtn" data-act="explain">Verberg</button>` : ""}</div>${secBody(c, q, sec)}</div>` : "";
+    const explainHtml = sec ? `<div class="explain${above ? " pre" : ""}"><div class="spread"><span class="eyebrow">Uitleg · ${esc(sec.title)}</span>${above && !cur.newSub ? `<button class="linkbtn" data-act="explain">Verberg</button>` : ""}</div>${secBody(c, q, sec)}</div>` : "";
     const lastOfRound = !ui.retry && ui.round.length >= ROUND, lastOfRetry = ui.retry && ui.retry.i >= ui.retry.queue.length - 1;
     const retryN = lastOfRound ? retryList().length : 0;
     const nextLabel = lastOfRound ? (retryN ? `Herkansing (${retryN}) →` : "Bekijk ronde →") : lastOfRetry ? "Bekijk ronde →" : "Volgende vraag →";
@@ -284,7 +284,7 @@
     const cur = ui.cur, res = cur.res, lines = Math.max(4, Math.min(18, String(cur.code).split("\n").length + 1));
     const mod = c.modules && c.modules[d.id], sec = mod && mod.sections.find(x => x.sub === q.s);
     const above = ui.explain && sec && (!cur.checked || ui.explainAbove);
-    const explainHtml = sec ? `<div class="explain${above ? " pre" : ""}"><div class="spread"><span class="eyebrow">Uitleg · ${esc(sec.title)}</span>${above ? `<button class="linkbtn" data-act="explain">Verberg</button>` : ""}</div>${secBody(c, q, sec)}</div>` : "";
+    const explainHtml = sec ? `<div class="explain${above ? " pre" : ""}"><div class="spread"><span class="eyebrow">Uitleg · ${esc(sec.title)}</span>${above && !cur.newSub ? `<button class="linkbtn" data-act="explain">Verberg</button>` : ""}</div>${secBody(c, q, sec)}</div>` : "";
     const hints = q.h || [], maxH = hints.length + 1;   // laatste niveau = voorbeeldoplossing
     const prev = !cur.checked && prevCode(q.id);
     const lastOfRound = !ui.retry && ui.round.length >= ROUND, lastOfRetry = ui.retry && ui.retry.i >= ui.retry.queue.length - 1;
