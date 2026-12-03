@@ -47,12 +47,25 @@
     const ids = courseIds(), seen = id => C.stats(id, { kind: "all" }).seen;
     // Op percentage, hoogste eerst (afgerond); bij gelijk: begonnen vóór niet begonnen (T, 26-11-2026).
     const rp = id => Math.round(C.progress(id).pct * 100);
-    const sorted = [...ids].sort((a, b) => rp(b) - rp(a) || (seen(b) > 0) - (seen(a) > 0));
-    return `<div class="courses">${sorted.map(id => {
+    const byPct = [...ids].sort((a, b) => rp(b) - rp(a) || (seen(b) > 0) - (seen(a) > 0));
+    // Eigen volgorde (T, 3-12-2026): via het kleine sorteersymbool; nieuwe cursussen komen achteraan.
+    const own = courseOrder(), sorted = own ? [...own.filter(id => ids.includes(id)), ...byPct.filter(id => !own.includes(id))] : byPct;
+    const sm = ui.sortMode;
+    return `<div class="ov-bar">${sm && own ? `<button class="linkbtn small" data-act="sortreset">Op percentage</button>` : ""}<button class="sortbtn${sm ? " on" : ""}" data-act="sortmode" aria-label="${sm ? "Klaar met sorteren" : "Volgorde aanpassen"}" title="${sm ? "Klaar" : "Volgorde aanpassen"}">${sm ? "✓" : "⇅"}</button></div>
+    <div class="courses">${sorted.map((id, i) => {
       const c = A.certs[id], pr = C.progress(id), started = seen(id) > 0;
+      if (sm) return `<div class="course sorting"><span class="c-name"><b>${esc(c.name)}</b></span><span class="mv"><button data-act="sortmove" data-id="${id}" data-dir="-1" aria-label="Omhoog" ${i === 0 ? "disabled" : ""}>▲</button><button data-act="sortmove" data-id="${id}" data-dir="1" aria-label="Omlaag" ${i === sorted.length - 1 ? "disabled" : ""}>▼</button></span></div>`;
       return `<div class="course"><button class="c-main" data-act="go" data-id="${id}" aria-label="${esc(c.name)}: oefenen">
         <span class="c-top"><span class="c-name"><b>${esc(c.name)}</b><span class="small muted">${esc([c.code, c.questions.length + " vragen"].filter(Boolean).join(" · "))}</span></span><span class="c-pct">${started ? pct(pr.pct) : "Nieuw"}</span></span>
         ${meter(pr)}</button><button class="c-topics" data-act="cert" data-id="${id}">Kies onderwerp ›</button></div>`; }).join("")}</div>`;
+  }
+
+  const ORDER_KEY = "leren:order";
+  function courseOrder() { try { const o = JSON.parse(localStorage.getItem(ORDER_KEY) || "null"); return Array.isArray(o) && o.length ? o : null; } catch (e) { return null; } }
+  function currentOrder() {   // de volgorde zoals hij nu op het scherm staat
+    const ids = courseIds(), seen = id => C.stats(id, { kind: "all" }).seen, rp = id => Math.round(C.progress(id).pct * 100);
+    const byPct = [...ids].sort((a, b) => rp(b) - rp(a) || (seen(b) > 0) - (seen(a) > 0)), own = courseOrder();
+    return own ? [...own.filter(id => ids.includes(id)), ...byPct.filter(id => !own.includes(id))] : byPct;
   }
 
   /* ---------------- startscherm ---------------- */
@@ -458,6 +471,15 @@
     toggle: el => { ui.open[el.dataset.id] = !ui.open[el.dataset.id]; render(); },
     check, next, nextround: nextRound,
     crun: () => codeRun("run"),
+    sortmode: () => { ui.sortMode = !ui.sortMode; render(); },
+    sortmove: el => {
+      const o = currentOrder(), i = o.indexOf(el.dataset.id), j = i + Number(el.dataset.dir);
+      if (j < 0 || j >= o.length) return;
+      [o[i], o[j]] = [o[j], o[i]];
+      try { localStorage.setItem(ORDER_KEY, JSON.stringify(o)); } catch (e) {}
+      render();
+    },
+    sortreset: () => { try { localStorage.removeItem(ORDER_KEY); } catch (e) {} render(); },
     try: el => { const k = cert().cards.find(x => x.id === el.dataset.id); ui.tries = ui.tries || {}; ui.tries[k.id] = { code: k.code, res: null, busy: false }; tryRun(k.id); },
     tryrun: el => tryRun(el.dataset.id),
     tryreset: el => { const k = cert().cards.find(x => x.id === el.dataset.id); ui.tries[k.id] = { code: k.code, res: null, busy: false }; render(); },
