@@ -1,0 +1,90 @@
+{
+  "format_version": 2,
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-03T03:32:21Z",
+  "prompt_version": "taak-v2",
+  "date_note": "",
+  "exceptional": false,
+  "article_type": "nieuws",
+  "article_id": "9adcbf8bc0d0",
+  "url": "https://www.databricks.com/blog/scaling-oncology-data-extraction-databricks",
+  "headline": "Flatiron haalt met taalmodellen kankergegevens uit artsenverslagen",
+  "summary": "Flatiron Health haalt met taalmodellen onderzoeksvariabelen uit vrije tekst van bijna 2,5 miljoen patiënten. Elke pipeline regelt zijn eigen rekenkracht als code op Databricks, en de uitkomst wordt getoetst aan menselijke labels.",
+  "story": [
+    "Flatiron Health haalt met taalmodellen (LLM's) onderzoeksgegevens uit vrije tekst. Het gaat om pathologieverslagen, notities van artsen, radiologieverslagen en ontslagbrieven. Uit die teksten halen ze bijvoorbeeld de diagnose, de reden voor een behandeling en of de ziekte verder ging. In 2026 deden ze dat voor bijna 2,5 miljoen patiënten.",
+    "Elke pipeline is Python-code die zelf beschrijft welke rekenkracht hij nodig heeft. Bij de start komt er een tijdelijk cluster (ephemeral cluster) op, en na de job gaat het weer uit. Met Ray verdelen ze het werk over veel machines. Die sturen de prompts naar modellen in Bedrock. Eén variabele kan tot een miljoen prompts vragen, van gemiddeld zo'n 20.000 tokens.",
+    "Hoe weten ze of het klopt? Ze vergelijken de uitkomst met labels van ervaren medisch codeurs (abstractors). Dat meten ze met hun eigen, gepubliceerde VALID-raamwerk. Voor een nieuwe variabele maakt een aparte taak eerst gelabelde voorbeelden en test die verschillende versies van de prompt. Pas daarna gaat de variabele naar productie.",
+    "De instellingen van clusters en pipelines staan in code, met de Databricks SDK en Declarative Automation Bundles. Een Databricks-job dient als wachtrij. Voor Dataflow laat dit zien waar bundels uit fase 5 naartoe kunnen: elke pipeline legt zijn eigen rekenkracht vast als code. Zo draait dezelfde code eerst op een paar duizend dossiers en daarna op een hele groep patiënten.",
+    "Voor een zorginstelling is het patroon herkenbaar: documenten als invoer, een taalmodel dat er vaste velden uit haalt, en controle tegen menselijke labels. Let wel op het verschil: Flatiron stuurt de prompts naar Bedrock, buiten Databricks. Bij jou mag zorgdata alleen naar AI binnen Databricks. Het artikel noemt ook geen modellen en geen nauwkeurigheidscijfers."
+  ],
+  "key_facts": [
+    "Blog van Databricks, 2 december 2026, met Flatiron Health, Vlad Marin en Javier Poveda Panter.",
+    "Gebruikte tools: Ray on Databricks, tijdelijke clusters per job, de Databricks SDK, Declarative Automation Bundles, een Databricks-job als wachtrij en Amazon Bedrock voor de modellen.",
+    "Eén variabele kan tot 1 miljoen prompts van gemiddeld ongeveer 20.000 tokens kosten; een run kan dagen duren.",
+    "Vóór de overstap waren projecten beperkt tot groepen van ongeveer 100.000 patiënten; in 2026 dekt LLM-extractie bijna 2,5 miljoen patiënten in vier Panoramic-groepen (borst, prostaat, NSCLC, hematologie).",
+    "Kwaliteit wordt getoetst aan labels van klinische abstractors, volgens het VALID-raamwerk van Flatiron.",
+    "Het team bestond uit drie tot vijf engineers; het artikel noemt niet welke taalmodellen ze gebruiken."
+  ],
+  "personal_relevance": "Een concreet voorbeeld van AI op zorgdocumenten met controle tegen menselijke labels, precies het soort toepassing dat je verantwoord wilt verkennen.",
+  "experiment": "Schrijf tien korte, verzonnen pathologie-achtige verslagen en label zelf één veld (bijv. 'tumorgrootte in mm'). Laat een AI-functie binnen Databricks, zoals ai_query, dat veld eruit halen en tel hoe vaak het klopt met jouw labels.",
+  "limitations": [
+    "Het artikel noemt geen modellen en geen nauwkeurigheidscijfers.",
+    "Flatiron gebruikt Bedrock buiten Databricks; dat past niet bij jullie regel voor zorgdata.",
+    "Klantverhaal op de blog van Databricks: de leverancier vertelt het verhaal."
+  ],
+  "availability_status": "onbekend",
+  "official_docs": [
+    {
+      "label": "VALID-raamwerk van Flatiron",
+      "url": "https://resources.flatiron.com/publications/ensuring-reliability-of-curated-ehr-derived-data-the-validation-of-accuracy-for-llm/ml-extracted-information-and-data-valid-framework"
+    }
+  ],
+  "topics": [
+    "ai_on_data_platform",
+    "ai_in_healthcare",
+    "ai_evaluation_observability"
+  ],
+  "quality": {
+    "depth": 0.7,
+    "practicality": 0.5,
+    "novelty": 0.6
+  },
+  "development_key": "flatiron-llm-extractie-2026",
+  "soort": "praktijk",
+  "fit": {
+    "score": 0.65,
+    "why": "Zorg en AI zoals je 👍 voor zorgkennis bij AI-assistenten, en concreter dan het klantverhaal dat je te vaag vond."
+  },
+  "labels": [
+    "ai-in-de-zorg",
+    "ai-documentextractie",
+    "ray-op-databricks"
+  ],
+  "project_ref": {
+    "fase": 5,
+    "quote": "Voor Dataflow laat dit zien waar bundels uit fase 5 naartoe kunnen",
+    "why": "Je bouwt nu je eerste bundel-job; Flatiron laat zien hoe ver je rekenkracht als code kunt doortrekken."
+  },
+  "terms": [
+    {
+      "term": "ephemeral cluster",
+      "explanation": "Een cluster dat alleen voor één job opstart en daarna weer verdwijnt. Je betaalt dus niet voor een cluster dat stilstaat."
+    },
+    {
+      "term": "Ray",
+      "explanation": "Een open-source framework om Python-werk over veel machines tegelijk te verdelen, bijvoorbeeld een miljoen aanroepen van een taalmodel."
+    },
+    {
+      "term": "Bedrock",
+      "explanation": "De dienst van Amazon (AWS) waarmee je taalmodellen zoals Claude in je eigen cloudomgeving gebruikt."
+    },
+    {
+      "term": "abstractors",
+      "explanation": "Medisch geschoolde mensen die gegevens met de hand uit dossiers halen. Hun labels gelden als maatstaf voor wat een model eruit haalt."
+    },
+    {
+      "term": "Declarative Automation Bundles",
+      "explanation": "De nieuwe naam van Databricks Asset Bundles: een Databricks-project, zoals jobs en pipelines, als code beschrijven en naar meerdere omgevingen uitrollen."
+    }
+  ]
+}

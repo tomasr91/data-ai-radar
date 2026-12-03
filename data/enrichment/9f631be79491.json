@@ -1,0 +1,100 @@
+{
+  "format_version": 2,
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-03T03:32:21Z",
+  "prompt_version": "taak-v2",
+  "date_note": "",
+  "exceptional": false,
+  "article_type": "nieuws",
+  "article_id": "9f631be79491",
+  "url": "https://www.databricks.com/blog/incremental-rewind-spark-declarative-pipelines",
+  "headline": "Terugspoelen in een pipeline: tabel én verwerkte stand gaan samen terug",
+  "summary": "Databricks bouwt een terugspoelknop (incremental rewind) voor Spark Declarative Pipelines. Je zet de data én de administratie van wat al verwerkt is terug, en verwerkt daarna opnieuw. Nu in bèta.",
+  "story": [
+    "Databricks heeft een terugspoelknop (incremental rewind) gebouwd voor Spark Declarative Pipelines. Gaat er iets mis, dan zet je de hele pipeline terug naar een eerder moment. Dat geldt voor de tabellen én voor de administratie van wat al verwerkt is. De functie is in bèta.",
+    "Waarom is dat nodig? Met RESTORE zet je een Delta-tabel terug naar een oude versie. Maar de stream die de tabel vulde, denkt dan nog steeds dat die data al verwerkt is. Het is alsof je een boek terugzet in de kast, terwijl je bladwijzer achterin blijft zitten. Daarom moest je tot nu toe vaak met de hand een inhaalrun (backfill) doen.",
+    "Zo werkt het. Tijdens het draaien legt de pipeline regelmatig terugspoelpunten vast: een momentopname van de metadata van elke flow en dataset. Je kiest een punt van vóór de fout en past de data of de logica aan. Bij de volgende run wordt alles vanaf dat punt opnieuw verwerkt. Een speciale stuurbatch (control batch) slaat over wat een flow al had gelezen, zodat niets dubbel binnenkomt.",
+    "Daarvoor paste Databricks de checkpoint van Structured Streaming aan. Een gekozen batch blijft tot 7 dagen bewaard, langer dan de gewone 100 batches. Voor Auto Loader kwam er een apart logboek, omdat meldingen over nieuwe bestanden maar één keer te lezen zijn.",
+    "Je gebruikt zelf dbt en geen declaratieve pipelines. Toch is het principe herkenbaar: bij incrementeel laden is alleen de tabel terugzetten niet genoeg, je moet ook terug naar wat al verwerkt was. Rewind spoelt de code en instellingen nog niet terug. En wie verderop de data gebruikt, ziet nog niet dat er teruggespoeld is."
+  ],
+  "key_facts": [
+    "Blog van Databricks Engineering door Jose Torres, 2 december 2026. Incremental rewind voor Spark Declarative Pipelines is in bèta.",
+    "De pipeline legt terugspoelpunten (rewind points) vast; bij triggered pipelines tussen updates, ook continue pipelines worden ondersteund.",
+    "Na terugspoelen verwerkt de volgende update de data opnieuw; een 'control batch' slaat data over die een flow al had gelezen.",
+    "Pinning bewaart een gekozen batch met zijn checkpointdata tot 7 dagen, langer dan de gewone bewaartermijn van 100 batches.",
+    "Auto Loader wordt ondersteund via een nieuw 'rewind log' met metadata van gearchiveerde checkpointbestanden.",
+    "Nog niet mogelijk: de definitie (code, parameters, SQL-instellingen) terugspoelen, en afnemers laten zien dat er teruggespoeld is."
+  ],
+  "personal_relevance": "Laat zien waarom herstellen bij incrementeel laden meer vraagt dan een tabel terugzetten, iets wat je ook bij incrementele dbt-modellen tegenkomt.",
+  "experiment": "Maak in Databricks Free Edition een kleine Delta-tabel met verzonnen metingen, voer drie wijzigingen uit en bekijk ze met DESCRIBE HISTORY. Zet de tabel met RESTORE terug en bedenk welke stap een incrementeel proces daarna zou overslaan.",
+  "limitations": [
+    "Bèta: de functie kan nog veranderen.",
+    "Code, parameters en instellingen spoel je nog niet terug.",
+    "Afnemers verderop zien nog niet dat er teruggespoeld is."
+  ],
+  "availability_status": "preview",
+  "official_docs": [
+    {
+      "label": "Rewind (bèta-documentatie)",
+      "url": "https://docs.databricks.com/aws/en/ldp/rewind"
+    },
+    {
+      "label": "Meet SDP Rewind (introductie)",
+      "url": "https://community.databricks.com/t5/technical-blog/meet-sdp-rewind-an-undo-button-for-your-etl-pipelines/ba-p/166459"
+    },
+    {
+      "label": "Delta time travel en RESTORE",
+      "url": "https://docs.databricks.com/aws/en/tables/history#time-travel"
+    }
+  ],
+  "topics": [
+    "data_ingestion",
+    "databricks_data_engineering",
+    "data_quality_observability"
+  ],
+  "quality": {
+    "depth": 0.75,
+    "practicality": 0.4,
+    "novelty": 0.7
+  },
+  "development_key": "sdp-incremental-rewind-2026",
+  "soort": "achtergrond",
+  "fit": {
+    "score": 0.5,
+    "why": "Achtergrond over pipelines zoals je 👍 voor declaratieve pipelines, maar een ingestionstuk over CDC scoorde voor jou te hoog."
+  },
+  "labels": [
+    "declaratieve-pipelines",
+    "pipeline-rewind",
+    "streaming"
+  ],
+  "project_ref": null,
+  "terms": [
+    {
+      "term": "Spark Declarative Pipelines",
+      "explanation": "Een manier om een pipeline te beschrijven als welke tabellen er moeten komen en hoe, waarna Spark zelf de volgorde en verwerking regelt."
+    },
+    {
+      "term": "backfill",
+      "explanation": "Een inhaalrun: oude data opnieuw door een pipeline halen, bijvoorbeeld na een fout of een nieuwe kolom."
+    },
+    {
+      "term": "control batch",
+      "explanation": "Een speciale batch in de checkpoint die een handeling vastlegt, zoals terugspoelen, in plaats van nieuwe data te verwerken."
+    },
+    {
+      "term": "checkpoint",
+      "explanation": "Een opgeslagen administratie van wat een stream al heeft verwerkt. Na een storing gaat de verwerking daar verder, zonder dubbel werk."
+    },
+    {
+      "term": "Auto Loader",
+      "explanation": "Een functie in Databricks die nieuwe bestanden in cloudopslag vanzelf ziet en ze stap voor stap inleest, zonder dat je bijhoudt wat al verwerkt is."
+    }
+  ],
+  "showcase": {
+    "caption": "Zo zet je vandaag een losse Delta-tabel terug. Dit is precies wat volgens het artikel niet genoeg is: de stream die de tabel vulde, onthoudt nog dat versie 13 en 14 al verwerkt zijn.",
+    "language": "sql",
+    "code": "-- Welke versies heeft de tabel?\nDESCRIBE HISTORY bronze.metingen;\n\n-- Hoe zag versie 12 eruit?\nSELECT * FROM bronze.metingen VERSION AS OF 12;\n\n-- Zet de tabel terug naar versie 12\nRESTORE TABLE bronze.metingen TO VERSION AS OF 12;",
+    "note": "Dit is gewone Delta-syntax uit de documentatie. Rewind zelf start je volgens de bèta-documentatie vanuit de pipeline; het artikel toont daar geen code voor."
+  }
+}
