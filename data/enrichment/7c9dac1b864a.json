@@ -1,0 +1,118 @@
+{
+  "format_version": 2,
+  "article_id": "7c9dac1b864a",
+  "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+  "headline": "Laat een coding agent opnieuw proberen, en de ranglijst draait om",
+  "summary": "Databricks gaf Claude Code en Codex tot vijf pogingen per taak, met alleen 'probeer opnieuw' als feedback. Het aantal opgeloste taken steeg vaak met de helft, en het beste model na één poging bleek niet altijd het beste na vijf.",
+  "story": [
+    "De meeste ranglijsten van coding agents tellen alleen de eerste poging. Maar zo werk je er niet mee: je kijkt naar het resultaat en vraagt om een verbetering. Het onderzoeksteam van Databricks testte daarom wat er gebeurt als een agent het gewoon opnieuw mag proberen.",
+    "De opzet is bewust eenvoudig. Haalt een oplossing niet alle tests, dan krijgt de agent alleen de boodschap 'Not quite right, try again' en het aantal geslaagde controles. Hij hoort niet welke test faalde. Hij werkt verder in dezelfde map, tot hij slaagt of vijf pogingen op zijn. Ze telden steeds hoeveel taken na N pogingen opgelost waren, een oplopend percentage (cumulative solve rate).",
+    "Het team draaide dit met Claude Code en Codex op twee testsets. De eerste is SWE-bench Live, met 97 echte GitHub-problemen. De tweede is een eigen set van 100 taken uit het werk van Databricks zelf. Op SWE-bench Live begon Sonnet 5 bijna 10 procentpunt voor op GPT-6 Sol. Na vijf pogingen stond Sol toch boven: 51,9 tegen 47,4 procent. Op de eigen set kwamen drie modellen allemaal uit op 95 tot 97 procent.",
+    "De les: één poging onderschat wat een agent kan, en het beste model in één keer is niet altijd het beste als hij mag bijsturen. Opnieuw proberen helpt wel niet altijd. In één taak bleef de agent vijf keer aan het verkeerde stuk code schaven en kwam hij er niet uit.",
+    "Voor je eigen werk met Claude Code is het een bruikbaar idee. Laat de agent zijn dbt-model pas inleveren als `dbt build` slaagt, en geef hem bij een mislukking alleen de uitkomst terug. Kies je een model voor zulk werk, kijk dan niet alleen naar de score na één poging."
+  ],
+  "key_facts": [
+    "Blog van het Databricks AI Research Team, gepubliceerd op 3 december 2026.",
+    "Bij een mislukte oplossing krijgt de agent alleen 'Not quite right, try again…' en het aantal geslaagde controles, geen falende testgevallen.",
+    "Hooguit vijf pogingen per taak; elke poging gaat verder vanaf de vorige oplossing in dezelfde werkmap.",
+    "Getest met Codex en Claude Code, op SWE-bench Live (97 geselecteerde taken) en de interne Databricks Bench V2 (100 taken).",
+    "SWE-bench Live: Sonnet 5 begint bijna 10 procentpunt voor op GPT-6 Sol; na vijf pogingen 51,9% (Sol) tegen 47,4% (Sonnet 5). De GPT-6-configuraties lossen 55 tot 67% meer taken op.",
+    "Databricks Bench V2: de voorsprong van 9 tot 11 procentpunt van Astra op Sonnet 5.5 en Sol verdwijnt grotendeels; alle drie halen 95 tot 97%. De zes modellen winnen 7 tot 17 procentpunt.",
+    "Volgens het team stijgt het slagingspercentage met opnieuw proberen met 50% of meer; Databricks gebruikt de methode voor Unity Gateway Smart Routing en Genie Code."
+  ],
+  "personal_relevance": "Het laat zien dat een agent die zichzelf mag controleren en bijsturen veel meer haalt dan zijn score na één poging doet vermoeden.",
+  "experiment": "Geef Claude Code vijf kleine dbt-taken op een openbare dataset en laat hem pas stoppen als `dbt build` slaagt. Noteer per taak bij welke poging het lukte en reken het oplopende percentage uit zoals in het voorbeeld.",
+  "limitations": [
+    "Het onderzoek komt van Databricks zelf; de interne testset is niet openbaar.",
+    "Het artikel noemt geen kosten of tijd van de extra pogingen.",
+    "Een agent kan blijven hangen in de verkeerde oplossing; meer pogingen helpen dan niet."
+  ],
+  "availability_status": "onbekend",
+  "official_docs": [],
+  "topics": [
+    "claude_ai_development",
+    "ai_evaluation_observability",
+    "ai_agents_rag"
+  ],
+  "quality": {
+    "depth": 0.7,
+    "practicality": 0.55,
+    "novelty": 0.6
+  },
+  "development_key": "coding-agents-try-again-dec-2026",
+  "date_note": "",
+  "exceptional": false,
+  "article_type": "nieuws",
+  "soort": "achtergrond",
+  "fit": {
+    "score": 0.62,
+    "why": "Lijkt op je duimen voor de dbt Labs-proef met Claude: het proces om het model heen maakt het verschil."
+  },
+  "labels": [
+    "agent-evals",
+    "foutanalyse",
+    "claude-modellen"
+  ],
+  "project_ref": null,
+  "terms": [
+    {
+      "term": "coding agents",
+      "explanation": "AI-assistenten die zelf code schrijven, uitvoeren en testen in een project, zoals Claude Code of Codex."
+    },
+    {
+      "term": "SWE-bench Live",
+      "explanation": "Een testset met echte problemen uit GitHub-projecten die steeds wordt aangevuld. Een agent slaagt als de tests van de echte oplossing daarna goed gaan."
+    },
+    {
+      "term": "cumulative solve rate",
+      "explanation": "Het deel van de taken dat binnen de eerste N pogingen is opgelost. Het getal kan per poging alleen gelijk blijven of stijgen."
+    },
+    {
+      "term": "Codex",
+      "explanation": "De coding agent van OpenAI, vergelijkbaar met Claude Code."
+    }
+  ],
+  "showcase": {
+    "caption": "Zo reken je het oplopende percentage uit: per taak staat bij welke poging hij slaagde (leeg = nooit). Na vijf pogingen is 70% opgelost, tegen 30% na de eerste.",
+    "language": "sql",
+    "code": "WITH taken(taak, opgelost_bij_poging) AS (\n  VALUES ('t1',1),('t2',1),('t3',2),('t4',NULL),('t5',3),\n         ('t6',1),('t7',5),('t8',NULL),('t9',2),('t10',NULL)\n),\npogingen AS (SELECT * FROM range(1, 6) p(poging))\nSELECT\n  poging,\n  COUNT(*) FILTER (WHERE opgelost_bij_poging <= poging) AS opgelost,\n  ROUND(100.0 * COUNT(*) FILTER (WHERE opgelost_bij_poging <= poging)\n        / COUNT(*), 0) AS cumulatief_pct\nFROM pogingen CROSS JOIN taken\nGROUP BY poging\nORDER BY poging;",
+    "result": {
+      "columns": [
+        "poging",
+        "opgelost",
+        "cumulatief_pct"
+      ],
+      "rows": [
+        [
+          1,
+          3,
+          30.0
+        ],
+        [
+          2,
+          5,
+          50.0
+        ],
+        [
+          3,
+          6,
+          60.0
+        ],
+        [
+          4,
+          6,
+          60.0
+        ],
+        [
+          5,
+          7,
+          70.0
+        ]
+      ]
+    },
+    "note": "Het artikel bevat zelf geen code; dit is de telling achter het oplopende percentage, nagebouwd in gewone SQL."
+  },
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-04T03:19:46Z",
+  "prompt_version": "taak-v2"
+}
