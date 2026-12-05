@@ -1,0 +1,126 @@
+{
+  "format_version": 2,
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-05T03:26:16Z",
+  "prompt_version": "taak-v2",
+  "date_note": "",
+  "exceptional": false,
+  "article_id": "e5da10cba9ec",
+  "url": "https://www.databricks.com/blog/how-openalex-went-week-long-batches-daily-releases-databricks",
+  "headline": "OpenAlex bouwt elke nacht zijn hele catalogus opnieuw, en durft dat",
+  "summary": "De open onderzoekscatalogus OpenAlex ging van batches van een week naar een dagelijkse release op Databricks. Ze herbouwen hele tabellen, publiceren pas als controles slagen, en laten AI-agents het meeste programmeerwerk doen.",
+  "story": [
+    "OpenAlex is een gratis, open catalogus van wetenschappelijk werk: 445 miljoen publicaties en bijna 3,7 miljard citaties. Vroeger kostte een grote correctie vijf tot zeven dagen, en een melding van een gebruiker twee weken of meer. Sinds de overstap naar Databricks staat een correctie binnen een dag live.",
+    "Elke nacht draait één pipeline in vier stappen: nieuwe en gewijzigde records inlezen, ze koppelen aan het juiste werk, controleren en publiceren. De grote bronnen lezen ze incrementeel in: alleen wat nieuw of gewijzigd is. Maar de eindtabellen bouwen ze daarna helemaal opnieuw op, ook de tabel met alle werken. Dat kost meer rekenkracht, maar een nieuwe regel geldt zo de volgende ochtend voor de hele catalogus. Bij alleen bijwerken kan oude data blijven hangen of een fout onzichtbaar worden.",
+    "Voor het publiceren draaien ongeveer twaalf controles, bijvoorbeeld of er werken hun samenvatting of citaties kwijt zijn. Faalt er één, dan wordt er niets gepubliceerd. Vergelijk het met een bakker die de hele partij weggooit als één brood verkeerd smaakt: liever een dag geen update dan een kapotte catalogus. Het hele project staat in één bundel; codewijzigingen gaan automatisch live, de data pas als de controles slagen.",
+    "AI zit op meerdere plekken. Met ai_query maken ze van elk werk embeddings en laten ze Claude-modellen als beoordelaar de uitkomst controleren. Een getraind model koppelt nieuwe records aan het juiste werk: 99,1 procent goed, tegen 76,9 procent met de oude regel op titel. Het team van vijf laat bijna alle wijzigingen door AI-codeeragents maken. Claude-skills beschrijven de pipeline, zodat de agent weet waar een wijziging hoort; mensen keuren de uitkomst goed.",
+    "Voor Dataflow is dit handig om je fase 4 nog eens langs te lopen: incrementeel inlezen en daarna volledig herbouwen is een bewuste keuze, geen luiheid. Let wel op: dit is een klantverhaal op de Databricks-blog. Kosten noemt het niet, en de duur van de grote nachtrun staat er op twee plekken verschillend in."
+  ],
+  "key_facts": [
+    "Gepubliceerd op 3 december 2026 door Casey Meyer op de Databricks-blog (klantverhaal).",
+    "OpenAlex bevat 445 miljoen werken, 98 miljoen auteurs, 151.000 instellingen en ongeveer 3,7 miljard citaties; de API kreeg meer dan een miljard aanroepen per maand.",
+    "Oud: Python met twee Postgres-databases (ongeveer 9 TB); een grote batch kostte 5 tot 7 dagen. Nieuw (project 'Walden', live sinds november 2025): Spark Declarative Pipelines, Lakeflow Jobs, één bundel, Delta-tabellen en Unity Catalog.",
+    "Ongeveer twaalf controles vóór publicatie; faalt er één, dan stopt het publiceren. Op 12 oktober werden 65 miljoen werken in één nachtrun van 9,3 uur verwerkt (de tabel in het artikel zegt 8 uur).",
+    "Opzoeken van één record (ongeveer 58 procent van de API-verzoeken) verhuisde in juli 2026 naar Lakebase Postgres, met gemiddeld ongeveer 2 milliseconden per opzoeking.",
+    "Recordkoppeling met een getraind model: 99,1 procent goed tegen 76,9 procent met de oude titelregel; 17,3 miljoen dubbele werken gevonden en samengevoegd. Een team van vijf maakt bijna alle wijzigingen met AI-codeeragents en Claude-skills."
+  ],
+  "personal_relevance": "Een concreet voorbeeld van een team dat bewust kiest voor volledig herbouwen met een controlepoort ervoor, en dat AI-agents met skills inzet voor het pipelinewerk.",
+  "experiment": "Bouw in dbt op een openbare dataset een kleine controle die het aantal rijen met een gevuld veld vergelijkt met de vorige run, en laat de run falen als dat meer dan 2 procent daalt.",
+  "limitations": [
+    "Klantverhaal op de blog van de leverancier: de resultaten zijn niet onafhankelijk gecontroleerd.",
+    "Het artikel noemt geen kosten van de volledige herbouw.",
+    "De duur van de grote nachtrun staat er verschillend in (9,3 uur in de tekst, 8 uur in de tabel)."
+  ],
+  "availability_status": "beschikbaar",
+  "official_docs": [
+    {
+      "label": "Lakebase synced tables",
+      "url": "https://docs.databricks.com/aws/en/oltp/projects/sync-tables"
+    },
+    {
+      "label": "OpenAlex",
+      "url": "https://openalex.org/"
+    }
+  ],
+  "topics": [
+    "databricks_data_engineering",
+    "data_quality_observability",
+    "claude_ai_development",
+    "data_ingestion"
+  ],
+  "quality": {
+    "depth": 0.8,
+    "practicality": 0.65,
+    "novelty": 0.6
+  },
+  "development_key": "openalex-databricks-dec-2026",
+  "article_type": "nieuws",
+  "soort": "praktijk",
+  "fit": {
+    "score": 0.6,
+    "why": "Concreet praktijkverhaal met tools en afwegingen; je duimde eerder vooral praktische dbt- en Genie-stukken, en twee agentpraktijkverhalen gingen omlaag."
+  },
+  "labels": [
+    "declaratieve-pipelines",
+    "lakebase",
+    "foutanalyse",
+    "claude-code-skills"
+  ],
+  "project_ref": {
+    "fase": 4,
+    "quote": "Voor Dataflow is dit handig om je fase 4 nog eens langs te lopen",
+    "why": "De keuze tussen incrementeel bijwerken en volledig herbouwen speelt ook bij dbt-modellen."
+  },
+  "terms": [
+    {
+      "term": "incrementeel",
+      "explanation": "Alleen verwerken wat nieuw of gewijzigd is sinds de vorige keer, in plaats van alles opnieuw."
+    },
+    {
+      "term": "ai_query",
+      "explanation": "De algemene AI-functie in Databricks SQL: je kiest zelf een model en schrijft zelf de opdracht, en krijgt per rij een antwoord."
+    },
+    {
+      "term": "embeddings",
+      "explanation": "Rijen getallen die de betekenis van een tekst vastleggen, zodat je teksten op betekenis kunt vergelijken en zoeken."
+    },
+    {
+      "term": "Claude-skills",
+      "explanation": "Mappen met instructies die Claude pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
+    }
+  ],
+  "showcase": {
+    "caption": "Het idee van de controlepoort: vergelijk per controle het aantal van vandaag met gisteren, en stop met publiceren als er ineens veel minder is.",
+    "language": "sql",
+    "code": "SELECT v.controle, g.aantal AS gisteren, v.aantal AS vandaag,\n  CASE WHEN v.aantal < g.aantal * 0.98 THEN 'STOP' ELSE 'ok' END AS uitkomst\nFROM vandaag v JOIN gisteren g USING (controle)\nORDER BY v.controle;",
+    "result": {
+      "columns": [
+        "controle",
+        "gisteren",
+        "vandaag",
+        "uitkomst"
+      ],
+      "rows": [
+        [
+          "met_abstract",
+          412000,
+          413500,
+          "ok"
+        ],
+        [
+          "met_citaties",
+          401000,
+          402100,
+          "ok"
+        ],
+        [
+          "met_instelling",
+          388000,
+          301200,
+          "STOP"
+        ]
+      ]
+    },
+    "note": "Zo werkt het idee in gewone SQL; hoe OpenAlex de controles precies schrijft en de grens van 2 procent staan niet in het artikel."
+  }
+}

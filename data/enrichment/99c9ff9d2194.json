@@ -1,0 +1,108 @@
+{
+  "format_version": 2,
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-05T03:26:16Z",
+  "prompt_version": "taak-v2",
+  "date_note": "",
+  "exceptional": false,
+  "article_id": "99c9ff9d2194",
+  "url": "https://www.databricks.com/blog/build-end-end-ml-workflows-genie-code",
+  "headline": "Genie Code bouwt een ML-model van notebook tot wekelijkse bundeljob",
+  "summary": "Een Databricks-engineer laat Genie Code in drie stappen een voorspelmodel bouwen: eerst een werkend model, dan tunen en uitrollen, en tot slot een bundel die elke week opnieuw traint en het model bewaakt.",
+  "story": [
+    "Marshall Krassenstein van Databricks liet Genie Code een compleet machine-learningtraject bouwen. Het voorbeeld is een model dat voorspelt of een lening niet wordt terugbetaald. De data is de openbare Lending Club-set die in elke Databricks-werkruimte staat. Hij werkt in drie stappen: kruipen, lopen en rennen (crawl, walk, run).",
+    "Bij het kruipen maakt Genie Code van ruwe data een eerste model. Het kiest welke leningen meetellen en haalt kolommen weg die het antwoord al verraden, zoals betalingen na het afsluiten. Dat heet lekken (leakage): het model lijkt goed, maar spiekt. Daarna traint het drie modellen en legt de uitkomsten vast in MLflow.",
+    "Bij het lopen komt de berekening van kenmerken in één functie en een tabel in Unity Catalog. Zo rekent het model bij trainen en voorspellen op dezelfde manier. Genie Code zoekt daarna de beste instellingen met Optuna. De recall stijgt daarmee van ongeveer 4 naar 62 procent: het model vindt veel meer van de leningen die misgaan. Tot slot zet het het beste model achter een endpoint dat naar nul schaalt als niemand het gebruikt.",
+    "Bij het rennen schrijft Genie Code een bundel (Declarative Automation Bundles) met drie taken na elkaar: kenmerken maken, trainen en uitrollen. De bundel heeft een dev- en een prod-omgeving, draait elke maandag om 6 uur en mailt bij een fout. Voor Dataflow is dit een bruikbaar voorbeeld bij stap 5.1: een job met taken die op elkaar wachten, omgevingen en een vast schema, allemaal als code. Een monitoringnotebook houdt daarna bij of de voorspellingen gaan afwijken.",
+    "De auteur is eerlijk over de grenzen. De pipeline zet elk nieuw model zonder controle live. In productie wil je eerst toetsen of het nieuwe model beter is dan het huidige, en bij kredietbesluiten een mens laten goedkeuren. Ook zegt hij steeds: controleer de code die Genie Code maakt."
+  ],
+  "key_facts": [
+    "Gepubliceerd op 3 december 2026 door Marshall Krassenstein op de Databricks-blog (Engineering).",
+    "Data: de Lending Club-voorbeeldset in /Volumes/samples/databricks/datasets/lending-club-loan-stats/, met 145 kolommen.",
+    "Getunede gradient boosting tegenover de eerste random forest op de testset: AUC 0,7212 tegen 0,7074, recall 0,6215 tegen 0,0443, F1 0,4685 tegen 0,0831.",
+    "Het Model Serving-endpoint schaalt naar nul en stond binnen 10 minuten klaar.",
+    "De bundel heeft drie afhankelijke taken (kenmerken, trainen, uitrollen), dev- en prod-targets, een wekelijks schema (maandag 6 uur) en mail bij fouten; uitrollen met databricks bundle deploy.",
+    "De auteur noemt zelf dat er geen promotiecontrole in zit: in productie eerst toetsen tegen het huidige model en eventueel menselijke goedkeuring."
+  ],
+  "personal_relevance": "Je ziet hoe een AI-assistent niet alleen code schrijft, maar ook een volledige bundeljob met taken, omgevingen en schema opzet, precies waar je in Dataflow nu mee bezig bent.",
+  "experiment": "Vraag Genie Code in Databricks Free Edition om een bundel met twee taken die op elkaar wachten (bijv. een notebook dat een openbare dataset inleest en één dat er een samenvattingstabel van maakt), en vergelijk de databricks.yml met wat je zelf in stap 5.1 schreef.",
+  "limitations": [
+    "Het artikel zegt niet of de gebruikte Genie Code-functies algemeen beschikbaar zijn of in preview.",
+    "De gegenereerde code staat niet in het artikel zelf, alleen in de bijbehorende repository.",
+    "Kleine slordigheden in de bron: soms een vaste catalogusnaam in plaats van een tijdelijke, en 'dagelijkse' monitoring terwijl het verkeer per week is nagebootst."
+  ],
+  "availability_status": "onbekend",
+  "official_docs": [
+    {
+      "label": "Repository met prompts en code (crawl, walk, run)",
+      "url": "https://github.com/mpkrass7/ml-crawl-walk-run-with-genie-code"
+    },
+    {
+      "label": "Declarative Automation Bundles",
+      "url": "https://docs.databricks.com/aws/en/dev-tools/bundles/"
+    },
+    {
+      "label": "Model Serving",
+      "url": "https://docs.databricks.com/aws/en/machine-learning/model-serving/"
+    },
+    {
+      "label": "Genie Ontology",
+      "url": "https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology"
+    }
+  ],
+  "topics": [
+    "ai_on_data_platform",
+    "cicd_data_deployment",
+    "databricks_data_engineering"
+  ],
+  "quality": {
+    "depth": 0.75,
+    "practicality": 0.7,
+    "novelty": 0.55
+  },
+  "development_key": "genie-code-ml-workflows-dec-2026",
+  "article_type": "nieuws",
+  "soort": "praktisch",
+  "fit": {
+    "score": 0.7,
+    "why": "Praktisch Genie-stuk met stappen en een repository, zoals je duim bij de Genie One-skill; ML zelf staat wat verder van je werk."
+  },
+  "labels": [
+    "genie-code",
+    "lakeflow-jobs",
+    "mlflow-modellen"
+  ],
+  "project_ref": {
+    "fase": 5,
+    "quote": "Voor Dataflow is dit een bruikbaar voorbeeld bij stap 5.1: een job met taken die op elkaar wachten, omgevingen en een vast schema, allemaal als code.",
+    "why": "Het artikel laat een complete bundel zien met afhankelijke taken, targets en een schema."
+  },
+  "terms": [
+    {
+      "term": "Genie Code",
+      "explanation": "De AI-assistent in Databricks die in notebooks, dashboards en de editor code en objecten voor je maakt en aanpast."
+    },
+    {
+      "term": "MLflow",
+      "explanation": "Een open-source platform, ingebouwd in Databricks, om AI-modellen en agents te volgen, te testen en te beheren."
+    },
+    {
+      "term": "recall",
+      "explanation": "Welk deel van de echte gevallen een model terugvindt. Een recall van 62 procent betekent: van elke 100 leningen die misgaan, ziet het model er 62."
+    },
+    {
+      "term": "Declarative Automation Bundles",
+      "explanation": "De nieuwe naam van Databricks Asset Bundles: een Databricks-project, zoals jobs en pipelines, als code beschrijven en naar meerdere omgevingen uitrollen."
+    },
+    {
+      "term": "endpoint",
+      "explanation": "Een vast webadres waar een model op draait. Een app of notebook stuurt er gegevens heen en krijgt een voorspelling terug."
+    }
+  ],
+  "showcase": {
+    "caption": "Zo ziet een bundel eruit met drie taken die op elkaar wachten, een wekelijks schema en een dev- en prod-omgeving, zoals Genie Code die in het artikel maakte.",
+    "language": "yaml",
+    "code": "bundle:\n  name: leningen-ml\n\nresources:\n  jobs:\n    wekelijks_hertrainen:\n      name: wekelijks-hertrainen\n      schedule:\n        quartz_cron_expression: \"0 0 6 ? * MON\"\n        timezone_id: Europe/Amsterdam\n      email_notifications:\n        on_failure: [jij@example.com]\n      tasks:\n        - task_key: kenmerken\n          notebook_task:\n            notebook_path: ./src/kenmerken.py\n        - task_key: trainen\n          depends_on: [{task_key: kenmerken}]\n          notebook_task:\n            notebook_path: ./src/trainen.py\n        - task_key: uitrollen\n          depends_on: [{task_key: trainen}]\n          notebook_task:\n            notebook_path: ./src/uitrollen.py\n\ntargets:\n  dev:\n    mode: development\n    default: true\n  prod:\n    mode: production",
+    "note": "Nagebouwd met de notatie uit de bundeldocumentatie; namen en paden zijn voorbeelden. De echte databricks.yml uit het artikel staat in de repository."
+  }
+}
