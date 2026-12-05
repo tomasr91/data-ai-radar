@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-05T03:27:40.414531Z",
+ "generated_at": "2026-12-05T04:13:47.580142Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-05T03:26:16Z",
@@ -628,7 +628,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.94,
+    "recency": 0.93,
     "source": 0.85,
     "quality": 0.67,
     "feedback": -0.03,
@@ -1412,7 +1412,7 @@
    "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.78,
+    "recency": 0.77,
     "source": 1.0,
     "quality": 0.62,
     "feedback": 0.01,
@@ -1780,7 +1780,7 @@
    "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.89,
+    "recency": 0.88,
     "source": 0.85,
     "quality": 0.6,
     "feedback": -0.07,
@@ -2030,7 +2030,7 @@
    "relevance_score": 92,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.78,
+    "recency": 0.77,
     "source": 0.8,
     "quality": 0.57,
     "feedback": 0.03,
@@ -3667,7 +3667,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.93,
+    "recency": 0.92,
     "source": 0.85,
     "quality": 0.62,
     "feedback": -0.05,
@@ -4150,7 +4150,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.78,
+    "recency": 0.77,
     "source": 0.51,
     "quality": 0.55,
     "feedback": 0.02,
@@ -7733,7 +7733,7 @@
    "relevance_score": 76,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.08,
+    "recency": 0.07,
     "source": 0.51,
     "quality": 0.65,
     "feedback": -0.03,
@@ -8270,7 +8270,7 @@
    "relevance_score": 72,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.24,
+    "recency": 0.23,
     "source": 0.51,
     "quality": 0.4,
     "feedback": 0.02,
@@ -12032,60 +12032,61 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-04T04:30:00Z",
+  "generated_at": "2026-12-05T04:20:00Z",
   "options": [
    {
-    "id": "datakwaliteit-monitoren",
-    "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
-    "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, zoals een tabel die te laat of te leeg is, en wat biedt Databricks daar zelf voor?",
-    "why": "De trend 'Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat' laat zien dat bewaking verschuift van vaste tests naar het opsporen van stille problemen.",
+    "id": "herbouwen-of-incrementeel",
+    "title": "Eindtabellen elke nacht herbouwen of alleen bijwerken?",
+    "question": "Wanneer is het slimmer om een eindtabel elke nacht helemaal opnieuw op te bouwen in plaats van alleen de wijzigingen te verwerken, en hoe combineer je dat met incrementeel inlezen en controles vóór het publiceren?",
+    "why": "OpenAlex vertelde op 3 december dat ze bronnen incrementeel inlezen, maar hun eindtabellen elke nacht herbouwen en pas publiceren als de controles slagen.",
     "topics": [
-     "data_quality_observability",
-     "databricks_data_engineering",
-     "dbt_analytics_engineering"
+     "data_architecture_modeling",
+     "data_ingestion",
+     "data_quality_observability"
     ],
     "area": "data_engineering"
    },
    {
-    "id": "gold-als-invoer-voor-ai-beslissingen",
-    "title": "Gold-tabellen ontwerpen als invoer voor een AI-agent",
-    "question": "Wat moet een Gold-tabel hebben (één vaste id, versheid, uitleg per kolom) als niet een mens maar een agent er per geval een beslissing op neemt?",
-    "why": "Databricks beschreef op 24 november hoe je Gold op één vaste klant-id bouwt zodat een agent per persoon kan beslissen; een gat in de data wordt dan meteen een foute beslissing.",
+    "id": "ml-model-als-bundeljob",
+    "title": "Van notebook naar wekelijkse job: een ML-model in productie op Databricks",
+    "question": "Welke stappen zitten er tussen een eerste model in een notebook en een model dat elke week opnieuw traint en bewaakt wordt, en hoe leg je dat vast in een bundel?",
+    "why": "Databricks liet op 3 december zien hoe Genie Code een model bouwt tot en met een bundeljob die elke week opnieuw traint.",
     "topics": [
      "ai_on_data_platform",
-     "data_architecture_modeling",
-     "dbt_analytics_engineering"
+     "cicd_data_deployment",
+     "databricks_data_engineering"
     ],
     "area": "ai_op_data"
    },
    {
-    "id": "mcp-voor-data",
-    "title": "MCP: hoe AI-tools veilig bij je data komen",
-    "question": "Wat is het Model Context Protocol, hoe werkt een MCP-server voor data, en hoe regel je rechten en risico's als een agent er tabellen mee bevraagt?",
-    "why": "MCP-tools in Genie Agents zijn sinds week 47 algemeen beschikbaar, en ook Claude Code haalt nu skills uit MCP-servers: tijd om de basis goed te snappen.",
+    "id": "skills-in-unity-catalog",
+    "title": "Skills als object in Unity Catalog: agentkennis beheren met rechten",
+    "question": "Wat betekent het dat een skill voor een agent een object in Unity Catalog wordt, en hoe beheer je eigen werkwijzen voor agents met dezelfde rechten en audit als een tabel?",
+    "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': sinds 1 december installeer je skills van leveranciers via Databricks Marketplace in je eigen catalogus.",
     "topics": [
-     "ai_agents_rag",
-     "data_governance_privacy",
-     "ai_context_engineering"
+     "ai_context_engineering",
+     "metadata_lineage_catalogs",
+     "ai_agents_rag"
     ],
     "area": "context_agents"
    },
    {
-    "id": "agent-meerdere-pogingen-meten",
-    "title": "Eén keer goed of na vijf keer goed? Coding agents eerlijk vergelijken",
-    "question": "Wat zegt een score na één poging wel en niet over een coding agent, en hoe meet je hoe goed hij wordt als hij het opnieuw mag proberen?",
-    "why": "Databricks liet op 3 december zien dat Claude Code en Codex met vijf pogingen vaak de helft meer taken oplossen, en dat de ranglijst dan kan omdraaien.",
+    "id": "coding-agent-op-data-beveiligen",
+    "title": "Een coding agent op je data beveiligen in lagen",
+    "question": "Welke lagen heb je nodig als een coding agent met je Databricks-omgeving werkt (sandbox, rechten, hooks, logboek), en hoe herken je een aanval via verborgen instructies?",
+    "why": "Trend 'Coding agents krijgen harde grenzen': Anthropic raadt vaste regels, hooks en een sandbox aan, en Databricks liet zien hoe een agent alleen de rechten van zijn gebruiker krijgt.",
     "topics": [
+     "veilige_agents",
      "claude_ai_development",
-     "ai_evaluation_observability"
+     "data_governance_privacy"
     ],
     "area": "claude"
    },
    {
     "id": "synthetische-data-voor-experimenten",
     "title": "Synthetische data om veilig te experimenteren",
-    "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en wanneer is die nepdata goed genoeg voor een proef?",
-    "why": "Je experimenten en inspiratie-ideeën mogen nooit echte zorgdata gebruiken, dus een goede manier om nepdata te maken maakt elke proef sneller en veiliger.",
+    "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en wanneer is die goed genoeg voor een proef?",
+    "why": "Nieuwe AI-toepassingen op zorgdata (zoals Flatiron op 2 december) wil je eerst veilig uitproberen, en dat kan alleen zonder echte patiëntgegevens.",
     "topics": [
      "ai_research_data",
      "data_governance_privacy",
@@ -16593,6 +16594,17 @@
  "runs": {
   "date": "2026-12-05",
   "tasks": {
+   "verdiepen": {
+    "status": "ok",
+    "summary": "Geen verdieping: T had niets gekozen. 5 nieuwe keuzes klaargezet; geen inspiratiekaart (weekend, alleen op werkdagen).",
+    "finished_at": "2026-12-05T04:13:34Z",
+    "problems": [],
+    "counts": {
+     "verdiepingen": 0,
+     "keuzes": 5,
+     "inspiratie": 0
+    }
+   },
    "uitleggen": {
     "status": "deels",
     "summary": "2 artikelen uitgelegd (2 met voorbeeld, beide via WebSearch geopend), 4 overgeslagen (3 zonder openen); 5 artikelen waren niet bereikbaar en blijven op de werklijst.",
@@ -16955,16 +16967,6 @@
     ]
    },
    {
-    "title": "Genie Migrate can validate migrated data (Beta)",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-migrate-can-validate-migrated-data-beta",
-    "relevance_score": 85,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "dbt v1.12.8",
     "source_id": "dbt_core_releases",
     "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.12.8",
@@ -16996,6 +16998,16 @@
     "title": "Publish metric views to Power BI (Beta)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#publish-metric-views-to-power-bi-beta",
+    "relevance_score": 84,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Genie Migrate can validate migrated data (Beta)",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-migrate-can-validate-migrated-data-beta",
     "relevance_score": 84,
     "decision": "excluded",
     "excluded_by": [
@@ -17051,16 +17063,6 @@
     ]
    },
    {
-    "title": "Sharing Unity Catalog agent skills with OpenSharing and Azure Databricks Marketplace is now generally available",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#sharing-unity-catalog-agent-skills-with-opensharing-and-azure-databricks-marketplace-is-now-generally-available",
-    "relevance_score": 82,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Databricks Runtime 19: December 2, 2026",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/runtime/19#databricks-runtime-19-december-2-2026",
@@ -17092,6 +17094,16 @@
     "title": "MCP tools in Genie Agents are generally available",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#mcp-tools-in-genie-agents-are-generally-available",
+    "relevance_score": 81,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Sharing Unity Catalog agent skills with OpenSharing and Azure Databricks Marketplace is now generally available",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#sharing-unity-catalog-agent-skills-with-opensharing-and-azure-databricks-marketplace-is-now-generally-available",
     "relevance_score": 81,
     "decision": "excluded",
     "excluded_by": [
