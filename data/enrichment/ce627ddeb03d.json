@@ -1,0 +1,128 @@
+{
+  "format_version": 2,
+  "article_id": "ce627ddeb03d",
+  "url": "https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents",
+  "headline": "Metric views mag je nu in SQL joinen zonder dubbel tellen",
+  "summary": "Databricks laat agents en BI-tools metric views pas bij de vraag combineren, met joins in gewone SQL. De engine voorkomt dat een join de getallen opblaast. In Beta.",
+  "story": [
+    "Wie twee feiten combineert, zoals verkopen en supporttickets per regio, kent het probleem. Join je ze op regio en tel je daarna op, dan vermenigvuldigen de rijen elkaar en kloppen de sommen niet meer. Databricks noemt dat de chasm trap. Een klassiek semantisch model lost het op door alles vooraf in één groot model te zetten. Databricks kiest nu een andere weg: metric views die je los beheert en pas in de query combineert.",
+    "De eerste nieuwe functie heet query-time joins, in Beta. Je mag een metric view in SQL joinen met een andere metric view, een tabel of een view. Elke maatstaf onthoudt uit welke bronrijen hij komt, en MEASURE() telt per groep elke bronrij hooguit één keer, hoeveel rijen de join ook oplevert. Ook bij veel-op-veel-joins blijven de getallen dus juist, en er is geen primaire sleutel nodig. Rijen die echt gelijk zijn, tellen wel gewoon apart.",
+    "De tweede functie zijn de relaties tussen metric views (relationship constraints), ook in Beta. Een datamodelleur legt in Unity Catalog vast welke metric view naar welke wijst, in welke richting en met welke verhouding. Een agent of BI-tool leest die en schrijft zelf de join. Databricks zet de drie manieren naast elkaar: een vaste join in de YAML van de metric view voor een stermodel, relaties als metadata die de verbanden beschrijven, en query-time joins om er bij één vraag overheen te combineren.",
+    "Genie One, Genie Agents en Genie Code kunnen relaties en query-time joins gebruiken, en AI/BI-dashboards kunnen relaties uit Unity Catalog overnemen. In Power BI komt elke metric view via spiegeling (mirroring) als tabel met DAX-maatstaven in een semantisch model; in Tableau gaat het via een berekend veld. Voor een AI-toepassing op je eigen Gold-laag betekent dit: je hoeft niet één groot model te bouwen om een assistent vragen over meerdere domeinen te laten beantwoorden. Kleine metric views per feit, met relaties ertussen, zijn genoeg. Het vraagt wel Databricks Runtime 19 of een SQL warehouse, en metric views met meerdere feiten via deze joins komen pas later."
+  ],
+  "key_facts": [
+    "Blog van Chris Eubank, Justin Talbot, Chen Wang, Michael Zhang en Can Efeoglu (Databricks), gepubliceerd op 3 december 2026.",
+    "Query-time joins en relationship constraints tussen metric views zijn in Beta.",
+    "Vereist Databricks Runtime 19 of hoger, of een SQL warehouse.",
+    "Metric views kunnen in SQL worden gejoind met andere metric views, tabellen en views; de engine voorkomt dubbel tellen, ook bij veel-op-veel-joins.",
+    "Elke bronrij telt per groep hooguit één keer mee; een primaire sleutel is niet nodig.",
+    "Drie manieren om te koppelen: vaste joins in de YAML-definitie, relaties als metadata, en joins in de query.",
+    "Genie One, Genie Agents en Genie Code kunnen relaties en query-time joins gebruiken; AI/BI-dashboards kunnen relaties uit Unity Catalog importeren.",
+    "Power BI werkt via mirroring: elke metric view wordt een tabel met bijbehorende DAX-maatstaven; Tableau via MEASURE() in RAWSQLAGG_REAL.",
+    "Nog niet beschikbaar: metric views met meerdere feiten via query-time joins (binnenkort), en o.a. window-, semi-additieve en level-of-detail-maatstaven (gepland)."
+  ],
+  "personal_relevance": "Het maakt kleine, los beheerde metric views per feit een echte basis voor een assistent die vragen over meerdere onderwerpen moet beantwoorden, zonder dat de getallen door een join verdubbelen.",
+  "experiment": "Maak in een Databricks-werkruimte met Runtime 19 of een SQL warehouse twee kleine metric views op verzonnen data (verkopen en tickets per regio, met meerdere rijen per regio). Join ze op regio met MEASURE() en vergelijk de uitkomst met een gewone join op de onderliggende tabellen.",
+  "limitations": [
+    "Beta: gedrag en syntax kunnen nog veranderen.",
+    "Metric views met meerdere feiten via query-time joins zijn nog niet beschikbaar.",
+    "Relaties zijn alleen metadata; volgens de documentatie controleert Databricks niet of de opgegeven verhouding klopt.",
+    "De exacte SQL voor de joins staat niet in de tekst van de blog, alleen in de documentatie."
+  ],
+  "availability_status": "preview",
+  "official_docs": [
+    {
+      "label": "Metric views joinen in SQL",
+      "url": "https://docs.databricks.com/uc-semantics/metric-views/user-joins"
+    },
+    {
+      "label": "Relaties tussen metric views",
+      "url": "https://docs.databricks.com/uc-semantics/metric-views/relationships"
+    },
+    {
+      "label": "Metric views in BI-tools",
+      "url": "https://docs.databricks.com/aws/en/uc-semantics/metric-views/bi-tools"
+    }
+  ],
+  "topics": [
+    "ai_on_data_platform",
+    "powerbi_semantic_models",
+    "ai_agents_rag"
+  ],
+  "quality": {
+    "depth": 0.75,
+    "practicality": 0.75,
+    "novelty": 0.7
+  },
+  "development_key": "uc-metric-view-query-time-joins-dec-2026",
+  "date_note": "",
+  "exceptional": false,
+  "article_type": "nieuws",
+  "soort": "aankondiging",
+  "fit": {
+    "score": 0.8,
+    "why": "Metric views als basis voor AI, zoals je duimen voor 'Metric views worden vanzelf een Power BI-model' en Noonans semantische laag."
+  },
+  "labels": [
+    "metric-views",
+    "semantische-laag-ai",
+    "table-constraints"
+  ],
+  "project_ref": null,
+  "terms": [
+    {
+      "term": "chasm trap",
+      "explanation": "Een fout bij het joinen van twee feiten via een gedeelde sleutel: de rijen vermenigvuldigen elkaar, waardoor sommen en tellingen te hoog uitvallen."
+    },
+    {
+      "term": "query-time joins",
+      "explanation": "Metric views pas in de query aan elkaar of aan tabellen koppelen, in plaats van de join vooraf in de definitie vast te leggen."
+    },
+    {
+      "term": "MEASURE()",
+      "explanation": "De functie waarmee je in Databricks SQL een maatstaf uit een metric view opvraagt, bijvoorbeeld MEASURE(omzet) met GROUP BY regio."
+    },
+    {
+      "term": "relationship constraints",
+      "explanation": "Metadata in Unity Catalog die zegt hoe twee metric views samenhangen: richting, kolommen en verhouding. Er draait geen join door; tools lezen het als wegwijzer."
+    },
+    {
+      "term": "mirroring",
+      "explanation": "Spiegeling: een object uit Databricks verschijnt vanzelf in een ander product, hier een metric view als tabel in een Power BI-model."
+    }
+  ],
+  "showcase": {
+    "caption": "De chasm trap in het klein. Noord heeft 2 verkopen en 3 tickets. Na een gewone join op regio wordt de omzet 900 in plaats van 300 en tellen de tickets dubbel. Query-time joins tussen metric views moeten de rechter kolommen opleveren.",
+    "language": "sql",
+    "code": "WITH verkopen(regio, bedrag) AS (VALUES ('Noord',100),('Noord',200),('Zuid',50)),\ntickets(regio, ticket) AS (VALUES ('Noord','T1'),('Noord','T2'),('Noord','T3'),('Zuid','T4'))\nSELECT v.regio,\n  SUM(v.bedrag)   AS omzet_fout,\n  COUNT(t.ticket) AS tickets_fout,\n  (SELECT SUM(bedrag) FROM verkopen x WHERE x.regio = v.regio) AS omzet_goed,\n  (SELECT COUNT(*) FROM tickets y WHERE y.regio = v.regio)    AS tickets_goed\nFROM verkopen v JOIN tickets t USING (regio)\nGROUP BY v.regio ORDER BY v.regio;",
+    "result": {
+      "columns": [
+        "regio",
+        "omzet_fout",
+        "tickets_fout",
+        "omzet_goed",
+        "tickets_goed"
+      ],
+      "rows": [
+        [
+          "Noord",
+          900,
+          6,
+          300,
+          3
+        ],
+        [
+          "Zuid",
+          50,
+          1,
+          50,
+          1
+        ]
+      ]
+    },
+    "note": "Zo werkt het probleem in gewone SQL; de notatie om metric views met MEASURE() te joinen staat in de Databricks-documentatie (Joining metric views in SQL)."
+  },
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-05T06:40:09Z",
+  "prompt_version": "taak-v2"
+}

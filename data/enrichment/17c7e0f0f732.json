@@ -1,0 +1,107 @@
+{
+  "format_version": 2,
+  "article_id": "17c7e0f0f732",
+  "url": "https://docs.getdbt.com/blog/ai-function-guardrails",
+  "headline": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening",
+  "summary": "dbt Labs laat zien hoe je AI-functies in SQL betaalbaar houdt: een steekproef buiten productie, vooraf de kosten schatten, incrementeel bouwen en een volledige herbouw blokkeren.",
+  "story": [
+    "AI-functies in SQL, zoals AI_CLASSIFY en AI_COMPLETE in Snowflake Cortex, schrijf je in één regel. Maar je betaalt per token. Draait een model elke keer alle rijen opnieuw door het taalmodel, in ontwikkeling, in CI én elke nacht in productie, dan loopt de rekening snel op. Drie developer advocates van dbt Labs beschrijven daarom vier vangrails, met een verzonnen winkel die klantreviews in thema's indeelt.",
+    "De eerste vangrail: buiten productie alleen een steekproef. Een Jinja-voorwaarde op de omgevingsvariabele DBT_CLOUD_ENVIRONMENT_TYPE zet er in ontwikkeling en CI een filter op van 50 willekeurige rijen. In dbt Core gebruik je target.name of een eigen variabele. De tweede: schat de kosten vóór je uitrolt. Je draait de steekproef, kijkt in het verbruiksoverzicht van je warehouse wat die kostte en rekent door naar alle rijen. Kostten 50 rijen 4 cent, dan kosten 60.000 rijen ongeveer 48 dollar. Die schatting zet je in de pull request.",
+    "De derde: bouw incrementeel, zodat elke review maar één keer wordt ingedeeld en het resultaat bewaard blijft. De vierde is de slimste. Met de config full_refresh = var('refresh_review_tags', false) negeert het model de vlag --full-refresh. Een gewone volledige herbouw (full refresh) van het hele project verwerkt dan toch alleen de nieuwe reviews. Wil je het model echt opnieuw opbouwen, dan geef je de variabele de waarde null mee én de vlag. Zo gebeurt het alleen met opzet.",
+    "Hoeveel het kost, hangt af van de hoeveelheid tekst. De auteurs schatten 50.000 korte reviews op ongeveer 4 miljoen tokens (10 tot 12 dollar); supporttickets kunnen tien tot honderd keer meer kosten. De voorbeelden gaan over Snowflake, maar de vangrails zijn gewone dbt-configuratie. De post verwijst ook naar de AI-functies van Databricks. Gebruik je ai_query of ai_classify in een dbt-model op Silver-data, dan werken dezelfde vier stappen daar ook."
+  ],
+  "key_facts": [
+    "Blog van Benoit Perigaud, Doug Beatty en Mirna Wong (dbt Labs), gepubliceerd op 4 december 2026.",
+    "Vier vangrails: steekproef buiten productie, kosten vooraf schatten, incrementeel bouwen, en een per ongeluk volledige herbouw blokkeren.",
+    "Buiten productie filtert het voorbeeld op 50 willekeurige rijen via de omgevingsvariabele DBT_CLOUD_ENVIRONMENT_TYPE, die het dbt-platform zelf zet; target.name kan ook.",
+    "Rekenvoorbeeld: kostten 50 rijen $0,04, dan kosten 60.000 rijen ongeveer $48.",
+    "Verbruiksgegevens kunnen per warehouse enkele minuten tot 24 uur achterlopen.",
+    "Het incrementele model gebruikt unique_key = 'review_id' en filtert in incrementele runs op _fivetran_synced.",
+    "full_refresh = var('refresh_review_tags', false) voorkomt dat --full-refresh het model herbouwt; opzettelijk herbouwen met --full-refresh en --vars '{\"refresh_review_tags\": null}'.",
+    "Schatting: 50.000 reviews van tweetlengte zijn ongeveer 4 miljoen tokens (ongeveer $10–12); supporttickets één tot twee ordes van grootte meer.",
+    "Snowflake Decision (public preview) kost volgens de post 4,2 cent per miljoen tokens voor classificatie in grote volumes.",
+    "Dit is deel 1 van een reeks; deel 2 en 3 gaan over door AI voorgestelde onderwerpen en het sorteren van een supportinbox."
+  ],
+  "personal_relevance": "Wie AI-functies op Silver-data in een dbt-model zet, wil dat niet elke run alles opnieuw door het model gaat; dit zijn vier eenvoudige configuraties om dat te voorkomen.",
+  "experiment": "Maak een klein incrementeel dbt-model op een openbare dataset met teksten (bijv. 200 openbare productreviews) dat ai_classify aanroept, met de 50-rijen-steekproef buiten productie en de full_refresh-vangrail. Draai dbt run --full-refresh en kijk of het model echt alleen nieuwe rijen verwerkt.",
+  "limitations": [
+    "De voorbeelden en prijzen gaan over Snowflake Cortex; voor Databricks verwijst de post alleen naar de documentatie.",
+    "Een willekeurige steekproef van 50 rijen kan dure, lange teksten missen, dus de schatting is grof.",
+    "De full_refresh-vangrail beschermt ook tegen een herbouw die je wél nodig hebt, bijvoorbeeld na een nieuwe prompt; dat moet je dan zelf onthouden."
+  ],
+  "availability_status": "beschikbaar",
+  "official_docs": [
+    {
+      "label": "dbt: speciale omgevingsvariabelen",
+      "url": "https://docs.getdbt.com/docs/build/environment-variables#special-environment-variables"
+    },
+    {
+      "label": "dbt: full_refresh-config",
+      "url": "https://docs.getdbt.com/reference/resource-configs/full_refresh"
+    },
+    {
+      "label": "Databricks: AI-functies",
+      "url": "https://docs.databricks.com/aws/en/large-language-models/ai-functions"
+    },
+    {
+      "label": "Snowflake: verbruik van Cortex AI-functies",
+      "url": "https://docs.snowflake.com/en/sql-reference/account-usage/cortex_ai_functions_usage_history"
+    }
+  ],
+  "topics": [
+    "ai_on_data_platform",
+    "dbt_analytics_engineering",
+    "sql_spark_sql"
+  ],
+  "quality": {
+    "depth": 0.8,
+    "practicality": 0.85,
+    "novelty": 0.6
+  },
+  "development_key": "dbt-ai-functies-kosten-dec-2026",
+  "date_note": "",
+  "exceptional": false,
+  "article_type": "nieuws",
+  "soort": "praktisch",
+  "fit": {
+    "score": 0.8,
+    "why": "Praktisch dbt-stuk met code over kosten en incrementeel bouwen, zoals je duimen voor dbt State en 'dbt hoeft niet elke nacht alles opnieuw te bouwen'."
+  },
+  "labels": [
+    "ai-functies-in-sql",
+    "incrementele-modellen",
+    "query-kosten"
+  ],
+  "project_ref": null,
+  "terms": [
+    {
+      "term": "AI_CLASSIFY",
+      "explanation": "Een SQL-functie in Snowflake Cortex die een taalmodel een tekst laat indelen in een van de categorieën die je opgeeft."
+    },
+    {
+      "term": "Jinja",
+      "explanation": "De sjabloontaal in dbt waarmee je voorwaarden, lussen en variabelen in je SQL zet voordat de query naar het warehouse gaat."
+    },
+    {
+      "term": "CI",
+      "explanation": "Continuous integration: bij elke wijziging draaien automatisch tests en controles, zodat fouten snel opvallen."
+    },
+    {
+      "term": "full refresh",
+      "explanation": "Een dbt-run die een incrementeel model helemaal opnieuw opbouwt in plaats van alleen nieuwe rijen toe te voegen."
+    },
+    {
+      "term": "tokens",
+      "explanation": "De stukjes tekst waarin een taalmodel rekent. Meer tokens betekent meer kosten en vaak een tragere agent."
+    }
+  ],
+  "showcase": {
+    "caption": "De twee vangrails uit de post die je in elk dbt-model kunt zetten: buiten productie alleen 50 willekeurige rijen, en een volledige herbouw alleen met opzet.",
+    "language": "sql",
+    "code": "-- In de config van het model: --full-refresh wordt genegeerd\n-- tenzij je refresh_review_tags op null zet\n{{ config(\n    materialized = 'incremental',\n    unique_key = 'review_id',\n    full_refresh = var('refresh_review_tags', false)\n) }}\n\n-- Onderaan de query: buiten productie maar 50 rijen\n{% if env_var('DBT_CLOUD_ENVIRONMENT_TYPE', '') != 'prod' %}\n    qualify row_number() over (order by random()) <= 50\n{% endif %}\n\n-- Bewust opnieuw opbouwen:\n-- dbt run -s reviews_classified --full-refresh --vars '{\"refresh_review_tags\": null}'",
+    "note": "De regels komen uit de post; de config-regel is daar in stukken getoond en hier samengezet. In dbt Core zet niemand DBT_CLOUD_ENVIRONMENT_TYPE: gebruik daar target.name."
+  },
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-05T06:40:09Z",
+  "prompt_version": "taak-v2"
+}
