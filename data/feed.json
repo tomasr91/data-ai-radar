@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-05T03:14:20.663337Z",
+ "generated_at": "2026-12-05T03:26:56.477272Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
- "last_article_added_at": "2026-12-04T03:19:46Z",
+ "last_article_added_at": "2026-12-05T03:26:16Z",
  "last_successful_update": "2026-12-05T03:13:23.807168Z",
  "groups": [
   {
@@ -463,9 +463,9 @@
  ],
  "daily_top": [
   "216eab677a97",
+  "99c9ff9d2194",
   "cdd3a17ed9ed",
   "517a14ff2c76",
-  "905562b7af62",
   "44f76c8bfa0f"
  ],
  "articles": [
@@ -579,6 +579,142 @@
     "fase": 5,
     "quote": "Voor Dataflow kun je in fase 5 zo in je bundel vastleggen hoe lang een query op een warehouse mag duren.",
     "why": "Statement timeouts zijn in te stellen in een bundel, het onderwerp van fase 5."
+   }
+  },
+  {
+   "id": "99c9ff9d2194",
+   "title": "Build end-to-end ML workflows with Genie Code",
+   "url": "https://www.databricks.com/blog/build-end-end-ml-workflows-genie-code",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-03T19:20:07Z",
+   "fetched_at": "2026-12-04T02:34:04.171976Z",
+   "summary": "Een Databricks-engineer laat Genie Code in drie stappen een voorspelmodel bouwen: eerst een werkend model, dan tunen en uitrollen, en tot slot een bundel die elke week opnieuw traint en het model bewaakt.",
+   "personal_relevance": "Je ziet hoe een AI-assistent niet alleen code schrijft, maar ook een volledige bundeljob met taken, omgevingen en schema opzet, precies waar je in Dataflow nu mee bezig bent.",
+   "experiment": "Vraag Genie Code in Databricks Free Edition om een bundel met twee taken die op elkaar wachten (bijv. een notebook dat een openbare dataset inleest en één dat er een samenvattingstabel van maakt), en vergelijk de databricks.yml met wat je zelf in stap 5.1 schreef.",
+   "limitations": [
+    "Het artikel zegt niet of de gebruikte Genie Code-functies algemeen beschikbaar zijn of in preview.",
+    "De gegenereerde code staat niet in het artikel zelf, alleen in de bijbehorende repository.",
+    "Kleine slordigheden in de bron: soms een vaste catalogusnaam in plaats van een tijdelijke, en 'dagelijkse' monitoring terwijl het verkeer per week is nagebootst."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Repository met prompts en code (crawl, walk, run)",
+     "url": "https://github.com/mpkrass7/ml-crawl-walk-run-with-genie-code"
+    },
+    {
+     "label": "Declarative Automation Bundles",
+     "url": "https://docs.databricks.com/aws/en/dev-tools/bundles/"
+    },
+    {
+     "label": "Model Serving",
+     "url": "https://docs.databricks.com/aws/en/machine-learning/model-serving/"
+    },
+    {
+     "label": "Genie Ontology",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "cicd_data_deployment",
+    "databricks_data_engineering"
+   ],
+   "groups": [
+    "ai_context",
+    "overig",
+    "databricks"
+   ],
+   "relevance_score": 100,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.94,
+    "source": 0.85,
+    "quality": 0.67,
+    "feedback": -0.03,
+    "fit": 0.2,
+    "project": 0.08
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-05T03:26:16Z",
+   "reading_minutes": 3,
+   "also_reported_by": [
+    {
+     "source_id": "databricks_engineering_blog",
+     "title": "Build end-to-end ML workflows with Genie Code",
+     "url": "https://www.databricks.com/blog/build-end-end-ml-workflows-genie-code",
+     "published_at": "2026-12-03T19:20:07Z",
+     "reason": "zelfde URL"
+    }
+   ],
+   "format_version": 2,
+   "headline": "Genie Code bouwt een ML-model van notebook tot wekelijkse bundeljob",
+   "story": [
+    "Marshall Krassenstein van Databricks liet Genie Code een compleet machine-learningtraject bouwen. Het voorbeeld is een model dat voorspelt of een lening niet wordt terugbetaald. De data is de openbare Lending Club-set die in elke Databricks-werkruimte staat. Hij werkt in drie stappen: kruipen, lopen en rennen (crawl, walk, run).",
+    "Bij het kruipen maakt Genie Code van ruwe data een eerste model. Het kiest welke leningen meetellen en haalt kolommen weg die het antwoord al verraden, zoals betalingen na het afsluiten. Dat heet lekken (leakage): het model lijkt goed, maar spiekt. Daarna traint het drie modellen en legt de uitkomsten vast in MLflow.",
+    "Bij het lopen komt de berekening van kenmerken in één functie en een tabel in Unity Catalog. Zo rekent het model bij trainen en voorspellen op dezelfde manier. Genie Code zoekt daarna de beste instellingen met Optuna. De recall stijgt daarmee van ongeveer 4 naar 62 procent: het model vindt veel meer van de leningen die misgaan. Tot slot zet het het beste model achter een endpoint dat naar nul schaalt als niemand het gebruikt.",
+    "Bij het rennen schrijft Genie Code een bundel (Declarative Automation Bundles) met drie taken na elkaar: kenmerken maken, trainen en uitrollen. De bundel heeft een dev- en een prod-omgeving, draait elke maandag om 6 uur en mailt bij een fout. Voor Dataflow is dit een bruikbaar voorbeeld bij stap 5.1: een job met taken die op elkaar wachten, omgevingen en een vast schema, allemaal als code. Een monitoringnotebook houdt daarna bij of de voorspellingen gaan afwijken.",
+    "De auteur is eerlijk over de grenzen. De pipeline zet elk nieuw model zonder controle live. In productie wil je eerst toetsen of het nieuwe model beter is dan het huidige, en bij kredietbesluiten een mens laten goedkeuren. Ook zegt hij steeds: controleer de code die Genie Code maakt."
+   ],
+   "key_facts": [
+    "Gepubliceerd op 3 december 2026 door Marshall Krassenstein op de Databricks-blog (Engineering).",
+    "Data: de Lending Club-voorbeeldset in /Volumes/samples/databricks/datasets/lending-club-loan-stats/, met 145 kolommen.",
+    "Getunede gradient boosting tegenover de eerste random forest op de testset: AUC 0,7212 tegen 0,7074, recall 0,6215 tegen 0,0443, F1 0,4685 tegen 0,0831.",
+    "Het Model Serving-endpoint schaalt naar nul en stond binnen 10 minuten klaar.",
+    "De bundel heeft drie afhankelijke taken (kenmerken, trainen, uitrollen), dev- en prod-targets, een wekelijks schema (maandag 6 uur) en mail bij fouten; uitrollen met databricks bundle deploy.",
+    "De auteur noemt zelf dat er geen promotiecontrole in zit: in productie eerst toetsen tegen het huidige model en eventueel menselijke goedkeuring."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Zo ziet een bundel eruit met drie taken die op elkaar wachten, een wekelijks schema en een dev- en prod-omgeving, zoals Genie Code die in het artikel maakte.",
+    "language": "yaml",
+    "code": "bundle:\n  name: leningen-ml\n\nresources:\n  jobs:\n    wekelijks_hertrainen:\n      name: wekelijks-hertrainen\n      schedule:\n        quartz_cron_expression: \"0 0 6 ? * MON\"\n        timezone_id: Europe/Amsterdam\n      email_notifications:\n        on_failure: [jij@example.com]\n      tasks:\n        - task_key: kenmerken\n          notebook_task:\n            notebook_path: ./src/kenmerken.py\n        - task_key: trainen\n          depends_on: [{task_key: kenmerken}]\n          notebook_task:\n            notebook_path: ./src/trainen.py\n        - task_key: uitrollen\n          depends_on: [{task_key: trainen}]\n          notebook_task:\n            notebook_path: ./src/uitrollen.py\n\ntargets:\n  dev:\n    mode: development\n    default: true\n  prod:\n    mode: production",
+    "note": "Nagebouwd met de notatie uit de bundeldocumentatie; namen en paden zijn voorbeelden. De echte databricks.yml uit het artikel staat in de repository."
+   },
+   "terms": [
+    {
+     "term": "Genie Code",
+     "explanation": "De AI-assistent in Databricks die in notebooks, dashboards en de editor code en objecten voor je maakt en aanpast."
+    },
+    {
+     "term": "MLflow",
+     "explanation": "Een open-source platform, ingebouwd in Databricks, om AI-modellen en agents te volgen, te testen en te beheren."
+    },
+    {
+     "term": "recall",
+     "explanation": "Welk deel van de echte gevallen een model terugvindt. Een recall van 62 procent betekent: van elke 100 leningen die misgaan, ziet het model er 62."
+    },
+    {
+     "term": "Declarative Automation Bundles",
+     "explanation": "De nieuwe naam van Databricks Asset Bundles: een Databricks-project, zoals jobs en pipelines, als code beschrijven en naar meerdere omgevingen uitrollen."
+    },
+    {
+     "term": "endpoint",
+     "explanation": "Een vast webadres waar een model op draait. Een app of notebook stuurt er gegevens heen en krijgt een voorspelling terug."
+    }
+   ],
+   "learning": "Release pipelines, bundles en uitrol",
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.7,
+    "why": "Praktisch Genie-stuk met stappen en een repository, zoals je duim bij de Genie One-skill; ML zelf staat wat verder van je werk."
+   },
+   "labels": [
+    "genie-code",
+    "lakeflow-jobs",
+    "mlflow-modellen"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "databricks_blog",
+    "pts": -3
+   },
+   "project_ref": {
+    "fase": 5,
+    "quote": "Voor Dataflow is dit een bruikbaar voorbeeld bij stap 5.1: een job met taken die op elkaar wachten, omgevingen en een vast schema, allemaal als code.",
+    "why": "Het artikel laat een complete bundel zien met afhankelijke taken, targets en een schema."
    }
   },
   {
@@ -2527,6 +2663,150 @@
     "by": "kind",
     "name": "achtergrond",
     "pts": -5
+   }
+  },
+  {
+   "id": "e5da10cba9ec",
+   "title": "How OpenAlex went from week-long batches to daily releases on Databricks",
+   "url": "https://www.databricks.com/blog/how-openalex-went-week-long-batches-daily-releases-databricks",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-03T17:00:00Z",
+   "fetched_at": "2026-12-04T02:34:04.171976Z",
+   "summary": "De open onderzoekscatalogus OpenAlex ging van batches van een week naar een dagelijkse release op Databricks. Ze herbouwen hele tabellen, publiceren pas als controles slagen, en laten AI-agents het meeste programmeerwerk doen.",
+   "personal_relevance": "Een concreet voorbeeld van een team dat bewust kiest voor volledig herbouwen met een controlepoort ervoor, en dat AI-agents met skills inzet voor het pipelinewerk.",
+   "experiment": "Bouw in dbt op een openbare dataset een kleine controle die het aantal rijen met een gevuld veld vergelijkt met de vorige run, en laat de run falen als dat meer dan 2 procent daalt.",
+   "limitations": [
+    "Klantverhaal op de blog van de leverancier: de resultaten zijn niet onafhankelijk gecontroleerd.",
+    "Het artikel noemt geen kosten van de volledige herbouw.",
+    "De duur van de grote nachtrun staat er verschillend in (9,3 uur in de tekst, 8 uur in de tabel)."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Lakebase synced tables",
+     "url": "https://docs.databricks.com/aws/en/oltp/projects/sync-tables"
+    },
+    {
+     "label": "OpenAlex",
+     "url": "https://openalex.org/"
+    }
+   ],
+   "topics": [
+    "claude_ai_development",
+    "databricks_data_engineering",
+    "data_quality_observability",
+    "data_ingestion"
+   ],
+   "groups": [
+    "claude",
+    "databricks",
+    "kwaliteit"
+   ],
+   "relevance_score": 89,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.93,
+    "source": 0.85,
+    "quality": 0.68,
+    "feedback": -0.07,
+    "fit": 0.1,
+    "project": 0.03
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-05T03:26:16Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "OpenAlex bouwt elke nacht zijn hele catalogus opnieuw, en durft dat",
+   "story": [
+    "OpenAlex is een gratis, open catalogus van wetenschappelijk werk: 445 miljoen publicaties en bijna 3,7 miljard citaties. Vroeger kostte een grote correctie vijf tot zeven dagen, en een melding van een gebruiker twee weken of meer. Sinds de overstap naar Databricks staat een correctie binnen een dag live.",
+    "Elke nacht draait één pipeline in vier stappen: nieuwe en gewijzigde records inlezen, ze koppelen aan het juiste werk, controleren en publiceren. De grote bronnen lezen ze incrementeel in: alleen wat nieuw of gewijzigd is. Maar de eindtabellen bouwen ze daarna helemaal opnieuw op, ook de tabel met alle werken. Dat kost meer rekenkracht, maar een nieuwe regel geldt zo de volgende ochtend voor de hele catalogus. Bij alleen bijwerken kan oude data blijven hangen of een fout onzichtbaar worden.",
+    "Voor het publiceren draaien ongeveer twaalf controles, bijvoorbeeld of er werken hun samenvatting of citaties kwijt zijn. Faalt er één, dan wordt er niets gepubliceerd. Vergelijk het met een bakker die de hele partij weggooit als één brood verkeerd smaakt: liever een dag geen update dan een kapotte catalogus. Het hele project staat in één bundel; codewijzigingen gaan automatisch live, de data pas als de controles slagen.",
+    "AI zit op meerdere plekken. Met ai_query maken ze van elk werk embeddings en laten ze Claude-modellen als beoordelaar de uitkomst controleren. Een getraind model koppelt nieuwe records aan het juiste werk: 99,1 procent goed, tegen 76,9 procent met de oude regel op titel. Het team van vijf laat bijna alle wijzigingen door AI-codeeragents maken. Claude-skills beschrijven de pipeline, zodat de agent weet waar een wijziging hoort; mensen keuren de uitkomst goed.",
+    "Voor Dataflow is dit handig om je fase 4 nog eens langs te lopen: incrementeel inlezen en daarna volledig herbouwen is een bewuste keuze, geen luiheid. Let wel op: dit is een klantverhaal op de Databricks-blog. Kosten noemt het niet, en de duur van de grote nachtrun staat er op twee plekken verschillend in."
+   ],
+   "key_facts": [
+    "Gepubliceerd op 3 december 2026 door Casey Meyer op de Databricks-blog (klantverhaal).",
+    "OpenAlex bevat 445 miljoen werken, 98 miljoen auteurs, 151.000 instellingen en ongeveer 3,7 miljard citaties; de API kreeg meer dan een miljard aanroepen per maand.",
+    "Oud: Python met twee Postgres-databases (ongeveer 9 TB); een grote batch kostte 5 tot 7 dagen. Nieuw (project 'Walden', live sinds november 2025): Spark Declarative Pipelines, Lakeflow Jobs, één bundel, Delta-tabellen en Unity Catalog.",
+    "Ongeveer twaalf controles vóór publicatie; faalt er één, dan stopt het publiceren. Op 12 oktober werden 65 miljoen werken in één nachtrun van 9,3 uur verwerkt (de tabel in het artikel zegt 8 uur).",
+    "Opzoeken van één record (ongeveer 58 procent van de API-verzoeken) verhuisde in juli 2026 naar Lakebase Postgres, met gemiddeld ongeveer 2 milliseconden per opzoeking.",
+    "Recordkoppeling met een getraind model: 99,1 procent goed tegen 76,9 procent met de oude titelregel; 17,3 miljoen dubbele werken gevonden en samengevoegd. Een team van vijf maakt bijna alle wijzigingen met AI-codeeragents en Claude-skills."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Het idee van de controlepoort: vergelijk per controle het aantal van vandaag met gisteren, en stop met publiceren als er ineens veel minder is.",
+    "language": "sql",
+    "code": "SELECT v.controle, g.aantal AS gisteren, v.aantal AS vandaag,\n  CASE WHEN v.aantal < g.aantal * 0.98 THEN 'STOP' ELSE 'ok' END AS uitkomst\nFROM vandaag v JOIN gisteren g USING (controle)\nORDER BY v.controle;",
+    "result": {
+     "columns": [
+      "controle",
+      "gisteren",
+      "vandaag",
+      "uitkomst"
+     ],
+     "rows": [
+      [
+       "met_abstract",
+       412000,
+       413500,
+       "ok"
+      ],
+      [
+       "met_citaties",
+       401000,
+       402100,
+       "ok"
+      ],
+      [
+       "met_instelling",
+       388000,
+       301200,
+       "STOP"
+      ]
+     ]
+    },
+    "note": "Zo werkt het idee in gewone SQL; hoe OpenAlex de controles precies schrijft en de grens van 2 procent staan niet in het artikel."
+   },
+   "terms": [
+    {
+     "term": "incrementeel",
+     "explanation": "Alleen verwerken wat nieuw of gewijzigd is sinds de vorige keer, in plaats van alles opnieuw."
+    },
+    {
+     "term": "ai_query",
+     "explanation": "De algemene AI-functie in Databricks SQL: je kiest zelf een model en schrijft zelf de opdracht, en krijgt per rij een antwoord."
+    },
+    {
+     "term": "embeddings",
+     "explanation": "Rijen getallen die de betekenis van een tekst vastleggen, zodat je teksten op betekenis kunt vergelijken en zoeken."
+    },
+    {
+     "term": "Claude-skills",
+     "explanation": "Mappen met instructies die Claude pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
+    }
+   ],
+   "soort": "praktijk",
+   "fit": {
+    "score": 0.6,
+    "why": "Concreet praktijkverhaal met tools en afwegingen; je duimde eerder vooral praktische dbt- en Genie-stukken, en twee agentpraktijkverhalen gingen omlaag."
+   },
+   "labels": [
+    "declaratieve-pipelines",
+    "lakebase",
+    "foutanalyse",
+    "claude-code-skills"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "praktijk",
+    "pts": -7
+   },
+   "project_ref": {
+    "fase": 4,
+    "quote": "Voor Dataflow is dit handig om je fase 4 nog eens langs te lopen",
+    "why": "De keuze tussen incrementeel bijwerken en volledig herbouwen speelt ook bij dbt-modellen."
    }
   },
   {
@@ -6542,127 +6822,6 @@
    }
   },
   {
-   "id": "1c8ff3db5d58",
-   "title": "Securing Coding Agents with OpenShell and Databricks Lakewatch",
-   "url": "https://www.databricks.com/blog/securing-coding-agents-with-openshell-and-databricks-lakewatch",
-   "source_id": "databricks_blog",
-   "published_at": "2026-12-01T12:30:00Z",
-   "fetched_at": "2026-12-01T18:07:48.717228Z",
-   "summary": "Databricks laat zien hoe je een coding agent die met je data werkt afschermt en bewaakt: een sandbox lokaal, rechten in Unity Catalog, logging van elke modelvraag en Lakewatch (bèta) om de signalen samen te bekijken.",
-   "personal_relevance": "Je laat Claude Code met data en code werken; dit laat zien welke grenzen en logboeken je daarvoor wilt hebben.",
-   "experiment": "Laat Claude Code in je Dataflow-repository één kleine taak doen met een eigen service principal die alleen leesrechten op één schema heeft. Kijk daarna in de querygeschiedenis van Databricks welke query's die service principal uitvoerde.",
-   "limitations": [
-    "Lakewatch is in bèta en alleen via het accountteam beschikbaar.",
-    "De automatische reactie is voor coding agents nog niet getest.",
-    "Het artikel toont geen policy-configuratie of code."
-   ],
-   "availability_status": "preview",
-   "official_docs": [
-    {
-     "label": "Databricks Lakewatch",
-     "url": "https://www.databricks.com/product/lakewatch"
-    },
-    {
-     "label": "NVIDIA OpenShell",
-     "url": "https://www.nvidia.com/en-us/ai/openshell/"
-    }
-   ],
-   "topics": [
-    "data_governance_privacy",
-    "ai_evaluation_observability",
-    "veilige_agents"
-   ],
-   "groups": [
-    "kwaliteit",
-    "agents"
-   ],
-   "relevance_score": 82,
-   "score_parts": {
-    "topic": 0.8,
-    "recency": 0.84,
-    "source": 0.85,
-    "quality": 0.6,
-    "feedback": -0.04,
-    "fit": 0.15,
-    "project": 0.06
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-03T03:32:21Z",
-   "reading_minutes": 3,
-   "also_reported_by": [
-    {
-     "source_id": "databricks_engineering_blog",
-     "title": "Securing Coding Agents with OpenShell and Databricks Lakewatch",
-     "url": "https://www.databricks.com/blog/securing-coding-agents-with-openshell-and-databricks-lakewatch",
-     "published_at": "2026-12-01T12:30:00Z",
-     "reason": "zelfde URL"
-    }
-   ],
-   "format_version": 2,
-   "headline": "Zo zie je wat een coding agent met je Databricks-data probeert",
-   "story": [
-    "Databricks laat zien hoe je een coding agent beveiligt die met je data werkt. Het voorbeeld: een ontwikkelaar vraagt een agent een pipeline aan te passen, tests te draaien en een pull request klaar te zetten. De agent werkt lokaal en vraagt ontwikkeldata op in Databricks. Het risico is dat verborgen instructies in een issue of bestand (prompt injection) de agent iets laten doen wat niet bij de taak hoort.",
-    "De oplossing bestaat uit lagen met elk een eigen taak. OpenShell is een open-source omgeving die de agent in een sandbox draait, met regels voor bestanden, sleutels en netwerk. Unity Catalog geeft de agent alleen de rechten van zijn gebruiker of service principal. Unity AI Gateway legt elke vraag aan het model vast. Lakewatch, het beveiligingsproduct van Databricks, verzamelt al die meldingen en zoekt er met regels patronen in.",
-    "In de demo las de agent een kwaadaardig issue. Daarna probeerde hij te pushen naar een alleen-lezen repository, een externe server te bereiken, een productietabel te lezen en een gedeelde tabel te verwijderen. Elke poging werd geweigerd en vastgelegd. Eén weigering kan een verkeerd ingestelde regel zijn, maar deze reeks binnen een paar minuten wijst op een aanval. Lakewatch maakte er één melding van, met de agent, de eigenaar en de signalen op volgorde.",
-    "Er zijn wel kanttekeningen. Voor deze coding-workflow is de automatische reactie nog niet getest; die werkte alleen in een eerdere demo. De auteurs raden aan te beginnen met een mens die elke reactie goedkeurt. En wie de lokale agent stopt, stopt niet het werk dat al in Databricks draait.",
-    "Voor Dataflow is dit de veiligheidsvraag van fase 6: welke rechten krijgt een agent, en hoe zie je achteraf wat hij deed? Lakewatch heb je daar niet voor nodig om het idee toe te passen. Minimale rechten voor de agent en een logboek van elke actie gelden ook als je Claude Code met je eigen Databricks-omgeving laat werken."
-   ],
-   "key_facts": [
-    "Blog van Databricks Engineering, 1 december 2026, door Brad DesAulniers, Sridurga Krithivasan, Kristin Dahl, Dave Herrald en Joel Caruso.",
-    "OpenShell is open source en draait agents in een sandbox met regels voor bestanden, sleutels en netwerk.",
-    "Databricks Lakewatch is in bèta; toegang via het accountteam van Databricks.",
-    "Unity AI Gateway legt modelvragen en -antwoorden vast; Databricks-systeemtabellen leveren audit- en querygeschiedenis.",
-    "De volledige automatische reactie draaide alleen in een eerdere demo; voor de coding-workflow raadt het artikel een door een mens goedgekeurde reactie aan.",
-    "Het stoppen van de lokale OpenShell-omgeving stopt geen werk dat al in Databricks draait."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "prompt injection",
-     "explanation": "Verborgen instructies in tekst die een AI-model leest, zoals een issue of bestand, waarmee iemand het model iets anders laat doen dan de bedoeling was."
-    },
-    {
-     "term": "sandbox",
-     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
-    },
-    {
-     "term": "service principal",
-     "explanation": "Een technisch account voor een pipeline of app in plaats van een persoon, met eigen rechten. Zo hoeft er geen persoonlijk wachtwoord in een pipeline."
-    },
-    {
-     "term": "Unity AI Gateway",
-     "explanation": "Het onderdeel van Databricks waar aanroepen van AI-modellen doorheen gaan, zodat je ze kunt beheren en vastleggen."
-    },
-    {
-     "term": "Lakewatch",
-     "explanation": "Het beveiligingsproduct van Databricks (bèta) dat meldingen uit verschillende systemen verzamelt en er met regels aanvallen in zoekt."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.65,
-    "why": "Lijkt op je 👍 voor de Claude Code-sandbox: grenzen voor een agent, nu gekoppeld aan je Databricks-data."
-   },
-   "labels": [
-    "agent-sandbox",
-    "unity-ai-gateway",
-    "audit-logs",
-    "lakewatch"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -4
-   },
-   "project_ref": {
-    "fase": 6,
-    "quote": "Voor Dataflow is dit de veiligheidsvraag van fase 6",
-    "why": "Fase 6 gaat over hoe je AI-integratie veilig houdt; dit is de volgende fase na je huidige."
-   }
-  },
-  {
    "id": "966a182dbe00",
    "title": "Who Gets to Plant in the Gold Layer?",
    "url": "https://www.advancinganalytics.co.uk/blog/who-gets-to-plant-in-the-gold-layer",
@@ -6742,163 +6901,6 @@
     "vaste-metric-definities",
     "semantische-laag"
    ]
-  },
-  {
-   "id": "a9b6458ba033",
-   "title": "Claude Platform now supports native OpenTelemetry observability in Databricks MLflow",
-   "url": "https://www.databricks.com/blog/claude-platform-now-supports-native-opentelemetry-observability-databricks-mlflow",
-   "source_id": "databricks_blog",
-   "published_at": "2026-11-03T21:00:00Z",
-   "fetched_at": "2026-11-04T03:13:56.920613Z",
-   "summary": "Claude stuurt zelf sporen (traces) van elke model- en toolaanroep naar Databricks MLflow. Ze komen in Unity Catalog-tabellen terecht, met de gewone rechten en op te vragen met SQL. De functie is in publieke bèta.",
-   "personal_relevance": "Als je een AI-assistent op je dbt-metadata bouwt, krijg je zo het controlespoor in je eigen catalogus, met dezelfde rechten als de rest van je data.",
-   "experiment": "Maak in een testworkspace een MLflow-experiment met opslag in Unity Catalog, laat een klein script met de Anthropic SDK drie vragen over verzonnen data stellen, en zoek daarna met SQL welke spans het langst duurden. Gebruik geen werkdata, want Claude is een externe dienst.",
-   "limitations": [
-    "Publieke bèta: gedrag en tabelvorm kunnen nog veranderen.",
-    "De blog bevat geen code; de exacte stappen staan in de Claude- en Databricks-handleidingen.",
-    "Met de inhoudsmodus 'full' komen prompts en antwoorden in de tabellen; regel dus goed wie erbij kan."
-   ],
-   "availability_status": "preview",
-   "official_docs": [
-    {
-     "label": "Claude OpenTelemetry-gids",
-     "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry"
-    },
-    {
-     "label": "Traces opslaan in Unity Catalog",
-     "url": "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/trace-unity-catalog"
-    },
-    {
-     "label": "Issues detecteren in traces",
-     "url": "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/observe-with-traces/analyze-traces"
-    },
-    {
-     "label": "Zerobus OpenTelemetry instellen",
-     "url": "https://docs.databricks.com/aws/en/ingestion/opentelemetry/configure"
-    },
-    {
-     "label": "MLflow-blog: Claude-agents tracen via OpenTelemetry",
-     "url": "https://mlflow.org/blog/claude-otel-tracing"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "claude_ai_development",
-    "metadata_lineage_catalogs",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "claude",
-    "kwaliteit",
-    "agents"
-   ],
-   "relevance_score": 81,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.21,
-    "source": 0.85,
-    "quality": 0.68,
-    "feedback": -0.04,
-    "fit": 0.2
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-04T03:55:00Z",
-   "reading_minutes": 3,
-   "also_reported_by": [
-    {
-     "source_id": "databricks_engineering_blog",
-     "title": "Claude Platform now supports native OpenTelemetry observability in Databricks MLflow",
-     "url": "https://www.databricks.com/blog/claude-platform-now-supports-native-opentelemetry-observability-databricks-mlflow",
-     "published_at": "2026-11-03T21:00:00Z",
-     "reason": "zelfde URL"
-    }
-   ],
-   "format_version": 2,
-   "headline": "Wat je Claude-agent deed, staat nu als tabel in Unity Catalog",
-   "story": [
-    "Een agent kan een geloofwaardig antwoord geven en toch een belangrijke bron missen. Om dat te zien, moet je terugkijken wat hij deed. Claude kan dat spoor nu met ingebouwde meetpunten naar Databricks MLflow sturen. Dat geldt voor de Anthropic SDK's, de Messages API en Claude Managed Agents.",
-    "Het werkt zo: Claude maakt bij elke modelaanroep en elke toolaanroep een span, een soort regel in een logboek met begin, eind en details. Die spans gaan via de open standaard OTLP naar Databricks. Daar neemt Zerobus Ingest ze aan en schrijft ze in Unity Catalog-tabellen die aan een MLflow-experiment hangen. Je stelt in het experiment de catalog en het schema in.",
-    "Omdat de sporen gewone tabellen zijn, bepalen de rechten in Unity Catalog wie ze mag zien. Je kunt ze ook met SQL bevragen, bijvoorbeeld om agentruns te vinden die dezelfde tool steeds opnieuw aanroepen. De inhoud van prompts en antwoorden wordt alleen bewaard als je de inhoudsmodus op 'full' zet. Dat is een bewuste keuze, zeker als er gevoelige gegevens in kunnen zitten.",
-    "Het artikel laat ook zien wat je daarna kunt doen. MLflow Issues (bèta) zoekt terugkerende fouten, zoals herhaalde zoekopdrachten of ontbrekende toolargumenten. Domeinexperts kunnen in een beoordelingsrij (review queue) traces nakijken en het goede antwoord geven. En met agentevaluatie vergelijk je oude en nieuwe instructies op dezelfde vragen.",
-    "Let op de status: de koppeling is publieke bèta, en de blog zelf bevat nog een ontbrekende link en aangekondigde code die er niet staat. Voor de echte stappen heb je de gelinkte handleidingen nodig."
-   ],
-   "key_facts": [
-    "Gepubliceerd op 3 november 2026 door Yuki Watanabe (Databricks Engineering).",
-    "De OpenTelemetry-integratie van Claude Platform met Databricks MLflow is Public Beta; MLflow Issues is Beta.",
-    "Ondersteund: de Anthropic SDK's, de Messages API en Claude Managed Agents; Claude Code en de Claude Agent SDK ondersteunen OpenTelemetry ook.",
-    "Spans gaan via OTLP naar Zerobus Ingest en worden opgeslagen in Unity Catalog-tabellen die aan een MLflow-experiment gekoppeld zijn.",
-    "Inputs en outputs worden alleen vastgelegd als de content mode op 'full' staat.",
-    "Voor de export geef je workspace-ID, regio en de spans-tabel op, plus een tabelgebonden OAuth-token volgens de Zerobus-gids."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Omdat de sporen in tabellen staan, vind je met gewone SQL agentruns die dezelfde tool steeds opnieuw aanroepen, een van de problemen die het artikel noemt.",
-    "language": "sql",
-    "code": "SELECT trace_id, tool,\n       COUNT(*)     AS aantal,\n       SUM(duur_ms) AS totaal_ms\nFROM spans\nWHERE soort = 'tool_call'\nGROUP BY trace_id, tool\nHAVING COUNT(*) > 1\nORDER BY trace_id, tool;",
-    "result": {
-     "columns": [
-      "trace_id",
-      "tool",
-      "aantal",
-      "totaal_ms"
-     ],
-     "rows": [
-      [
-       "run-1",
-       "lees_bestand",
-       2,
-       175
-      ],
-      [
-       "run-2",
-       "zoek_documentatie",
-       3,
-       913
-      ]
-     ]
-    },
-    "note": "Verzonnen data, gedraaid in DuckDB. Zo werkt het idee in gewone SQL; de echte kolomnamen van de spans-tabel in Unity Catalog staan in de Databricks-documentatie."
-   },
-   "terms": [
-    {
-     "term": "span",
-     "explanation": "Eén stap in een spoor (trace): bijvoorbeeld één modelaanroep of één toolaanroep, met begin, eind en details."
-    },
-    {
-     "term": "OTLP",
-     "explanation": "OpenTelemetry Protocol: de afgesproken manier om sporen en meetgegevens te versturen, zodat elk systeem dat het ondersteunt ze kan ontvangen."
-    },
-    {
-     "term": "Zerobus Ingest",
-     "explanation": "Een dienst van Databricks die veel kleine berichten snel aanneemt en direct in Unity Catalog-tabellen schrijft."
-    },
-    {
-     "term": "MLflow",
-     "explanation": "Een open-source platform, ingebouwd in Databricks, om AI-modellen en agents te volgen, te testen en te beheren."
-    },
-    {
-     "term": "review queue",
-     "explanation": "Een rij met geselecteerde agentruns die een vakexpert nakijkt, zodat je weet welk antwoord goed was."
-    }
-   ],
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.7,
-    "why": "Databricks-functie voor AI-agents, in de lijn van je duimen voor 'Databricks geeft AI-assistenten zorgkennis mee'."
-   },
-   "labels": [
-    "claude-tracing",
-    "mlflow-tracing",
-    "opentelemetry"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -4
-   }
   },
   {
    "id": "b8bd8dd7742b",
@@ -7291,118 +7293,6 @@
     "fase": 7,
     "quote": "Voor Dataflow is dat tweestapspatroon bruikbaar bij de eigen agent in fase 7",
     "why": "Laat zien hoe je bepaalt welke tools een eigen agent krijgt."
-   }
-  },
-  {
-   "id": "7fd7e06ab2f4",
-   "title": "How the Claude Code team does code review",
-   "url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
-   "source_id": "claude_blog",
-   "published_at": "2026-10-16T00:00:00Z",
-   "fetched_at": "2026-11-01T11:05:55.569159Z",
-   "summary": "Het Claude Code-team laat machines het meeste leeswerk doen. Mensen keuren alleen nog goed waar het risico het vraagt.",
-   "personal_relevance": "Een REVIEW.md en vaste controles laten Claude je dbt-wijzigingen nakijken volgens jouw eigen afspraken.",
-   "experiment": "Schrijf een REVIEW.md voor een eigen oefenproject in dbt (met verzonnen data) en laat /code-review een wijziging nakijken. Kijk of de bevindingen je regels volgen.",
-   "limitations": [
-    "Het proces is gebouwd voor een team met veel automatische tests, feature flags en snelle rollback; zonder die vangnetten werkt minder menselijke review niet.",
-    "Het team heeft nog geen automatische rem die strenger wordt als er meer fouten terugkomen.",
-    "Bij externe AI zoals Claude: alleen code zonder werk- of patiëntdata."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "Code Review for Claude Code",
-     "url": "https://code.claude.com/docs/en/code-review"
-    },
-    {
-     "label": "Automatische beveiligingsreviews",
-     "url": "https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code"
-    },
-    {
-     "label": "Best practices Claude Code",
-     "url": "https://code.claude.com/docs/en/best-practices"
-    }
-   ],
-   "topics": [
-    "claude_ai_development",
-    "cicd_data_deployment",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "claude",
-    "overig",
-    "agents"
-   ],
-   "relevance_score": 78,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.08,
-    "source": 0.51,
-    "quality": 0.75,
-    "feedback": -0.02,
-    "fit": 0.2
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak, inhaalrun)",
-   "processed_at": "2026-11-04T06:42:38Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Zo leest Claude bijna alle code van Claude Code na",
-   "story": [
-    "Claude schrijft ongeveer 90 procent van de code van Claude Code zelf. Daardoor kwamen er zoveel wijzigingen bij dat mensen niet meer alles regel voor regel konden lezen. Het team bouwde daarom een reviewproces waarin machines het meeste leeswerk doen. Het doel: de meeste wijzigingen gaan erin met hooguit één mens, zonder meer fouten.",
-    "Het werkt in lagen, een beetje zoals een spellingscontrole die al meekijkt terwijl je typt. Eerst moet Claude zijn eigen werk bewijzen: tests draaien en de uitkomst laten zien. Een subagent met een frisse blik leest de wijziging nog eens. Daarna kijkt een automatische review naar elke pull request, plus een aparte beveiligingscontrole. Openstaande bevindingen blokkeren het samenvoegen.",
-    "Hoeveel mensen moeten goedkeuren, hangt af van het risico van de wijziging, niet van wie hem maakte. Documentatie mag zonder mens erin als alle controles groen zijn. Gewone wijzigingen vragen één persoon, gevoelige plekken twee. Een goedkeuring door een agent telt nooit als die van een mens.",
-    "Wat je eraan hebt bij dbt: het team legt vast wat telt in een REVIEW.md naast CLAUDE.md. Zo'n bestand zegt hoe een fout eruitziet in jouw project. Steeds terugkerende reviewopmerkingen verhuizen daarheen, of naar een test of lintregel. Dat kun je ook doen voor je eigen dbt-afspraken.",
-    "Het team leerde ook dat een reviewer kan blijven zeuren. Eén wijziging ging een nacht lang meer dan vijftig rondes heen en weer. Nu stopt het na drie rondes en kijkt de reviewer daarna alleen naar het nieuwe deel."
-   ],
-   "key_facts": [
-    "Claude schrijft ongeveer 90 procent van de code van Claude Code.",
-    "Tussen juni en september 2026 verdubbelde het aantal samengevoegde pull requests ruim; het aandeel dat werd teruggedraaid daalde met meer dan 40 procent.",
-    "Code Review for Claude Code is algemeen beschikbaar op Team- en Enterprise-abonnementen; /code-review en /security-review draaien een lichtere versie lokaal.",
-    "Tijdens de research preview steeg het aandeel interne pull requests met inhoudelijke reviewopmerkingen van 16% naar 54%.",
-    "Drie risiconiveaus: laag (geen mens nodig als alles groen is), midden (één persoon), hoog (twee personen).",
-    "Na het werk aan te veel reviewrondes: 78% slaagt na één ronde (was 65%), gemiddeld 1,32 reviews (was 2,08)."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Zo zou een korte REVIEW.md voor een dbt-project eruit kunnen zien, volgens de tips uit het artikel: zeg hoe een fout eruitziet, beperk muggenzifterij, noem wat overgeslagen mag worden en vraag om bewijs.",
-    "language": "text",
-    "code": "# REVIEW.md\n\n## Hoe een fout er hier uitziet\n- Een model in gold verandert van grain zonder dat de naam of de docs dat zeggen.\n- Een join verdubbelt rijen (geen unique-test op de sleutel).\n\n## Overslaan\n- models/staging/_generated/  (gegenereerd door scripts)\n\n## Regels voor bevindingen\n- Hooguit 3 nits per review.\n- Noem altijd bestand en regel als bewijs.\n- Begin de samenvatting met het aantal bevindingen; zeg het eerlijk als er niets te doen is.",
-    "note": "Zelf opgesteld voorbeeld op basis van de tips in het artikel; REVIEW.md is gewone tekst zonder vaste notatie. De paden zijn verzonnen."
-   },
-   "terms": [
-    {
-     "term": "subagent",
-     "explanation": "Hulpagents die één deel van een taak uitvoeren, zoals zoeken of testen, met een eigen, leeg contextvenster. De hoofdagent krijgt alleen hun samenvatting."
-    },
-    {
-     "term": "REVIEW.md",
-     "explanation": "Een bestand in je repository waarin de eigenaren van de code zeggen waar een AI-reviewer op moet letten en wat hij mag overslaan."
-    },
-    {
-     "term": "CLAUDE.md",
-     "explanation": "Een bestand in je project dat Claude Code bij elke sessie inleest, met vaste afspraken en instructies."
-    },
-    {
-     "term": "lintregel",
-     "explanation": "Een automatische regel die code controleert op stijl of veelgemaakte fouten, zoals SQLFluff voor SQL."
-    }
-   ],
-   "learning": "Release pipelines, bundles en uitrol",
-   "soort": "praktijk",
-   "fit": {
-    "score": 0.7,
-    "why": "Praktijkverhaal over werken met Claude Code, zoals je duim omhoog voor de Claude Code-schrijfgrenzen."
-   },
-   "labels": [
-    "claude-code-pr-werkwijze",
-    "ai-code-review"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "praktijk",
-    "pts": -2
    }
   },
   {
@@ -8035,108 +7925,6 @@
     "by": "kind",
     "name": "aankondiging",
     "pts": -1
-   }
-  },
-  {
-   "id": "471f6b1cbb07",
-   "title": "Context Engineering (Agent Memory) for AI Agents Starts with Retrieval",
-   "url": "https://www.langchain.com/blog/context-engineering-starts-with-retrieval",
-   "source_id": "langchain_blog",
-   "published_at": "2026-10-26T15:32:16Z",
-   "date_note": "De pagina noemt 23 oktober 2026; de feed gaf 26 oktober.",
-   "fetched_at": "2026-10-29T11:08:44.075994Z",
-   "summary": "LangChain beschrijft hoe Deep Agents informatie ophaalt zonder zijn context te vullen: eerst grep en glob, betekenisgericht zoeken als het moet, en lezen uitbesteden aan subagents.",
-   "personal_relevance": "Een concreet ontwerp voor een data-assistent die in dbt-documentatie zoekt zonder zijn context te verspillen.",
-   "experiment": "Zet de gegenereerde dbt-docs van jaffle_shop in een map en laat een Deep Agent een vraag beantwoorden. Tel hoeveel tokens hij gebruikt met en zonder de stap 'eerst grep'.",
-   "limitations": [
-    "Geschreven door de maker van het framework; geen metingen van de winst.",
-    "Prompt-injectie via opgehaalde tekst blijft een risico."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "Deep Agents retrieval",
-     "url": "https://docs.langchain.com/oss/python/deepagents/retrieval"
-    },
-    {
-     "label": "Deep Agents tools",
-     "url": "https://docs.langchain.com/oss/python/deepagents/tools"
-    }
-   ],
-   "topics": [
-    "ai_agents_rag",
-    "ai_context_engineering"
-   ],
-   "groups": [
-    "agents",
-    "ai_context"
-   ],
-   "relevance_score": 75,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.14,
-    "source": 0.51,
-    "quality": 0.65,
-    "feedback": -0.03,
-    "fit": 0.15
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-10-30T06:45:00Z",
-   "reading_minutes": 2,
-   "format_version": 2,
-   "headline": "Laat een agent eerst zoeken, dan pas lezen",
-   "story": [
-    "Een agent kan niet alles tegelijk in zijn geheugen houden. Hij moet dus goed zoeken. LangChain noemt drie manieren waarop dat misgaat: onhandig zoeken, te grote resultaten, en verouderde of verkeerde informatie die er net zo betrouwbaar uitziet.",
-    "Deep Agents begint met de goedkoopste middelen. Met glob vindt hij bestanden op naam en met grep zoekt hij in de inhoud zonder hele bestanden te laden. read_file leest standaard 100 regels tegelijk. Pas als trefwoorden niet werken, zoekt hij op betekenis in een vectorstore. Vergelijk het met de index van een boek gebruiken voordat je het hele boek leest.",
-    "Het sterkste patroon heet 'retrieve, offload, delegate'. Een zoektool slaat elk resultaat op als bestand en geeft alleen de paden terug. Een subagent leest één bestand per keer en geeft de kernfeiten met de bron-URL terug. De hoofdagent ziet zo alleen conclusies en zoekt opnieuw als er iets ontbreekt.",
-    "Dit is anders dan klassieke RAG, die één keer zoekt en dan antwoordt. Hier beslist de agent zelf wanneer hij meer nodig heeft. Voor een assistent op dbt-documentatie is dit een bruikbaar recept: zoek eerst exact op modelnaam, en pas daarna op betekenis. Het stuk waarschuwt ook: opgehaalde tekst kan prompt-injectie bevatten, en geen prompt houdt dat helemaal tegen."
-   ],
-   "key_facts": [
-    "Ingebouwde tools: glob, grep (alleen letterlijke tekst), read_file (standaard 100 regels, met offset en limit), ls, write_file en edit_file.",
-    "Toolresultaten boven ongeveer 20.000 tokens gaan naar /large_tool_results/; de agent krijgt het pad en een kort voorproefje.",
-    "Voorbeeldpatroon: een zoektool search_news (k=4) slaat resultaten op als bestanden; subagent chunk-analyst leest één bestand per aanroep.",
-    "Retrieval-tools kunnen op een vectorstore, SQL-database, zoek-API of MCP-server draaien.",
-    "Advies: controleer of antwoorden de verwachte bronnen noemen en of de beweringen daarmee kloppen.",
-    "Geschreven door Jess Weng, gepubliceerd 23 oktober 2026."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "glob",
-     "explanation": "Een zoekpatroon voor bestandsnamen, zoals *.sql voor alle SQL-bestanden in een map."
-    },
-    {
-     "term": "grep",
-     "explanation": "Een commando dat in de inhoud van bestanden zoekt naar een woord of patroon, zonder ze helemaal te openen."
-    },
-    {
-     "term": "vectorstore",
-     "explanation": "Een database die embeddings bewaart, zodat je teksten kunt terugvinden op betekenis in plaats van op exacte woorden."
-    },
-    {
-     "term": "RAG",
-     "explanation": "Retrieval-augmented generation: een AI zoekt eerst relevante tekst op en baseert daar zijn antwoord op."
-    },
-    {
-     "term": "prompt-injectie",
-     "explanation": "Een aanval waarbij verborgen tekst, bijvoorbeeld op een webpagina, een AI-model probeert nieuwe opdrachten te geven die de gebruiker nooit gaf."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.65,
-    "why": "Context engineering voor agents, maar zonder dbt-koppeling zoals in je duimen."
-   },
-   "labels": [
-    "agentic-search",
-    "agent-harness"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -3
    }
   },
   {
@@ -12347,7 +12135,6 @@
     "ai_agents_rag"
    ],
    "article_ids": [
-    "1c8ff3db5d58",
     "afb70233a3ed",
     "89fabf4c9972",
     "e277391e1ad3",
@@ -12356,8 +12143,8 @@
    ],
    "generated_at": "2026-12-04T05:13:23Z",
    "since": "2026-11-15",
-   "last": "2026-12-01",
-   "week": 2,
+   "last": "2026-11-29",
+   "week": 1,
    "prev_week": 3,
    "status": "speelt"
   },
@@ -12959,6 +12746,11 @@
    "explanation": "De algemene AI-functie in Databricks SQL: je kiest zelf een model en schrijft zelf de opdracht, en krijgt per rij een antwoord.",
    "refs": [
     {
+     "kind": "a",
+     "id": "e5da10cba9ec",
+     "title": "OpenAlex bouwt elke nacht zijn hele catalogus opnieuw, en durft dat"
+    },
+    {
      "kind": "v",
      "id": "ai-functies-op-grote-batches",
      "title": "AI-functies op duizenden documenten: in je query of op de achtergrond?"
@@ -13254,14 +13046,20 @@
    ]
   },
   {
-   "term": "CLAUDE.md",
-   "explanation": "Een bestand in je project dat Claude Code bij elke sessie inleest, met vaste afspraken en instructies.",
+   "term": "Claude-skills",
+   "explanation": "Mappen met instructies die Claude pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus.",
    "refs": [
     {
      "kind": "a",
-     "id": "7fd7e06ab2f4",
-     "title": "Zo leest Claude bijna alle code van Claude Code na"
-    },
+     "id": "e5da10cba9ec",
+     "title": "OpenAlex bouwt elke nacht zijn hele catalogus opnieuw, en durft dat"
+    }
+   ]
+  },
+  {
+   "term": "CLAUDE.md",
+   "explanation": "Een bestand in je project dat Claude Code bij elke sessie inleest, met vaste afspraken en instructies.",
+   "refs": [
     {
      "kind": "v",
      "id": "teamafspraken-voor-claude-bij-dbt",
@@ -13685,6 +13483,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "99c9ff9d2194",
+     "title": "Genie Code bouwt een ML-model van notebook tot wekelijkse bundeljob"
+    },
+    {
+     "kind": "a",
      "id": "9adcbf8bc0d0",
      "title": "Flatiron haalt met taalmodellen kankergegevens uit artsenverslagen"
     },
@@ -13702,11 +13505,6 @@
      "kind": "v",
      "id": "release-pipeline-basis",
      "title": "Van je laptop naar productie: zo werkt een release pipeline"
-    },
-    {
-     "kind": "v",
-     "id": "agents-uitrollen-als-code",
-     "title": "Een AI-agent uitrollen zoals een dbt-model"
     }
    ]
   },
@@ -13918,6 +13716,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "e5da10cba9ec",
+     "title": "OpenAlex bouwt elke nacht zijn hele catalogus opnieuw, en durft dat"
+    },
+    {
+     "kind": "a",
      "id": "216eab677a97",
      "title": "MCP-tools in Genie Agents zijn GA, en skills kun je nu delen"
     },
@@ -13952,6 +13755,17 @@
      "kind": "a",
      "id": "81204e04abb9",
      "title": "LangChain geeft zijn data-agent vier lagen context, vanuit dbt"
+    }
+   ]
+  },
+  {
+   "term": "endpoint",
+   "explanation": "Een vast webadres waar een model op draait. Een app of notebook stuurt er gegevens heen en krijgt een voorspelling terug.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "99c9ff9d2194",
+     "title": "Genie Code bouwt een ML-model van notebook tot wekelijkse bundeljob"
     }
    ]
   },
@@ -14211,6 +14025,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "99c9ff9d2194",
+     "title": "Genie Code bouwt een ML-model van notebook tot wekelijkse bundeljob"
+    },
+    {
+     "kind": "a",
      "id": "f4ce43f9b4bd",
      "title": "Unity Catalog laat zien wat breekt als je een tabel wijzigt"
     },
@@ -14302,17 +14121,6 @@
    ]
   },
   {
-   "term": "glob",
-   "explanation": "Een zoekpatroon voor bestandsnamen, zoals *.sql voor alle SQL-bestanden in een map.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "471f6b1cbb07",
-     "title": "Laat een agent eerst zoeken, dan pas lezen"
-    }
-   ]
-  },
-  {
    "term": "governed tag",
    "explanation": "Een tag in Unity Catalog met vaste regels over welke waarden mogen en wie hem mag zetten. Domeinen en certificering draaien erop.",
    "refs": [
@@ -14331,17 +14139,6 @@
      "kind": "a",
      "id": "216eab677a97",
      "title": "MCP-tools in Genie Agents zijn GA, en skills kun je nu delen"
-    }
-   ]
-  },
-  {
-   "term": "grep",
-   "explanation": "Een commando dat in de inhoud van bestanden zoekt naar een woord of patroon, zonder ze helemaal te openen.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "471f6b1cbb07",
-     "title": "Laat een agent eerst zoeken, dan pas lezen"
     }
    ]
   },
@@ -14539,6 +14336,17 @@
    ]
   },
   {
+   "term": "incrementeel",
+   "explanation": "Alleen verwerken wat nieuw of gewijzigd is sinds de vorige keer, in plaats van alles opnieuw.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "e5da10cba9ec",
+     "title": "OpenAlex bouwt elke nacht zijn hele catalogus opnieuw, en durft dat"
+    }
+   ]
+  },
+  {
    "term": "INFORMATION_SCHEMA",
    "explanation": "Een standaardset systeemtabellen in een database die beschrijft welke tabellen en kolommen er zijn. Handig om een onbekende database te verkennen.",
    "refs": [
@@ -14707,17 +14515,6 @@
    ]
   },
   {
-   "term": "Lakewatch",
-   "explanation": "Het beveiligingsproduct van Databricks (bèta) dat meldingen uit verschillende systemen verzamelt en er met regels aanvallen in zoekt.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "1c8ff3db5d58",
-     "title": "Zo zie je wat een coding agent met je Databricks-data probeert"
-    }
-   ]
-  },
-  {
    "term": "Lean",
    "explanation": "Een programmeertaal waarin je wiskundige bewijzen opschrijft, zodat de computer elke stap controleert.",
    "refs": [
@@ -14773,17 +14570,6 @@
      "kind": "a",
      "id": "873de8dc3ad7",
      "title": "Späti: als agents de SQL schrijven, wordt controleren het echte werk"
-    }
-   ]
-  },
-  {
-   "term": "lintregel",
-   "explanation": "Een automatische regel die code controleert op stijl of veelgemaakte fouten, zoals SQLFluff voor SQL.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "7fd7e06ab2f4",
-     "title": "Zo leest Claude bijna alle code van Claude Code na"
     }
    ]
   },
@@ -15101,8 +14887,8 @@
    "refs": [
     {
      "kind": "a",
-     "id": "a9b6458ba033",
-     "title": "Wat je Claude-agent deed, staat nu als tabel in Unity Catalog"
+     "id": "99c9ff9d2194",
+     "title": "Genie Code bouwt een ML-model van notebook tot wekelijkse bundeljob"
     }
    ]
   },
@@ -15240,17 +15026,6 @@
      "kind": "a",
      "id": "ffe8a09e969f",
      "title": "Claude Fable 5.2: sterker en goedkoper per taak, Opus blijft de werkpaard"
-    }
-   ]
-  },
-  {
-   "term": "OTLP",
-   "explanation": "OpenTelemetry Protocol: de afgesproken manier om sporen en meetgegevens te versturen, zodat elk systeem dat het ondersteunt ze kan ontvangen.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "a9b6458ba033",
-     "title": "Wat je Claude-agent deed, staat nu als tabel in Unity Catalog"
     }
    ]
   },
@@ -15456,17 +15231,6 @@
    ]
   },
   {
-   "term": "prompt injection",
-   "explanation": "Verborgen instructies in tekst die een AI-model leest, zoals een issue of bestand, waarmee iemand het model iets anders laat doen dan de bedoeling was.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "1c8ff3db5d58",
-     "title": "Zo zie je wat een coding agent met je Databricks-data probeert"
-    }
-   ]
-  },
-  {
    "term": "Prompt Registry",
    "explanation": "Een onderdeel van MLflow waarin je prompts met vaste versienummers in Unity Catalog bewaart en met aliassen naar een versie wijst.",
    "refs": [
@@ -15474,17 +15238,6 @@
      "kind": "v",
      "id": "ai-extract-meten-en-verbeteren",
      "title": "Eerst meten, dan repareren: betere velden uit documenten met ai_extract"
-    }
-   ]
-  },
-  {
-   "term": "prompt-injectie",
-   "explanation": "Een aanval waarbij verborgen tekst, bijvoorbeeld op een webpagina, een AI-model probeert nieuwe opdrachten te geven die de gebruiker nooit gaf.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "471f6b1cbb07",
-     "title": "Laat een agent eerst zoeken, dan pas lezen"
     }
    ]
   },
@@ -15544,17 +15297,6 @@
    ]
   },
   {
-   "term": "RAG",
-   "explanation": "Retrieval-augmented generation: een AI zoekt eerst relevante tekst op en baseert daar zijn antwoord op.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "471f6b1cbb07",
-     "title": "Laat een agent eerst zoeken, dan pas lezen"
-    }
-   ]
-  },
-  {
    "term": "Ray",
    "explanation": "Een open-source framework om Python-werk over veel machines tegelijk te verdelen, bijvoorbeeld een miljoen aanroepen van een taalmodel.",
    "refs": [
@@ -15573,6 +15315,17 @@
      "kind": "a",
      "id": "f49f6dcce187",
      "title": "Späti: een getypeerde graaf als code houdt agentdata geldig"
+    }
+   ]
+  },
+  {
+   "term": "recall",
+   "explanation": "Welk deel van de echte gevallen een model terugvindt. Een recall van 62 procent betekent: van elke 100 leningen die misgaan, ziet het model er 62.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "99c9ff9d2194",
+     "title": "Genie Code bouwt een ML-model van notebook tot wekelijkse bundeljob"
     }
    ]
   },
@@ -15606,28 +15359,6 @@
      "kind": "v",
      "id": "ai-functies-op-grote-batches",
      "title": "AI-functies op duizenden documenten: in je query of op de achtergrond?"
-    }
-   ]
-  },
-  {
-   "term": "review queue",
-   "explanation": "Een rij met geselecteerde agentruns die een vakexpert nakijkt, zodat je weet welk antwoord goed was.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "a9b6458ba033",
-     "title": "Wat je Claude-agent deed, staat nu als tabel in Unity Catalog"
-    }
-   ]
-  },
-  {
-   "term": "REVIEW.md",
-   "explanation": "Een bestand in je repository waarin de eigenaren van de code zeggen waar een AI-reviewer op moet letten en wat hij mag overslaan.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "7fd7e06ab2f4",
-     "title": "Zo leest Claude bijna alle code van Claude Code na"
     }
    ]
   },
@@ -15686,11 +15417,6 @@
    "refs": [
     {
      "kind": "a",
-     "id": "1c8ff3db5d58",
-     "title": "Zo zie je wat een coding agent met je Databricks-data probeert"
-    },
-    {
-     "kind": "a",
      "id": "408df9c189db",
      "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
     },
@@ -15708,6 +15434,11 @@
      "kind": "v",
      "id": "claude-agents-in-eigen-netwerk",
      "title": "Agent in eigen huis: wat blijft binnen en wat gaat toch naar buiten"
+    },
+    {
+     "kind": "a",
+     "id": "0b6411ed8e60",
+     "title": "Stripe bouwde in een week een agent voor iedereen, met 1.000 skills"
     }
    ]
   },
@@ -15858,11 +15589,6 @@
    "refs": [
     {
      "kind": "a",
-     "id": "1c8ff3db5d58",
-     "title": "Zo zie je wat een coding agent met je Databricks-data probeert"
-    },
-    {
-     "kind": "a",
      "id": "6e9811dd23f2",
      "title": "Je Databricks App hoeft niet dag en nacht aan te staan"
     },
@@ -15971,17 +15697,6 @@
      "kind": "a",
      "id": "fae3fb7e9aa6",
      "title": "Nieuwe AI-modellen schrijven goede DAX, welke leverancier maakt weinig uit"
-    }
-   ]
-  },
-  {
-   "term": "span",
-   "explanation": "Eén stap in een spoor (trace): bijvoorbeeld één modelaanroep of één toolaanroep, met begin, eind en details.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "a9b6458ba033",
-     "title": "Wat je Claude-agent deed, staat nu als tabel in Unity Catalog"
     }
    ]
   },
@@ -16129,11 +15844,6 @@
      "kind": "a",
      "id": "d5f14a6242b0",
      "title": "Eerst de effort hoger, pas daarna een zwaarder Claude-model"
-    },
-    {
-     "kind": "a",
-     "id": "7fd7e06ab2f4",
-     "title": "Zo leest Claude bijna alle code van Claude Code na"
     },
     {
      "kind": "v",
@@ -16360,17 +16070,6 @@
    ]
   },
   {
-   "term": "Unity AI Gateway",
-   "explanation": "Het onderdeel van Databricks waar aanroepen van AI-modellen doorheen gaan, zodat je ze kunt beheren en vastleggen.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "1c8ff3db5d58",
-     "title": "Zo zie je wat een coding agent met je Databricks-data probeert"
-    }
-   ]
-  },
-  {
    "term": "Unity Gateway",
    "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd.",
    "refs": [
@@ -16444,17 +16143,6 @@
      "kind": "a",
      "id": "b8bd8dd7742b",
      "title": "Genie Agents lezen nu ook pdf's en documenten uit je volumes"
-    }
-   ]
-  },
-  {
-   "term": "vectorstore",
-   "explanation": "Een database die embeddings bewaart, zodat je teksten kunt terugvinden op betekenis in plaats van op exacte woorden.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "471f6b1cbb07",
-     "title": "Laat een agent eerst zoeken, dan pas lezen"
     }
    ]
   },
@@ -16619,11 +16307,6 @@
      "kind": "v",
      "id": "ingestion-basis",
      "title": "Hoe komt data in Databricks? De basis van ingestion"
-    },
-    {
-     "kind": "a",
-     "id": "a9b6458ba033",
-     "title": "Wat je Claude-agent deed, staat nu als tabel in Unity Catalog"
     }
    ]
   }
@@ -16908,62 +16591,23 @@
   }
  ],
  "runs": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "tasks": {
    "uitleggen": {
     "status": "deels",
-    "summary": "1 artikel uitgelegd (met voorbeeld, via WebSearch geopend), 3 overgeslagen zonder openen; 5 artikelen bleven op de werklijst omdat ze niet te openen waren.",
-    "finished_at": "2026-12-04T03:20:05Z",
+    "summary": "2 artikelen uitgelegd (2 met voorbeeld, beide via WebSearch geopend), 4 overgeslagen (3 zonder openen); 5 artikelen waren niet bereikbaar en blijven op de werklijst.",
+    "finished_at": "2026-12-05T03:26:36Z",
     "problems": [
-     "WebFetch weigerde alle artikeladressen (PROVENANCE_REQUIRED).",
-     "Via WebSearch niet gevonden en blijven op de werklijst: ce627ddeb03d (Databricks, composable metrics for AI agents), 99c9ff9d2194 (Databricks, ML workflows met Genie Code), e5da10cba9ec (Databricks, OpenAlex), 2024c5ac5f69 (LangChain, Goals in LangSmith Engine), fb51d8fd084c (Fabric, on-demand billing voor OneLake).",
-     "add_repo was niet als tool te laden, maar beide repositories stonden al gecloned klaar; de Dataflow-stap is uitgevoerd.",
-     "Inhaalrun 07:27: de 5 artikelen opnieuw geprobeerd; WebFetch weigerde weer (PROVENANCE_REQUIRED) en WebSearch gaf geen link naar hetzelfde artikel, dus ze blijven op de werklijst."
+     "Vers ophalen aangevraagd; de feed was na ongeveer een minuut bijgewerkt.",
+     "WebFetch weigerde alle directe artikeladressen (PROVENANCE_REQUIRED); alleen links uit zoekresultaten waren te openen.",
+     "Niet gevonden via WebSearch (te vers), blijven op de werklijst: 17c7e0f0f732 (dbt: AI-functies betaalbaar gebruiken), c93038010010 (Anthropic: honeytokens), ce627ddeb03d (Databricks: composable metrics), 4bbf7d28446a (Lakebase branching).",
+     "fb51d8fd084c (OneLake on-demand billing) gevonden via WebSearch, maar de Fabric-communitysite gaf een fout; blijft op de werklijst.",
+     "add_repo was niet nodig: personal-data-platform stond al in de sessie en de bestaande clone is gebruikt."
     ],
     "counts": {
-     "uitgelegd": 1,
-     "overgeslagen": 3,
-     "met_voorbeeld": 1,
-     "via_websearch": 1,
-     "zonder_openen_overgeslagen": 3,
-     "niet_bereikbaar": 5,
-     "aangevuld": 0
-    }
-   },
-   "inhalen": {
-    "status": "deels",
-    "summary": "Uitleggen opnieuw geprobeerd voor 5 artikelen, maar geen enkel artikel was te openen; verdiepen en overzicht waren al klaar",
-    "finished_at": "2026-12-04T06:33:08Z",
-    "problems": [
-     "WebFetch weigerde alle artikeladressen (PROVENANCE_REQUIRED) en WebSearch vond geen link naar dezelfde artikelen: ce627ddeb03d, 99c9ff9d2194, e5da10cba9ec, 2024c5ac5f69, fb51d8fd084c blijven op de werklijst."
-    ],
-    "counts": {
-     "opnieuw_geprobeerd": 5,
-     "uitgelegd": 0,
+     "uitgelegd": 2,
+     "overgeslagen": 4,
      "niet_bereikbaar": 5
-    }
-   },
-   "overzicht": {
-    "status": "ok",
-    "summary": "3 trends behouden en gecontroleerd, geen verzoeken voor interesses, geen nieuwe leerregels, 0 stukken met begrippen aangevuld (geen zondag, dus geen Jouw week)",
-    "finished_at": "2026-12-04T05:13:32Z",
-    "problems": [],
-    "counts": {
-     "trends": 3,
-     "interesses_aangepast": 0,
-     "leerregels": 0,
-     "begrippen_aangevuld": 0
-    }
-   },
-   "verdiepen": {
-    "status": "ok",
-    "summary": "Geen verdieping (er was niets gekozen), 5 nieuwe keuzes klaargezet en een inspiratiekaart met 4 ideeën gemaakt",
-    "finished_at": "2026-12-04T04:15:14Z",
-    "problems": [],
-    "counts": {
-     "verdiepingen": 0,
-     "keuzes": 5,
-     "inspiratie": 1
     }
    }
   }
@@ -17143,34 +16787,34 @@
   "fetched_items": 924,
   "unique_after_dedupe": 854,
   "merged_duplicates": 63,
-  "shown": 73,
+  "shown": 71,
   "decisions": {
    "excluded": 332,
-   "area_cap": 8,
-   "included": 128,
+   "area_cap": 10,
+   "included": 126,
    "no_topic": 185,
-   "below_threshold": 139,
+   "below_threshold": 137,
    "kort_vervallen": 33,
-   "source_cap": 29
+   "source_cap": 31
   },
   "processing": {
-   "enriched": 73
+   "enriched": 71
   },
   "without_date": 0,
   "per_group": {
    "ai_context": 28,
    "dbt": 8,
    "claude": 16,
-   "kwaliteit": 3,
-   "agents": 9,
+   "kwaliteit": 2,
+   "agents": 8,
    "overig": 7,
    "architectuur": 2
   },
   "per_source": {
    "azure_databricks_release_notes": 4,
-   "dbt_developer_blog": 4,
-   "claude_blog": 11,
    "databricks_blog": 18,
+   "dbt_developer_blog": 4,
+   "claude_blog": 10,
    "simon_spati": 3,
    "simon_whiteley": 3,
    "claude_code_releases": 4,
@@ -17181,7 +16825,7 @@
    "huggingface_blog": 1,
    "simon_willison": 1,
    "dbt_core_releases": 1,
-   "langchain_blog": 4,
+   "langchain_blog": 3,
    "sqlbi": 2,
    "fabric_blog": 1,
    "powerbi_blog": 1
@@ -17234,9 +16878,9 @@
    "api_key_present": false,
    "processed": 0,
    "failed": [],
-   "skipped_no_key": 193
+   "skipped_no_key": 191
   },
-  "queue_size": 11,
+  "queue_size": 5,
   "invalid_enrichment": [],
   "invalid_deepdives": [],
   "invalid_inspiratie": [],
@@ -17427,6 +17071,14 @@
     ]
    },
    {
+    "title": "Securing Coding Agents with OpenShell and Databricks Lakewatch",
+    "source_id": "databricks_blog",
+    "url": "https://www.databricks.com/blog/securing-coding-agents-with-openshell-and-databricks-lakewatch",
+    "relevance_score": 82,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
     "title": "Screen MCP tool calls and results for jailbreaks (Beta)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/service-policies/create-service-policy#use-a-built-in-policy",
@@ -17445,6 +17097,14 @@
     "excluded_by": [
      "weekoverzicht"
     ]
+   },
+   {
+    "title": "Claude Platform now supports native OpenTelemetry observability in Databricks MLflow",
+    "source_id": "databricks_blog",
+    "url": "https://www.databricks.com/blog/claude-platform-now-supports-native-opentelemetry-observability-databricks-mlflow",
+    "relevance_score": 81,
+    "decision": "source_cap",
+    "excluded_by": []
    },
    {
     "title": "Declare and optimize with UNIQUE constraints on Databricks",
@@ -17798,32 +17458,12 @@
     "excluded_by": []
    },
    {
-    "title": "Operate Claude Managed Agents inside your security perimeter",
+    "title": "How the Claude Code team does code review",
     "source_id": "claude_blog",
-    "url": "https://claude.com/resources/articles/self-hosted-claude-managed-agents",
+    "url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
     "relevance_score": 78,
     "decision": "area_cap",
     "excluded_by": []
-   },
-   {
-    "title": "ADBC driver for Power BI is now generally available",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/en-us/azure/databricks/partners/bi/power-bi/adbc",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Transactions support both managed Delta Lake and Apache Iceberg tables",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/en-us/azure/databricks/transactions/",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
    }
   ],
   "topics_without_source": [
