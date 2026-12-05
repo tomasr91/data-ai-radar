@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-05T05:14:47.993634Z",
+ "generated_at": "2026-12-05T06:40:31.883379Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
- "last_article_added_at": "2026-12-05T03:26:16Z",
+ "last_article_added_at": "2026-12-05T06:40:09Z",
  "last_successful_update": "2026-12-05T03:13:23.807168Z",
  "groups": [
   {
@@ -507,7 +507,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.55,
+    "recency": 0.54,
     "source": 1.0,
     "quality": 0.62,
     "feedback": 0.01,
@@ -872,6 +872,129 @@
     "fase": 5,
     "quote": "Voor Dataflow past dit bij fase 5, waar je nu je eerste DAB-job bouwt",
     "why": "Het artikel gaat over hoe je dbt-runs orkestreert en jobs samenvoegt, en dat is waar je in fase 5 mee bezig bent."
+   }
+  },
+  {
+   "id": "17c7e0f0f732",
+   "title": "How to cost-effectively use warehouse AI functions in your dbt project",
+   "url": "https://docs.getdbt.com/blog/ai-function-guardrails",
+   "source_id": "dbt_developer_blog",
+   "published_at": "2026-12-04T00:00:00Z",
+   "fetched_at": "2026-12-04T16:43:31.365308Z",
+   "summary": "dbt Labs laat zien hoe je AI-functies in SQL betaalbaar houdt: een steekproef buiten productie, vooraf de kosten schatten, incrementeel bouwen en een volledige herbouw blokkeren.",
+   "personal_relevance": "Wie AI-functies op Silver-data in een dbt-model zet, wil dat niet elke run alles opnieuw door het model gaat; dit zijn vier eenvoudige configuraties om dat te voorkomen.",
+   "experiment": "Maak een klein incrementeel dbt-model op een openbare dataset met teksten (bijv. 200 openbare productreviews) dat ai_classify aanroept, met de 50-rijen-steekproef buiten productie en de full_refresh-vangrail. Draai dbt run --full-refresh en kijk of het model echt alleen nieuwe rijen verwerkt.",
+   "limitations": [
+    "De voorbeelden en prijzen gaan over Snowflake Cortex; voor Databricks verwijst de post alleen naar de documentatie.",
+    "Een willekeurige steekproef van 50 rijen kan dure, lange teksten missen, dus de schatting is grof.",
+    "De full_refresh-vangrail beschermt ook tegen een herbouw die je wél nodig hebt, bijvoorbeeld na een nieuwe prompt; dat moet je dan zelf onthouden."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "dbt: speciale omgevingsvariabelen",
+     "url": "https://docs.getdbt.com/docs/build/environment-variables#special-environment-variables"
+    },
+    {
+     "label": "dbt: full_refresh-config",
+     "url": "https://docs.getdbt.com/reference/resource-configs/full_refresh"
+    },
+    {
+     "label": "Databricks: AI-functies",
+     "url": "https://docs.databricks.com/aws/en/large-language-models/ai-functions"
+    },
+    {
+     "label": "Snowflake: verbruik van Cortex AI-functies",
+     "url": "https://docs.snowflake.com/en/sql-reference/account-usage/cortex_ai_functions_usage_history"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "dbt_analytics_engineering",
+    "sql_spark_sql"
+   ],
+   "groups": [
+    "ai_context",
+    "dbt",
+    "databricks"
+   ],
+   "relevance_score": 98,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.94,
+    "source": 0.68,
+    "quality": 0.75,
+    "feedback": 0.01,
+    "fit": 0.3
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-05T06:40:09Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening",
+   "story": [
+    "AI-functies in SQL, zoals AI_CLASSIFY en AI_COMPLETE in Snowflake Cortex, schrijf je in één regel. Maar je betaalt per token. Draait een model elke keer alle rijen opnieuw door het taalmodel, in ontwikkeling, in CI én elke nacht in productie, dan loopt de rekening snel op. Drie developer advocates van dbt Labs beschrijven daarom vier vangrails, met een verzonnen winkel die klantreviews in thema's indeelt.",
+    "De eerste vangrail: buiten productie alleen een steekproef. Een Jinja-voorwaarde op de omgevingsvariabele DBT_CLOUD_ENVIRONMENT_TYPE zet er in ontwikkeling en CI een filter op van 50 willekeurige rijen. In dbt Core gebruik je target.name of een eigen variabele. De tweede: schat de kosten vóór je uitrolt. Je draait de steekproef, kijkt in het verbruiksoverzicht van je warehouse wat die kostte en rekent door naar alle rijen. Kostten 50 rijen 4 cent, dan kosten 60.000 rijen ongeveer 48 dollar. Die schatting zet je in de pull request.",
+    "De derde: bouw incrementeel, zodat elke review maar één keer wordt ingedeeld en het resultaat bewaard blijft. De vierde is de slimste. Met de config full_refresh = var('refresh_review_tags', false) negeert het model de vlag --full-refresh. Een gewone volledige herbouw (full refresh) van het hele project verwerkt dan toch alleen de nieuwe reviews. Wil je het model echt opnieuw opbouwen, dan geef je de variabele de waarde null mee én de vlag. Zo gebeurt het alleen met opzet.",
+    "Hoeveel het kost, hangt af van de hoeveelheid tekst. De auteurs schatten 50.000 korte reviews op ongeveer 4 miljoen tokens (10 tot 12 dollar); supporttickets kunnen tien tot honderd keer meer kosten. De voorbeelden gaan over Snowflake, maar de vangrails zijn gewone dbt-configuratie. De post verwijst ook naar de AI-functies van Databricks. Gebruik je ai_query of ai_classify in een dbt-model op Silver-data, dan werken dezelfde vier stappen daar ook."
+   ],
+   "key_facts": [
+    "Blog van Benoit Perigaud, Doug Beatty en Mirna Wong (dbt Labs), gepubliceerd op 4 december 2026.",
+    "Vier vangrails: steekproef buiten productie, kosten vooraf schatten, incrementeel bouwen, en een per ongeluk volledige herbouw blokkeren.",
+    "Buiten productie filtert het voorbeeld op 50 willekeurige rijen via de omgevingsvariabele DBT_CLOUD_ENVIRONMENT_TYPE, die het dbt-platform zelf zet; target.name kan ook.",
+    "Rekenvoorbeeld: kostten 50 rijen $0,04, dan kosten 60.000 rijen ongeveer $48.",
+    "Verbruiksgegevens kunnen per warehouse enkele minuten tot 24 uur achterlopen.",
+    "Het incrementele model gebruikt unique_key = 'review_id' en filtert in incrementele runs op _fivetran_synced.",
+    "full_refresh = var('refresh_review_tags', false) voorkomt dat --full-refresh het model herbouwt; opzettelijk herbouwen met --full-refresh en --vars '{\"refresh_review_tags\": null}'.",
+    "Schatting: 50.000 reviews van tweetlengte zijn ongeveer 4 miljoen tokens (ongeveer $10–12); supporttickets één tot twee ordes van grootte meer.",
+    "Snowflake Decision (public preview) kost volgens de post 4,2 cent per miljoen tokens voor classificatie in grote volumes.",
+    "Dit is deel 1 van een reeks; deel 2 en 3 gaan over door AI voorgestelde onderwerpen en het sorteren van een supportinbox."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "De twee vangrails uit de post die je in elk dbt-model kunt zetten: buiten productie alleen 50 willekeurige rijen, en een volledige herbouw alleen met opzet.",
+    "language": "sql",
+    "code": "-- In de config van het model: --full-refresh wordt genegeerd\n-- tenzij je refresh_review_tags op null zet\n{{ config(\n    materialized = 'incremental',\n    unique_key = 'review_id',\n    full_refresh = var('refresh_review_tags', false)\n) }}\n\n-- Onderaan de query: buiten productie maar 50 rijen\n{% if env_var('DBT_CLOUD_ENVIRONMENT_TYPE', '') != 'prod' %}\n    qualify row_number() over (order by random()) <= 50\n{% endif %}\n\n-- Bewust opnieuw opbouwen:\n-- dbt run -s reviews_classified --full-refresh --vars '{\"refresh_review_tags\": null}'",
+    "note": "De regels komen uit de post; de config-regel is daar in stukken getoond en hier samengezet. In dbt Core zet niemand DBT_CLOUD_ENVIRONMENT_TYPE: gebruik daar target.name."
+   },
+   "terms": [
+    {
+     "term": "AI_CLASSIFY",
+     "explanation": "Een SQL-functie in Snowflake Cortex die een taalmodel een tekst laat indelen in een van de categorieën die je opgeeft."
+    },
+    {
+     "term": "Jinja",
+     "explanation": "De sjabloontaal in dbt waarmee je voorwaarden, lussen en variabelen in je SQL zet voordat de query naar het warehouse gaat."
+    },
+    {
+     "term": "CI",
+     "explanation": "Continuous integration: bij elke wijziging draaien automatisch tests en controles, zodat fouten snel opvallen."
+    },
+    {
+     "term": "full refresh",
+     "explanation": "Een dbt-run die een incrementeel model helemaal opnieuw opbouwt in plaats van alleen nieuwe rijen toe te voegen."
+    },
+    {
+     "term": "tokens",
+     "explanation": "De stukjes tekst waarin een taalmodel rekent. Meer tokens betekent meer kosten en vaak een tragere agent."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.8,
+    "why": "Praktisch dbt-stuk met code over kosten en incrementeel bouwen, zoals je duimen voor dbt State en 'dbt hoeft niet elke nacht alles opnieuw te bouwen'."
+   },
+   "labels": [
+    "ai-functies-in-sql",
+    "incrementele-modellen",
+    "query-kosten"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "dbt_developer_blog",
+    "pts": 1
    }
   },
   {
@@ -1364,6 +1487,150 @@
    }
   },
   {
+   "id": "ce627ddeb03d",
+   "title": "Beyond the semantic model: composable metrics for AI agents",
+   "url": "https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-03T21:17:56Z",
+   "fetched_at": "2026-12-04T02:34:04.171976Z",
+   "summary": "Databricks laat agents en BI-tools metric views pas bij de vraag combineren, met joins in gewone SQL. De engine voorkomt dat een join de getallen opblaast. In Beta.",
+   "personal_relevance": "Het maakt kleine, los beheerde metric views per feit een echte basis voor een assistent die vragen over meerdere onderwerpen moet beantwoorden, zonder dat de getallen door een join verdubbelen.",
+   "experiment": "Maak in een Databricks-werkruimte met Runtime 19 of een SQL warehouse twee kleine metric views op verzonnen data (verkopen en tickets per regio, met meerdere rijen per regio). Join ze op regio met MEASURE() en vergelijk de uitkomst met een gewone join op de onderliggende tabellen.",
+   "limitations": [
+    "Beta: gedrag en syntax kunnen nog veranderen.",
+    "Metric views met meerdere feiten via query-time joins zijn nog niet beschikbaar.",
+    "Relaties zijn alleen metadata; volgens de documentatie controleert Databricks niet of de opgegeven verhouding klopt.",
+    "De exacte SQL voor de joins staat niet in de tekst van de blog, alleen in de documentatie."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "Metric views joinen in SQL",
+     "url": "https://docs.databricks.com/uc-semantics/metric-views/user-joins"
+    },
+    {
+     "label": "Relaties tussen metric views",
+     "url": "https://docs.databricks.com/uc-semantics/metric-views/relationships"
+    },
+    {
+     "label": "Metric views in BI-tools",
+     "url": "https://docs.databricks.com/aws/en/uc-semantics/metric-views/bi-tools"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "powerbi_semantic_models",
+    "ai_agents_rag"
+   ],
+   "groups": [
+    "ai_context",
+    "overig",
+    "agents"
+   ],
+   "relevance_score": 95,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.93,
+    "source": 0.85,
+    "quality": 0.73,
+    "feedback": -0.04,
+    "fit": 0.3
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-05T06:40:09Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "Metric views mag je nu in SQL joinen zonder dubbel tellen",
+   "story": [
+    "Wie twee feiten combineert, zoals verkopen en supporttickets per regio, kent het probleem. Join je ze op regio en tel je daarna op, dan vermenigvuldigen de rijen elkaar en kloppen de sommen niet meer. Databricks noemt dat de chasm trap. Een klassiek semantisch model lost het op door alles vooraf in één groot model te zetten. Databricks kiest nu een andere weg: metric views die je los beheert en pas in de query combineert.",
+    "De eerste nieuwe functie heet query-time joins, in Beta. Je mag een metric view in SQL joinen met een andere metric view, een tabel of een view. Elke maatstaf onthoudt uit welke bronrijen hij komt, en MEASURE() telt per groep elke bronrij hooguit één keer, hoeveel rijen de join ook oplevert. Ook bij veel-op-veel-joins blijven de getallen dus juist, en er is geen primaire sleutel nodig. Rijen die echt gelijk zijn, tellen wel gewoon apart.",
+    "De tweede functie zijn de relaties tussen metric views (relationship constraints), ook in Beta. Een datamodelleur legt in Unity Catalog vast welke metric view naar welke wijst, in welke richting en met welke verhouding. Een agent of BI-tool leest die en schrijft zelf de join. Databricks zet de drie manieren naast elkaar: een vaste join in de YAML van de metric view voor een stermodel, relaties als metadata die de verbanden beschrijven, en query-time joins om er bij één vraag overheen te combineren.",
+    "Genie One, Genie Agents en Genie Code kunnen relaties en query-time joins gebruiken, en AI/BI-dashboards kunnen relaties uit Unity Catalog overnemen. In Power BI komt elke metric view via spiegeling (mirroring) als tabel met DAX-maatstaven in een semantisch model; in Tableau gaat het via een berekend veld. Voor een AI-toepassing op je eigen Gold-laag betekent dit: je hoeft niet één groot model te bouwen om een assistent vragen over meerdere domeinen te laten beantwoorden. Kleine metric views per feit, met relaties ertussen, zijn genoeg. Het vraagt wel Databricks Runtime 19 of een SQL warehouse, en metric views met meerdere feiten via deze joins komen pas later."
+   ],
+   "key_facts": [
+    "Blog van Chris Eubank, Justin Talbot, Chen Wang, Michael Zhang en Can Efeoglu (Databricks), gepubliceerd op 3 december 2026.",
+    "Query-time joins en relationship constraints tussen metric views zijn in Beta.",
+    "Vereist Databricks Runtime 19 of hoger, of een SQL warehouse.",
+    "Metric views kunnen in SQL worden gejoind met andere metric views, tabellen en views; de engine voorkomt dubbel tellen, ook bij veel-op-veel-joins.",
+    "Elke bronrij telt per groep hooguit één keer mee; een primaire sleutel is niet nodig.",
+    "Drie manieren om te koppelen: vaste joins in de YAML-definitie, relaties als metadata, en joins in de query.",
+    "Genie One, Genie Agents en Genie Code kunnen relaties en query-time joins gebruiken; AI/BI-dashboards kunnen relaties uit Unity Catalog importeren.",
+    "Power BI werkt via mirroring: elke metric view wordt een tabel met bijbehorende DAX-maatstaven; Tableau via MEASURE() in RAWSQLAGG_REAL.",
+    "Nog niet beschikbaar: metric views met meerdere feiten via query-time joins (binnenkort), en o.a. window-, semi-additieve en level-of-detail-maatstaven (gepland)."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "De chasm trap in het klein. Noord heeft 2 verkopen en 3 tickets. Na een gewone join op regio wordt de omzet 900 in plaats van 300 en tellen de tickets dubbel. Query-time joins tussen metric views moeten de rechter kolommen opleveren.",
+    "language": "sql",
+    "code": "WITH verkopen(regio, bedrag) AS (VALUES ('Noord',100),('Noord',200),('Zuid',50)),\ntickets(regio, ticket) AS (VALUES ('Noord','T1'),('Noord','T2'),('Noord','T3'),('Zuid','T4'))\nSELECT v.regio,\n  SUM(v.bedrag)   AS omzet_fout,\n  COUNT(t.ticket) AS tickets_fout,\n  (SELECT SUM(bedrag) FROM verkopen x WHERE x.regio = v.regio) AS omzet_goed,\n  (SELECT COUNT(*) FROM tickets y WHERE y.regio = v.regio)    AS tickets_goed\nFROM verkopen v JOIN tickets t USING (regio)\nGROUP BY v.regio ORDER BY v.regio;",
+    "result": {
+     "columns": [
+      "regio",
+      "omzet_fout",
+      "tickets_fout",
+      "omzet_goed",
+      "tickets_goed"
+     ],
+     "rows": [
+      [
+       "Noord",
+       900,
+       6,
+       300,
+       3
+      ],
+      [
+       "Zuid",
+       50,
+       1,
+       50,
+       1
+      ]
+     ]
+    },
+    "note": "Zo werkt het probleem in gewone SQL; de notatie om metric views met MEASURE() te joinen staat in de Databricks-documentatie (Joining metric views in SQL)."
+   },
+   "terms": [
+    {
+     "term": "chasm trap",
+     "explanation": "Een fout bij het joinen van twee feiten via een gedeelde sleutel: de rijen vermenigvuldigen elkaar, waardoor sommen en tellingen te hoog uitvallen."
+    },
+    {
+     "term": "query-time joins",
+     "explanation": "Metric views pas in de query aan elkaar of aan tabellen koppelen, in plaats van de join vooraf in de definitie vast te leggen."
+    },
+    {
+     "term": "MEASURE()",
+     "explanation": "De functie waarmee je in Databricks SQL een maatstaf uit een metric view opvraagt, bijvoorbeeld MEASURE(omzet) met GROUP BY regio."
+    },
+    {
+     "term": "relationship constraints",
+     "explanation": "Metadata in Unity Catalog die zegt hoe twee metric views samenhangen: richting, kolommen en verhouding. Er draait geen join door; tools lezen het als wegwijzer."
+    },
+    {
+     "term": "mirroring",
+     "explanation": "Spiegeling: een object uit Databricks verschijnt vanzelf in een ander product, hier een metric view als tabel in een Power BI-model."
+    }
+   ],
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.8,
+    "why": "Metric views als basis voor AI, zoals je duimen voor 'Metric views worden vanzelf een Power BI-model' en Noonans semantische laag."
+   },
+   "labels": [
+    "metric-views",
+    "semantische-laag-ai",
+    "table-constraints"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "databricks_blog",
+    "pts": -4
+   }
+  },
+  {
    "id": "f4ce43f9b4bd",
    "title": "Azure Databricks: wat is er nieuw in week 48",
    "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W48",
@@ -1658,7 +1925,7 @@
    "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.48,
+    "recency": 0.47,
     "source": 0.68,
     "quality": 0.63,
     "feedback": 0.03,
@@ -2459,7 +2726,7 @@
    "relevance_score": 90,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.55,
+    "recency": 0.54,
     "source": 0.8,
     "quality": 0.6,
     "feedback": 0.05,
@@ -2528,141 +2795,6 @@
     "v": 1,
     "s": 70,
     "pts": 5
-   }
-  },
-  {
-   "id": "9204ea2d5973",
-   "title": "Genie One Accuracy: Why Curated Agents Need Governed Context",
-   "url": "https://www.databricks.com/blog/genie-one-accuracy-why-curated-agents-need-governed-context",
-   "source_id": "databricks_blog",
-   "published_at": "2026-11-19T20:15:41Z",
-   "fetched_at": "2026-11-20T03:13:44.690161Z",
-   "summary": "Databricks testte Genie One op 125 verzekeringsvragen. Alleen tabellen: 64% goed. Met metric views, certificering en teamagents samen: 95%.",
-   "personal_relevance": "Dit onderbouwt met cijfers waarom definities in metric views en Pages horen als je AI wilt laten antwoorden op data uit Gold.",
-   "experiment": "Maak in Free Edition een metric view met twee definities van één maatstaf op verzonnen data. Stel Genie dezelfde vraag met en zonder metric view en tel hoe vaak het antwoord klopt bij drie pogingen.",
-   "limitations": [
-    "Onderzoek door Databricks zelf, op verzonnen data van één soort bedrijf.",
-    "Nauwkeurigheid is bepaald door AI-beoordelaars met vaste regels, niet door mensen.",
-    "Voor de meeste genoemde onderdelen (Pages, domeinen, certificering) noemt het artikel geen status."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "Metric views",
-     "url": "https://docs.databricks.com/uc-semantics/metric-views/"
-    },
-    {
-     "label": "Domeinen en subdomeinen",
-     "url": "https://docs.databricks.com/uc-semantics/domains"
-    },
-    {
-     "label": "Pages",
-     "url": "https://docs.databricks.com/uc-semantics/pages"
-    },
-    {
-     "label": "Genie Ontology-documentatie",
-     "url": "https://docs.databricks.com/aws/en/genie/genie-ontology"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "ai_context_engineering",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "agents"
-   ],
-   "relevance_score": 89,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.47,
-    "source": 0.85,
-    "quality": 0.8,
-    "feedback": -0.05,
-    "fit": 0.35
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-24T03:28:34Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Genie One rekent pas goed met vaste definities én teamagents samen",
-   "story": [
-    "Databricks testte hoe nauwkeurig Genie One is op een verzonnen autoverzekeraar. De vraag: helpen goed ingerichte teamagents, of een beheerde laag met vaste definities in Unity Catalog? Het antwoord: allebei, maar voor verschillende vragen. Met alleen tabellen beantwoordde Genie One 64% van 125 vragen goed. Met agents en de beheerde laag samen was dat 95%.",
-    "De beheerde laag bestond uit vier onderdelen. Gecertificeerde metric views leggen elke maatstaf één keer vast, zoals drie versies van de schadequote (loss ratio). Certificering markeert de echte tabellen en zet kopieën als 'verouderd'. Domeinen en subdomeinen scheiden gedeelde feiten van teamkennis. Pages leggen in gewone taal uit wanneer je welke definitie gebruikt. Daarnaast hadden vier teamagents eigen regels, voorbeeldvragen en pdf's.",
-    "De uitkomsten laten zien wie wat oplost. Bij vragen over definities scoorde de beheerde laag 100%, ook zonder agents. Bij vragen die een document én data nodig hadden, deden de agents het werk: 92% tegen 42% zonder agents. Een valkuil: beantwoordt Genie One een vraag zelf, zonder naar een agent door te sturen, dan gebruikt hij de regels van die agent niet. Bij definities was dat 93% goed via een agent en maar 34% zonder.",
-    "Het sterkste argument zit in onderhoud. Toen het underwritingteam juridische kosten aan de schadequote toevoegde, pasten de onderzoekers één metric view en één zin op een Page aan. Alle 12 betrokken antwoorden veranderden mee. Zonder beheerde laag hadden ze zeven plekken in vier agents moeten aanpassen. Voor je AI-contextlaag is dit een sterk pleidooi om definities in metric views vast te leggen, niet in losse instructies per assistent.",
-    "Wel is dit een test van Databricks zelf, op verzonnen data. Twee AI-beoordelaars van verschillende modelfamilies stelden vast of een antwoord goed was. Een kleinere controle bij een verzonnen winkelketen liet hetzelfde patroon zien: van 54% naar 82%."
-   ],
-   "key_facts": [
-    "Gepubliceerd op 19 november 2026; test met een verzonnen autoverzekeraar (8.000 polissen, 7.482 claims), 125 vragen met antwoorden die los in SQL zijn berekend.",
-    "Nauwkeurigheid over alle 125 vragen: alleen tabellen 64%, teamagents 83%, beheerde laag zonder agents 83%, agents plus beheerde laag 95%.",
-    "Definitievragen: 100% met de beheerde laag (met of zonder agents); vragen met document plus data: 92% met agents, 42% met alleen de beheerde laag, 97% samen.",
-    "Bij definitievragen via een teamagent 93% goed, zonder doorsturen 34%; met de beheerde laag in beide gevallen 100%.",
-    "Na een definitiewijziging (juridische kosten toegevoegd) volstond één aanpassing in een metric view en één zin in een Page; alle 12 betrokken antwoorden volgden.",
-    "Elke vraag is 3 keer gesteld; twee AI-beoordelaars uit verschillende modelfamilies waren het eens over 95 tot 99% van de antwoorden. Genie Ontology is algemeen beschikbaar."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Waarom één vaste definitie telt: dezelfde schadequote, berekend zoals Finance en zoals Underwriting (met juridische kosten). Het getal en de stijging verschillen per definitie.",
-    "language": "sql",
-    "code": "SELECT c.jaar,\n  ROUND(SUM(schade) / SUM(verdiende_premie), 3) AS loss_ratio_finance,\n  ROUND(SUM(schade + juridische_kosten) / SUM(verdiende_premie), 3) AS loss_ratio_underwriting\nFROM claims c\nJOIN premie p USING (jaar, kwartaal)\nGROUP BY c.jaar\nORDER BY c.jaar;",
-    "result": {
-     "columns": [
-      "jaar",
-      "loss_ratio_finance",
-      "loss_ratio_underwriting"
-     ],
-     "rows": [
-      [
-       2024,
-       0.568,
-       0.615
-      ],
-      [
-       2025,
-       0.583,
-       0.659
-      ]
-     ]
-    },
-    "note": "Zo werkt het idee in gewone SQL; in Databricks leg je elke definitie vast als maatstaf in een metric view (YAML), zie de documentatie. De precieze formules uit de test van Databricks staan niet in het artikel."
-   },
-   "terms": [
-    {
-     "term": "Genie One",
-     "explanation": "De algemene Genie-assistent van Databricks die over al je data heen werkt, in plaats van over één afgebakende verzameling tabellen."
-    },
-    {
-     "term": "metric views",
-     "explanation": "Een object in Unity Catalog waarin je maatstaven en dimensies één keer definieert, zodat elk rapport en elke AI hetzelfde getal krijgt."
-    },
-    {
-     "term": "Certificering",
-     "explanation": "Een keurmerk op een tabel of definitie dat zegt: dit is de afgesproken, betrouwbare bron."
-    },
-    {
-     "term": "Pages",
-     "explanation": "Pagina's in Unity Catalog met de officiële uitleg van één bedrijfsbegrip, met eigenaar, synoniemen en gekoppelde tabellen. Genie gebruikt ze als gezaghebbende bron."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.85,
-    "why": "Vaste definities als context voor Genie, met cijfers; lijkt sterk op je duimen bij Noonan, synoniemen per veld en metric views."
-   },
-   "labels": [
-    "genie-one",
-    "metric-views",
-    "vaste-metric-definities",
-    "agent-evals"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -5
    }
   },
   {
@@ -3052,6 +3184,141 @@
     "fase": 4,
     "quote": "Voor Dataflow is dit iets voor fase 4",
     "why": "Gold-tabellen met een metric view zijn een natuurlijke volgende stap na dbt Silver en Gold."
+   }
+  },
+  {
+   "id": "9204ea2d5973",
+   "title": "Genie One Accuracy: Why Curated Agents Need Governed Context",
+   "url": "https://www.databricks.com/blog/genie-one-accuracy-why-curated-agents-need-governed-context",
+   "source_id": "databricks_blog",
+   "published_at": "2026-11-19T20:15:41Z",
+   "fetched_at": "2026-11-20T03:13:44.690161Z",
+   "summary": "Databricks testte Genie One op 125 verzekeringsvragen. Alleen tabellen: 64% goed. Met metric views, certificering en teamagents samen: 95%.",
+   "personal_relevance": "Dit onderbouwt met cijfers waarom definities in metric views en Pages horen als je AI wilt laten antwoorden op data uit Gold.",
+   "experiment": "Maak in Free Edition een metric view met twee definities van één maatstaf op verzonnen data. Stel Genie dezelfde vraag met en zonder metric view en tel hoe vaak het antwoord klopt bij drie pogingen.",
+   "limitations": [
+    "Onderzoek door Databricks zelf, op verzonnen data van één soort bedrijf.",
+    "Nauwkeurigheid is bepaald door AI-beoordelaars met vaste regels, niet door mensen.",
+    "Voor de meeste genoemde onderdelen (Pages, domeinen, certificering) noemt het artikel geen status."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Metric views",
+     "url": "https://docs.databricks.com/uc-semantics/metric-views/"
+    },
+    {
+     "label": "Domeinen en subdomeinen",
+     "url": "https://docs.databricks.com/uc-semantics/domains"
+    },
+    {
+     "label": "Pages",
+     "url": "https://docs.databricks.com/uc-semantics/pages"
+    },
+    {
+     "label": "Genie Ontology-documentatie",
+     "url": "https://docs.databricks.com/aws/en/genie/genie-ontology"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "ai_context_engineering",
+    "ai_evaluation_observability"
+   ],
+   "groups": [
+    "ai_context",
+    "agents"
+   ],
+   "relevance_score": 88,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.47,
+    "source": 0.85,
+    "quality": 0.8,
+    "feedback": -0.05,
+    "fit": 0.35
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-24T03:28:34Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Genie One rekent pas goed met vaste definities én teamagents samen",
+   "story": [
+    "Databricks testte hoe nauwkeurig Genie One is op een verzonnen autoverzekeraar. De vraag: helpen goed ingerichte teamagents, of een beheerde laag met vaste definities in Unity Catalog? Het antwoord: allebei, maar voor verschillende vragen. Met alleen tabellen beantwoordde Genie One 64% van 125 vragen goed. Met agents en de beheerde laag samen was dat 95%.",
+    "De beheerde laag bestond uit vier onderdelen. Gecertificeerde metric views leggen elke maatstaf één keer vast, zoals drie versies van de schadequote (loss ratio). Certificering markeert de echte tabellen en zet kopieën als 'verouderd'. Domeinen en subdomeinen scheiden gedeelde feiten van teamkennis. Pages leggen in gewone taal uit wanneer je welke definitie gebruikt. Daarnaast hadden vier teamagents eigen regels, voorbeeldvragen en pdf's.",
+    "De uitkomsten laten zien wie wat oplost. Bij vragen over definities scoorde de beheerde laag 100%, ook zonder agents. Bij vragen die een document én data nodig hadden, deden de agents het werk: 92% tegen 42% zonder agents. Een valkuil: beantwoordt Genie One een vraag zelf, zonder naar een agent door te sturen, dan gebruikt hij de regels van die agent niet. Bij definities was dat 93% goed via een agent en maar 34% zonder.",
+    "Het sterkste argument zit in onderhoud. Toen het underwritingteam juridische kosten aan de schadequote toevoegde, pasten de onderzoekers één metric view en één zin op een Page aan. Alle 12 betrokken antwoorden veranderden mee. Zonder beheerde laag hadden ze zeven plekken in vier agents moeten aanpassen. Voor je AI-contextlaag is dit een sterk pleidooi om definities in metric views vast te leggen, niet in losse instructies per assistent.",
+    "Wel is dit een test van Databricks zelf, op verzonnen data. Twee AI-beoordelaars van verschillende modelfamilies stelden vast of een antwoord goed was. Een kleinere controle bij een verzonnen winkelketen liet hetzelfde patroon zien: van 54% naar 82%."
+   ],
+   "key_facts": [
+    "Gepubliceerd op 19 november 2026; test met een verzonnen autoverzekeraar (8.000 polissen, 7.482 claims), 125 vragen met antwoorden die los in SQL zijn berekend.",
+    "Nauwkeurigheid over alle 125 vragen: alleen tabellen 64%, teamagents 83%, beheerde laag zonder agents 83%, agents plus beheerde laag 95%.",
+    "Definitievragen: 100% met de beheerde laag (met of zonder agents); vragen met document plus data: 92% met agents, 42% met alleen de beheerde laag, 97% samen.",
+    "Bij definitievragen via een teamagent 93% goed, zonder doorsturen 34%; met de beheerde laag in beide gevallen 100%.",
+    "Na een definitiewijziging (juridische kosten toegevoegd) volstond één aanpassing in een metric view en één zin in een Page; alle 12 betrokken antwoorden volgden.",
+    "Elke vraag is 3 keer gesteld; twee AI-beoordelaars uit verschillende modelfamilies waren het eens over 95 tot 99% van de antwoorden. Genie Ontology is algemeen beschikbaar."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Waarom één vaste definitie telt: dezelfde schadequote, berekend zoals Finance en zoals Underwriting (met juridische kosten). Het getal en de stijging verschillen per definitie.",
+    "language": "sql",
+    "code": "SELECT c.jaar,\n  ROUND(SUM(schade) / SUM(verdiende_premie), 3) AS loss_ratio_finance,\n  ROUND(SUM(schade + juridische_kosten) / SUM(verdiende_premie), 3) AS loss_ratio_underwriting\nFROM claims c\nJOIN premie p USING (jaar, kwartaal)\nGROUP BY c.jaar\nORDER BY c.jaar;",
+    "result": {
+     "columns": [
+      "jaar",
+      "loss_ratio_finance",
+      "loss_ratio_underwriting"
+     ],
+     "rows": [
+      [
+       2024,
+       0.568,
+       0.615
+      ],
+      [
+       2025,
+       0.583,
+       0.659
+      ]
+     ]
+    },
+    "note": "Zo werkt het idee in gewone SQL; in Databricks leg je elke definitie vast als maatstaf in een metric view (YAML), zie de documentatie. De precieze formules uit de test van Databricks staan niet in het artikel."
+   },
+   "terms": [
+    {
+     "term": "Genie One",
+     "explanation": "De algemene Genie-assistent van Databricks die over al je data heen werkt, in plaats van over één afgebakende verzameling tabellen."
+    },
+    {
+     "term": "metric views",
+     "explanation": "Een object in Unity Catalog waarin je maatstaven en dimensies één keer definieert, zodat elk rapport en elke AI hetzelfde getal krijgt."
+    },
+    {
+     "term": "Certificering",
+     "explanation": "Een keurmerk op een tabel of definitie dat zegt: dit is de afgesproken, betrouwbare bron."
+    },
+    {
+     "term": "Pages",
+     "explanation": "Pagina's in Unity Catalog met de officiële uitleg van één bedrijfsbegrip, met eigenaar, synoniemen en gekoppelde tabellen. Genie gebruikt ze als gezaghebbende bron."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.85,
+    "why": "Vaste definities als context voor Genie, met cijfers; lijkt sterk op je duimen bij Noonan, synoniemen per veld en metric views."
+   },
+   "labels": [
+    "genie-one",
+    "metric-views",
+    "vaste-metric-definities",
+    "agent-evals"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -5
    }
   },
   {
@@ -3465,7 +3732,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.55,
+    "recency": 0.54,
     "source": 0.51,
     "quality": 0.67,
     "feedback": -0.03,
@@ -3566,7 +3833,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.58,
+    "recency": 0.57,
     "source": 0.85,
     "quality": 0.63,
     "feedback": -0.03,
@@ -3931,7 +4198,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.24,
+    "recency": 0.23,
     "source": 1.0,
     "quality": 0.75,
     "feedback": -0.03,
@@ -4751,7 +5018,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.55,
+    "recency": 0.54,
     "source": 0.51,
     "quality": 0.6,
     "feedback": 0.03,
@@ -5522,7 +5789,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.55,
+    "recency": 0.54,
     "source": 0.51,
     "quality": 0.67,
     "fit": 0.05
@@ -6657,171 +6924,6 @@
    }
   },
   {
-   "id": "7038e65ffad2",
-   "title": "Data Modeling Best Practices for an Agentic CDP, Part 1: The Data Foundation",
-   "url": "https://www.databricks.com/blog/agentic-cdp-data-modeling-data-foundation",
-   "source_id": "databricks_blog",
-   "published_at": "2026-11-24T19:36:52Z",
-   "fetched_at": "2026-11-25T03:13:32.399378Z",
-   "summary": "Databricks laat zien hoe je klantdata modelleert zodat een agent per persoon kan beslissen: identiteit één keer koppelen na Silver, daarna Gold op één vaste klant-id.",
-   "personal_relevance": "Een concreet patroon voor een Gold-laag die een agent kan vertrouwen: één sleutel, koppelregels als data en toestemming als tabel.",
-   "experiment": "Maak in DuckDB een verzonnen klantentabel uit drie bronnen, koppel ze met een harde regel op genormaliseerde e-mail en schrijf een kleine id_graph met regel en bron per koppeling.",
-   "limitations": [
-    "Het stuk komt van Databricks en verwijst steeds naar CustomerLake; er staan geen metingen of klantresultaten in.",
-    "De status (GA of preview) van CustomerLake en de genoemde agents staat er niet in.",
-    "De zes vragen die een agent per persoon moet beantwoorden, volgen pas in deel 2."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Streaming tables",
-     "url": "https://docs.databricks.com/aws/en/ldp/concepts/streaming-tables"
-    },
-    {
-     "label": "Tags in Unity Catalog",
-     "url": "https://docs.databricks.com/aws/en/database-objects/tags"
-    },
-    {
-     "label": "Spark Declarative Pipelines",
-     "url": "https://docs.databricks.com/aws/en/ldp/"
-    },
-    {
-     "label": "Introducing CustomerLake",
-     "url": "https://www.databricks.com/blog/introducing-customerlake-agentic-cdp"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "data_architecture_modeling",
-    "databricks_data_engineering"
-   ],
-   "groups": [
-    "ai_context",
-    "architectuur",
-    "databricks"
-   ],
-   "relevance_score": 82,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.6,
-    "source": 0.85,
-    "quality": 0.6,
-    "feedback": -0.05,
-    "fit": 0.15
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-25T03:22:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Klantdata voor agents: koppel identiteit na Silver, bouw Gold op één id",
-   "story": [
-    "Een agent die marketing doet, beslist per persoon en binnen seconden. Stuur je deze klant een prijsalert, of kost de korting meer dan hij oplevert? Databricks schrijft dat zo'n agent dezelfde basis nodig heeft als een gewoon klantdataplatform (CDP). Alleen wordt een gat in de data nu net zo snel een foute beslissing.",
-    "De kern is één regel: koppel identiteiten één keer, ná Silver en vóór Gold. In Silver maak je e-mails, telefoonnummers en adressen eerst schoon, maar je koppelt nog niets. Daarna voegt een aparte stap records uit webshop, app en kassa samen tot één persoon. Eerst met harde regels (zelfde e-mail, zelfde telefoon), daarna met kansberekening (probabilistic matching) voor de gaten. Elke persoon krijgt een vaste canonical_id, en een id_graph legt per koppeling vast welke regel en welke zekerheid erachter zit.",
-    "Die koppeltabel noemt de auteur de belangrijkste tabel die je bouwt. Het advies: stel scherp af op precisie, want een gedeeld gezinsadres kan twee mensen ten onrechte samenvoegen. Leg ook per kenmerk vast welke bron wint (survivorship), en laat mensen steekproeven van koppelingen controleren. Bouwen kan met SQL-regels plus een open-source matcher als Splink of Zingg, of met de eigen agents van CustomerLake.",
-    "Gold bestaat dan uit drie soorten tabellen op die ene id: een klanttabel, 1-op-1-tabellen met kenmerken (modelscores, toestemming, levensfase) en 1-op-veel-tabellen met gedrag per gebeurtenis. Geef elke Gold-tabel een vlag 'batch' of 'event' als Unity Catalog-tag, en bouw eventtabellen als streaming tables. Reken tijdvensters tegen een vaste peildatum, zodat een herhaalde run hetzelfde antwoord geeft. En zet reacties op campagnes terug in Bronze, met een controlegroep, zodat je meet wat werkt.",
-    "Voor jou is dit vooral een goed voorbeeld van Gold als invoer voor AI, ook buiten marketing. Het patroon van één vaste sleutel, een controleerbare koppeltabel en toestemming als gewone tabel past ook bij andere domeinen. Let wel: het stuk is van Databricks zelf en wijst steeds naar hun product CustomerLake. Resultaten of klantcijfers staan er niet in."
-   ],
-   "key_facts": [
-    "Deel 1 van 2, door Ashrit Kulkarni, gepubliceerd op 24 november 2026.",
-    "Advies: identity resolution op één plek, na Silver en vóór Gold, met een vaste canonical_id en een controleerbare id_graph.",
-    "Gold bestaat uit een klanttabel, 1-op-1-kenmerkentabellen en 1-op-veel-gedragstabellen per gebeurtenis.",
-    "Elke Gold-tabel krijgt een vlag batch of event als Unity Catalog-tag; eventtabellen worden streaming tables in Spark Declarative Pipelines.",
-    "Genoemde opties voor koppelen: SQL-regels met Splink of Zingg, of CustomerLake Profile Agents.",
-    "Een geplande sync van doelgroepen kan in CustomerLake volgens het artikel tot elke minuut; de status van CustomerLake staat er niet in."
-   ],
-   "showcase": {
-    "caption": "De eerste, harde koppelregel: maak e-mail schoon en geef elke unieke e-mail één klant-id. Zo worden zes bronrecords drie personen.",
-    "language": "sql",
-    "code": "WITH genormaliseerd AS (\n  SELECT bron, bron_id, lower(trim(email)) AS email\n  FROM silver_klanten\n),\ncanoniek AS (\n  SELECT email,\n         'C' || lpad(CAST(row_number() OVER (ORDER BY email) AS VARCHAR), 3, '0') AS canonical_id\n  FROM (SELECT DISTINCT email FROM genormaliseerd)\n)\nSELECT c.canonical_id, g.bron, g.bron_id, 'exact e-mail' AS regel\nFROM genormaliseerd g JOIN canoniek c USING (email)\nORDER BY c.canonical_id, g.bron;",
-    "result": {
-     "columns": [
-      "canonical_id",
-      "bron",
-      "bron_id",
-      "regel"
-     ],
-     "rows": [
-      [
-       "C001",
-       "app",
-       "A-903",
-       "exact e-mail"
-      ],
-      [
-       "C001",
-       "kassa",
-       "K-55",
-       "exact e-mail"
-      ],
-      [
-       "C001",
-       "webshop",
-       "W-17",
-       "exact e-mail"
-      ],
-      [
-       "C002",
-       "app",
-       "A-904",
-       "exact e-mail"
-      ],
-      [
-       "C002",
-       "webshop",
-       "W-18",
-       "exact e-mail"
-      ],
-      [
-       "C003",
-       "kassa",
-       "K-56",
-       "exact e-mail"
-      ]
-     ]
-    },
-    "note": "Dit is alleen het idee in gewone SQL. Een row_number-id is niet vast: het artikel raadt aan de id te bewaren en samenvoegingen en splitsingen vast te leggen."
-   },
-   "terms": [
-    {
-     "term": "probabilistic matching",
-     "explanation": "Records koppelen op waarschijnlijkheid in plaats van een exacte gelijke waarde, bijvoorbeeld bij bijna gelijke namen en adressen. Elke koppeling krijgt een score."
-    },
-    {
-     "term": "canonical_id",
-     "explanation": "Eén vaste id per persoon die alle id's uit losse bronnen vervangt. Alle Gold-tabellen gebruiken die als sleutel."
-    },
-    {
-     "term": "id_graph",
-     "explanation": "Een tabel die vastlegt welke bron-id's bij welke persoon horen, met per koppeling de regel en de zekerheid. Zo kun je een koppeling uitleggen en terugdraaien."
-    },
-    {
-     "term": "survivorship",
-     "explanation": "De regel welke bron 'wint' als bronnen een ander adres of telefoonnummer hebben, bijvoorbeeld de nieuwste of de meest betrouwbare."
-    },
-    {
-     "term": "streaming tables",
-     "explanation": "Tabellen in Databricks die nieuwe data steeds incrementeel verwerken zodra die binnenkomt."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.65,
-    "why": "Gold als basis voor een agent, zoals je duimen voor Genie Agents en metric views; wel minder praktisch dan je dbt-stukken."
-   },
-   "labels": [
-    "identity-resolution",
-    "gold-als-ai-bron",
-    "data-agent"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -5
-   }
-  },
-  {
    "id": "966a182dbe00",
    "title": "Who Gets to Plant in the Gold Layer?",
    "url": "https://www.advancinganalytics.co.uk/blog/who-gets-to-plant-in-the-gold-layer",
@@ -7925,6 +8027,108 @@
     "by": "kind",
     "name": "aankondiging",
     "pts": -1
+   }
+  },
+  {
+   "id": "471f6b1cbb07",
+   "title": "Context Engineering (Agent Memory) for AI Agents Starts with Retrieval",
+   "url": "https://www.langchain.com/blog/context-engineering-starts-with-retrieval",
+   "source_id": "langchain_blog",
+   "published_at": "2026-10-26T15:32:16Z",
+   "date_note": "De pagina noemt 23 oktober 2026; de feed gaf 26 oktober.",
+   "fetched_at": "2026-10-29T11:08:44.075994Z",
+   "summary": "LangChain beschrijft hoe Deep Agents informatie ophaalt zonder zijn context te vullen: eerst grep en glob, betekenisgericht zoeken als het moet, en lezen uitbesteden aan subagents.",
+   "personal_relevance": "Een concreet ontwerp voor een data-assistent die in dbt-documentatie zoekt zonder zijn context te verspillen.",
+   "experiment": "Zet de gegenereerde dbt-docs van jaffle_shop in een map en laat een Deep Agent een vraag beantwoorden. Tel hoeveel tokens hij gebruikt met en zonder de stap 'eerst grep'.",
+   "limitations": [
+    "Geschreven door de maker van het framework; geen metingen van de winst.",
+    "Prompt-injectie via opgehaalde tekst blijft een risico."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Deep Agents retrieval",
+     "url": "https://docs.langchain.com/oss/python/deepagents/retrieval"
+    },
+    {
+     "label": "Deep Agents tools",
+     "url": "https://docs.langchain.com/oss/python/deepagents/tools"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "ai_context_engineering"
+   ],
+   "groups": [
+    "agents",
+    "ai_context"
+   ],
+   "relevance_score": 75,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.14,
+    "source": 0.51,
+    "quality": 0.65,
+    "feedback": -0.03,
+    "fit": 0.15
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-10-30T06:45:00Z",
+   "reading_minutes": 2,
+   "format_version": 2,
+   "headline": "Laat een agent eerst zoeken, dan pas lezen",
+   "story": [
+    "Een agent kan niet alles tegelijk in zijn geheugen houden. Hij moet dus goed zoeken. LangChain noemt drie manieren waarop dat misgaat: onhandig zoeken, te grote resultaten, en verouderde of verkeerde informatie die er net zo betrouwbaar uitziet.",
+    "Deep Agents begint met de goedkoopste middelen. Met glob vindt hij bestanden op naam en met grep zoekt hij in de inhoud zonder hele bestanden te laden. read_file leest standaard 100 regels tegelijk. Pas als trefwoorden niet werken, zoekt hij op betekenis in een vectorstore. Vergelijk het met de index van een boek gebruiken voordat je het hele boek leest.",
+    "Het sterkste patroon heet 'retrieve, offload, delegate'. Een zoektool slaat elk resultaat op als bestand en geeft alleen de paden terug. Een subagent leest één bestand per keer en geeft de kernfeiten met de bron-URL terug. De hoofdagent ziet zo alleen conclusies en zoekt opnieuw als er iets ontbreekt.",
+    "Dit is anders dan klassieke RAG, die één keer zoekt en dan antwoordt. Hier beslist de agent zelf wanneer hij meer nodig heeft. Voor een assistent op dbt-documentatie is dit een bruikbaar recept: zoek eerst exact op modelnaam, en pas daarna op betekenis. Het stuk waarschuwt ook: opgehaalde tekst kan prompt-injectie bevatten, en geen prompt houdt dat helemaal tegen."
+   ],
+   "key_facts": [
+    "Ingebouwde tools: glob, grep (alleen letterlijke tekst), read_file (standaard 100 regels, met offset en limit), ls, write_file en edit_file.",
+    "Toolresultaten boven ongeveer 20.000 tokens gaan naar /large_tool_results/; de agent krijgt het pad en een kort voorproefje.",
+    "Voorbeeldpatroon: een zoektool search_news (k=4) slaat resultaten op als bestanden; subagent chunk-analyst leest één bestand per aanroep.",
+    "Retrieval-tools kunnen op een vectorstore, SQL-database, zoek-API of MCP-server draaien.",
+    "Advies: controleer of antwoorden de verwachte bronnen noemen en of de beweringen daarmee kloppen.",
+    "Geschreven door Jess Weng, gepubliceerd 23 oktober 2026."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "glob",
+     "explanation": "Een zoekpatroon voor bestandsnamen, zoals *.sql voor alle SQL-bestanden in een map."
+    },
+    {
+     "term": "grep",
+     "explanation": "Een commando dat in de inhoud van bestanden zoekt naar een woord of patroon, zonder ze helemaal te openen."
+    },
+    {
+     "term": "vectorstore",
+     "explanation": "Een database die embeddings bewaart, zodat je teksten kunt terugvinden op betekenis in plaats van op exacte woorden."
+    },
+    {
+     "term": "RAG",
+     "explanation": "Retrieval-augmented generation: een AI zoekt eerst relevante tekst op en baseert daar zijn antwoord op."
+    },
+    {
+     "term": "prompt-injectie",
+     "explanation": "Een aanval waarbij verborgen tekst, bijvoorbeeld op een webpagina, een AI-model probeert nieuwe opdrachten te geven die de gebruiker nooit gaf."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.65,
+    "why": "Context engineering voor agents, maar zonder dbt-koppeling zoals in je duimen."
+   },
+   "labels": [
+    "agentic-search",
+    "agent-harness"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -3
    }
   },
   {
@@ -12714,6 +12918,17 @@
    ]
   },
   {
+   "term": "AI_CLASSIFY",
+   "explanation": "Een SQL-functie in Snowflake Cortex die een taalmodel een tekst laat indelen in een van de categorieën die je opgeeft.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "17c7e0f0f732",
+     "title": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening"
+    }
+   ]
+  },
+  {
    "term": "ai_extract",
    "explanation": "Een AI-functie in Databricks die vaste velden, zoals een datum of bedrag, uit tekst of een document haalt en als gestructureerde uitkomst teruggeeft.",
    "refs": [
@@ -12936,17 +13151,6 @@
    ]
   },
   {
-   "term": "canonical_id",
-   "explanation": "Eén vaste id per persoon die alle id's uit losse bronnen vervangt. Alle Gold-tabellen gebruiken die als sleutel.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "7038e65ffad2",
-     "title": "Klantdata voor agents: koppel identiteit na Silver, bouw Gold op één id"
-    }
-   ]
-  },
-  {
    "term": "catalog labels",
    "explanation": "Sleutel-waardeparen op een tabel of kolom die een catalogus via de Iceberg REST-API meegeeft aan andere tools, zodat tags niet achterblijven.",
    "refs": [
@@ -13012,6 +13216,17 @@
    ]
   },
   {
+   "term": "chasm trap",
+   "explanation": "Een fout bij het joinen van twee feiten via een gedeelde sleutel: de rijen vermenigvuldigen elkaar, waardoor sommen en tellingen te hoog uitvallen.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "ce627ddeb03d",
+     "title": "Metric views mag je nu in SQL joinen zonder dubbel tellen"
+    }
+   ]
+  },
+  {
    "term": "checkpoint",
    "explanation": "Een opgeslagen administratie van wat een stream al heeft verwerkt. Na een storing gaat de verwerking daar verder, zonder dubbel werk.",
    "refs": [
@@ -13026,6 +13241,11 @@
    "term": "CI",
    "explanation": "Continuous integration: bij elke wijziging draaien automatisch tests en controles, zodat fouten snel opvallen.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "17c7e0f0f732",
+     "title": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening"
+    },
     {
      "kind": "a",
      "id": "cdd3a17ed9ed",
@@ -13991,6 +14211,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "17c7e0f0f732",
+     "title": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening"
+    },
+    {
+     "kind": "a",
      "id": "c63f36899b14",
      "title": "Proef van dbt Labs: Claude 5.5 kent dbt al, het proces maakt het verschil"
     },
@@ -14125,6 +14350,17 @@
    ]
   },
   {
+   "term": "glob",
+   "explanation": "Een zoekpatroon voor bestandsnamen, zoals *.sql voor alle SQL-bestanden in een map.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "471f6b1cbb07",
+     "title": "Laat een agent eerst zoeken, dan pas lezen"
+    }
+   ]
+  },
+  {
    "term": "governed tag",
    "explanation": "Een tag in Unity Catalog met vaste regels over welke waarden mogen en wie hem mag zetten. Domeinen en certificering draaien erop.",
    "refs": [
@@ -14143,6 +14379,17 @@
      "kind": "a",
      "id": "216eab677a97",
      "title": "MCP-tools in Genie Agents zijn GA, en skills kun je nu delen"
+    }
+   ]
+  },
+  {
+   "term": "grep",
+   "explanation": "Een commando dat in de inhoud van bestanden zoekt naar een woord of patroon, zonder ze helemaal te openen.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "471f6b1cbb07",
+     "title": "Laat een agent eerst zoeken, dan pas lezen"
     }
    ]
   },
@@ -14297,17 +14544,6 @@
    ]
   },
   {
-   "term": "id_graph",
-   "explanation": "Een tabel die vastlegt welke bron-id's bij welke persoon horen, met per koppeling de regel en de zekerheid. Zo kun je een koppeling uitleggen en terugdraaien.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "7038e65ffad2",
-     "title": "Klantdata voor agents: koppel identiteit na Silver, bouw Gold op één id"
-    }
-   ]
-  },
-  {
    "term": "idempotent",
    "explanation": "Twee keer uitvoeren geeft hetzelfde resultaat als één keer. Belangrijk bij opnieuw laden of opnieuw proberen.",
    "refs": [
@@ -14407,6 +14643,17 @@
      "kind": "v",
      "id": "teamafspraken-voor-claude-bij-dbt",
      "title": "Claude kent dbt al: leer hem jullie afspraken en laat hem zichzelf controleren"
+    }
+   ]
+  },
+  {
+   "term": "Jinja",
+   "explanation": "De sjabloontaal in dbt waarmee je voorwaarden, lussen en variabelen in je SQL zet voordat de query naar het warehouse gaat.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "17c7e0f0f732",
+     "title": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening"
     }
    ]
   },
@@ -14768,6 +15015,11 @@
    "explanation": "De functie waarmee je in Databricks SQL een maatstaf uit een metric view opvraagt, bijvoorbeeld MEASURE(omzet) met GROUP BY regio.",
    "refs": [
     {
+     "kind": "a",
+     "id": "ce627ddeb03d",
+     "title": "Metric views mag je nu in SQL joinen zonder dubbel tellen"
+    },
+    {
      "kind": "v",
      "id": "eigen-apache-ossie-en-samenwerking-dbt-databricks-en-pow",
      "title": "Ossie, dbt, metric views en Power BI: wie praat met wie?"
@@ -14882,6 +15134,17 @@
      "kind": "a",
      "id": "4cc09a1d9883",
      "title": "Zelfde model, betere omgeving: codeeragent stijgt van plek 30 naar 5"
+    }
+   ]
+  },
+  {
+   "term": "mirroring",
+   "explanation": "Spiegeling: een object uit Databricks verschijnt vanzelf in een ander product, hier een metric view als tabel in een Power BI-model.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "ce627ddeb03d",
+     "title": "Metric views mag je nu in SQL joinen zonder dubbel tellen"
     }
    ]
   },
@@ -15197,17 +15460,6 @@
    ]
   },
   {
-   "term": "probabilistic matching",
-   "explanation": "Records koppelen op waarschijnlijkheid in plaats van een exacte gelijke waarde, bijvoorbeeld bij bijna gelijke namen en adressen. Elke koppeling krijgt een score.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "7038e65ffad2",
-     "title": "Klantdata voor agents: koppel identiteit na Silver, bouw Gold op één id"
-    }
-   ]
-  },
-  {
    "term": "progressive disclosure",
    "explanation": "Informatie pas laden als die nodig is: eerst een korte beschrijving, de details pas als de taak erom vraagt.",
    "refs": [
@@ -15242,6 +15494,17 @@
      "kind": "v",
      "id": "ai-extract-meten-en-verbeteren",
      "title": "Eerst meten, dan repareren: betere velden uit documenten met ai_extract"
+    }
+   ]
+  },
+  {
+   "term": "prompt-injectie",
+   "explanation": "Een aanval waarbij verborgen tekst, bijvoorbeeld op een webpagina, een AI-model probeert nieuwe opdrachten te geven die de gebruiker nooit gaf.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "471f6b1cbb07",
+     "title": "Laat een agent eerst zoeken, dan pas lezen"
     }
    ]
   },
@@ -15290,6 +15553,17 @@
    ]
   },
   {
+   "term": "query-time joins",
+   "explanation": "Metric views pas in de query aan elkaar of aan tabellen koppelen, in plaats van de join vooraf in de definitie vast te leggen.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "ce627ddeb03d",
+     "title": "Metric views mag je nu in SQL joinen zonder dubbel tellen"
+    }
+   ]
+  },
+  {
    "term": "queryplan",
    "explanation": "Het stappenplan dat de database maakt om een query uit te voeren: welke tabellen hij leest, hoe hij joint en in welke volgorde.",
    "refs": [
@@ -15297,6 +15571,17 @@
      "kind": "a",
      "id": "a704112d6f8a",
      "title": "IFCO maakt een groot dbt-project op Databricks twee derde sneller"
+    }
+   ]
+  },
+  {
+   "term": "RAG",
+   "explanation": "Retrieval-augmented generation: een AI zoekt eerst relevante tekst op en baseert daar zijn antwoord op.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "471f6b1cbb07",
+     "title": "Laat een agent eerst zoeken, dan pas lezen"
     }
    ]
   },
@@ -15352,6 +15637,17 @@
      "kind": "v",
      "id": "evals-ai-assistent",
      "title": "Hoe weet je of je AI-assistent goede antwoorden geeft?"
+    }
+   ]
+  },
+  {
+   "term": "relationship constraints",
+   "explanation": "Metadata in Unity Catalog die zegt hoe twee metric views samenhangen: richting, kolommen en verhouding. Er draait geen join door; tools lezen het als wegwijzer.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "ce627ddeb03d",
+     "title": "Metric views mag je nu in SQL joinen zonder dubbel tellen"
     }
    ]
   },
@@ -15814,11 +16110,6 @@
    "refs": [
     {
      "kind": "a",
-     "id": "7038e65ffad2",
-     "title": "Klantdata voor agents: koppel identiteit na Silver, bouw Gold op één id"
-    },
-    {
-     "kind": "a",
      "id": "905562b7af62",
      "title": "Nieuwe jobs draaien standaard in Auto-modus, en Genie wordt breder"
     },
@@ -15891,17 +16182,6 @@
      "kind": "v",
      "id": "eigen-materialized-view-en-table-verschil-in-databricks",
      "title": "Materialized view of tabel in Databricks: wie houdt de data bij?"
-    }
-   ]
-  },
-  {
-   "term": "survivorship",
-   "explanation": "De regel welke bron 'wint' als bronnen een ander adres of telefoonnummer hebben, bijvoorbeeld de nieuwste of de meest betrouwbare.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "7038e65ffad2",
-     "title": "Klantdata voor agents: koppel identiteit na Silver, bouw Gold op één id"
     }
    ]
   },
@@ -16002,6 +16282,11 @@
    "term": "tokens",
    "explanation": "De stukjes tekst waarin een taalmodel rekent. Meer tokens betekent meer kosten en vaak een tragere agent.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "17c7e0f0f732",
+     "title": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening"
+    },
     {
      "kind": "a",
      "id": "6ded4aa1cdcf",
@@ -16147,6 +16432,17 @@
      "kind": "a",
      "id": "b8bd8dd7742b",
      "title": "Genie Agents lezen nu ook pdf's en documenten uit je volumes"
+    }
+   ]
+  },
+  {
+   "term": "vectorstore",
+   "explanation": "Een database die embeddings bewaart, zodat je teksten kunt terugvinden op betekenis in plaats van op exacte woorden.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "471f6b1cbb07",
+     "title": "Laat een agent eerst zoeken, dan pas lezen"
     }
    ]
   },
@@ -16814,33 +17110,33 @@
   "fetched_items": 924,
   "unique_after_dedupe": 854,
   "merged_duplicates": 63,
-  "shown": 71,
+  "shown": 73,
   "decisions": {
    "excluded": 332,
-   "area_cap": 10,
+   "area_cap": 9,
    "included": 126,
    "no_topic": 185,
    "below_threshold": 137,
    "kort_vervallen": 33,
-   "source_cap": 31
+   "source_cap": 32
   },
   "processing": {
-   "enriched": 71
+   "enriched": 73
   },
   "without_date": 0,
   "per_group": {
-   "ai_context": 28,
+   "ai_context": 29,
    "dbt": 8,
    "claude": 16,
    "kwaliteit": 2,
-   "agents": 8,
+   "agents": 9,
    "overig": 7,
    "architectuur": 2
   },
   "per_source": {
    "azure_databricks_release_notes": 4,
    "databricks_blog": 18,
-   "dbt_developer_blog": 4,
+   "dbt_developer_blog": 5,
    "claude_blog": 10,
    "simon_spati": 3,
    "simon_whiteley": 3,
@@ -16852,7 +17148,7 @@
    "huggingface_blog": 1,
    "simon_willison": 1,
    "dbt_core_releases": 1,
-   "langchain_blog": 3,
+   "langchain_blog": 4,
    "sqlbi": 2,
    "fabric_blog": 1,
    "powerbi_blog": 1
@@ -16905,9 +17201,9 @@
    "api_key_present": false,
    "processed": 0,
    "failed": [],
-   "skipped_no_key": 191
+   "skipped_no_key": 189
   },
-  "queue_size": 5,
+  "queue_size": 2,
   "invalid_enrichment": [],
   "invalid_deepdives": [],
   "invalid_inspiratie": [],
@@ -17030,14 +17326,6 @@
     ]
    },
    {
-    "title": "How to cost-effectively use warehouse AI functions in your dbt project",
-    "source_id": "dbt_developer_blog",
-    "url": "https://docs.getdbt.com/blog/ai-function-guardrails",
-    "relevance_score": 84,
-    "decision": "included",
-    "excluded_by": []
-   },
-   {
     "title": "Power BI and Tableau Cloud connectors for BI imports (Public Preview)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#power-bi-and-tableau-cloud-connectors-for-bi-imports-public-preview",
@@ -17086,6 +17374,14 @@
     "excluded_by": [
      "weekoverzicht"
     ]
+   },
+   {
+    "title": "Data Modeling Best Practices for an Agentic CDP, Part 1: The Data Foundation",
+    "source_id": "databricks_blog",
+    "url": "https://www.databricks.com/blog/agentic-cdp-data-modeling-data-foundation",
+    "relevance_score": 82,
+    "decision": "source_cap",
+    "excluded_by": []
    },
    {
     "title": "Securing Coding Agents with OpenShell and Databricks Lakewatch",
@@ -17334,16 +17630,6 @@
     ]
    },
    {
-    "title": "Genie Ontology is now generally available",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-ontology-is-now-generally-available",
-    "relevance_score": 78,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Genie Search is now generally available",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-search-is-now-generally-available",
@@ -17488,6 +17774,14 @@
     "title": "How the Claude Code team does code review",
     "source_id": "claude_blog",
     "url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
+    "relevance_score": 78,
+    "decision": "area_cap",
+    "excluded_by": []
+   },
+   {
+    "title": "Operate Claude Managed Agents inside your security perimeter",
+    "source_id": "claude_blog",
+    "url": "https://claude.com/resources/articles/self-hosted-claude-managed-agents",
     "relevance_score": 78,
     "decision": "area_cap",
     "excluded_by": []
