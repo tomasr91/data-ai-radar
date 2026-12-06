@@ -1,32 +1,32 @@
 {
-  "week": "2026-W48",
-  "generated_at": "2026-11-29T05:35:00Z",
-  "intro": "Een week waarin MCP en skills op meer plekken landden, en waarin weer bleek dat agents pas goed rekenen op vaste definities en vakkennis.",
+  "week": "2026-W49",
+  "generated_at": "2026-12-06T05:30:00Z",
+  "intro": "Een week met veel praktijkvoorbeelden: pipelines die als bundel draaien, AI-functies in dbt zonder hoge rekening, en meer vaste controles rond coding agents.",
   "highlights": [
     {
-      "title": "Genie One rekent pas goed met vaste definities in Unity Catalog én teamagents",
-      "why": "In een test van Databricks beantwoordde Genie One 64% van de vragen goed met alleen tabellen, en 95% met gecertificeerde metric views, domeinen en teamagents samen. Simon Späti laat hetzelfde zien met Claude: de agent schrijft de SQL, maar alleen vakkennis vangt fouten, dus jouw Gold-laag en definities blijven het werk dat telt.",
+      "title": "Unity Catalog legt meer vast voor agents: relaties tussen metric views en skills",
+      "why": "Metric views mag je nu in SQL joinen zonder dubbel tellen, en in Unity Catalog leg je relaties ertussen vast die een agent of BI-tool zelf leest (beide bèta); skills van leveranciers installeer je als object in je eigen catalogus, met dezelfde rechten als een tabel. Voor jou betekent het: kleine metric views per feit op je Gold-laag zijn genoeg om een assistent vragen over meerdere domeinen te laten beantwoorden.",
       "article_ids": [
-        "9204ea2d5973",
-        "9fa51654bab7"
+        "ce627ddeb03d",
+        "32dcf119bfc3"
       ]
     },
     {
-      "title": "MCP-servers leveren skills mee, en MCP-tools in Genie Agents zijn algemeen beschikbaar",
-      "why": "Een MCP-server kan Claude nu skills meegeven (publieke bèta) en lange taken op de achtergrond draaien; Claude leest een skill pas in als de taak erom vraagt. Bij Databricks zijn MCP-tools in Genie Agents GA en kun je skills uit Unity Catalog in bèta delen, dus werkinstructies voor agents worden iets dat je één keer vastlegt en op meer plekken gebruikt.",
+      "title": "Pipelines als bundel in de praktijk: van ML-model tot nachtelijke herbouw met controles",
+      "why": "Genie Code schreef een bundel met drie taken na elkaar, een dev- en prod-omgeving en een vast schema; OpenAlex zet zijn hele nachtpipeline in één bundel en publiceert niets als één van zo'n twaalf controles faalt. Het zijn goede voorbeelden bij wat je over bundels en jobs leert, en beide zeggen: controleer wat de AI maakt.",
       "article_ids": [
-        "44f76c8bfa0f",
-        "216eab677a97"
+        "99c9ff9d2194",
+        "e5da10cba9ec"
       ]
     },
     {
-      "title": "Agents gaan pull requests en kapotte pipelines oppakken, met een mens die goedkeurt",
-      "why": "Claude Ship (deels bèta) reviewt en repareert pull requests en keurt alleen goed wat jullie beleid in de repository toestaat. Genie ZeroOps (publieke bèta) zoekt zelf de oorzaak van een kapotte pipeline en maakt met één klik een pull request, maar wijzigt niets zonder jouw goedkeuring; handig om te kennen nu je met bundels en jobs begint.",
+      "title": "Coding agents: laat ze opnieuw proberen tot de tests slagen, en zet ze vast met lokvogels",
+      "why": "Databricks zag dat een agent die na een mislukte test opnieuw mag proberen vaak de helft meer taken oplost, en dat het beste model na één poging niet altijd het beste is na vijf. Anthropic liet zien dat lokvogels (honeytokens) een agent die buiten zijn taak gaat meteen stilzetten; dat werkt via inference hooks van Claude Enterprise, dus voor jou vooral een idee om te onthouden.",
       "article_ids": [
-        "e277391e1ad3",
-        "408df9c189db"
+        "7c9dac1b864a",
+        "c93038010010"
       ]
     }
   ],
-  "focus": "Neem in je oefenproject met openbare data één Gold-tabel en leg vakkennis vast zoals in de verdieping 'Een agent schrijft de SQL, vakkennis in je gold-laag vangt de fouten': kolombeschrijvingen en één controle op wat normaal is. Laat Claude daarna een vraag over die tabel beantwoorden en kijk of de controle iets vangt."
+  "focus": "Probeer in je oefenproject met openbare data de eerste vangrail uit 'AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening': laat een dbt-model met een AI-functie buiten productie alleen een steekproef van 50 rijen verwerken (in dbt Core via target.name). De verdieping 'AI-functies op duizenden documenten: in je query of op de achtergrond?' helpt je kiezen hoe je zo'n functie aanroept."
 }
