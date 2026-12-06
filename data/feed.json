@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-06T05:13:34.473065Z",
+ "generated_at": "2026-12-06T05:15:05.157957Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-06T03:19:00Z",
@@ -1535,7 +1535,7 @@
    "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.74,
+    "recency": 0.73,
     "source": 1.0,
     "quality": 0.62,
     "feedback": 0.01,
@@ -2404,7 +2404,7 @@
    "relevance_score": 91,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.74,
+    "recency": 0.73,
     "source": 0.8,
     "quality": 0.57,
     "feedback": 0.03,
@@ -4301,7 +4301,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.74,
+    "recency": 0.73,
     "source": 0.51,
     "quality": 0.55,
     "feedback": 0.02,
@@ -12032,33 +12032,33 @@
   }
  ],
  "weekly": {
-  "week": "2026-W48",
-  "generated_at": "2026-11-29T05:35:00Z",
-  "intro": "Een week waarin MCP en skills op meer plekken landden, en waarin weer bleek dat agents pas goed rekenen op vaste definities en vakkennis.",
-  "focus": "Neem in je oefenproject met openbare data één Gold-tabel en leg vakkennis vast zoals in de verdieping 'Een agent schrijft de SQL, vakkennis in je gold-laag vangt de fouten': kolombeschrijvingen en één controle op wat normaal is. Laat Claude daarna een vraag over die tabel beantwoorden en kijk of de controle iets vangt.",
+  "week": "2026-W49",
+  "generated_at": "2026-12-06T05:30:00Z",
+  "intro": "Een week met veel praktijkvoorbeelden: pipelines die als bundel draaien, AI-functies in dbt zonder hoge rekening, en meer vaste controles rond coding agents.",
+  "focus": "Probeer in je oefenproject met openbare data de eerste vangrail uit 'AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening': laat een dbt-model met een AI-functie buiten productie alleen een steekproef van 50 rijen verwerken (in dbt Core via target.name). De verdieping 'AI-functies op duizenden documenten: in je query of op de achtergrond?' helpt je kiezen hoe je zo'n functie aanroept.",
   "highlights": [
    {
-    "title": "Genie One rekent pas goed met vaste definities in Unity Catalog én teamagents",
-    "why": "In een test van Databricks beantwoordde Genie One 64% van de vragen goed met alleen tabellen, en 95% met gecertificeerde metric views, domeinen en teamagents samen. Simon Späti laat hetzelfde zien met Claude: de agent schrijft de SQL, maar alleen vakkennis vangt fouten, dus jouw Gold-laag en definities blijven het werk dat telt.",
+    "title": "Unity Catalog legt meer vast voor agents: relaties tussen metric views en skills",
+    "why": "Metric views mag je nu in SQL joinen zonder dubbel tellen, en in Unity Catalog leg je relaties ertussen vast die een agent of BI-tool zelf leest (beide bèta); skills van leveranciers installeer je als object in je eigen catalogus, met dezelfde rechten als een tabel. Voor jou betekent het: kleine metric views per feit op je Gold-laag zijn genoeg om een assistent vragen over meerdere domeinen te laten beantwoorden.",
     "article_ids": [
-     "9204ea2d5973",
-     "9fa51654bab7"
+     "ce627ddeb03d",
+     "32dcf119bfc3"
     ]
    },
    {
-    "title": "MCP-servers leveren skills mee, en MCP-tools in Genie Agents zijn algemeen beschikbaar",
-    "why": "Een MCP-server kan Claude nu skills meegeven (publieke bèta) en lange taken op de achtergrond draaien; Claude leest een skill pas in als de taak erom vraagt. Bij Databricks zijn MCP-tools in Genie Agents GA en kun je skills uit Unity Catalog in bèta delen, dus werkinstructies voor agents worden iets dat je één keer vastlegt en op meer plekken gebruikt.",
+    "title": "Pipelines als bundel in de praktijk: van ML-model tot nachtelijke herbouw met controles",
+    "why": "Genie Code schreef een bundel met drie taken na elkaar, een dev- en prod-omgeving en een vast schema; OpenAlex zet zijn hele nachtpipeline in één bundel en publiceert niets als één van zo'n twaalf controles faalt. Het zijn goede voorbeelden bij wat je over bundels en jobs leert, en beide zeggen: controleer wat de AI maakt.",
     "article_ids": [
-     "44f76c8bfa0f",
-     "216eab677a97"
+     "99c9ff9d2194",
+     "e5da10cba9ec"
     ]
    },
    {
-    "title": "Agents gaan pull requests en kapotte pipelines oppakken, met een mens die goedkeurt",
-    "why": "Claude Ship (deels bèta) reviewt en repareert pull requests en keurt alleen goed wat jullie beleid in de repository toestaat. Genie ZeroOps (publieke bèta) zoekt zelf de oorzaak van een kapotte pipeline en maakt met één klik een pull request, maar wijzigt niets zonder jouw goedkeuring; handig om te kennen nu je met bundels en jobs begint.",
+    "title": "Coding agents: laat ze opnieuw proberen tot de tests slagen, en zet ze vast met lokvogels",
+    "why": "Databricks zag dat een agent die na een mislukte test opnieuw mag proberen vaak de helft meer taken oplost, en dat het beste model na één poging niet altijd het beste is na vijf. Anthropic liet zien dat lokvogels (honeytokens) een agent die buiten zijn taak gaat meteen stilzetten; dat werkt via inference hooks van Claude Enterprise, dus voor jou vooral een idee om te onthouden.",
     "article_ids": [
-     "e277391e1ad3",
-     "408df9c189db"
+     "7c9dac1b864a",
+     "c93038010010"
     ]
    }
   ]
@@ -16392,7 +16392,23 @@
   "stap": "5.1 eerste DAB-job knmi_ingestion",
   "stap_op": "2026-11-23"
  },
- "interest_suggestions": [],
+ "interest_suggestions": [
+  {
+   "id": "kosten-ai-en-compute",
+   "kind": "nieuw",
+   "name": "Kosten van AI-functies en compute",
+   "description": "Hoe je de rekening van AI-functies, taalmodellen en compute laag houdt: alleen nieuwe rijen verwerken, steekproeven buiten productie, slimmer herbouwen en apps die uit gaan als niemand ze gebruikt. Praktische vangrails, geen prijsnieuws.",
+   "why": "Kwam de laatste vier weken terug in o.a. de vangrails voor AI-functies in dbt, dbt State invoeren en een Databricks App die niet dag en nacht aanstaat; het stuk over dbt State gaf je een 👍 met 'praktisch'.",
+   "generated_at": "2026-12-06T05:30:00Z"
+  },
+  {
+   "id": "veilige-agents-belangrijker",
+   "kind": "belangrijker",
+   "topic": "veilige_agents",
+   "why": "Grenzen en controles rond coding agents is al drie weken een trend met 8 artikelen (harde grenzen, /code-review, lokvogels), terwijl het onderwerp nog op 'interessant' staat.",
+   "generated_at": "2026-12-06T05:30:00Z"
+  }
+ ],
  "interest_log": [
   {
    "at": "2026-11-26T05:20:00Z",
@@ -16449,6 +16465,20 @@
      "verdiepingen": 0,
      "keuzes": 5,
      "inspiratie": 0
+    }
+   },
+   "overzicht": {
+    "status": "ok",
+    "summary": "3 trends bijgewerkt, geen verzoeken voor interesses, geen begrippen aan te vullen, Jouw week geschreven en 2 voorstellen gedaan",
+    "finished_at": "2026-12-06T05:14:38Z",
+    "problems": [],
+    "counts": {
+     "trends": 3,
+     "interesses_aangepast": 0,
+     "leerregels": 0,
+     "begrippen_aangevuld": 0,
+     "weekhoogtepunten": 3,
+     "voorstellen": 2
     }
    }
   }
