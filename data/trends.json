@@ -1,12 +1,13 @@
 {
  "format_version": 1,
- "generated_at": "2026-12-05T05:20:00Z",
+ "generated_at": "2026-12-06T05:20:00Z",
  "trends": [
   {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
-   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities in Unity Catalog, werkwijzen als skill in Genie One en tags die via Iceberg meereizen naar andere tools. Volgens LangChain en Simon Späti bepaalt vastgelegde vakkennis of een agent goede antwoorden geeft, en MCP-servers kunnen sinds kort zelf skills meeleveren aan Claude. Nieuw deze week: op Databricks Marketplace installeer je skills van leveranciers (eerst NVIDIA) als object in je eigen Unity Catalog, met dezelfde rechten en audit als een tabel.",
+   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities in Unity Catalog, werkwijzen als skill in Genie One en tags die via Iceberg meereizen naar andere tools. Volgens LangChain en Simon Späti bepaalt vastgelegde vakkennis of een agent goede antwoorden geeft, en skills komen nu ook via MCP-servers en Databricks Marketplace binnen. Nieuw deze week: in Unity Catalog leg je relaties tussen metric views vast (bèta), zodat een agent of BI-tool zelf de juiste join schrijft zonder dubbel te tellen.",
    "article_ids": [
+    "ce627ddeb03d",
     "32dcf119bfc3",
     "afb70233a3ed",
     "44f76c8bfa0f",
@@ -14,7 +15,6 @@
     "9cdcaec08381",
     "216eab677a97",
     "9204ea2d5973",
-    "f4a1778578b7",
     "655888c78c57",
     "ee8f41fce441",
     "9fa51654bab7"
@@ -29,8 +29,9 @@
   {
    "id": "grenzen-rond-coding-agents",
    "title": "Coding agents krijgen vaste controles: grenzen, tests en goedkeuring",
-   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er Deny-regels, hooks en een sandbox omheen te zetten, en het team van Claude Code laat Claude elke wijziging zelf controleren met tests en een verify-skill. Bij Claude Ship keurt Claude alleen goed wat het teambeleid toestaat; voor de rest blijft een mens nodig. Nieuw deze week: Databricks gaf Claude Code en Codex tot vijf pogingen met alleen 'probeer opnieuw' als feedback; het aantal opgeloste taken steeg vaak met de helft, en het beste model na één poging was niet altijd het beste na vijf.",
+   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er Deny-regels, hooks en een sandbox omheen te zetten, en het team van Claude Code laat Claude elke wijziging zelf controleren met tests en een verify-skill. Databricks liet zien dat een agent die na een mislukte test opnieuw mag proberen vaak de helft meer taken oplost. Nieuw deze week: Anthropic test lokvogels (honeytokens) die een agent meteen stilzetten zodra hij ze leest; in de proef hielden ze 93% van de uitbraken tegen, zonder vals alarm.",
    "article_ids": [
+    "c93038010010",
     "7c9dac1b864a",
     "afb70233a3ed",
     "89fabf4c9972",
@@ -47,9 +48,10 @@
   },
   {
    "id": "genie-onderzoekt-storingen",
-   "title": "Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat",
-   "summary": "Databricks laat Genie steeds meer beheerwerk doen: Genie ZeroOps (publieke bèta) bewaakt jobs, pipelines en tabellen, zoekt bij een fout de oorzaak in logs, code en lineage, test een oplossing eerst in een sandbox en wijzigt niets zonder jouw goedkeuring. Volgens Databricks vroeg meer dan de helft van 80.000 problemen kennis die alleen het eigen bedrijf heeft, dus je kunt de agent eigen instructies meegeven. Nieuw deze week: een alert kan Genie Code laten onderzoeken waarom hij afging (bèta), en de nieuwe impactanalyse in de lineage van Unity Catalog (bèta) laat zien wat verderop breekt als je een tabel of kolom wijzigt.",
+   "title": "Genie neemt pipelinewerk over: bouwen, bewaken en storingen uitzoeken",
+   "summary": "Databricks laat Genie steeds meer engineeringwerk doen: Genie ZeroOps (publieke bèta) bewaakt jobs en pipelines, zoekt bij een fout de oorzaak in logs, code en lineage en wijzigt niets zonder jouw goedkeuring, en een alert kan Genie Code laten uitzoeken waarom hij afging. De impactanalyse in Unity Catalog (bèta) laat zien wat verderop breekt als je een tabel wijzigt. Nieuw deze week: Genie Code bouwde een compleet ML-traject, van notebook tot bundel met dev en prod die elke maandag draait; de auteur zegt wel steeds dat je de code moet controleren.",
    "article_ids": [
+    "99c9ff9d2194",
     "f4ce43f9b4bd",
     "408df9c189db",
     "905562b7af62"
