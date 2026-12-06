@@ -1,127 +1,67 @@
 {
   "format_version": 1,
-  "generated_at": "2026-12-05T04:20:00Z",
+  "generated_at": "2026-12-06T04:20:00Z",
   "options": [
     {
-      "id": "herbouwen-of-incrementeel",
-      "title": "Eindtabellen elke nacht herbouwen of alleen bijwerken?",
-      "question": "Wanneer is het slimmer om een eindtabel elke nacht helemaal opnieuw op te bouwen in plaats van alleen de wijzigingen te verwerken, en hoe combineer je dat met incrementeel inlezen en controles vóór het publiceren?",
-      "why": "OpenAlex vertelde op 3 december dat ze bronnen incrementeel inlezen, maar hun eindtabellen elke nacht herbouwen en pas publiceren als de controles slagen.",
-      "topics": [
-        "data_architecture_modeling",
-        "data_ingestion",
-        "data_quality_observability"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "ml-model-als-bundeljob",
-      "title": "Van notebook naar wekelijkse job: een ML-model in productie op Databricks",
-      "question": "Welke stappen zitten er tussen een eerste model in een notebook en een model dat elke week opnieuw traint en bewaakt wordt, en hoe leg je dat vast in een bundel?",
-      "why": "Databricks liet op 3 december zien hoe Genie Code een model bouwt tot en met een bundeljob die elke week opnieuw traint.",
+      "id": "genie-zeroops-storingen",
+      "title": "Een agent die je pipeline bewaakt en repareert: hoe Genie ZeroOps werkt",
+      "question": "Hoe zoekt een agent als Genie ZeroOps de oorzaak van een fout in een job of tabel, wat mag hij zelf doen, en welke eigen kennis moet je hem meegeven?",
+      "why": "Trend 'Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat': ZeroOps is sinds 19 november in publieke bèta, en jij bouwt net je eerste jobs.",
       "topics": [
         "ai_on_data_platform",
-        "cicd_data_deployment",
+        "data_quality_observability",
         "databricks_data_engineering"
       ],
       "area": "ai_op_data"
     },
     {
-      "id": "skills-in-unity-catalog",
-      "title": "Skills als object in Unity Catalog: agentkennis beheren met rechten",
-      "question": "Wat betekent het dat een skill voor een agent een object in Unity Catalog wordt, en hoe beheer je eigen werkwijzen voor agents met dezelfde rechten en audit als een tabel?",
-      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': sinds 1 december installeer je skills van leveranciers via Databricks Marketplace in je eigen catalogus.",
+      "id": "metric-views-combineren",
+      "title": "Metric views combineren zonder dubbeltellingen: joins en relaties",
+      "question": "Hoe combineer je losse metric views in één vraag zonder dat sommen verdubbelen, en wanneer kies je een vaste join, een relatie of een query-time join?",
+      "why": "Databricks beschreef op 3 december query-time joins en relaties tussen metric views (beide Beta), zodat een agent vragen over meerdere feiten kan beantwoorden zonder één groot model.",
       "topics": [
-        "ai_context_engineering",
-        "metadata_lineage_catalogs",
-        "ai_agents_rag"
+        "ai_on_data_platform",
+        "powerbi_semantic_models",
+        "data_architecture_modeling"
       ],
-      "area": "context_agents"
+      "area": "ai_op_data"
     },
     {
-      "id": "coding-agent-op-data-beveiligen",
-      "title": "Een coding agent op je data beveiligen in lagen",
-      "question": "Welke lagen heb je nodig als een coding agent met je Databricks-omgeving werkt (sandbox, rechten, hooks, logboek), en hoe herken je een aanval via verborgen instructies?",
-      "why": "Trend 'Coding agents krijgen harde grenzen': Anthropic raadt vaste regels, hooks en een sandbox aan, en Databricks liet zien hoe een agent alleen de rechten van zijn gebruiker krijgt.",
+      "id": "datacontracten",
+      "title": "Datacontracten tussen bron en model",
+      "question": "Wat zijn datacontracten, welk probleem lossen ze op en hoe pas je ze toe met dbt?",
+      "why": "Betrouwbare Silver- en Gold-tabellen als invoer voor AI beginnen bij vaste afspraken met de bron; dit onderwerp staat al lang op je ideeënlijst.",
       "topics": [
-        "veilige_agents",
-        "claude_ai_development",
-        "data_governance_privacy"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "synthetische-data-voor-experimenten",
-      "title": "Synthetische data om veilig te experimenteren",
-      "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en wanneer is die goed genoeg voor een proef?",
-      "why": "Nieuwe AI-toepassingen op zorgdata (zoals Flatiron op 2 december) wil je eerst veilig uitproberen, en dat kan alleen zonder echte patiëntgegevens.",
-      "topics": [
-        "ai_research_data",
-        "data_governance_privacy",
-        "ai_in_healthcare"
-      ],
-      "area": "new_tech"
-    }
-  ],
-  "history": [
-    {
-      "id": "claude-code-skills-hooks-subagents",
-      "title": "Skills, hooks en subagents in Claude Code: wanneer gebruik je wat?",
-      "question": "Hoe breid je Claude Code uit met skills, hooks en subagents, en welke past bij welk soort werk in een dbt-project?",
-      "why": "Agent Skills worden ondergebracht bij de Agentic AI Foundation, zo schreef Simon Willison deze week.",
-      "topics": [
-        "claude_ai_development",
-        "ai_agents_rag"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "agents-uitrollen-als-code",
-      "title": "Een AI-agent uitrollen zoals een dbt-model: versiebeheer, CI en lineage",
-      "question": "Hoe breng je AI-agents en hun semantische definities onder dezelfde pull requests, tests en omgevingen als je dbt-modellen, en hoe kan dat op Databricks?",
-      "why": "Under Armour beheert zijn Snowflake-agents nu als dbt-modellen; een kolomwijziging breekt dan de CI in plaats van het antwoord aan een gebruiker.",
-      "topics": [
-        "cicd_data_deployment",
-        "ai_agents_rag",
-        "dbt_analytics_engineering"
+        "data_quality_observability",
+        "dbt_analytics_engineering",
+        "data_architecture_modeling"
       ],
       "area": "data_engineering"
     },
     {
-      "id": "teamafspraken-voor-claude-bij-dbt",
-      "title": "Wat Claude écht helpt bij dbt-werk: teamafspraken in CLAUDE.md en skills",
-      "question": "Welke instructies, skills en controles maken Claude Code betrouwbaar in een dbt-project, nu de modellen dbt zelf al kennen?",
-      "why": "Een proef van dbt Labs liet deze week zien dat skills over dbt weinig toevoegen, maar dat werkwijze en teamafspraken het verschil maken.",
+      "id": "rag-op-documentatie",
+      "title": "Zoeken in eigen documentatie met RAG",
+      "question": "Hoe bouw je een betrouwbare zoek- en antwoordfunctie op interne documentatie, en waar gaat het meestal mis?",
+      "why": "RAG (chunking, hybride zoeken, herrangschikken) is een van je leerdoelen en er is nog geen verdieping over; een praktische bouwsteen voor een assistent op je eigen documentatie.",
+      "topics": [
+        "ai_agents_rag",
+        "ai_evaluation_observability"
+      ],
+      "area": "context_agents"
+    },
+    {
+      "id": "lokvogels-voor-agents",
+      "title": "Lokvogels (honeytokens): een AI-agent stoppen die buiten zijn taak gaat",
+      "question": "Hoe werkt een honeytoken als weigertekst voor een agent, wat liet Anthropics proef zien, en wat kun je ervan overnemen zonder betaalde functies?",
+      "why": "Trend 'Coding agents krijgen vaste controles': Anthropic publiceerde op 3 december een proef waarin lokvogels 93% van de uitbraken van agents tegenhielden.",
       "topics": [
         "claude_ai_development",
-        "dbt_analytics_engineering"
+        "veilige_agents"
       ],
       "area": "claude"
-    },
-    {
-      "id": "asset-bundles-basis",
-      "title": "Bundles: je Databricks-project als code uitrollen, vanaf de basis",
-      "question": "Wat is een bundle, wat staat er in databricks.yml, en hoe rol je hetzelfde project uit naar dev, test en prod?",
-      "why": "Deze week kregen bundles een gedeelde Python-omgeving via pyproject.toml, en de documentatie noemt ze nu Declarative Automation Bundles; tijd voor de basis.",
-      "topics": [
-        "cicd_data_deployment",
-        "databricks_data_engineering"
-      ],
-      "area": "data_engineering",
-      "level": "beginner"
-    },
-    {
-      "id": "release-pipeline-basis",
-      "title": "Van ontwikkeling naar productie: een release pipeline uitgelegd",
-      "question": "Wat is een release pipeline, welke stappen zitten erin, en hoe ziet dat eruit voor een dbt- en Databricks-project in Azure DevOps?",
-      "why": "Het artikel over Lakebase liet een pipeline zien die per pull request een eigen testomgeving maakt; eerst de basis van stages, omgevingen en goedkeuringen.",
-      "topics": [
-        "cicd_data_deployment",
-        "dbt_analytics_engineering"
-      ],
-      "area": "data_engineering",
-      "level": "beginner"
-    },
+    }
+  ],
+  "history": [
     {
       "id": "cdc-en-incrementeel-laden",
       "title": "Alleen de wijzigingen ophalen: incrementeel laden en CDC",
@@ -755,6 +695,66 @@
       "title": "Synthetische data om veilig te experimenteren",
       "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en wanneer is die nepdata goed genoeg voor een proef?",
       "why": "Je experimenten en inspiratie-ideeën mogen nooit echte zorgdata gebruiken, dus een goede manier om nepdata te maken maakt elke proef sneller en veiliger.",
+      "topics": [
+        "ai_research_data",
+        "data_governance_privacy",
+        "ai_in_healthcare"
+      ],
+      "area": "new_tech"
+    },
+    {
+      "id": "herbouwen-of-incrementeel",
+      "title": "Eindtabellen elke nacht herbouwen of alleen bijwerken?",
+      "question": "Wanneer is het slimmer om een eindtabel elke nacht helemaal opnieuw op te bouwen in plaats van alleen de wijzigingen te verwerken, en hoe combineer je dat met incrementeel inlezen en controles vóór het publiceren?",
+      "why": "OpenAlex vertelde op 3 december dat ze bronnen incrementeel inlezen, maar hun eindtabellen elke nacht herbouwen en pas publiceren als de controles slagen.",
+      "topics": [
+        "data_architecture_modeling",
+        "data_ingestion",
+        "data_quality_observability"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "ml-model-als-bundeljob",
+      "title": "Van notebook naar wekelijkse job: een ML-model in productie op Databricks",
+      "question": "Welke stappen zitten er tussen een eerste model in een notebook en een model dat elke week opnieuw traint en bewaakt wordt, en hoe leg je dat vast in een bundel?",
+      "why": "Databricks liet op 3 december zien hoe Genie Code een model bouwt tot en met een bundeljob die elke week opnieuw traint.",
+      "topics": [
+        "ai_on_data_platform",
+        "cicd_data_deployment",
+        "databricks_data_engineering"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "skills-in-unity-catalog",
+      "title": "Skills als object in Unity Catalog: agentkennis beheren met rechten",
+      "question": "Wat betekent het dat een skill voor een agent een object in Unity Catalog wordt, en hoe beheer je eigen werkwijzen voor agents met dezelfde rechten en audit als een tabel?",
+      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': sinds 1 december installeer je skills van leveranciers via Databricks Marketplace in je eigen catalogus.",
+      "topics": [
+        "ai_context_engineering",
+        "metadata_lineage_catalogs",
+        "ai_agents_rag"
+      ],
+      "area": "context_agents"
+    },
+    {
+      "id": "coding-agent-op-data-beveiligen",
+      "title": "Een coding agent op je data beveiligen in lagen",
+      "question": "Welke lagen heb je nodig als een coding agent met je Databricks-omgeving werkt (sandbox, rechten, hooks, logboek), en hoe herken je een aanval via verborgen instructies?",
+      "why": "Trend 'Coding agents krijgen harde grenzen': Anthropic raadt vaste regels, hooks en een sandbox aan, en Databricks liet zien hoe een agent alleen de rechten van zijn gebruiker krijgt.",
+      "topics": [
+        "veilige_agents",
+        "claude_ai_development",
+        "data_governance_privacy"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "synthetische-data-voor-experimenten",
+      "title": "Synthetische data om veilig te experimenteren",
+      "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en wanneer is die goed genoeg voor een proef?",
+      "why": "Nieuwe AI-toepassingen op zorgdata (zoals Flatiron op 2 december) wil je eerst veilig uitproberen, en dat kan alleen zonder echte patiëntgegevens.",
       "topics": [
         "ai_research_data",
         "data_governance_privacy",
