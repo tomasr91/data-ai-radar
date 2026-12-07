@@ -1,764 +1,763 @@
 {
-  "format_version": 1,
-  "generated_at": "2026-12-06T04:20:00Z",
-  "options": [
-    {
-      "id": "genie-zeroops-storingen",
-      "title": "Een agent die je pipeline bewaakt en repareert: hoe Genie ZeroOps werkt",
-      "question": "Hoe zoekt een agent als Genie ZeroOps de oorzaak van een fout in een job of tabel, wat mag hij zelf doen, en welke eigen kennis moet je hem meegeven?",
-      "why": "Trend 'Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat': ZeroOps is sinds 19 november in publieke bèta, en jij bouwt net je eerste jobs.",
-      "topics": [
-        "ai_on_data_platform",
-        "data_quality_observability",
-        "databricks_data_engineering"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "metric-views-combineren",
-      "title": "Metric views combineren zonder dubbeltellingen: joins en relaties",
-      "question": "Hoe combineer je losse metric views in één vraag zonder dat sommen verdubbelen, en wanneer kies je een vaste join, een relatie of een query-time join?",
-      "why": "Databricks beschreef op 3 december query-time joins en relaties tussen metric views (beide Beta), zodat een agent vragen over meerdere feiten kan beantwoorden zonder één groot model.",
-      "topics": [
-        "ai_on_data_platform",
-        "powerbi_semantic_models",
-        "data_architecture_modeling"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "datacontracten",
-      "title": "Datacontracten tussen bron en model",
-      "question": "Wat zijn datacontracten, welk probleem lossen ze op en hoe pas je ze toe met dbt?",
-      "why": "Betrouwbare Silver- en Gold-tabellen als invoer voor AI beginnen bij vaste afspraken met de bron; dit onderwerp staat al lang op je ideeënlijst.",
-      "topics": [
-        "data_quality_observability",
-        "dbt_analytics_engineering",
-        "data_architecture_modeling"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "rag-op-documentatie",
-      "title": "Zoeken in eigen documentatie met RAG",
-      "question": "Hoe bouw je een betrouwbare zoek- en antwoordfunctie op interne documentatie, en waar gaat het meestal mis?",
-      "why": "RAG (chunking, hybride zoeken, herrangschikken) is een van je leerdoelen en er is nog geen verdieping over; een praktische bouwsteen voor een assistent op je eigen documentatie.",
-      "topics": [
-        "ai_agents_rag",
-        "ai_evaluation_observability"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "lokvogels-voor-agents",
-      "title": "Lokvogels (honeytokens): een AI-agent stoppen die buiten zijn taak gaat",
-      "question": "Hoe werkt een honeytoken als weigertekst voor een agent, wat liet Anthropics proef zien, en wat kun je ervan overnemen zonder betaalde functies?",
-      "why": "Trend 'Coding agents krijgen vaste controles': Anthropic publiceerde op 3 december een proef waarin lokvogels 93% van de uitbraken van agents tegenhielden.",
-      "topics": [
-        "claude_ai_development",
-        "veilige_agents"
-      ],
-      "area": "claude"
-    }
-  ],
-  "history": [
-    {
-      "id": "claude-code-skills-hooks-subagents",
-      "title": "Skills, hooks en subagents in Claude Code: wanneer gebruik je wat?",
-      "question": "Hoe breid je Claude Code uit met skills, hooks en subagents, en welke past bij welk soort werk in een dbt-project?",
-      "why": "Agent Skills worden ondergebracht bij de Agentic AI Foundation, zo schreef Simon Willison deze week.",
-      "topics": [
-        "claude_ai_development",
-        "ai_agents_rag"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "agents-uitrollen-als-code",
-      "title": "Een AI-agent uitrollen zoals een dbt-model: versiebeheer, CI en lineage",
-      "question": "Hoe breng je AI-agents en hun semantische definities onder dezelfde pull requests, tests en omgevingen als je dbt-modellen, en hoe kan dat op Databricks?",
-      "why": "Under Armour beheert zijn Snowflake-agents nu als dbt-modellen; een kolomwijziging breekt dan de CI in plaats van het antwoord aan een gebruiker.",
-      "topics": [
-        "cicd_data_deployment",
-        "ai_agents_rag",
-        "dbt_analytics_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "teamafspraken-voor-claude-bij-dbt",
-      "title": "Wat Claude écht helpt bij dbt-werk: teamafspraken in CLAUDE.md en skills",
-      "question": "Welke instructies, skills en controles maken Claude Code betrouwbaar in een dbt-project, nu de modellen dbt zelf al kennen?",
-      "why": "Een proef van dbt Labs liet deze week zien dat skills over dbt weinig toevoegen, maar dat werkwijze en teamafspraken het verschil maken.",
-      "topics": [
-        "claude_ai_development",
-        "dbt_analytics_engineering"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "asset-bundles-basis",
-      "title": "Bundles: je Databricks-project als code uitrollen, vanaf de basis",
-      "question": "Wat is een bundle, wat staat er in databricks.yml, en hoe rol je hetzelfde project uit naar dev, test en prod?",
-      "why": "Deze week kregen bundles een gedeelde Python-omgeving via pyproject.toml, en de documentatie noemt ze nu Declarative Automation Bundles; tijd voor de basis.",
-      "topics": [
-        "cicd_data_deployment",
-        "databricks_data_engineering"
-      ],
-      "area": "data_engineering",
-      "level": "beginner"
-    },
-    {
-      "id": "release-pipeline-basis",
-      "title": "Van ontwikkeling naar productie: een release pipeline uitgelegd",
-      "question": "Wat is een release pipeline, welke stappen zitten erin, en hoe ziet dat eruit voor een dbt- en Databricks-project in Azure DevOps?",
-      "why": "Het artikel over Lakebase liet een pipeline zien die per pull request een eigen testomgeving maakt; eerst de basis van stages, omgevingen en goedkeuringen.",
-      "topics": [
-        "cicd_data_deployment",
-        "dbt_analytics_engineering"
-      ],
-      "area": "data_engineering",
-      "level": "beginner"
-    },
-    {
-      "id": "cdc-en-incrementeel-laden",
-      "title": "Alleen de wijzigingen ophalen: incrementeel laden en CDC",
-      "question": "Hoe laad je alleen wat er in de bron veranderd is, welke manieren zijn er (tijdstempel, change data feed, CDC, MERGE), en hoe ga je om met updates en verwijderingen?",
-      "why": "Ingestion is nog beginnersterrein voor jou, en het artikel 'dbt hoeft niet elke nacht alles opnieuw te bouwen', waar je een duim omhoog bij gaf, draait om hetzelfde idee.",
-      "topics": [
-        "data_ingestion",
-        "dbt_analytics_engineering"
-      ],
-      "area": "data_engineering",
-      "level": "beginner"
-    },
-    {
-      "id": "ingestion-basis",
-      "title": "Hoe komt data eigenlijk in Databricks? De basis van ingestion",
-      "question": "Wat gebeurt er tussen een bronsysteem en je bronze-laag, en welke manieren van inladen zijn er (batch, incrementeel, streaming), met welke Databricks-opties (Auto Loader, Lakeflow Connect, pipelines, COPY INTO)?",
-      "why": "Ingestion is nog beginnersterrein voor jou; na het stuk over CDC is dit het bredere plaatje van hoe data uit bronnen als SQL Server in bronze komt.",
-      "topics": [
-        "data_ingestion",
-        "databricks_data_engineering"
-      ],
-      "area": "data_engineering",
-      "level": "beginner"
-    },
-    {
-      "id": "claude-agents-in-eigen-netwerk",
-      "title": "Claude-agents in je eigen netwerk: wat blijft binnen, wat gaat naar buiten?",
-      "question": "Welke onderdelen van een agent (sandbox, sessiegeschiedenis, sleutels, tools, model) kun je zelf hosten, en wat betekent die verdeling voor gevoelige data zoals zorgdata?",
-      "why": "Anthropic laat bedrijven sinds 12 november (private bèta) ook de agentserver en sessiegeschiedenis van Claude Managed Agents zelf draaien; alleen de vragen aan het model gaan dan nog naar buiten.",
-      "topics": [
-        "claude_ai_development",
-        "data_governance_privacy",
-        "ai_agents_rag"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "ai-extract-meten-en-verbeteren",
-      "title": "Eerst meten, dan repareren: velden uit documenten halen met ai_extract",
-      "question": "Hoe bouw je een vaste testset voor een AI-functie die velden uit documenten haalt, en hoe voorkom je dat een reparatie op één veld het totaal slechter maakt?",
-      "why": "Databricks liet zien hoe een vaste, door mensen gecontroleerde testset de fouten bij ai_extract flink verminderde; dat past bij de trend 'agents worden beter door meten'.",
-      "topics": [
-        "ai_on_data_platform",
-        "ai_evaluation_observability",
-        "data_quality_observability"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "begrippen-door-eigenaren",
-      "title": "Wie legt de betekenis vast? Bedrijfsbegrippen voor AI laten beheren",
-      "question": "Hoe organiseer je dat eigenaren in de organisatie de definities en regels voor een AI-assistent schrijven en goedkeuren, en waar leg je die vast naast je dbt-modellen en Unity Catalog?",
-      "why": "IFS Copperleaf liet deze week de business zelf definities schrijven voor Genie Ontology, met een 'AI Council' die ze goedkeurt; dat past bij de trend 'context voor AI-agents komt in het dataplatform zelf'.",
-      "topics": [
-        "ai_context_engineering",
-        "data_governance_privacy",
-        "metadata_lineage_catalogs"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "gold-data-via-genie-in-teams-en-excel",
-      "title": "Gold-data via Genie in Teams en Excel: wat regel je vooraf?",
-      "question": "Hoe brengt Genie antwoorden uit je Gold-tabellen en metric views naar Teams en Excel, hoe werken de rechten van de vrager, en wat moet je als datateam vooraf inrichten?",
-      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': de Genie-app voor Teams is deze week algemeen beschikbaar en werkt met de rechten van wie de vraag stelt.",
-      "topics": [
-        "ai_on_data_platform",
-        "data_governance_privacy",
-        "powerbi_semantic_models"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "sporen-van-coding-agents-analyseren",
-      "title": "Sporen van coding agents als tabel: zien waar tokens weglekken",
-      "question": "Hoe leg je de sporen (traces) van coding agents zoals Claude Code vast als gewone tabel, en hoe vind je daarin falende tools, te volle context en terugkerend werk?",
-      "why": "Trend 'Agents veilig laten werken': Unity Gateway Insights zet de sporen van coding agents in Unity Catalog; Databricks vond zo zeven kleine MCP-bugs die veel tokens kostten.",
-      "topics": [
-        "claude_ai_development",
-        "ai_evaluation_observability",
-        "veilige_agents"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "getypeerde-graaf-als-code",
-      "title": "Een getypeerde kennisgraaf als code: houdt agentdata geldig",
-      "question": "Wat is een getypeerde graaf, hoe verschilt die van tabellen met joins, en hoe helpen schema en vooraf gecontroleerde query's in Git om data die agents schrijven geldig te houden?",
-      "why": "Simon Späti beschreef deze maand 'context als code' met een getypeerde graaf; het raakt je leerdoel kennisrepresentatie en knowledge graphs.",
-      "topics": [
-        "open_source_tools",
-        "ai_context_engineering",
-        "data_architecture_modeling"
-      ],
-      "area": "new_tech"
-    },
-    {
-      "id": "dbt-alleen-bouwen-wat-veranderd-is",
-      "title": "dbt alleen laten bouwen wat veranderd is: hoe werkt dat?",
-      "question": "Hoe bepaalt dbt welke modellen nieuwe brondata hebben en dus opnieuw gebouwd moeten worden, en wat kan daarvan in dbt Core en wat alleen in het dbt-platform?",
-      "why": "Virgin Media O2 bespaarde zo ongeveer 30 procent rekenkosten met dbt State; je gaf dat artikel een duim omhoog omdat het bij je stack past.",
-      "topics": [
-        "dbt_analytics_engineering",
-        "cicd_data_deployment"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "genie-zoekt-in-documenten-uit-volumes",
-      "title": "Genie laten antwoorden uit pdf's in je volumes: hoe werkt dat?",
-      "question": "Hoe leest en indexeert een Genie Agent documenten uit een Unity Catalog-volume, hoe combineert hij die met tabellen en metric views, en hoe controleer je of de antwoorden kloppen?",
-      "why": "Sinds 11 november kunnen Genie Agents in Public Preview documenten uit volumes gebruiken; je gaf dat artikel een duim omhoog.",
-      "topics": [
-        "ai_on_data_platform",
-        "ai_agents_rag",
-        "data_governance_privacy"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "differential-en-property-tests-voor-dbt",
-      "title": "Property- en differential tests: Claude zijn dbt-werk laten bewijzen",
-      "question": "Wat zijn property tests en differential tests, hoe pas je ze toe op dbt-modellen en macro's, en hoe laat je Claude ze zelf draaien voordat jij nakijkt?",
-      "why": "Past bij de trend 'Agents worden beter door controles en metingen': het Claude Code-team beschreef op 16 november hoe Claude zo zijn eigen werk controleert.",
-      "topics": [
-        "claude_ai_development",
-        "ai_evaluation_observability",
-        "dbt_analytics_engineering"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "jobs-starten-na-andere-jobs",
-      "title": "Jobs laten starten als een andere job klaar is: orkestratie in Lakeflow Jobs",
-      "question": "Hoe laat je de ene job starten zodra een andere klaar is in plaats van op een vaste tijd, welke andere triggers zijn er, en hoe zet je zo een dbt-job achter een ingestion-job?",
-      "why": "Sinds 3 november kan een Lakeflow Job in bèta starten zodra andere jobs klaar zijn, ook over werkruimtes heen; dat past bij fase 5 van Dataflow, waar de dbt-job na de ingestion-job moet draaien.",
-      "topics": [
-        "databricks_data_engineering",
-        "data_ingestion",
-        "cicd_data_deployment"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "presentatielaag-naast-gold",
-      "title": "Een presentatielaag naast Gold: analisten laten bouwen met een weg terug",
-      "question": "Hoe geef je analisten een eigen plek bovenop Gold om maatstaven te bouwen, zonder schaduwlogica, en hoe komt een goede definitie daarna via review in Gold terecht?",
-      "why": "Martin McMillan (Advancing Analytics) stelde op 2 november zo'n laag voor, met rechten en certificering in Unity Catalog, en noemt het belangrijk voor Genie en metric views.",
-      "topics": [
-        "data_architecture_modeling",
-        "data_governance_privacy",
-        "powerbi_semantic_models"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "ai-verrijking-als-incrementeel-dbt-model",
-      "title": "AI-verrijking als incrementeel dbt-model: alleen nieuwe rijen naar het taalmodel",
-      "question": "Hoe roep je een AI-functie aan vanuit een dbt-model op je Silver- of Gold-laag, waarom moet dat incrementeel, en hoe test je de antwoorden met gewone dbt-tests?",
-      "why": "Op dbt Summit liet Google zien waarom je AI-stappen nooit in een full refresh draait, en vanaf januari 2027 werken AI Functions in SQL alleen nog op Runtime 17.3 LTS en hoger.",
-      "topics": [
-        "ai_on_data_platform",
-        "dbt_analytics_engineering",
-        "data_quality_observability"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "agent-harness-uitgelegd",
-      "title": "Wat zit er in een agent-harness? Lessen uit Stripe's Kai",
-      "question": "Wat doet een harness rond een taalmodel (plannen, sandbox voor code, bestanden tussen beurten bewaren, tools koppelen), en welke onderdelen heb je nodig voor een eigen data-agent?",
-      "why": "Stripe bouwde Kai in ongeveer een week op Deep Agents van LangChain, met code in een sandbox en een virtueel bestandssysteem; dat past bij je plan voor een eigen agent.",
-      "topics": [
-        "ai_agents_rag",
-        "veilige_agents",
-        "ai_context_engineering"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "chaos-loop-met-claude",
-      "title": "Claude laten zoeken waar je systeem breekt: de chaos loop",
-      "question": "Hoe werkt een chaos loop waarin Claude een testomgeving onder druk zet, de metingen leest en fixes voorstelt, welke vaste regels en goedkeuringen heb je nodig, en hoe zou dat er voor een datapijplijn uitzien?",
-      "why": "Past bij de trend 'Agents worden beter door controles en metingen': Anthropic beschreef op 17 november hoe Claude Code Claude Docs twee weken expres liet stukgaan vóór de lancering.",
-      "topics": [
-        "claude_ai_development",
-        "ai_evaluation_observability",
-        "veilige_agents"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "kennisfabriek-voor-agents",
-      "title": "Een kennisfabriek: wie houdt de context van je data-agent bij?",
-      "question": "Hoe zorg je dat de definities, werkinstructies en toegangsregels die een data-agent gebruikt actueel blijven, en wat doet een curator-agent die die kennis bijhoudt?",
-      "why": "Past bij de trend 'Context voor AI-agents komt in het dataplatform zelf'; Harrison Chase beschreef op 21 november een kennisfabriek waarin agents ontbrekende kennis melden en een curator-agent die 's nachts bijwerkt.",
-      "topics": [
-        "ai_context_engineering",
-        "ai_agents_rag"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "pipelines-laten-repareren-door-agent",
-      "title": "Een agent die je pipelines bewaakt en repareert: hoe werkt Genie ZeroOps?",
-      "question": "Hoe vindt een agent als Genie ZeroOps de oorzaak van een kapotte job of een stille fout, hoe test hij een reparatie, en welke eigen kennis en grenzen moet je hem meegeven?",
-      "why": "Genie ZeroOps is sinds 19 november publieke bèta; volgens Databricks vroeg meer dan de helft van 80.000 klantproblemen kennis die alleen het eigen bedrijf heeft.",
-      "topics": [
-        "ai_on_data_platform",
-        "data_quality_observability",
-        "databricks_data_engineering"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "ai-functies-op-grote-batches",
-      "title": "AI-functies in SQL op grote batches documenten: wat verandert er met asynchroon?",
-      "question": "Wanneer draai je AI-functies in Databricks SQL synchroon en wanneer asynchroon, hoe verwerk je zo een grote batch documenten, en waar let je op bij kosten en runtimeversies?",
-      "why": "De release notes van week 46 noemen asynchrone AI-functies voor grote batches documenten (bèta), en AI-functies stoppen in januari op runtimes onder 17.3 LTS.",
-      "topics": [
-        "ai_on_data_platform",
-        "databricks_data_engineering"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "coding-agent-vastzetten",
-      "title": "Claude Code vastzetten met regels, hooks en een sandbox",
-      "question": "Hoe zet je een coding agent als Claude Code vast met toestemmingsregels, hooks, een sandbox en centrale instellingen, en welke vragen stel je voordat een team hem gebruikt?",
-      "why": "Past bij de trend 'Agents veilig laten werken: eigen sandbox, strakke rechten en één gateway'; Anthropic publiceerde op 23 november een gids voor beveiligers over precies deze grenzen.",
-      "topics": [
-        "veilige_agents",
-        "claude_ai_development"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "tags-delen-via-iceberg",
-      "title": "Tags en metadata delen tussen platforms via de Iceberg REST-catalogus",
-      "question": "Wat is een Iceberg REST-catalogus, hoe reizen tags uit Unity Catalog via catalog labels mee naar andere tools, en wat betekent dat voor je tagbeleid?",
-      "why": "Databricks introduceerde op 24 november catalog labels in de Iceberg REST-API; in Unity Catalog heet dat Tag Exchange (bèta).",
-      "topics": [
-        "metadata_lineage_catalogs",
-        "data_governance_privacy",
-        "data_architecture_modeling"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "mcp-servers-met-skills",
-      "title": "MCP-servers die zelf skills meeleveren: wat verandert er voor Claude?",
-      "question": "Wat betekent het dat een MCP-server naast tools ook skills, achtergrondtaken en toestemmingsvragen aan Claude kan geven, en hoe zou een server voor een dbt- of Databricks-project dat gebruiken?",
-      "why": "Anthropic maakte op 24 november bekend dat MCP-servers skills kunnen meeleveren (publieke bèta) en lange taken en toestemmingsvragen ondersteunen.",
-      "topics": [
-        "claude_ai_development",
-        "ai_agents_rag"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "claude-ship-voor-dbt-pull-requests",
-      "title": "Claude Ship: pull requests van een dbt-project laten reviewen en repareren",
-      "question": "Wat doen Code Review, PR Steward en Claude Approvals precies, hoe leg je in teambeleid vast wat een agent zelf mag goedkeuren, en hoe past dat naast een CI-pipeline in Azure DevOps voor dbt en Databricks?",
-      "why": "Anthropic introduceerde op 23 november Claude Ship, met PR Steward en Claude Approvals in bèta voor GitHub; AI-code-review van data-code staat op T's lijst om te volgen.",
-      "topics": [
-        "claude_ai_development",
-        "cicd_data_deployment"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "vakkennis-bij-analyse-door-agent",
-      "title": "Analyse door een agent: waar vakkennis de fouten vangt",
-      "question": "Wat kan een agent met SQL-toegang via MCP zelf in een analyse, op welke punten gaat het mis zonder vakkennis, en hoe leg je die kennis vast in je gold-laag zodat collega's veilig zelf vragen kunnen stellen?",
-      "why": "Simon Späti liet op 20 november met Claude, MCP en openbare data zien dat een agent de drempel voor analyse verlaagt, maar dat alleen kennis van het vak de fouten vangt.",
-      "topics": [
-        "ai_on_data_platform",
-        "ai_context_engineering",
-        "data_quality_observability"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "identiteit-koppelen-voor-agents",
-      "title": "Eén persoon, één id: identiteit koppelen na Silver als basis voor agents",
-      "question": "Waarom koppel je identiteiten uit verschillende bronnen één keer na Silver, hoe bouw je Gold op één vaste id, en wat heeft een agent die per persoon beslist daaraan?",
-      "why": "Databricks beschreef op 24 november hoe je klantdata zo modelleert dat een agent per persoon kan beslissen; hetzelfde vraagstuk speelt bij gegevens uit meerdere bronsystemen.",
-      "topics": [
-        "ai_on_data_platform",
-        "data_architecture_modeling"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "mcp-tools-in-genie-agent",
-      "title": "Een Genie Agent met eigen tools: wanneer koppel je een MCP-server?",
-      "question": "Wat verandert er als een Genie Agent naast je tabellen en metric views ook externe MCP-tools uit Unity Gateway mag aanroepen, wanneer is dat zinvol, en hoe houd je rechten en controle in de hand?",
-      "why": "MCP-tools in Genie Agents zijn sinds week 47 algemeen beschikbaar; het sluit aan op de verdieping over vakkennis bij analyse door een agent.",
-      "topics": [
-        "ai_on_data_platform",
-        "ai_agents_rag",
-        "veilige_agents"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "unique-constraints-en-rely",
-      "title": "Sleutels in Databricks: wat UNIQUE en RELY wel en niet afdwingen",
-      "question": "Wat betekenen primaire sleutels en UNIQUE-constraints in Unity Catalog als Databricks ze niet controleert bij het schrijven, wanneer zet je RELY aan, en hoe zorg je met dbt-tests dat die belofte ook echt klopt?",
-      "why": "Databricks voegde UNIQUE-constraints toe (Public Preview); met RELY slaat de optimizer volgens Databricks joins en DISTINCT over, maar een foute belofte geeft dan foute uitkomsten.",
-      "topics": [
-        "databricks_data_engineering",
-        "data_architecture_modeling",
-        "dbt_analytics_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "agent-eval-onderhouden",
-      "title": "Een agent-test die eerlijk blijft: verifiers, valsspelen en pass^k",
-      "question": "Hoe bouw je een test voor een agent die de eindtoestand controleert in plaats van wat de agent zegt, hoe vang je valsspelen af, en wanneer kijk je naar pass@k en wanneer naar pass^k?",
-      "why": "Past bij de trend 'Agents worden beter door controles en metingen, niet door meer uitleg'; Hugging Face publiceerde op 23 november een stappenplan voor het bouwen en onderhouden van agent-evals.",
-      "topics": [
-        "ai_evaluation_observability",
-        "ai_agents_rag"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "code-mode-voor-tools",
-      "title": "Code Mode: waarom een agent tools via een stukje code aanroept",
-      "question": "Wat is het verschil tussen een agent die tools één voor één aanroept en een agent die code schrijft die de tools aanroept, wat levert dat op en waar zitten de risico's?",
-      "why": "Claude Code kreeg half november een experimentele Code Mode waarin Claude zijn tools via JavaScript aanroept.",
-      "topics": [
-        "claude_ai_development",
-        "ai_agents_rag"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "fabric-semantic-views-stapelen",
-      "title": "Fabric semantic views: modellen stapelen zonder iets te kopiëren",
-      "question": "Wat zijn Fabric semantic views, hoe combineer je er twee tot één Power BI-model met een nieuwe maatstaf, en hoe verhoudt dat zich tot metric views in Unity Catalog?",
-      "why": "Chris Webb liet op 22 november zien hoe je semantic views in YAML op elkaar stapelt; een nieuwe manier om maatstaven één keer vast te leggen.",
-      "topics": [
-        "powerbi_semantic_models",
-        "data_architecture_modeling"
-      ],
-      "area": "powerbi"
-    },
-    {
-      "id": "toegang-op-attributen",
-      "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
-      "question": "Hoe regel je toegang tot gevoelige kolommen op basis van tags en classificatie in plaats van per tabel, en wat moet je daarvoor vooraf goed inrichten?",
-      "why": "Tags in Unity Catalog worden steeds belangrijker: ze reizen nu via Tag Exchange mee naar andere tools en dienen als context voor agents.",
-      "topics": [
-        "data_governance_privacy",
-        "metadata_lineage_catalogs"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "alerts-laten-onderzoeken-door-agent",
-      "title": "Een alert die zelf laat uitzoeken waarom hij afging",
-      "question": "Hoe laat je Genie Code onderzoeken waarom een SQL-alert afgaat, wat krijg je dan terug, en hoe ver kun je zo'n onderzoek vertrouwen?",
-      "why": "Trend 'Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat': in week 48 kwam het onderzoeken van alerts in bèta.",
-      "topics": [
-        "ai_on_data_platform",
-        "data_quality_observability"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "databricks-app-zuinig-delen",
-      "title": "Een Databricks App met collega's delen zonder dat hij dag en nacht kost",
-      "question": "Hoe zet je een Databricks App alleen aan als hij gebruikt wordt, en hoe verdeel je de rechten zodat gebruikers hem wel kunnen starten maar niet beheren?",
-      "why": "Een blog van deze week laat zien hoe start- en stopjobs plus een idle-timer de kosten van een app flink verlagen; handig als je een AI-toepassing op Gold wilt aanbieden.",
-      "topics": [
-        "ai_on_data_platform",
-        "databricks_data_engineering",
-        "cicd_data_deployment"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "rag-op-documentatie",
-      "title": "Zoeken in eigen documentatie met RAG: waar het meestal misgaat",
-      "question": "Hoe bouw je een betrouwbare zoek- en antwoordfunctie op interne documentatie (opknippen, hybride zoeken, herrangschikken), en wanneer is RAG niet de juiste keuze?",
-      "why": "Genie Search indexeert sinds week 48 ook SharePoint-bestanden; goed om te weten wat onder zo'n functie zit en wat je zelf moet controleren.",
-      "topics": [
-        "ai_agents_rag",
-        "ai_context_engineering"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "claude-code-gebruik-meten",
-      "title": "Meten hoe je team Claude Code gebruikt, met OpenTelemetry",
-      "question": "Welke gegevens geeft Claude Code via OpenTelemetry door, hoe vang je die op, en wat leer je ervan over kosten, gebruik en kwaliteit zonder privacy te schenden?",
-      "why": "Claude Code kreeg in week 48 een nieuw OpenTelemetry-event voor antwoorden; past bij de trend dat agents beter worden door te meten.",
-      "topics": [
-        "claude_ai_development",
-        "ai_evaluation_observability"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "kolom-lineage-impactanalyse",
-      "title": "Vooraf zien wat breekt als je een kolom wijzigt (impactanalyse)",
-      "question": "Hoe gebruik je de lineage in Unity Catalog en dbt om vóór een wijziging te zien welke tabellen, rapporten en eigenaren geraakt worden, en wat ziet lineage níet?",
-      "why": "Unity Catalog kreeg deze week impactanalyse in de lineage (bèta), met per object hoe zwaar het geraakt wordt en wie de eigenaar is.",
-      "topics": [
-        "metadata_lineage_catalogs",
-        "dbt_analytics_engineering",
-        "ai_context_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "statische-analyse-in-dbt",
-      "title": "Fouten vinden vóór het draaien: statische analyse in dbt v2",
-      "question": "Wat is statische analyse in dbt v2, hoe verschilt het van dbt-tests, en welke controles (zoals dbt lint en dbt check) zet je in je eigen project en release pipeline?",
-      "why": "Advent of dbt begon deze week en laat in week één juist statische analyse, dbt lint en dbt check zien.",
-      "topics": [
-        "dbt_analytics_engineering",
-        "cicd_data_deployment",
-        "data_quality_observability"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "dashboards-uit-dataproducten",
-      "title": "Een assistent maakt het eerste dashboard, de collega maakt het af",
-      "question": "Hoe laat je een assistent met skills een eerste versie van een AI/BI-dashboard maken uit beheerde dataproducten, en welke controles en rechten (maker of kijker) horen daarbij?",
-      "why": "cellcentric liet zien hoe een assistent in hun Data Hub dashboards opzet uit dataproducten, die afdelingen daarna zelf afmaken.",
-      "topics": [
-        "ai_on_data_platform",
-        "powerbi_semantic_models"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "semantische-laag-als-ai-context",
-      "title": "De semantische laag als geheugen voor AI-agents",
-      "question": "Waarom geven vaste definities van maatstaven betere AI-antwoorden dan losse tabellen, en kies je voor de dbt Semantic Layer, metric views in Unity Catalog of een Power BI-model?",
-      "why": "Sluit aan op de trend 'Context voor AI-agents komt in het dataplatform zelf': Genie One beantwoordde met vaste definities 95% goed tegen 64% met alleen tabellen.",
-      "topics": [
-        "ai_context_engineering",
-        "dbt_analytics_engineering",
-        "powerbi_semantic_models"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "claude-werk-verdelen-over-draden",
-      "title": "Groot werk verdelen over parallelle draden met Claude",
-      "question": "Hoe deel je één grote opdracht (bijvoorbeeld een regel in alle dbt-repositories bijwerken) op in losse draden die elk een eigen resultaat opleveren, en wanneer werkt dat slechter dan één gesprek?",
-      "why": "Claude-projecten met een coördinator en parallelle draden kwamen deze week in bèta voor Team en Enterprise.",
-      "topics": [
-        "claude_ai_development",
-        "ai_agents_rag"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "dbt-lint-en-format",
-      "title": "Eén stijl in je dbt-project met dbt format en dbt lint",
-      "question": "Wat doen dbt format en dbt lint in dbt v2, hoe stel je ze in, en hoe zet je ze vast in je ontwikkelstraat zodat elke pull request dezelfde stijl heeft?",
-      "why": "Advent of dbt (gestart 1 december) behandelt dbt format en dbt lint in week één als nieuwe controles van dbt v2.",
-      "topics": [
-        "dbt_analytics_engineering",
-        "cicd_data_deployment"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "records-koppelen-tot-een-persoon",
-      "title": "Records uit meerdere bronnen koppelen tot één persoon",
-      "question": "Hoe koppel je records uit verschillende systemen aan één vaste sleutel, wanneer kies je harde regels en wanneer kansberekening, en hoe houd je de koppeling controleerbaar?",
-      "why": "Databricks noemt de koppeltabel (id_graph) deze week 'de belangrijkste tabel die je bouwt', met open-source matchers als Splink en Zingg.",
-      "topics": [
-        "data_architecture_modeling",
-        "data_quality_observability",
-        "open_source_tools"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "gold-als-invoer-voor-ai-beslissingen",
-      "title": "Gold-tabellen ontwerpen als invoer voor een AI-agent",
-      "question": "Wat maakt een Gold-laag geschikt als invoer voor een agent die beslissingen neemt: welke soorten tabellen, welke sleutels en tags, en hoe zorg je dat een herhaalde run hetzelfde antwoord geeft?",
-      "why": "Een Databricks-stuk van 24 november beschrijft Gold als invoer voor agents, met vaste peildata en toestemming als gewone tabel; dat raakt je kerninteresse Silver/Gold als bron voor AI.",
-      "topics": [
-        "ai_on_data_platform",
-        "data_architecture_modeling"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "geheugen-van-een-agent",
-      "title": "Hoe een agent onthoudt: lagen van geheugen en opruimen achteraf",
-      "question": "Uit welke lagen bestaat het geheugen van een agent, hoe ruim je dat geheugen op zonder fouten mee te nemen, en wat betekent dat voor bestanden als CLAUDE.md?",
-      "why": "Anthropic beschreef deze maand de onderdelen van agentgeheugen en 'dreaming', met meetresultaten; past bij de trend dat context voor agents in het platform zelf komt.",
-      "topics": [
-        "ai_context_engineering",
-        "ai_agents_rag"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "coding-agent-op-data-beveiligen",
-      "title": "Een coding agent op je data beveiligen in lagen",
-      "question": "Welke lagen heb je nodig als een coding agent met je Databricks-omgeving werkt (sandbox, rechten, logboek, bewaking), en hoe herken je een aanval via verborgen instructies?",
-      "why": "Trend 'Coding agents krijgen harde grenzen': Databricks liet op 1 december met OpenShell en Lakewatch zien hoe je een agent stap voor stap afschermt.",
-      "topics": [
-        "veilige_agents",
-        "claude_ai_development",
-        "data_governance_privacy"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "datakwaliteit-monitoren",
-      "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
-      "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, zoals een tabel die te laat of te leeg is, en wat biedt Databricks daar zelf voor?",
-      "why": "De trend 'Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat' laat zien dat bewaking verschuift van vaste tests naar het opsporen van stille problemen.",
-      "topics": [
-        "data_quality_observability",
-        "databricks_data_engineering",
-        "dbt_analytics_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "gold-als-invoer-voor-ai-beslissingen",
-      "title": "Gold-tabellen ontwerpen als invoer voor een AI-agent",
-      "question": "Wat moet een Gold-tabel hebben (één vaste id, versheid, uitleg per kolom) als niet een mens maar een agent er per geval een beslissing op neemt?",
-      "why": "Databricks beschreef op 24 november hoe je Gold op één vaste klant-id bouwt zodat een agent per persoon kan beslissen; een gat in de data wordt dan meteen een foute beslissing.",
-      "topics": [
-        "ai_on_data_platform",
-        "data_architecture_modeling",
-        "dbt_analytics_engineering"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "mcp-voor-data",
-      "title": "MCP: hoe AI-tools veilig bij je data komen",
-      "question": "Wat is het Model Context Protocol, hoe werkt een MCP-server voor data, en hoe regel je rechten en risico's als een agent er tabellen mee bevraagt?",
-      "why": "MCP-tools in Genie Agents zijn sinds week 47 algemeen beschikbaar, en ook Claude Code haalt nu skills uit MCP-servers: tijd om de basis goed te snappen.",
-      "topics": [
-        "ai_agents_rag",
-        "data_governance_privacy",
-        "ai_context_engineering"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "agent-meerdere-pogingen-meten",
-      "title": "Eén keer goed of na vijf keer goed? Coding agents eerlijk vergelijken",
-      "question": "Wat zegt een score na één poging wel en niet over een coding agent, en hoe meet je hoe goed hij wordt als hij het opnieuw mag proberen?",
-      "why": "Databricks liet op 3 december zien dat Claude Code en Codex met vijf pogingen vaak de helft meer taken oplossen, en dat de ranglijst dan kan omdraaien.",
-      "topics": [
-        "claude_ai_development",
-        "ai_evaluation_observability"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "synthetische-data-voor-experimenten",
-      "title": "Synthetische data om veilig te experimenteren",
-      "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en wanneer is die nepdata goed genoeg voor een proef?",
-      "why": "Je experimenten en inspiratie-ideeën mogen nooit echte zorgdata gebruiken, dus een goede manier om nepdata te maken maakt elke proef sneller en veiliger.",
-      "topics": [
-        "ai_research_data",
-        "data_governance_privacy",
-        "ai_in_healthcare"
-      ],
-      "area": "new_tech"
-    },
-    {
-      "id": "herbouwen-of-incrementeel",
-      "title": "Eindtabellen elke nacht herbouwen of alleen bijwerken?",
-      "question": "Wanneer is het slimmer om een eindtabel elke nacht helemaal opnieuw op te bouwen in plaats van alleen de wijzigingen te verwerken, en hoe combineer je dat met incrementeel inlezen en controles vóór het publiceren?",
-      "why": "OpenAlex vertelde op 3 december dat ze bronnen incrementeel inlezen, maar hun eindtabellen elke nacht herbouwen en pas publiceren als de controles slagen.",
-      "topics": [
-        "data_architecture_modeling",
-        "data_ingestion",
-        "data_quality_observability"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "ml-model-als-bundeljob",
-      "title": "Van notebook naar wekelijkse job: een ML-model in productie op Databricks",
-      "question": "Welke stappen zitten er tussen een eerste model in een notebook en een model dat elke week opnieuw traint en bewaakt wordt, en hoe leg je dat vast in een bundel?",
-      "why": "Databricks liet op 3 december zien hoe Genie Code een model bouwt tot en met een bundeljob die elke week opnieuw traint.",
-      "topics": [
-        "ai_on_data_platform",
-        "cicd_data_deployment",
-        "databricks_data_engineering"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "skills-in-unity-catalog",
-      "title": "Skills als object in Unity Catalog: agentkennis beheren met rechten",
-      "question": "Wat betekent het dat een skill voor een agent een object in Unity Catalog wordt, en hoe beheer je eigen werkwijzen voor agents met dezelfde rechten en audit als een tabel?",
-      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': sinds 1 december installeer je skills van leveranciers via Databricks Marketplace in je eigen catalogus.",
-      "topics": [
-        "ai_context_engineering",
-        "metadata_lineage_catalogs",
-        "ai_agents_rag"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "coding-agent-op-data-beveiligen",
-      "title": "Een coding agent op je data beveiligen in lagen",
-      "question": "Welke lagen heb je nodig als een coding agent met je Databricks-omgeving werkt (sandbox, rechten, hooks, logboek), en hoe herken je een aanval via verborgen instructies?",
-      "why": "Trend 'Coding agents krijgen harde grenzen': Anthropic raadt vaste regels, hooks en een sandbox aan, en Databricks liet zien hoe een agent alleen de rechten van zijn gebruiker krijgt.",
-      "topics": [
-        "veilige_agents",
-        "claude_ai_development",
-        "data_governance_privacy"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "synthetische-data-voor-experimenten",
-      "title": "Synthetische data om veilig te experimenteren",
-      "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en wanneer is die goed genoeg voor een proef?",
-      "why": "Nieuwe AI-toepassingen op zorgdata (zoals Flatiron op 2 december) wil je eerst veilig uitproberen, en dat kan alleen zonder echte patiëntgegevens.",
-      "topics": [
-        "ai_research_data",
-        "data_governance_privacy",
-        "ai_in_healthcare"
-      ],
-      "area": "new_tech"
-    }
-  ]
+ "format_version": 1,
+ "generated_at": "2026-12-07T04:13:42Z",
+ "options": [
+  {
+   "id": "toegang-op-attributen",
+   "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
+   "question": "Hoe regel je toegang tot gevoelige kolommen op basis van tags en classificatie in plaats van per tabel, en hoe werkt een ABAC-beleid in Unity Catalog?",
+   "why": "Deze week zet Databricks zelf een beheerd ABAC-beleid op de nieuwe MCP-connectoren in system.connectors, een mooi moment om te snappen hoe zulke beleidsregels werken.",
+   "topics": [
+    "data_governance_privacy",
+    "metadata_lineage_catalogs"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "open-tabelformaten",
+   "title": "Delta, Iceberg en het open lakehouse: waarom de catalogus het verschil maakt",
+   "question": "Wat is het verschil tussen Delta en Iceberg, en waarom maakt de catalogus steeds meer uit dan het tabelformaat zelf?",
+   "why": "Tags die via Iceberg meereizen en metadata die tussen platforms gedeeld wordt kwamen de afgelopen weken vaak langs; dit legt de basis eronder.",
+   "topics": [
+    "data_architecture_modeling",
+    "databricks_data_engineering",
+    "metadata_lineage_catalogs"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "metric-views-combineren",
+   "title": "Metric views combineren zonder dubbeltellingen: joins en relaties",
+   "question": "Hoe combineer je losse metric views in één vraag zonder dat sommen verdubbelen, en wanneer kies je een vaste join, een relatie of een query-time join?",
+   "why": "Databricks beschreef op 3 december query-time joins en relaties tussen metric views (beide Beta), zodat een agent vragen over meerdere feiten kan beantwoorden zonder één groot model.",
+   "topics": [
+    "ai_on_data_platform",
+    "powerbi_semantic_models",
+    "data_architecture_modeling"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "context-voor-agents-in-dbt",
+   "title": "Context voor AI-agents beheren in je dbt-project, zoals Okta",
+   "question": "Hoe leg je de instructies en vakkennis voor een AI-agent vast naast je dbt-modellen, zodat je ziet wie wat aanpaste en context meeverandert met het model?",
+   "why": "Past bij de trend 'Context voor AI-agents komt in het dataplatform zelf': Okta verhuisde de context van zijn agents naar dbt, in drie lagen.",
+   "topics": [
+    "ai_context_engineering",
+    "dbt_analytics_engineering",
+    "metadata_lineage_catalogs"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "agent-bewijst-eigen-werk",
+   "title": "Een coding agent zijn eigen werk laten bewijzen met tests",
+   "question": "Welke soorten controles (end-to-end tests, property tests en andere) laten een coding agent zelf aantonen dat zijn werk klopt, en hoe vertaal je dat naar een dbt-project?",
+   "why": "Past bij de trend 'Coding agents krijgen vaste controles': het Claude Code-team beschreef hoe zelf gedraaide controles meer agents tegelijk mogelijk maken.",
+   "topics": [
+    "claude_ai_development",
+    "ai_evaluation_observability",
+    "dbt_analytics_engineering"
+   ],
+   "area": "claude"
+  }
+ ],
+ "history": [
+  {
+   "id": "genie-zeroops-storingen",
+   "title": "Een agent die je pipeline bewaakt en repareert: hoe Genie ZeroOps werkt",
+   "question": "Hoe zoekt een agent als Genie ZeroOps de oorzaak van een fout in een job of tabel, wat mag hij zelf doen, en welke eigen kennis moet je hem meegeven?",
+   "why": "Trend 'Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat': ZeroOps is sinds 19 november in publieke bèta, en jij bouwt net je eerste jobs.",
+   "topics": [
+    "ai_on_data_platform",
+    "data_quality_observability",
+    "databricks_data_engineering"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "metric-views-combineren",
+   "title": "Metric views combineren zonder dubbeltellingen: joins en relaties",
+   "question": "Hoe combineer je losse metric views in één vraag zonder dat sommen verdubbelen, en wanneer kies je een vaste join, een relatie of een query-time join?",
+   "why": "Databricks beschreef op 3 december query-time joins en relaties tussen metric views (beide Beta), zodat een agent vragen over meerdere feiten kan beantwoorden zonder één groot model.",
+   "topics": [
+    "ai_on_data_platform",
+    "powerbi_semantic_models",
+    "data_architecture_modeling"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "datacontracten",
+   "title": "Datacontracten tussen bron en model",
+   "question": "Wat zijn datacontracten, welk probleem lossen ze op en hoe pas je ze toe met dbt?",
+   "why": "Betrouwbare Silver- en Gold-tabellen als invoer voor AI beginnen bij vaste afspraken met de bron; dit onderwerp staat al lang op je ideeënlijst.",
+   "topics": [
+    "data_quality_observability",
+    "dbt_analytics_engineering",
+    "data_architecture_modeling"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "rag-op-documentatie",
+   "title": "Zoeken in eigen documentatie met RAG",
+   "question": "Hoe bouw je een betrouwbare zoek- en antwoordfunctie op interne documentatie, en waar gaat het meestal mis?",
+   "why": "RAG (chunking, hybride zoeken, herrangschikken) is een van je leerdoelen en er is nog geen verdieping over; een praktische bouwsteen voor een assistent op je eigen documentatie.",
+   "topics": [
+    "ai_agents_rag",
+    "ai_evaluation_observability"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "lokvogels-voor-agents",
+   "title": "Lokvogels (honeytokens): een AI-agent stoppen die buiten zijn taak gaat",
+   "question": "Hoe werkt een honeytoken als weigertekst voor een agent, wat liet Anthropics proef zien, en wat kun je ervan overnemen zonder betaalde functies?",
+   "why": "Trend 'Coding agents krijgen vaste controles': Anthropic publiceerde op 3 december een proef waarin lokvogels 93% van de uitbraken van agents tegenhielden.",
+   "topics": [
+    "claude_ai_development",
+    "veilige_agents"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "claude-code-skills-hooks-subagents",
+   "title": "Skills, hooks en subagents in Claude Code: wanneer gebruik je wat?",
+   "question": "Hoe breid je Claude Code uit met skills, hooks en subagents, en welke past bij welk soort werk in een dbt-project?",
+   "why": "Agent Skills worden ondergebracht bij de Agentic AI Foundation, zo schreef Simon Willison deze week.",
+   "topics": [
+    "claude_ai_development",
+    "ai_agents_rag"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "agents-uitrollen-als-code",
+   "title": "Een AI-agent uitrollen zoals een dbt-model: versiebeheer, CI en lineage",
+   "question": "Hoe breng je AI-agents en hun semantische definities onder dezelfde pull requests, tests en omgevingen als je dbt-modellen, en hoe kan dat op Databricks?",
+   "why": "Under Armour beheert zijn Snowflake-agents nu als dbt-modellen; een kolomwijziging breekt dan de CI in plaats van het antwoord aan een gebruiker.",
+   "topics": [
+    "cicd_data_deployment",
+    "ai_agents_rag",
+    "dbt_analytics_engineering"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "teamafspraken-voor-claude-bij-dbt",
+   "title": "Wat Claude écht helpt bij dbt-werk: teamafspraken in CLAUDE.md en skills",
+   "question": "Welke instructies, skills en controles maken Claude Code betrouwbaar in een dbt-project, nu de modellen dbt zelf al kennen?",
+   "why": "Een proef van dbt Labs liet deze week zien dat skills over dbt weinig toevoegen, maar dat werkwijze en teamafspraken het verschil maken.",
+   "topics": [
+    "claude_ai_development",
+    "dbt_analytics_engineering"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "asset-bundles-basis",
+   "title": "Bundles: je Databricks-project als code uitrollen, vanaf de basis",
+   "question": "Wat is een bundle, wat staat er in databricks.yml, en hoe rol je hetzelfde project uit naar dev, test en prod?",
+   "why": "Deze week kregen bundles een gedeelde Python-omgeving via pyproject.toml, en de documentatie noemt ze nu Declarative Automation Bundles; tijd voor de basis.",
+   "topics": [
+    "cicd_data_deployment",
+    "databricks_data_engineering"
+   ],
+   "area": "data_engineering",
+   "level": "beginner"
+  },
+  {
+   "id": "release-pipeline-basis",
+   "title": "Van ontwikkeling naar productie: een release pipeline uitgelegd",
+   "question": "Wat is een release pipeline, welke stappen zitten erin, en hoe ziet dat eruit voor een dbt- en Databricks-project in Azure DevOps?",
+   "why": "Het artikel over Lakebase liet een pipeline zien die per pull request een eigen testomgeving maakt; eerst de basis van stages, omgevingen en goedkeuringen.",
+   "topics": [
+    "cicd_data_deployment",
+    "dbt_analytics_engineering"
+   ],
+   "area": "data_engineering",
+   "level": "beginner"
+  },
+  {
+   "id": "cdc-en-incrementeel-laden",
+   "title": "Alleen de wijzigingen ophalen: incrementeel laden en CDC",
+   "question": "Hoe laad je alleen wat er in de bron veranderd is, welke manieren zijn er (tijdstempel, change data feed, CDC, MERGE), en hoe ga je om met updates en verwijderingen?",
+   "why": "Ingestion is nog beginnersterrein voor jou, en het artikel 'dbt hoeft niet elke nacht alles opnieuw te bouwen', waar je een duim omhoog bij gaf, draait om hetzelfde idee.",
+   "topics": [
+    "data_ingestion",
+    "dbt_analytics_engineering"
+   ],
+   "area": "data_engineering",
+   "level": "beginner"
+  },
+  {
+   "id": "ingestion-basis",
+   "title": "Hoe komt data eigenlijk in Databricks? De basis van ingestion",
+   "question": "Wat gebeurt er tussen een bronsysteem en je bronze-laag, en welke manieren van inladen zijn er (batch, incrementeel, streaming), met welke Databricks-opties (Auto Loader, Lakeflow Connect, pipelines, COPY INTO)?",
+   "why": "Ingestion is nog beginnersterrein voor jou; na het stuk over CDC is dit het bredere plaatje van hoe data uit bronnen als SQL Server in bronze komt.",
+   "topics": [
+    "data_ingestion",
+    "databricks_data_engineering"
+   ],
+   "area": "data_engineering",
+   "level": "beginner"
+  },
+  {
+   "id": "claude-agents-in-eigen-netwerk",
+   "title": "Claude-agents in je eigen netwerk: wat blijft binnen, wat gaat naar buiten?",
+   "question": "Welke onderdelen van een agent (sandbox, sessiegeschiedenis, sleutels, tools, model) kun je zelf hosten, en wat betekent die verdeling voor gevoelige data zoals zorgdata?",
+   "why": "Anthropic laat bedrijven sinds 12 november (private bèta) ook de agentserver en sessiegeschiedenis van Claude Managed Agents zelf draaien; alleen de vragen aan het model gaan dan nog naar buiten.",
+   "topics": [
+    "claude_ai_development",
+    "data_governance_privacy",
+    "ai_agents_rag"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "ai-extract-meten-en-verbeteren",
+   "title": "Eerst meten, dan repareren: velden uit documenten halen met ai_extract",
+   "question": "Hoe bouw je een vaste testset voor een AI-functie die velden uit documenten haalt, en hoe voorkom je dat een reparatie op één veld het totaal slechter maakt?",
+   "why": "Databricks liet zien hoe een vaste, door mensen gecontroleerde testset de fouten bij ai_extract flink verminderde; dat past bij de trend 'agents worden beter door meten'.",
+   "topics": [
+    "ai_on_data_platform",
+    "ai_evaluation_observability",
+    "data_quality_observability"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "begrippen-door-eigenaren",
+   "title": "Wie legt de betekenis vast? Bedrijfsbegrippen voor AI laten beheren",
+   "question": "Hoe organiseer je dat eigenaren in de organisatie de definities en regels voor een AI-assistent schrijven en goedkeuren, en waar leg je die vast naast je dbt-modellen en Unity Catalog?",
+   "why": "IFS Copperleaf liet deze week de business zelf definities schrijven voor Genie Ontology, met een 'AI Council' die ze goedkeurt; dat past bij de trend 'context voor AI-agents komt in het dataplatform zelf'.",
+   "topics": [
+    "ai_context_engineering",
+    "data_governance_privacy",
+    "metadata_lineage_catalogs"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "gold-data-via-genie-in-teams-en-excel",
+   "title": "Gold-data via Genie in Teams en Excel: wat regel je vooraf?",
+   "question": "Hoe brengt Genie antwoorden uit je Gold-tabellen en metric views naar Teams en Excel, hoe werken de rechten van de vrager, en wat moet je als datateam vooraf inrichten?",
+   "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': de Genie-app voor Teams is deze week algemeen beschikbaar en werkt met de rechten van wie de vraag stelt.",
+   "topics": [
+    "ai_on_data_platform",
+    "data_governance_privacy",
+    "powerbi_semantic_models"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "sporen-van-coding-agents-analyseren",
+   "title": "Sporen van coding agents als tabel: zien waar tokens weglekken",
+   "question": "Hoe leg je de sporen (traces) van coding agents zoals Claude Code vast als gewone tabel, en hoe vind je daarin falende tools, te volle context en terugkerend werk?",
+   "why": "Trend 'Agents veilig laten werken': Unity Gateway Insights zet de sporen van coding agents in Unity Catalog; Databricks vond zo zeven kleine MCP-bugs die veel tokens kostten.",
+   "topics": [
+    "claude_ai_development",
+    "ai_evaluation_observability",
+    "veilige_agents"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "getypeerde-graaf-als-code",
+   "title": "Een getypeerde kennisgraaf als code: houdt agentdata geldig",
+   "question": "Wat is een getypeerde graaf, hoe verschilt die van tabellen met joins, en hoe helpen schema en vooraf gecontroleerde query's in Git om data die agents schrijven geldig te houden?",
+   "why": "Simon Späti beschreef deze maand 'context als code' met een getypeerde graaf; het raakt je leerdoel kennisrepresentatie en knowledge graphs.",
+   "topics": [
+    "open_source_tools",
+    "ai_context_engineering",
+    "data_architecture_modeling"
+   ],
+   "area": "new_tech"
+  },
+  {
+   "id": "dbt-alleen-bouwen-wat-veranderd-is",
+   "title": "dbt alleen laten bouwen wat veranderd is: hoe werkt dat?",
+   "question": "Hoe bepaalt dbt welke modellen nieuwe brondata hebben en dus opnieuw gebouwd moeten worden, en wat kan daarvan in dbt Core en wat alleen in het dbt-platform?",
+   "why": "Virgin Media O2 bespaarde zo ongeveer 30 procent rekenkosten met dbt State; je gaf dat artikel een duim omhoog omdat het bij je stack past.",
+   "topics": [
+    "dbt_analytics_engineering",
+    "cicd_data_deployment"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "genie-zoekt-in-documenten-uit-volumes",
+   "title": "Genie laten antwoorden uit pdf's in je volumes: hoe werkt dat?",
+   "question": "Hoe leest en indexeert een Genie Agent documenten uit een Unity Catalog-volume, hoe combineert hij die met tabellen en metric views, en hoe controleer je of de antwoorden kloppen?",
+   "why": "Sinds 11 november kunnen Genie Agents in Public Preview documenten uit volumes gebruiken; je gaf dat artikel een duim omhoog.",
+   "topics": [
+    "ai_on_data_platform",
+    "ai_agents_rag",
+    "data_governance_privacy"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "differential-en-property-tests-voor-dbt",
+   "title": "Property- en differential tests: Claude zijn dbt-werk laten bewijzen",
+   "question": "Wat zijn property tests en differential tests, hoe pas je ze toe op dbt-modellen en macro's, en hoe laat je Claude ze zelf draaien voordat jij nakijkt?",
+   "why": "Past bij de trend 'Agents worden beter door controles en metingen': het Claude Code-team beschreef op 16 november hoe Claude zo zijn eigen werk controleert.",
+   "topics": [
+    "claude_ai_development",
+    "ai_evaluation_observability",
+    "dbt_analytics_engineering"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "jobs-starten-na-andere-jobs",
+   "title": "Jobs laten starten als een andere job klaar is: orkestratie in Lakeflow Jobs",
+   "question": "Hoe laat je de ene job starten zodra een andere klaar is in plaats van op een vaste tijd, welke andere triggers zijn er, en hoe zet je zo een dbt-job achter een ingestion-job?",
+   "why": "Sinds 3 november kan een Lakeflow Job in bèta starten zodra andere jobs klaar zijn, ook over werkruimtes heen; dat past bij fase 5 van Dataflow, waar de dbt-job na de ingestion-job moet draaien.",
+   "topics": [
+    "databricks_data_engineering",
+    "data_ingestion",
+    "cicd_data_deployment"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "presentatielaag-naast-gold",
+   "title": "Een presentatielaag naast Gold: analisten laten bouwen met een weg terug",
+   "question": "Hoe geef je analisten een eigen plek bovenop Gold om maatstaven te bouwen, zonder schaduwlogica, en hoe komt een goede definitie daarna via review in Gold terecht?",
+   "why": "Martin McMillan (Advancing Analytics) stelde op 2 november zo'n laag voor, met rechten en certificering in Unity Catalog, en noemt het belangrijk voor Genie en metric views.",
+   "topics": [
+    "data_architecture_modeling",
+    "data_governance_privacy",
+    "powerbi_semantic_models"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "ai-verrijking-als-incrementeel-dbt-model",
+   "title": "AI-verrijking als incrementeel dbt-model: alleen nieuwe rijen naar het taalmodel",
+   "question": "Hoe roep je een AI-functie aan vanuit een dbt-model op je Silver- of Gold-laag, waarom moet dat incrementeel, en hoe test je de antwoorden met gewone dbt-tests?",
+   "why": "Op dbt Summit liet Google zien waarom je AI-stappen nooit in een full refresh draait, en vanaf januari 2027 werken AI Functions in SQL alleen nog op Runtime 17.3 LTS en hoger.",
+   "topics": [
+    "ai_on_data_platform",
+    "dbt_analytics_engineering",
+    "data_quality_observability"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "agent-harness-uitgelegd",
+   "title": "Wat zit er in een agent-harness? Lessen uit Stripe's Kai",
+   "question": "Wat doet een harness rond een taalmodel (plannen, sandbox voor code, bestanden tussen beurten bewaren, tools koppelen), en welke onderdelen heb je nodig voor een eigen data-agent?",
+   "why": "Stripe bouwde Kai in ongeveer een week op Deep Agents van LangChain, met code in een sandbox en een virtueel bestandssysteem; dat past bij je plan voor een eigen agent.",
+   "topics": [
+    "ai_agents_rag",
+    "veilige_agents",
+    "ai_context_engineering"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "chaos-loop-met-claude",
+   "title": "Claude laten zoeken waar je systeem breekt: de chaos loop",
+   "question": "Hoe werkt een chaos loop waarin Claude een testomgeving onder druk zet, de metingen leest en fixes voorstelt, welke vaste regels en goedkeuringen heb je nodig, en hoe zou dat er voor een datapijplijn uitzien?",
+   "why": "Past bij de trend 'Agents worden beter door controles en metingen': Anthropic beschreef op 17 november hoe Claude Code Claude Docs twee weken expres liet stukgaan vóór de lancering.",
+   "topics": [
+    "claude_ai_development",
+    "ai_evaluation_observability",
+    "veilige_agents"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "kennisfabriek-voor-agents",
+   "title": "Een kennisfabriek: wie houdt de context van je data-agent bij?",
+   "question": "Hoe zorg je dat de definities, werkinstructies en toegangsregels die een data-agent gebruikt actueel blijven, en wat doet een curator-agent die die kennis bijhoudt?",
+   "why": "Past bij de trend 'Context voor AI-agents komt in het dataplatform zelf'; Harrison Chase beschreef op 21 november een kennisfabriek waarin agents ontbrekende kennis melden en een curator-agent die 's nachts bijwerkt.",
+   "topics": [
+    "ai_context_engineering",
+    "ai_agents_rag"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "pipelines-laten-repareren-door-agent",
+   "title": "Een agent die je pipelines bewaakt en repareert: hoe werkt Genie ZeroOps?",
+   "question": "Hoe vindt een agent als Genie ZeroOps de oorzaak van een kapotte job of een stille fout, hoe test hij een reparatie, en welke eigen kennis en grenzen moet je hem meegeven?",
+   "why": "Genie ZeroOps is sinds 19 november publieke bèta; volgens Databricks vroeg meer dan de helft van 80.000 klantproblemen kennis die alleen het eigen bedrijf heeft.",
+   "topics": [
+    "ai_on_data_platform",
+    "data_quality_observability",
+    "databricks_data_engineering"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "ai-functies-op-grote-batches",
+   "title": "AI-functies in SQL op grote batches documenten: wat verandert er met asynchroon?",
+   "question": "Wanneer draai je AI-functies in Databricks SQL synchroon en wanneer asynchroon, hoe verwerk je zo een grote batch documenten, en waar let je op bij kosten en runtimeversies?",
+   "why": "De release notes van week 46 noemen asynchrone AI-functies voor grote batches documenten (bèta), en AI-functies stoppen in januari op runtimes onder 17.3 LTS.",
+   "topics": [
+    "ai_on_data_platform",
+    "databricks_data_engineering"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "coding-agent-vastzetten",
+   "title": "Claude Code vastzetten met regels, hooks en een sandbox",
+   "question": "Hoe zet je een coding agent als Claude Code vast met toestemmingsregels, hooks, een sandbox en centrale instellingen, en welke vragen stel je voordat een team hem gebruikt?",
+   "why": "Past bij de trend 'Agents veilig laten werken: eigen sandbox, strakke rechten en één gateway'; Anthropic publiceerde op 23 november een gids voor beveiligers over precies deze grenzen.",
+   "topics": [
+    "veilige_agents",
+    "claude_ai_development"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "tags-delen-via-iceberg",
+   "title": "Tags en metadata delen tussen platforms via de Iceberg REST-catalogus",
+   "question": "Wat is een Iceberg REST-catalogus, hoe reizen tags uit Unity Catalog via catalog labels mee naar andere tools, en wat betekent dat voor je tagbeleid?",
+   "why": "Databricks introduceerde op 24 november catalog labels in de Iceberg REST-API; in Unity Catalog heet dat Tag Exchange (bèta).",
+   "topics": [
+    "metadata_lineage_catalogs",
+    "data_governance_privacy",
+    "data_architecture_modeling"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "mcp-servers-met-skills",
+   "title": "MCP-servers die zelf skills meeleveren: wat verandert er voor Claude?",
+   "question": "Wat betekent het dat een MCP-server naast tools ook skills, achtergrondtaken en toestemmingsvragen aan Claude kan geven, en hoe zou een server voor een dbt- of Databricks-project dat gebruiken?",
+   "why": "Anthropic maakte op 24 november bekend dat MCP-servers skills kunnen meeleveren (publieke bèta) en lange taken en toestemmingsvragen ondersteunen.",
+   "topics": [
+    "claude_ai_development",
+    "ai_agents_rag"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "claude-ship-voor-dbt-pull-requests",
+   "title": "Claude Ship: pull requests van een dbt-project laten reviewen en repareren",
+   "question": "Wat doen Code Review, PR Steward en Claude Approvals precies, hoe leg je in teambeleid vast wat een agent zelf mag goedkeuren, en hoe past dat naast een CI-pipeline in Azure DevOps voor dbt en Databricks?",
+   "why": "Anthropic introduceerde op 23 november Claude Ship, met PR Steward en Claude Approvals in bèta voor GitHub; AI-code-review van data-code staat op T's lijst om te volgen.",
+   "topics": [
+    "claude_ai_development",
+    "cicd_data_deployment"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "vakkennis-bij-analyse-door-agent",
+   "title": "Analyse door een agent: waar vakkennis de fouten vangt",
+   "question": "Wat kan een agent met SQL-toegang via MCP zelf in een analyse, op welke punten gaat het mis zonder vakkennis, en hoe leg je die kennis vast in je gold-laag zodat collega's veilig zelf vragen kunnen stellen?",
+   "why": "Simon Späti liet op 20 november met Claude, MCP en openbare data zien dat een agent de drempel voor analyse verlaagt, maar dat alleen kennis van het vak de fouten vangt.",
+   "topics": [
+    "ai_on_data_platform",
+    "ai_context_engineering",
+    "data_quality_observability"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "identiteit-koppelen-voor-agents",
+   "title": "Eén persoon, één id: identiteit koppelen na Silver als basis voor agents",
+   "question": "Waarom koppel je identiteiten uit verschillende bronnen één keer na Silver, hoe bouw je Gold op één vaste id, en wat heeft een agent die per persoon beslist daaraan?",
+   "why": "Databricks beschreef op 24 november hoe je klantdata zo modelleert dat een agent per persoon kan beslissen; hetzelfde vraagstuk speelt bij gegevens uit meerdere bronsystemen.",
+   "topics": [
+    "ai_on_data_platform",
+    "data_architecture_modeling"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "mcp-tools-in-genie-agent",
+   "title": "Een Genie Agent met eigen tools: wanneer koppel je een MCP-server?",
+   "question": "Wat verandert er als een Genie Agent naast je tabellen en metric views ook externe MCP-tools uit Unity Gateway mag aanroepen, wanneer is dat zinvol, en hoe houd je rechten en controle in de hand?",
+   "why": "MCP-tools in Genie Agents zijn sinds week 47 algemeen beschikbaar; het sluit aan op de verdieping over vakkennis bij analyse door een agent.",
+   "topics": [
+    "ai_on_data_platform",
+    "ai_agents_rag",
+    "veilige_agents"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "unique-constraints-en-rely",
+   "title": "Sleutels in Databricks: wat UNIQUE en RELY wel en niet afdwingen",
+   "question": "Wat betekenen primaire sleutels en UNIQUE-constraints in Unity Catalog als Databricks ze niet controleert bij het schrijven, wanneer zet je RELY aan, en hoe zorg je met dbt-tests dat die belofte ook echt klopt?",
+   "why": "Databricks voegde UNIQUE-constraints toe (Public Preview); met RELY slaat de optimizer volgens Databricks joins en DISTINCT over, maar een foute belofte geeft dan foute uitkomsten.",
+   "topics": [
+    "databricks_data_engineering",
+    "data_architecture_modeling",
+    "dbt_analytics_engineering"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "agent-eval-onderhouden",
+   "title": "Een agent-test die eerlijk blijft: verifiers, valsspelen en pass^k",
+   "question": "Hoe bouw je een test voor een agent die de eindtoestand controleert in plaats van wat de agent zegt, hoe vang je valsspelen af, en wanneer kijk je naar pass@k en wanneer naar pass^k?",
+   "why": "Past bij de trend 'Agents worden beter door controles en metingen, niet door meer uitleg'; Hugging Face publiceerde op 23 november een stappenplan voor het bouwen en onderhouden van agent-evals.",
+   "topics": [
+    "ai_evaluation_observability",
+    "ai_agents_rag"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "code-mode-voor-tools",
+   "title": "Code Mode: waarom een agent tools via een stukje code aanroept",
+   "question": "Wat is het verschil tussen een agent die tools één voor één aanroept en een agent die code schrijft die de tools aanroept, wat levert dat op en waar zitten de risico's?",
+   "why": "Claude Code kreeg half november een experimentele Code Mode waarin Claude zijn tools via JavaScript aanroept.",
+   "topics": [
+    "claude_ai_development",
+    "ai_agents_rag"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "fabric-semantic-views-stapelen",
+   "title": "Fabric semantic views: modellen stapelen zonder iets te kopiëren",
+   "question": "Wat zijn Fabric semantic views, hoe combineer je er twee tot één Power BI-model met een nieuwe maatstaf, en hoe verhoudt dat zich tot metric views in Unity Catalog?",
+   "why": "Chris Webb liet op 22 november zien hoe je semantic views in YAML op elkaar stapelt; een nieuwe manier om maatstaven één keer vast te leggen.",
+   "topics": [
+    "powerbi_semantic_models",
+    "data_architecture_modeling"
+   ],
+   "area": "powerbi"
+  },
+  {
+   "id": "toegang-op-attributen",
+   "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
+   "question": "Hoe regel je toegang tot gevoelige kolommen op basis van tags en classificatie in plaats van per tabel, en wat moet je daarvoor vooraf goed inrichten?",
+   "why": "Tags in Unity Catalog worden steeds belangrijker: ze reizen nu via Tag Exchange mee naar andere tools en dienen als context voor agents.",
+   "topics": [
+    "data_governance_privacy",
+    "metadata_lineage_catalogs"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "alerts-laten-onderzoeken-door-agent",
+   "title": "Een alert die zelf laat uitzoeken waarom hij afging",
+   "question": "Hoe laat je Genie Code onderzoeken waarom een SQL-alert afgaat, wat krijg je dan terug, en hoe ver kun je zo'n onderzoek vertrouwen?",
+   "why": "Trend 'Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat': in week 48 kwam het onderzoeken van alerts in bèta.",
+   "topics": [
+    "ai_on_data_platform",
+    "data_quality_observability"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "databricks-app-zuinig-delen",
+   "title": "Een Databricks App met collega's delen zonder dat hij dag en nacht kost",
+   "question": "Hoe zet je een Databricks App alleen aan als hij gebruikt wordt, en hoe verdeel je de rechten zodat gebruikers hem wel kunnen starten maar niet beheren?",
+   "why": "Een blog van deze week laat zien hoe start- en stopjobs plus een idle-timer de kosten van een app flink verlagen; handig als je een AI-toepassing op Gold wilt aanbieden.",
+   "topics": [
+    "ai_on_data_platform",
+    "databricks_data_engineering",
+    "cicd_data_deployment"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "rag-op-documentatie",
+   "title": "Zoeken in eigen documentatie met RAG: waar het meestal misgaat",
+   "question": "Hoe bouw je een betrouwbare zoek- en antwoordfunctie op interne documentatie (opknippen, hybride zoeken, herrangschikken), en wanneer is RAG niet de juiste keuze?",
+   "why": "Genie Search indexeert sinds week 48 ook SharePoint-bestanden; goed om te weten wat onder zo'n functie zit en wat je zelf moet controleren.",
+   "topics": [
+    "ai_agents_rag",
+    "ai_context_engineering"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "claude-code-gebruik-meten",
+   "title": "Meten hoe je team Claude Code gebruikt, met OpenTelemetry",
+   "question": "Welke gegevens geeft Claude Code via OpenTelemetry door, hoe vang je die op, en wat leer je ervan over kosten, gebruik en kwaliteit zonder privacy te schenden?",
+   "why": "Claude Code kreeg in week 48 een nieuw OpenTelemetry-event voor antwoorden; past bij de trend dat agents beter worden door te meten.",
+   "topics": [
+    "claude_ai_development",
+    "ai_evaluation_observability"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "kolom-lineage-impactanalyse",
+   "title": "Vooraf zien wat breekt als je een kolom wijzigt (impactanalyse)",
+   "question": "Hoe gebruik je de lineage in Unity Catalog en dbt om vóór een wijziging te zien welke tabellen, rapporten en eigenaren geraakt worden, en wat ziet lineage níet?",
+   "why": "Unity Catalog kreeg deze week impactanalyse in de lineage (bèta), met per object hoe zwaar het geraakt wordt en wie de eigenaar is.",
+   "topics": [
+    "metadata_lineage_catalogs",
+    "dbt_analytics_engineering",
+    "ai_context_engineering"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "statische-analyse-in-dbt",
+   "title": "Fouten vinden vóór het draaien: statische analyse in dbt v2",
+   "question": "Wat is statische analyse in dbt v2, hoe verschilt het van dbt-tests, en welke controles (zoals dbt lint en dbt check) zet je in je eigen project en release pipeline?",
+   "why": "Advent of dbt begon deze week en laat in week één juist statische analyse, dbt lint en dbt check zien.",
+   "topics": [
+    "dbt_analytics_engineering",
+    "cicd_data_deployment",
+    "data_quality_observability"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "dashboards-uit-dataproducten",
+   "title": "Een assistent maakt het eerste dashboard, de collega maakt het af",
+   "question": "Hoe laat je een assistent met skills een eerste versie van een AI/BI-dashboard maken uit beheerde dataproducten, en welke controles en rechten (maker of kijker) horen daarbij?",
+   "why": "cellcentric liet zien hoe een assistent in hun Data Hub dashboards opzet uit dataproducten, die afdelingen daarna zelf afmaken.",
+   "topics": [
+    "ai_on_data_platform",
+    "powerbi_semantic_models"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "semantische-laag-als-ai-context",
+   "title": "De semantische laag als geheugen voor AI-agents",
+   "question": "Waarom geven vaste definities van maatstaven betere AI-antwoorden dan losse tabellen, en kies je voor de dbt Semantic Layer, metric views in Unity Catalog of een Power BI-model?",
+   "why": "Sluit aan op de trend 'Context voor AI-agents komt in het dataplatform zelf': Genie One beantwoordde met vaste definities 95% goed tegen 64% met alleen tabellen.",
+   "topics": [
+    "ai_context_engineering",
+    "dbt_analytics_engineering",
+    "powerbi_semantic_models"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "claude-werk-verdelen-over-draden",
+   "title": "Groot werk verdelen over parallelle draden met Claude",
+   "question": "Hoe deel je één grote opdracht (bijvoorbeeld een regel in alle dbt-repositories bijwerken) op in losse draden die elk een eigen resultaat opleveren, en wanneer werkt dat slechter dan één gesprek?",
+   "why": "Claude-projecten met een coördinator en parallelle draden kwamen deze week in bèta voor Team en Enterprise.",
+   "topics": [
+    "claude_ai_development",
+    "ai_agents_rag"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "dbt-lint-en-format",
+   "title": "Eén stijl in je dbt-project met dbt format en dbt lint",
+   "question": "Wat doen dbt format en dbt lint in dbt v2, hoe stel je ze in, en hoe zet je ze vast in je ontwikkelstraat zodat elke pull request dezelfde stijl heeft?",
+   "why": "Advent of dbt (gestart 1 december) behandelt dbt format en dbt lint in week één als nieuwe controles van dbt v2.",
+   "topics": [
+    "dbt_analytics_engineering",
+    "cicd_data_deployment"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "records-koppelen-tot-een-persoon",
+   "title": "Records uit meerdere bronnen koppelen tot één persoon",
+   "question": "Hoe koppel je records uit verschillende systemen aan één vaste sleutel, wanneer kies je harde regels en wanneer kansberekening, en hoe houd je de koppeling controleerbaar?",
+   "why": "Databricks noemt de koppeltabel (id_graph) deze week 'de belangrijkste tabel die je bouwt', met open-source matchers als Splink en Zingg.",
+   "topics": [
+    "data_architecture_modeling",
+    "data_quality_observability",
+    "open_source_tools"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "gold-als-invoer-voor-ai-beslissingen",
+   "title": "Gold-tabellen ontwerpen als invoer voor een AI-agent",
+   "question": "Wat maakt een Gold-laag geschikt als invoer voor een agent die beslissingen neemt: welke soorten tabellen, welke sleutels en tags, en hoe zorg je dat een herhaalde run hetzelfde antwoord geeft?",
+   "why": "Een Databricks-stuk van 24 november beschrijft Gold als invoer voor agents, met vaste peildata en toestemming als gewone tabel; dat raakt je kerninteresse Silver/Gold als bron voor AI.",
+   "topics": [
+    "ai_on_data_platform",
+    "data_architecture_modeling"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "geheugen-van-een-agent",
+   "title": "Hoe een agent onthoudt: lagen van geheugen en opruimen achteraf",
+   "question": "Uit welke lagen bestaat het geheugen van een agent, hoe ruim je dat geheugen op zonder fouten mee te nemen, en wat betekent dat voor bestanden als CLAUDE.md?",
+   "why": "Anthropic beschreef deze maand de onderdelen van agentgeheugen en 'dreaming', met meetresultaten; past bij de trend dat context voor agents in het platform zelf komt.",
+   "topics": [
+    "ai_context_engineering",
+    "ai_agents_rag"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "coding-agent-op-data-beveiligen",
+   "title": "Een coding agent op je data beveiligen in lagen",
+   "question": "Welke lagen heb je nodig als een coding agent met je Databricks-omgeving werkt (sandbox, rechten, logboek, bewaking), en hoe herken je een aanval via verborgen instructies?",
+   "why": "Trend 'Coding agents krijgen harde grenzen': Databricks liet op 1 december met OpenShell en Lakewatch zien hoe je een agent stap voor stap afschermt.",
+   "topics": [
+    "veilige_agents",
+    "claude_ai_development",
+    "data_governance_privacy"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "datakwaliteit-monitoren",
+   "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
+   "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, zoals een tabel die te laat of te leeg is, en wat biedt Databricks daar zelf voor?",
+   "why": "De trend 'Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat' laat zien dat bewaking verschuift van vaste tests naar het opsporen van stille problemen.",
+   "topics": [
+    "data_quality_observability",
+    "databricks_data_engineering",
+    "dbt_analytics_engineering"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "gold-als-invoer-voor-ai-beslissingen",
+   "title": "Gold-tabellen ontwerpen als invoer voor een AI-agent",
+   "question": "Wat moet een Gold-tabel hebben (één vaste id, versheid, uitleg per kolom) als niet een mens maar een agent er per geval een beslissing op neemt?",
+   "why": "Databricks beschreef op 24 november hoe je Gold op één vaste klant-id bouwt zodat een agent per persoon kan beslissen; een gat in de data wordt dan meteen een foute beslissing.",
+   "topics": [
+    "ai_on_data_platform",
+    "data_architecture_modeling",
+    "dbt_analytics_engineering"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "mcp-voor-data",
+   "title": "MCP: hoe AI-tools veilig bij je data komen",
+   "question": "Wat is het Model Context Protocol, hoe werkt een MCP-server voor data, en hoe regel je rechten en risico's als een agent er tabellen mee bevraagt?",
+   "why": "MCP-tools in Genie Agents zijn sinds week 47 algemeen beschikbaar, en ook Claude Code haalt nu skills uit MCP-servers: tijd om de basis goed te snappen.",
+   "topics": [
+    "ai_agents_rag",
+    "data_governance_privacy",
+    "ai_context_engineering"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "agent-meerdere-pogingen-meten",
+   "title": "Eén keer goed of na vijf keer goed? Coding agents eerlijk vergelijken",
+   "question": "Wat zegt een score na één poging wel en niet over een coding agent, en hoe meet je hoe goed hij wordt als hij het opnieuw mag proberen?",
+   "why": "Databricks liet op 3 december zien dat Claude Code en Codex met vijf pogingen vaak de helft meer taken oplossen, en dat de ranglijst dan kan omdraaien.",
+   "topics": [
+    "claude_ai_development",
+    "ai_evaluation_observability"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "synthetische-data-voor-experimenten",
+   "title": "Synthetische data om veilig te experimenteren",
+   "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en wanneer is die nepdata goed genoeg voor een proef?",
+   "why": "Je experimenten en inspiratie-ideeën mogen nooit echte zorgdata gebruiken, dus een goede manier om nepdata te maken maakt elke proef sneller en veiliger.",
+   "topics": [
+    "ai_research_data",
+    "data_governance_privacy",
+    "ai_in_healthcare"
+   ],
+   "area": "new_tech"
+  }
+ ]
 }
