@@ -1,0 +1,102 @@
+{
+ "format_version": 2,
+ "article_id": "6fe732895cb9",
+ "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W49",
+ "headline": "Delta-schrijfacties worden strenger; metric views gaan naar Power BI",
+ "summary": "Vanaf 10 december controleert Databricks geneste velden bij INSERT, MERGE en UPDATE strenger. Verder: metric views publiceren als Power BI-model (bèta), REPLACE USING-flows algemeen beschikbaar en een nieuwe plek voor MCP-connectoren.",
+ "story": [
+  "Eerst iets waar je zelf naar moet kijken. Vanaf 10 december 2026 verandert hoe Delta-tabellen geneste velden (structs) wegschrijven, op Runtime 19 en hoger en op serverless. INSERT ... BY NAME, MERGE en UPDATE koppelen velden binnen een struct dan op naam. Een MERGE die een nieuwe kolom toevoegt, moet die halen uit een bronveld met dezelfde naam. Een hernoemd veld, berekening of vaste waarde wordt dan geweigerd. Werk je met geneste JSON in Bronze of Silver, test je schrijfacties dan op een nieuwe runtime.",
+  "Het tweede nieuwtje sluit aan op het artikel over metric views in Power BI dat je eerder goed vond. Je kunt een metric view nu in bèta publiceren als semantisch model in Power BI. Dimensies worden kolommen en maatstaven worden DAX-measures. Power BI vraagt de metric view zelf op, dus de definitie staat op één plek. Kies je DirectQuery, dan blijven de rechten uit Unity Catalog gelden. Bij Import niet: dan staat een kopie van de data in het model.",
+  "Voor pipelines zijn REPLACE USING-flows nu algemeen beschikbaar (GA). Zo'n flow houdt een streaming table actueel met gedeeltelijke momentopnamen (partial snapshots). Vergelijk het met een adresboek: komt er een nieuwe kaart binnen voor een persoon, dan vervangt die alleen de oude kaart van die persoon. Een volgordekolom (SEQUENCE BY) zorgt dat een oudere update geen nieuwere overschrijft. Je hebt er Runtime 18.2 of hoger voor nodig.",
+  "Ook belangrijk voor beheer: vanaf de week van 7 december komen nieuwe MCP-connectoren van Databricks in het schema system.connectors. Databricks maakt er een ABAC-beleid bij dat alle accountgebruikers EXECUTE geeft op die MCP-diensten. Wil je dat niet, dan zet je vóór de uitrol de tag block_default_mcp_access.",
+  "Verder voor AI op je eigen data: Genie Agents kunnen bestanden in volumes (pdf's, Word, slides, afbeeldingen) nu algemeen beschikbaar doorzoeken. In bèta kan een Genie Agent andere Genie Agents als subagents inzetten, zodat één agent vragen over meerdere datadomeinen beantwoordt. Externe kennisbronnen zijn algemeen beschikbaar, met lineage voor Power BI-verbindingen."
+ ],
+ "key_facts": [
+  "Delta-schrijfacties (vanaf of na 10 december 2026, Runtime 19+ en serverless): INSERT ... BY NAME matcht geneste velden op naam; MERGE en UPDATE matchen structvelden op naam binnen maps en arrays.",
+  "MERGE met schema-evolutie: een nieuw veld moet komen uit een direct bronveld met dezelfde naam, of via UPDATE SET * / INSERT *; saveAsTable-appends zonder geneste velden falen met DELTA_MISSING_STRUCT_FIELDS_IN_WRITE.",
+  "Metric views publiceren naar Power BI als semantisch model: bèta, aan te zetten door een workspace-admin; DirectQuery houdt Unity Catalog-rechten, Import niet.",
+  "REPLACE USING-flows: algemeen beschikbaar in Lakeflow-pipelines en voor losse streaming tables in SQL; vereist Databricks Runtime 18.2 of hoger.",
+  "Vanaf de week van 7 december 2026 komen nieuwe MCP-connectoren van Databricks in system.connectors; een beheerd ABAC-beleid geeft account users EXECUTE; uitsluiten met de tag block_default_mcp_access.",
+  "Bestanden in volumes analyseren met Genie Agents: GA. Genie Agents als subagents: bèta. Externe kennisbronnen: GA, met lineage voor Power BI-verbindingen."
+ ],
+ "personal_relevance": "De Delta-wijziging kan bestaande MERGE-jobs met geneste data laten falen, en metric views naar Power BI raakt je semantische modellen direct.",
+ "experiment": "Maak in een testschema een kleine metric view op een openbare dataset (bijv. samples) en publiceer hem als bèta naar een Power BI-testwerkruimte. Kijk welke maatstaven als DAX-measure meekomen en welke wegvallen.",
+ "limitations": [
+  "Publiceren naar Power BI is bèta en laat sommige maatstaven weg, zoals year-to-date-maatstaven met meerdere windowdefinities.",
+  "Het standaard EXECUTE-recht op MCP-diensten geldt voor alle accountgebruikers, tenzij je het blokkeert met de tag.",
+  "De subagents van Genie Agents zijn nog bèta."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Azure Databricks: What's coming",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes/whats-coming"
+  },
+  {
+   "label": "REPLACE USING-flows",
+   "url": "https://docs.databricks.com/aws/en/ldp/flows-replace-using"
+  },
+  {
+   "label": "Metric views publiceren naar Power BI",
+   "url": "https://docs.databricks.com/aws/fr/partners/bi/power-bi/publish-metric-views"
+  }
+ ],
+ "topics": [
+  "databricks_data_engineering",
+  "powerbi_semantic_models",
+  "ai_on_data_platform",
+  "data_ingestion"
+ ],
+ "quality": {
+  "depth": 0.7,
+  "practicality": 0.8,
+  "novelty": 0.6
+ },
+ "development_key": "databricks-weekoverzicht-2026-w49",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "release",
+ "fit": {
+  "score": 0.85,
+  "why": "Metric views naar Power BI, zoals je praktisch-duim bij 'Metric views uit Unity Catalog worden vanzelf een Power BI-model'."
+ },
+ "labels": [
+  "databricks-weekoverzicht",
+  "metric-views",
+  "delta-schrijfgedrag",
+  "genie-agents"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "structs",
+   "explanation": "Een kolom die zelf weer velden bevat, zoals een adres met straat, postcode en plaats in één kolom. Vaak het resultaat van geneste JSON."
+  },
+  {
+   "term": "partial snapshots",
+   "explanation": "Een levering die niet de hele tabel bevat, maar alleen de actuele stand van een deel van de rijen, bijvoorbeeld alleen de gewijzigde klanten."
+  },
+  {
+   "term": "streaming table",
+   "explanation": "Een tabel in Databricks die nieuwe data steeds incrementeel verwerkt zodra die binnenkomt."
+  },
+  {
+   "term": "ABAC",
+   "explanation": "Toegang op basis van kenmerken (attribute-based access control): rechten volgen uit tags op data of gebruikers, in plaats van per object te worden toegekend."
+  },
+  {
+   "term": "subagents",
+   "explanation": "Hulpagents die één deel van een taak uitvoeren, zoals zoeken of testen, met een eigen, leeg contextvenster. De hoofdagent krijgt alleen hun samenvatting."
+  }
+ ],
+ "showcase": {
+  "caption": "Een streaming table die per boeking alleen de nieuwste stand bewaart. Een nieuwe rij vervangt de oude rij met dezelfde booking_id; de hoogste booking_update_id wint.",
+  "language": "sql",
+  "code": "CREATE OR REFRESH STREAMING TABLE bookings_current\nFLOW REPLACE USING (booking_id) SEQUENCE BY booking_update_id BY NAME\nSELECT booking_id, status, total_amount, booking_update_id\nFROM STREAM(samples.wanderbricks.booking_updates);",
+  "note": "Dit voorbeeld komt letterlijk uit de Databricks-documentatie. De bron moet een stream zijn; een gewone tabel wordt geweigerd."
+ },
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-07T03:55:00Z",
+ "prompt_version": "taak-v3"
+}

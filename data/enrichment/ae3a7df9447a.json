@@ -1,0 +1,93 @@
+{
+ "format_version": 2,
+ "article_id": "ae3a7df9447a",
+ "url": "https://github.com/anthropics/claude-code/releases?week=2026-W49",
+ "headline": "Claude Code: /code-review volgt REVIEW.md, en --allowedTools verandert",
+ "summary": "Lokale code-reviews in Claude Code volgen nu de REVIEW.md van je hoofdbranch. Een lijst bij --allowedTools geef je voortaan als één waarde met komma's, en claude -p stopt met een foutcode als auto mode een actie niet kon controleren.",
+ "story": [
+  "De belangrijkste nieuwe functie van deze week zit in v2.1.333. Het commando /code-review volgt nu een REVIEW.md in de hoofdmap van je repository. Dat is een bestand met je eigen reviewregels, zoals een checklist die een collega bij elke pull request langsloopt. Claude leest daarbij de REVIEW.md van de standaardbranch, niet die van je werkbranch. Zo kan niemand in een eigen branch de regels ongemerkt soepeler maken.",
+  "Dezelfde versie brengt een wijziging die scripts kan breken. Geef je bij --allowedTools of --tools meerdere losse waarden mee, dan kan Claude Code nu weigeren te starten. De oplossing is één waarde met komma's ertussen. Gebruik je Claude Code in een CI-pipeline of een shellscript, pas dat dan aan vóór je bijwerkt.",
+  "Ook voor automatisering verandert iets in v2.1.337. Kan auto mode een actie niet controleren, dan eindigen claude -p en SDK-runs nu met een fout (exitcode 1). Een geplande taak meldt dan dus een mislukking, in plaats van stil door te gaan. Met de omgevingsvariabele CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1 zet je dat uit.",
+  "Kleiner, maar handig: met claude mcp add --web (v2.1.335) voeg je vanuit de terminal een MCP-server op afstand toe als connector in claude.ai, op betaalde abonnementen. Verder kwam er een Interrupt-hook die afgaat als je een beurt onderbreekt, en installeert /plugin install een plugin rechtstreeks uit een git-adres. Een REVIEW.md met je dbt-afspraken (naamgeving, tests per model) is een eenvoudige manier om reviews van dbt-wijzigingen consistenter te maken."
+ ],
+ "key_facts": [
+  "v2.1.333 (30 november 2026): /code-review ondersteunt REVIEW.md; een lokale review gebruikt de REVIEW.md in de root van de standaardbranch.",
+  "v2.1.333: bij --allowedTools en --tools kunnen meerdere losse waarden het starten stoppen; geef één kommagescheiden waarde, bijv. --allowedTools \"Read,Edit,Write\".",
+  "v2.1.335 (3 december 2026): claude mcp add --web voegt een remote MCP-server toe als claude.ai-connector (betaalde abonnementen); nieuw Interrupt-hookevent.",
+  "v2.1.336 (3 december 2026): hooks en een statusregel in instellingen uit de Enterprise Admin Console; WebFetch stopt na 30 seconden zonder data (CLAUDE_CODE_WEBFETCH_SILENCE_MS).",
+  "v2.1.337 (4 december 2026): claude -p en SDK-runs eindigen met is_error: true en exitcode 1 als auto mode een actie niet kon controleren (uit te zetten met CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1); /plugin install <git-adres>."
+ ],
+ "personal_relevance": "Met een REVIEW.md leg je je dbt-reviewregels één keer vast, en je scripts met --allowedTools moet je misschien aanpassen.",
+ "experiment": "Zet in een testrepository met een paar dbt-modellen een REVIEW.md op de hoofdbranch met drie regels (bijv. elk model heeft een unique-test). Maak een werkbranch met een model zonder test en draai /code-review.",
+ "limitations": [
+  "De officiële documentatie zei op 1 december nog dat /code-review geen REVIEW.md leest; de release notes en een test van Classmethod zeggen van wel.",
+  "Volgens die test moet origin/HEAD bekend zijn om de standaardbranch te vinden; dat is een vermoeden van de auteur.",
+  "De release-pagina's op GitHub konden we niet openen; de wijzigingen komen uit de officiële changelog en een samenvatting van v2.1.333."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Claude Code changelog",
+   "url": "https://code.claude.com/docs/en/changelog.md"
+  },
+  {
+   "label": "Claude Code v2.1.333 (Classmethod)",
+   "url": "https://dev.classmethod.jp/en/articles/20261201-cc-updates-v2-1-333/"
+  },
+  {
+   "label": "Claude Code releases",
+   "url": "https://github.com/anthropics/claude-code/releases"
+  }
+ ],
+ "topics": [
+  "claude_ai_development",
+  "ai_context_engineering"
+ ],
+ "quality": {
+  "depth": 0.55,
+  "practicality": 0.75,
+  "novelty": 0.55
+ },
+ "development_key": "claude-code-weekoverzicht-2026-w49",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "release",
+ "fit": {
+  "score": 0.7,
+  "why": "Praktische Claude Code-wijziging, zoals je duim bij 'Claude Code kan nu nergens meer schrijven buiten je projectmap'."
+ },
+ "labels": [
+  "ai-code-review",
+  "claude-code-permissies",
+  "claude-code-hooks"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "REVIEW.md",
+   "explanation": "Een bestand in de hoofdmap van een repository met regels waar een code-review door Claude op moet letten, zoals een vaste checklist."
+  },
+  {
+   "term": "auto mode",
+   "explanation": "Een modus in Claude Code waarin Claude zelf doorwerkt en een controle per actie beslist of iets mag, zonder dat jij elke stap goedkeurt."
+  },
+  {
+   "term": "exitcode",
+   "explanation": "Het getal dat een programma teruggeeft als het stopt. 0 betekent gelukt; een ander getal betekent dat er iets misging, zodat een script of pipeline kan stoppen."
+  },
+  {
+   "term": "Interrupt-hook",
+   "explanation": "Een hook in Claude Code die draait op het moment dat je een beurt van Claude onderbreekt."
+  }
+ ],
+ "showcase": {
+  "caption": "Sinds v2.1.333 geef je de lijst met toegestane tools als één waarde met komma's. Losse waarden achter elkaar kunnen het starten stoppen.",
+  "language": "bash",
+  "code": "# zo werkt het\nclaude --allowedTools \"Read,Edit,Write\"",
+  "note": "Het voorbeeld komt uit de toelichting van Classmethod op v2.1.333; de officiële release notes noemen alleen de kommagescheiden vorm."
+ },
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-07T04:00:00Z",
+ "prompt_version": "taak-v3"
+}
