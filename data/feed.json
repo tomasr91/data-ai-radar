@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-07T03:14:24.929501Z",
+ "generated_at": "2026-12-07T03:31:25.830725Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
- "last_article_added_at": "2026-12-06T03:19:00Z",
+ "last_article_added_at": "2026-12-07T04:00:00Z",
  "last_successful_update": "2026-12-07T03:13:23.204749Z",
  "groups": [
   {
@@ -462,13 +462,242 @@
   }
  ],
  "daily_top": [
+  "6fe732895cb9",
+  "ae3a7df9447a",
   "cdd3a17ed9ed",
   "216eab677a97",
-  "99c9ff9d2194",
-  "44f76c8bfa0f",
-  "517a14ff2c76"
+  "99c9ff9d2194"
  ],
  "articles": [
+  {
+   "id": "6fe732895cb9",
+   "title": "Azure Databricks: wat is er nieuw in week 49",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W49",
+   "source_id": "azure_databricks_release_notes",
+   "published_at": "2026-12-06T23:59:59Z",
+   "fetched_at": "2026-12-05T03:13:23.843792Z",
+   "summary": "Vanaf 10 december controleert Databricks geneste velden bij INSERT, MERGE en UPDATE strenger. Verder: metric views publiceren als Power BI-model (bèta), REPLACE USING-flows algemeen beschikbaar en een nieuwe plek voor MCP-connectoren.",
+   "personal_relevance": "De Delta-wijziging kan bestaande MERGE-jobs met geneste data laten falen, en metric views naar Power BI raakt je semantische modellen direct.",
+   "experiment": "Maak in een testschema een kleine metric view op een openbare dataset (bijv. samples) en publiceer hem als bèta naar een Power BI-testwerkruimte. Kijk welke maatstaven als DAX-measure meekomen en welke wegvallen.",
+   "limitations": [
+    "Publiceren naar Power BI is bèta en laat sommige maatstaven weg, zoals year-to-date-maatstaven met meerdere windowdefinities.",
+    "Het standaard EXECUTE-recht op MCP-diensten geldt voor alle accountgebruikers, tenzij je het blokkeert met de tag.",
+    "De subagents van Genie Agents zijn nog bèta."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Azure Databricks: What's coming",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes/whats-coming"
+    },
+    {
+     "label": "REPLACE USING-flows",
+     "url": "https://docs.databricks.com/aws/en/ldp/flows-replace-using"
+    },
+    {
+     "label": "Metric views publiceren naar Power BI",
+     "url": "https://docs.databricks.com/aws/fr/partners/bi/power-bi/publish-metric-views"
+    }
+   ],
+   "topics": [
+    "powerbi_semantic_models",
+    "ai_on_data_platform",
+    "databricks_data_engineering",
+    "data_ingestion"
+   ],
+   "groups": [
+    "overig",
+    "ai_context",
+    "databricks"
+   ],
+   "relevance_score": 100,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.99,
+    "source": 1.0,
+    "quality": 0.7,
+    "feedback": 0.01,
+    "fit": 0.35
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-07T03:55:00Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "Delta-schrijfacties worden strenger; metric views gaan naar Power BI",
+   "story": [
+    "Eerst iets waar je zelf naar moet kijken. Vanaf 10 december 2026 verandert hoe Delta-tabellen geneste velden (structs) wegschrijven, op Runtime 19 en hoger en op serverless. INSERT ... BY NAME, MERGE en UPDATE koppelen velden binnen een struct dan op naam. Een MERGE die een nieuwe kolom toevoegt, moet die halen uit een bronveld met dezelfde naam. Een hernoemd veld, berekening of vaste waarde wordt dan geweigerd. Werk je met geneste JSON in Bronze of Silver, test je schrijfacties dan op een nieuwe runtime.",
+    "Het tweede nieuwtje sluit aan op het artikel over metric views in Power BI dat je eerder goed vond. Je kunt een metric view nu in bèta publiceren als semantisch model in Power BI. Dimensies worden kolommen en maatstaven worden DAX-measures. Power BI vraagt de metric view zelf op, dus de definitie staat op één plek. Kies je DirectQuery, dan blijven de rechten uit Unity Catalog gelden. Bij Import niet: dan staat een kopie van de data in het model.",
+    "Voor pipelines zijn REPLACE USING-flows nu algemeen beschikbaar (GA). Zo'n flow houdt een streaming table actueel met gedeeltelijke momentopnamen (partial snapshots). Vergelijk het met een adresboek: komt er een nieuwe kaart binnen voor een persoon, dan vervangt die alleen de oude kaart van die persoon. Een volgordekolom (SEQUENCE BY) zorgt dat een oudere update geen nieuwere overschrijft. Je hebt er Runtime 18.2 of hoger voor nodig.",
+    "Ook belangrijk voor beheer: vanaf de week van 7 december komen nieuwe MCP-connectoren van Databricks in het schema system.connectors. Databricks maakt er een ABAC-beleid bij dat alle accountgebruikers EXECUTE geeft op die MCP-diensten. Wil je dat niet, dan zet je vóór de uitrol de tag block_default_mcp_access.",
+    "Verder voor AI op je eigen data: Genie Agents kunnen bestanden in volumes (pdf's, Word, slides, afbeeldingen) nu algemeen beschikbaar doorzoeken. In bèta kan een Genie Agent andere Genie Agents als subagents inzetten, zodat één agent vragen over meerdere datadomeinen beantwoordt. Externe kennisbronnen zijn algemeen beschikbaar, met lineage voor Power BI-verbindingen."
+   ],
+   "key_facts": [
+    "Delta-schrijfacties (vanaf of na 10 december 2026, Runtime 19+ en serverless): INSERT ... BY NAME matcht geneste velden op naam; MERGE en UPDATE matchen structvelden op naam binnen maps en arrays.",
+    "MERGE met schema-evolutie: een nieuw veld moet komen uit een direct bronveld met dezelfde naam, of via UPDATE SET * / INSERT *; saveAsTable-appends zonder geneste velden falen met DELTA_MISSING_STRUCT_FIELDS_IN_WRITE.",
+    "Metric views publiceren naar Power BI als semantisch model: bèta, aan te zetten door een workspace-admin; DirectQuery houdt Unity Catalog-rechten, Import niet.",
+    "REPLACE USING-flows: algemeen beschikbaar in Lakeflow-pipelines en voor losse streaming tables in SQL; vereist Databricks Runtime 18.2 of hoger.",
+    "Vanaf de week van 7 december 2026 komen nieuwe MCP-connectoren van Databricks in system.connectors; een beheerd ABAC-beleid geeft account users EXECUTE; uitsluiten met de tag block_default_mcp_access.",
+    "Bestanden in volumes analyseren met Genie Agents: GA. Genie Agents als subagents: bèta. Externe kennisbronnen: GA, met lineage voor Power BI-verbindingen."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Een streaming table die per boeking alleen de nieuwste stand bewaart. Een nieuwe rij vervangt de oude rij met dezelfde booking_id; de hoogste booking_update_id wint.",
+    "language": "sql",
+    "code": "CREATE OR REFRESH STREAMING TABLE bookings_current\nFLOW REPLACE USING (booking_id) SEQUENCE BY booking_update_id BY NAME\nSELECT booking_id, status, total_amount, booking_update_id\nFROM STREAM(samples.wanderbricks.booking_updates);",
+    "note": "Dit voorbeeld komt letterlijk uit de Databricks-documentatie. De bron moet een stream zijn; een gewone tabel wordt geweigerd."
+   },
+   "terms": [
+    {
+     "term": "structs",
+     "explanation": "Een kolom die zelf weer velden bevat, zoals een adres met straat, postcode en plaats in één kolom. Vaak het resultaat van geneste JSON."
+    },
+    {
+     "term": "partial snapshots",
+     "explanation": "Een levering die niet de hele tabel bevat, maar alleen de actuele stand van een deel van de rijen, bijvoorbeeld alleen de gewijzigde klanten."
+    },
+    {
+     "term": "streaming table",
+     "explanation": "Een tabel in Databricks die nieuwe data steeds incrementeel verwerkt zodra die binnenkomt."
+    },
+    {
+     "term": "ABAC",
+     "explanation": "Toegang op basis van kenmerken (attribute-based access control): rechten volgen uit tags op data of gebruikers, in plaats van per object te worden toegekend."
+    },
+    {
+     "term": "subagents",
+     "explanation": "Hulpagents die één deel van een taak uitvoeren, zoals zoeken of testen, met een eigen, leeg contextvenster. De hoofdagent krijgt alleen hun samenvatting."
+    }
+   ],
+   "soort": "release",
+   "fit": {
+    "score": 0.85,
+    "why": "Metric views naar Power BI, zoals je praktisch-duim bij 'Metric views uit Unity Catalog worden vanzelf een Power BI-model'."
+   },
+   "labels": [
+    "databricks-weekoverzicht",
+    "metric-views",
+    "delta-schrijfgedrag",
+    "genie-agents"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "release",
+    "pts": 1
+   }
+  },
+  {
+   "id": "ae3a7df9447a",
+   "title": "Claude Code: wat is er nieuw in week 49 (v2.1.333 t/m v2.1.337)",
+   "url": "https://github.com/anthropics/claude-code/releases?week=2026-W49",
+   "source_id": "claude_code_releases",
+   "published_at": "2026-12-06T23:59:59Z",
+   "fetched_at": "2026-12-05T03:13:24.455006Z",
+   "summary": "Lokale code-reviews in Claude Code volgen nu de REVIEW.md van je hoofdbranch. Een lijst bij --allowedTools geef je voortaan als één waarde met komma's, en claude -p stopt met een foutcode als auto mode een actie niet kon controleren.",
+   "personal_relevance": "Met een REVIEW.md leg je je dbt-reviewregels één keer vast, en je scripts met --allowedTools moet je misschien aanpassen.",
+   "experiment": "Zet in een testrepository met een paar dbt-modellen een REVIEW.md op de hoofdbranch met drie regels (bijv. elk model heeft een unique-test). Maak een werkbranch met een model zonder test en draai /code-review.",
+   "limitations": [
+    "De officiële documentatie zei op 1 december nog dat /code-review geen REVIEW.md leest; de release notes en een test van Classmethod zeggen van wel.",
+    "Volgens die test moet origin/HEAD bekend zijn om de standaardbranch te vinden; dat is een vermoeden van de auteur.",
+    "De release-pagina's op GitHub konden we niet openen; de wijzigingen komen uit de officiële changelog en een samenvatting van v2.1.333."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Claude Code changelog",
+     "url": "https://code.claude.com/docs/en/changelog.md"
+    },
+    {
+     "label": "Claude Code v2.1.333 (Classmethod)",
+     "url": "https://dev.classmethod.jp/en/articles/20261201-cc-updates-v2-1-333/"
+    },
+    {
+     "label": "Claude Code releases",
+     "url": "https://github.com/anthropics/claude-code/releases"
+    }
+   ],
+   "topics": [
+    "claude_ai_development",
+    "ai_context_engineering"
+   ],
+   "groups": [
+    "claude",
+    "ai_context"
+   ],
+   "relevance_score": 100,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.99,
+    "source": 0.8,
+    "quality": 0.62,
+    "feedback": 0.06,
+    "fit": 0.2
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-07T04:00:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Claude Code: /code-review volgt REVIEW.md, en --allowedTools verandert",
+   "story": [
+    "De belangrijkste nieuwe functie van deze week zit in v2.1.333. Het commando /code-review volgt nu een REVIEW.md in de hoofdmap van je repository. Dat is een bestand met je eigen reviewregels, zoals een checklist die een collega bij elke pull request langsloopt. Claude leest daarbij de REVIEW.md van de standaardbranch, niet die van je werkbranch. Zo kan niemand in een eigen branch de regels ongemerkt soepeler maken.",
+    "Dezelfde versie brengt een wijziging die scripts kan breken. Geef je bij --allowedTools of --tools meerdere losse waarden mee, dan kan Claude Code nu weigeren te starten. De oplossing is één waarde met komma's ertussen. Gebruik je Claude Code in een CI-pipeline of een shellscript, pas dat dan aan vóór je bijwerkt.",
+    "Ook voor automatisering verandert iets in v2.1.337. Kan auto mode een actie niet controleren, dan eindigen claude -p en SDK-runs nu met een fout (exitcode 1). Een geplande taak meldt dan dus een mislukking, in plaats van stil door te gaan. Met de omgevingsvariabele CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1 zet je dat uit.",
+    "Kleiner, maar handig: met claude mcp add --web (v2.1.335) voeg je vanuit de terminal een MCP-server op afstand toe als connector in claude.ai, op betaalde abonnementen. Verder kwam er een Interrupt-hook die afgaat als je een beurt onderbreekt, en installeert /plugin install een plugin rechtstreeks uit een git-adres. Een REVIEW.md met je dbt-afspraken (naamgeving, tests per model) is een eenvoudige manier om reviews van dbt-wijzigingen consistenter te maken."
+   ],
+   "key_facts": [
+    "v2.1.333 (30 november 2026): /code-review ondersteunt REVIEW.md; een lokale review gebruikt de REVIEW.md in de root van de standaardbranch.",
+    "v2.1.333: bij --allowedTools en --tools kunnen meerdere losse waarden het starten stoppen; geef één kommagescheiden waarde, bijv. --allowedTools \"Read,Edit,Write\".",
+    "v2.1.335 (3 december 2026): claude mcp add --web voegt een remote MCP-server toe als claude.ai-connector (betaalde abonnementen); nieuw Interrupt-hookevent.",
+    "v2.1.336 (3 december 2026): hooks en een statusregel in instellingen uit de Enterprise Admin Console; WebFetch stopt na 30 seconden zonder data (CLAUDE_CODE_WEBFETCH_SILENCE_MS).",
+    "v2.1.337 (4 december 2026): claude -p en SDK-runs eindigen met is_error: true en exitcode 1 als auto mode een actie niet kon controleren (uit te zetten met CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1); /plugin install <git-adres>."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Sinds v2.1.333 geef je de lijst met toegestane tools als één waarde met komma's. Losse waarden achter elkaar kunnen het starten stoppen.",
+    "language": "bash",
+    "code": "# zo werkt het\nclaude --allowedTools \"Read,Edit,Write\"",
+    "note": "Het voorbeeld komt uit de toelichting van Classmethod op v2.1.333; de officiële release notes noemen alleen de kommagescheiden vorm."
+   },
+   "terms": [
+    {
+     "term": "REVIEW.md",
+     "explanation": "Een bestand in de hoofdmap van een repository met regels waar een code-review door Claude op moet letten, zoals een vaste checklist."
+    },
+    {
+     "term": "auto mode",
+     "explanation": "Een modus in Claude Code waarin Claude zelf doorwerkt en een controle per actie beslist of iets mag, zonder dat jij elke stap goedkeurt."
+    },
+    {
+     "term": "exitcode",
+     "explanation": "Het getal dat een programma teruggeeft als het stopt. 0 betekent gelukt; een ander getal betekent dat er iets misging, zodat een script of pipeline kan stoppen."
+    },
+    {
+     "term": "Interrupt-hook",
+     "explanation": "Een hook in Claude Code die draait op het moment dat je een beurt van Claude onderbreekt."
+    }
+   ],
+   "soort": "release",
+   "fit": {
+    "score": 0.7,
+    "why": "Praktische Claude Code-wijziging, zoals je duim bij 'Claude Code kan nu nergens meer schrijven buiten je projectmap'."
+   },
+   "labels": [
+    "ai-code-review",
+    "claude-code-permissies",
+    "claude-code-hooks"
+   ],
+   "fb_why": {
+    "by": "similar",
+    "title": "Claude Code kan nu nergens meer schrijven buiten je projectmap",
+    "id": "6df581b9d8ed",
+    "v": 1,
+    "s": 70,
+    "pts": 6
+   }
+  },
   {
    "id": "cdd3a17ed9ed",
    "title": "A checklist for getting the most out of dbt State",
@@ -5273,86 +5502,6 @@
    }
   },
   {
-   "id": "d2e9b967064a",
-   "title": "How Ecolab used an AI migration agent to shrink 84,000 lines of legacy SQL by 6x",
-   "url": "https://www.getdbt.com/blog/ecolab-ai-agent-legacy-sql-migration",
-   "source_id": "dbt_labs_blog",
-   "published_at": "2026-10-27T18:20:00Z",
-   "date_note": "De pagina toont alleen 'laatst bewerkt op 27 oktober 2026'. Het is een verslag van een talk op dbt Summit 2026; de feeddatum kan een herpublicatie zijn.",
-   "fetched_at": "2026-10-28T19:40:00Z",
-   "summary": "Ecolab zette met een AI-agent honderden oude tabellen om naar dbt. Elk nieuw model moest dezelfde data opleveren als het oude.",
-   "personal_relevance": "Elk gemigreerd model bewijzen met een datavergelijking past precies bij je laatste migratiefase.",
-   "experiment": "Schrijf één herbruikbare query of dbt-test die tellingen en totalen van een SQL Server-tabel en het Databricks-model vergelijkt, en draai hem op drie modellen.",
-   "limitations": [
-    "Verslag van een talk, met cijfers van Ecolab en Datafold zelf.",
-    "In het begin werd alles nog met de hand gecontroleerd; menselijke review bleef een knelpunt.",
-    "Het overzetten van de rapportages viel buiten deze fase."
-   ],
-   "availability_status": "onbekend",
-   "topics": [
-    "dbt_analytics_engineering",
-    "ai_on_data_platform",
-    "data_quality_observability",
-    "sql_spark_sql"
-   ],
-   "groups": [
-    "dbt",
-    "ai_context",
-    "kwaliteit",
-    "databricks"
-   ],
-   "relevance_score": 83,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.14,
-    "source": 0.85,
-    "quality": 0.78,
-    "feedback": -0.05,
-    "fit": 0.3
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (Opus 5.5) in de bouwsessie, nieuwe schrijfstijl, op basis van de volledige brontekst",
-   "processed_at": "2026-10-28T21:00:00Z",
-   "reading_minutes": 2,
-   "format_version": 2,
-   "headline": "Hoe Ecolab elke gemigreerde tabel met data bewees",
-   "story": [
-    "Ecolab had een groot, oud datamodel in Snowflake: meer dan 400 tabellen vol ingewikkelde logica. Met hulp van een AI-agent zetten ze het om naar dbt. Het resultaat was ongeveer zes keer minder code.",
-    "De agent vertaalde niet alleen. Hij vergeleek elk nieuw model rij voor rij met de oude uitkomst in productie. Dat heet data diffing. Vond hij een verschil, dan moest hij het verklaren of oplossen, net als een leerling die laat zien waar zijn rekenfout zit.",
-    "Juist dat bewijs maakte het verschil. De eigenaren van de data vertrouwden de nieuwe modellen pas toen ze de vergelijking zagen. Toch bleef menselijke controle een knelpunt: in het begin werd alles met de hand nagekeken.",
-    "Jouw migratie zit in de laatste fase. De les werkt ook zonder AI: laat elk gemigreerd model met een vaste vergelijking zien dat het hetzelfde oplevert als vroeger."
-   ],
-   "key_facts": [
-    "Verslag van een talk van Ecolab en Datafold op dbt Summit 2026.",
-    "Ecolab migreerde een basismodel van meer dan 400 dimensies en feiten, gevoed door meer dan 3.000 bronsystemen, naar meer dan 40 dbt-projecten met dbt Mesh.",
-    "Eén grote dimensie ging van 409 naar 170 modellen.",
-    "In totaal ongeveer 6x minder code en 4x minder dataverbindingen.",
-    "In vier weken werden ongeveer 90 tabellen goedgekeurd."
-   ],
-   "terms": [
-    {
-     "term": "data diffing",
-     "explanation": "Twee versies van een tabel rij voor rij vergelijken, om te bewijzen dat een nieuw model hetzelfde oplevert als het oude."
-    }
-   ],
-   "soort": "praktijk",
-   "fit": {
-    "score": 0.8,
-    "why": "Concrete AI-agent bij dbt-migratie, zoals je duimen voor dbt Wizard en de Claude-proef."
-   },
-   "labels": [
-    "migratie-naar-dbt",
-    "data-diffing",
-    "agents-bouwen-pipelines"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "praktijk",
-    "pts": -5
-   }
-  },
-  {
    "id": "d5f14a6242b0",
    "title": "Which Claude model should you build with?",
    "url": "https://claude.dev/blog/which-claude-model-should-you-build-with/",
@@ -5565,97 +5714,6 @@
     "by": "source",
     "name": "databricks_blog",
     "pts": -2
-   }
-  },
-  {
-   "id": "6ff348e652c9",
-   "title": "Three LLM inflection points in twelve months",
-   "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
-   "source_id": "simon_willison",
-   "published_at": "2026-11-24T23:02:07Z",
-   "fetched_at": "2026-11-25T03:13:36.837278Z",
-   "summary": "Simon Willison ziet drie omslagpunten in een jaar: agents die meestal goed code schrijven, modellen die een doel met tools zelf oplossen, en modellen die 3D en spellen snappen.",
-   "personal_relevance": "Bevestigt dat je meer bereikt met Claude Code door een helder doel en controle-tools te geven dan door stap voor stap te sturen.",
-   "experiment": "Geef Claude Code in een testproject met openbare data één helder doel (bijv. 'alle dbt-tests slagen en elk model heeft een beschrijving') plus het commando om dat te controleren, en laat hem zonder tussenkomst werken. Vergelijk het resultaat met stap-voor-stap sturen.",
-   "limitations": [
-    "Het bewijs is persoonlijk: eigen projecten en eigen smaak, geen metingen.",
-    "Het stuk gaat over softwareontwikkeling in het algemeen, niet over data- of analyticswerk."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Video van de keynote",
-     "url": "https://www.youtube.com/watch?v=9RKrSF9d2SE"
-    },
-    {
-     "label": "Claude Fable is relentlessly proactive",
-     "url": "https://simonwillison.net/2026/Jun/11/fable-is-relentlessly-proactive/"
-    }
-   ],
-   "topics": [
-    "claude_ai_development",
-    "ai_agents_rag"
-   ],
-   "groups": [
-    "claude",
-    "agents"
-   ],
-   "relevance_score": 83,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.55,
-    "source": 0.68,
-    "quality": 0.47,
-    "feedback": 0.01,
-    "fit": 0.1
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-25T03:22:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Willison: drie keer in één jaar werden coding agents écht beter",
-   "story": [
-    "Simon Willison vindt dat softwareontwikkeling in een jaar onherkenbaar is veranderd. Hij ziet drie omslagpunten (inflection points) in wat taalmodellen en coding agents kunnen. Hij schrijft dat hij de meeste code nooit meer met de hand zal typen.",
-    "Het eerste omslagpunt was november 2025, met Claude Opus 4.5. Daarvoor gebruikte hij Claude Code niet dagelijks, omdat hij het te vaak moest verbeteren. Met Opus 4.5 was het standaardresultaat volgens hem meestal goed, en sneller dan zelf doen. OpenAI's GPT-5.1-modellen deden volgens hem hetzelfde voor Codex.",
-    "Het tweede omslagpunt noemt hij 'Fable-klasse' modellen, vanaf juni 2026. Geef zo'n model een doel en de juiste tools, en het lost het probleem desnoods met brute kracht op. Zijn voorbeeld: Fable bouwde zelf een manier om schermafdrukken te maken om een weergavefout in Safari op te lossen. Hij rekent ook Opus 5.5 tot deze klasse en noemt het 'goedkope Fable'. Het derde omslagpunt is 3D en spellen: met Opus 5.5 maakte een agent een saai spel na 12 uur testen en bijstellen echt leuk.",
-    "Wat neem je hieruit mee voor je eigen werk met Claude Code? Willisons les zit vooral in zijn voorbeelden: beschrijf het doel helder, geef de agent tools waarmee hij zijn eigen werk kan controleren, en laat hem lang doorwerken. Dat sluit aan bij werken met dbt, waar tests en een build die slaagt zo'n controle kunnen zijn. Of Fable 5.2 een vierde omslagpunt is, weet hij nog niet.",
-    "Houd wel in je achterhoofd dat zijn bewijs vooral persoonlijk is. Het gaat om zijn eigen projecten, zijn eigen smaak en zijn eigen releasetempo, niet om metingen. Over data- of analyticswerk zegt het stuk niets."
-   ],
-   "key_facts": [
-    "Willison: omslagpunt 1 was november 2025, met Claude Opus 4.5; 'het standaardresultaat was meestal goed' in Claude Code.",
-    "Willison: omslagpunt 2 zijn 'Fable-klasse' modellen (vanaf Claude Fable 5, juni 2026): geef een doel en tools, en het model lost het op.",
-    "Willison rekent Claude Fable 5, 5.1, 5.2 en Opus 5.5 tot die klasse; Opus 5.5 noemt hij 'goedkope Fable'.",
-    "Willison: omslagpunt 3 is 3D-modelleren en spellen maken (september/oktober 2026); Opus 5.5 testte een spel 12 uur en maakte het leuk.",
-    "Willison twijfelt nog of Fable 5.2 een nieuw omslagpunt is.",
-    "Het stuk werkt zijn keynote op de AI Engineer Code Summit van november 2026 verder uit."
-   ],
-   "article_type": "opinie",
-   "author": "Simon Willison, maker van Datasette en medebedenker van Django, schrijft al jaren over werken met taalmodellen",
-   "terms": [
-    {
-     "term": "coding agents",
-     "explanation": "AI-assistenten die zelf code schrijven, uitvoeren en testen in een project, zoals Claude Code of Codex."
-    },
-    {
-     "term": "Codex",
-     "explanation": "De coding agent van OpenAI, vergelijkbaar met Claude Code."
-    }
-   ],
-   "soort": "mening",
-   "fit": {
-    "score": 0.6,
-    "why": "Onderbouwde mening over Claude-modellen, zoals je duimen voor Claude Fable 5.2 en Noonan; minder praktisch dan je dbt-duimen."
-   },
-   "labels": [
-    "claude-modellen",
-    "agent-harness"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "claude_ai_development",
-    "pts": 1
    }
   },
   {
@@ -5993,6 +6051,86 @@
     "by": "source",
     "name": "databricks_blog",
     "pts": -3
+   }
+  },
+  {
+   "id": "d2e9b967064a",
+   "title": "How Ecolab used an AI migration agent to shrink 84,000 lines of legacy SQL by 6x",
+   "url": "https://www.getdbt.com/blog/ecolab-ai-agent-legacy-sql-migration",
+   "source_id": "dbt_labs_blog",
+   "published_at": "2026-10-27T18:20:00Z",
+   "date_note": "De pagina toont alleen 'laatst bewerkt op 27 oktober 2026'. Het is een verslag van een talk op dbt Summit 2026; de feeddatum kan een herpublicatie zijn.",
+   "fetched_at": "2026-10-28T19:40:00Z",
+   "summary": "Ecolab zette met een AI-agent honderden oude tabellen om naar dbt. Elk nieuw model moest dezelfde data opleveren als het oude.",
+   "personal_relevance": "Elk gemigreerd model bewijzen met een datavergelijking past precies bij je laatste migratiefase.",
+   "experiment": "Schrijf één herbruikbare query of dbt-test die tellingen en totalen van een SQL Server-tabel en het Databricks-model vergelijkt, en draai hem op drie modellen.",
+   "limitations": [
+    "Verslag van een talk, met cijfers van Ecolab en Datafold zelf.",
+    "In het begin werd alles nog met de hand gecontroleerd; menselijke review bleef een knelpunt.",
+    "Het overzetten van de rapportages viel buiten deze fase."
+   ],
+   "availability_status": "onbekend",
+   "topics": [
+    "dbt_analytics_engineering",
+    "ai_on_data_platform",
+    "data_quality_observability",
+    "sql_spark_sql"
+   ],
+   "groups": [
+    "dbt",
+    "ai_context",
+    "kwaliteit",
+    "databricks"
+   ],
+   "relevance_score": 82,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.14,
+    "source": 0.85,
+    "quality": 0.78,
+    "feedback": -0.05,
+    "fit": 0.3
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (Opus 5.5) in de bouwsessie, nieuwe schrijfstijl, op basis van de volledige brontekst",
+   "processed_at": "2026-10-28T21:00:00Z",
+   "reading_minutes": 2,
+   "format_version": 2,
+   "headline": "Hoe Ecolab elke gemigreerde tabel met data bewees",
+   "story": [
+    "Ecolab had een groot, oud datamodel in Snowflake: meer dan 400 tabellen vol ingewikkelde logica. Met hulp van een AI-agent zetten ze het om naar dbt. Het resultaat was ongeveer zes keer minder code.",
+    "De agent vertaalde niet alleen. Hij vergeleek elk nieuw model rij voor rij met de oude uitkomst in productie. Dat heet data diffing. Vond hij een verschil, dan moest hij het verklaren of oplossen, net als een leerling die laat zien waar zijn rekenfout zit.",
+    "Juist dat bewijs maakte het verschil. De eigenaren van de data vertrouwden de nieuwe modellen pas toen ze de vergelijking zagen. Toch bleef menselijke controle een knelpunt: in het begin werd alles met de hand nagekeken.",
+    "Jouw migratie zit in de laatste fase. De les werkt ook zonder AI: laat elk gemigreerd model met een vaste vergelijking zien dat het hetzelfde oplevert als vroeger."
+   ],
+   "key_facts": [
+    "Verslag van een talk van Ecolab en Datafold op dbt Summit 2026.",
+    "Ecolab migreerde een basismodel van meer dan 400 dimensies en feiten, gevoed door meer dan 3.000 bronsystemen, naar meer dan 40 dbt-projecten met dbt Mesh.",
+    "Eén grote dimensie ging van 409 naar 170 modellen.",
+    "In totaal ongeveer 6x minder code en 4x minder dataverbindingen.",
+    "In vier weken werden ongeveer 90 tabellen goedgekeurd."
+   ],
+   "terms": [
+    {
+     "term": "data diffing",
+     "explanation": "Twee versies van een tabel rij voor rij vergelijken, om te bewijzen dat een nieuw model hetzelfde oplevert als het oude."
+    }
+   ],
+   "soort": "praktijk",
+   "fit": {
+    "score": 0.8,
+    "why": "Concrete AI-agent bij dbt-migratie, zoals je duimen voor dbt Wizard en de Claude-proef."
+   },
+   "labels": [
+    "migratie-naar-dbt",
+    "data-diffing",
+    "agents-bouwen-pipelines"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "praktijk",
+    "pts": -5
    }
   },
   {
@@ -7581,6 +7719,145 @@
     "by": "source",
     "name": "databricks_blog",
     "pts": -2
+   }
+  },
+  {
+   "id": "4cc09a1d9883",
+   "title": "Improving Deep Agents with harness engineering",
+   "url": "https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering",
+   "source_id": "langchain_blog",
+   "published_at": "2026-10-13T19:56:07Z",
+   "date_note": "Het artikel zelf is gedateerd 17 februari 2026; de feed toont 13 oktober 2026, vermoedelijk een herpublicatie.",
+   "fetched_at": "2026-10-29T11:08:44.075994Z",
+   "summary": "LangChain verbeterde zijn codeeragent op Terminal Bench 2.0 van 52,8 naar 66,5 procent zonder het model te wisselen. Alleen de systeemprompt, de tools en haken rond de agent veranderden.",
+   "personal_relevance": "De lessen (zelfcontrole afdwingen, omgeving meegeven, traces lezen) passen direct op hoe je Claude Code bij dbt-werk inzet.",
+   "experiment": "Zet in een testproject een Stop-hook in Claude Code die dbt build op DuckDB draait met verzonnen data, en vergelijk een paar taken met en zonder die hook.",
+   "limitations": [
+    "Het artikel is van februari 2026; nieuwere modellen hebben sommige hulpmiddelen volgens de auteurs straks niet meer nodig.",
+    "Het gaat om één benchmark en één model; de auteurs waarschuwen zelf voor overfitting op de taken.",
+    "LangChain verkoopt LangSmith, het hulpmiddel dat in het verhaal centraal staat."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "deepagents-cli (GitHub)",
+     "url": "https://github.com/langchain-ai/deepagents/tree/main/libs/code"
+    },
+    {
+     "label": "Terminal Bench 2.0 leaderboard",
+     "url": "https://www.tbench.ai/leaderboard/terminal-bench/2.0"
+    },
+    {
+     "label": "LangChain middleware",
+     "url": "https://docs.langchain.com/oss/python/langchain/middleware/overview#the-agent-loop"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "claude_ai_development",
+    "ai_evaluation_observability"
+   ],
+   "groups": [
+    "agents",
+    "claude"
+   ],
+   "relevance_score": 76,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.07,
+    "source": 0.51,
+    "quality": 0.65,
+    "feedback": -0.03,
+    "fit": 0.25
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-10-31T16:20:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Zelfde model, betere omgeving: codeeragent stijgt van plek 30 naar 5",
+   "story": [
+    "LangChain liet zijn codeeragent deepagents-cli dezelfde 89 taken van Terminal Bench 2.0 doen, steeds met hetzelfde model. Alleen de omgeving rond het model veranderde: de testomgeving (harness). De score ging van 52,8 naar 66,5 procent. Op de ranglijst klom de agent van net buiten de top 30 naar de top 5.",
+    "De belangrijkste fout was herkenbaar: de agent schreef een oplossing, las hem nog eens, vond hem goed en stopte. De oplossing was een vaste werkwijze in vier stappen: plannen, bouwen met tests, controleren tegen de opdracht, en herstellen. Een extra haak (middleware) houdt de agent vlak voor het stoppen tegen en vraagt om een controle. Dat lijkt op een Stop-hook in Claude Code.",
+    "Andere ingrepen: bij de start brengt een haak de mappen en beschikbare tools in kaart. De agent krijgt te horen dat programmatische tests zijn werk beoordelen. Een teller per bestand grijpt in als de agent hetzelfde bestand steeds opnieuw bewerkt, een 'rondje' van soms meer dan tien bijna gelijke wijzigingen. En de agent denkt het diepst bij plannen en controleren, minder bij het bouwen.",
+    "Hoe vonden ze die fouten? Elke stap van elke run staat in LangSmith als trace. Een eigen skill haalt die traces op, laat parallelle agents de fouten analyseren en vat de voorstellen samen. Dat is dezelfde foutanalyse als bij evals, maar dan op het gedrag van een agent.",
+    "Voor jou geldt de les ook buiten LangChain. Geef een agent een controle die hij zelf kan draaien, zoals dbt build of een test. Vertel hem hoe het werk beoordeeld wordt, en kijk in de logs waar hij vastloopt voordat je aan de prompt gaat sleutelen."
+   ],
+   "key_facts": [
+    "Auteur: Vivek Trivedy (LangChain); het artikel is gedateerd 17 februari 2026.",
+    "Benchmark: Terminal Bench 2.0 (89 taken); agent: deepagents-cli; model: gpt-5.2-codex, steeds hetzelfde.",
+    "Score van 52,8% naar 66,5% (+13,7 punten); van net buiten de top 30 naar de top 5.",
+    "Ingrepen: werkwijze met zelfcontrole, PreCompletionChecklistMiddleware, LocalContextMiddleware, tijdswaarschuwingen, LoopDetectionMiddleware en meer redeneertijd bij plannen en controleren.",
+    "Alleen op het hoogste redeneerniveau (xhigh) scoorde de agent 53,9%, vooral door time-outs; op high 63,6%.",
+    "Een testrun met Claude Opus 4.6 op een eerdere versie van de harness haalde 59,6%."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Zo vind je een 'rondje' in de stappen van een agent: tel per bestand hoe vaak de agent het bewerkte. Vaak hetzelfde bestand aanpassen is een teken dat hij vastzit.",
+    "language": "sql",
+    "code": "SELECT\n  doel AS bestand,\n  COUNT(*) AS bewerkingen,\n  COUNT(*) >= 4 AS mogelijk_rondje\nFROM stappen\nWHERE tool = 'Edit'\nGROUP BY doel\nORDER BY bewerkingen DESC;",
+    "result": {
+     "columns": [
+      "bestand",
+      "bewerkingen",
+      "mogelijk_rondje"
+     ],
+     "rows": [
+      [
+       "src/parser.py",
+       5,
+       true
+      ],
+      [
+       "tests/test_parser.py",
+       1,
+       false
+      ],
+      [
+       "README.md",
+       1,
+       false
+      ]
+     ]
+    },
+    "note": "Verzonnen trace van 12 stappen, echt uitgevoerd in DuckDB. Zo werkt het idee van LoopDetectionMiddleware in gewone SQL; LangChain doet het tijdens de run met een haak rond de toolaanroepen."
+   },
+   "terms": [
+    {
+     "term": "harness",
+     "explanation": "Alles wat om een taalmodel heen gebouwd is: welke tools het mag gebruiken, welke context het krijgt en wanneer het zijn werk controleert."
+    },
+    {
+     "term": "middleware",
+     "explanation": "Een tussenlaag die elke stap van een programma kan bekijken of tegenhouden voordat die doorgaat."
+    },
+    {
+     "term": "Stop-hook",
+     "explanation": "Een hook in Claude Code die draait op het moment dat Claude wil stoppen, bijvoorbeeld om eerst een controle af te dwingen."
+    },
+    {
+     "term": "trace",
+     "explanation": "Het vastgelegde spoor van wat een agent deed: welke tools hij aanriep en wat die teruggaven."
+    },
+    {
+     "term": "evals",
+     "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.75,
+    "why": "Het harnas maakt het verschil, net als bij dbt Wizard dat je een duim met 'meer hiervan' gaf."
+   },
+   "labels": [
+    "agent-harness",
+    "agent-evals"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -3
    }
   },
   {
@@ -12248,6 +12525,17 @@
    ]
   },
   {
+   "term": "ABAC",
+   "explanation": "Toegang op basis van kenmerken (attribute-based access control): rechten volgen uit tags op data of gebruikers, in plaats van per object te worden toegekend.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "6fe732895cb9",
+     "title": "Delta-schrijfacties worden strenger; metric views gaan naar Power BI"
+    }
+   ]
+  },
+  {
    "term": "abstractors",
    "explanation": "Medisch geschoolde mensen die gegevens met de hand uit dossiers halen. Hun labels gelden als maatstaf voor wat een model eruit haalt.",
    "refs": [
@@ -12472,8 +12760,13 @@
   },
   {
    "term": "auto mode",
-   "explanation": "Een stand in Claude Code waarin een classificatiemodel per stap beslist of Claude die zonder te vragen mag uitvoeren, in plaats van dat jij elke stap goedkeurt.",
+   "explanation": "Een modus in Claude Code waarin Claude zelf doorwerkt en een controle per actie beslist of iets mag, zonder dat jij elke stap goedkeurt.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "ae3a7df9447a",
+     "title": "Claude Code: /code-review volgt REVIEW.md, en --allowedTools verandert"
+    },
     {
      "kind": "a",
      "id": "89fabf4c9972",
@@ -12738,11 +13031,6 @@
      "kind": "a",
      "id": "7c9dac1b864a",
      "title": "Laat een coding agent opnieuw proberen, en de ranglijst draait om"
-    },
-    {
-     "kind": "a",
-     "id": "6ff348e652c9",
-     "title": "Willison: drie keer in één jaar werden coding agents écht beter"
     }
    ]
   },
@@ -12754,11 +13042,6 @@
      "kind": "a",
      "id": "7c9dac1b864a",
      "title": "Laat een coding agent opnieuw proberen, en de ranglijst draait om"
-    },
-    {
-     "kind": "a",
-     "id": "6ff348e652c9",
-     "title": "Willison: drie keer in één jaar werden coding agents écht beter"
     }
    ]
   },
@@ -13409,6 +13692,11 @@
      "title": "Geef een AI-agent per veld synoniemen, voorbeeldwaarden en regels"
     },
     {
+     "kind": "a",
+     "id": "4cc09a1d9883",
+     "title": "Zelfde model, betere omgeving: codeeragent stijgt van plek 30 naar 5"
+    },
+    {
      "kind": "v",
      "id": "evals-ai-assistent",
      "title": "Hoe weet je of je AI-assistent goede antwoorden geeft?"
@@ -13417,8 +13705,13 @@
   },
   {
    "term": "exitcode",
-   "explanation": "Het getal dat een script bij het stoppen teruggeeft. Bij een hook in Claude Code blokkeert exitcode 2 de actie, exitcode 1 niet.",
+   "explanation": "Het getal dat een programma teruggeeft als het stopt. 0 betekent gelukt; een ander getal betekent dat er iets misging, zodat een script of pipeline kan stoppen.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "ae3a7df9447a",
+     "title": "Claude Code: /code-review volgt REVIEW.md, en --allowedTools verandert"
+    },
     {
      "kind": "v",
      "id": "claude-code-skills-hooks-subagents",
@@ -13757,6 +14050,11 @@
     },
     {
      "kind": "a",
+     "id": "4cc09a1d9883",
+     "title": "Zelfde model, betere omgeving: codeeragent stijgt van plek 30 naar 5"
+    },
+    {
+     "kind": "a",
      "id": "c63f36899b14",
      "title": "Proef van dbt Labs: Claude 5.5 kent dbt al, het proces maakt het verschil"
     }
@@ -13954,6 +14252,17 @@
      "kind": "v",
      "id": "ingestion-basis",
      "title": "Hoe komt data in Databricks? De basis van ingestion"
+    }
+   ]
+  },
+  {
+   "term": "Interrupt-hook",
+   "explanation": "Een hook in Claude Code die draait op het moment dat je een beurt van Claude onderbreekt.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "ae3a7df9447a",
+     "title": "Claude Code: /code-review volgt REVIEW.md, en --allowedTools verandert"
     }
    ]
   },
@@ -14410,6 +14719,11 @@
      "kind": "a",
      "id": "6e9811dd23f2",
      "title": "Je Databricks App hoeft niet dag en nacht aan te staan"
+    },
+    {
+     "kind": "a",
+     "id": "4cc09a1d9883",
+     "title": "Zelfde model, betere omgeving: codeeragent stijgt van plek 30 naar 5"
     }
    ]
   },
@@ -14612,6 +14926,17 @@
      "kind": "a",
      "id": "e355f3b1aafd",
      "title": "dbt 1.13 bèta zet oude vlaggen aan en brengt dbt State naar v1"
+    }
+   ]
+  },
+  {
+   "term": "partial snapshots",
+   "explanation": "Een levering die niet de hele tabel bevat, maar alleen de actuele stand van een deel van de rijen, bijvoorbeeld alleen de gewijzigde klanten.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "6fe732895cb9",
+     "title": "Delta-schrijfacties worden strenger; metric views gaan naar Power BI"
     }
    ]
   },
@@ -14918,6 +15243,17 @@
      "kind": "a",
      "id": "a9b6458ba033",
      "title": "Wat je Claude-agent deed, staat nu als tabel in Unity Catalog"
+    }
+   ]
+  },
+  {
+   "term": "REVIEW.md",
+   "explanation": "Een bestand in de hoofdmap van een repository met regels waar een code-review door Claude op moet letten, zoals een vaste checklist.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "ae3a7df9447a",
+     "title": "Claude Code: /code-review volgt REVIEW.md, en --allowedTools verandert"
     }
    ]
   },
@@ -15322,6 +15658,11 @@
      "kind": "v",
      "id": "teamafspraken-voor-claude-bij-dbt",
      "title": "Claude kent dbt al: leer hem jullie afspraken en laat hem zichzelf controleren"
+    },
+    {
+     "kind": "a",
+     "id": "4cc09a1d9883",
+     "title": "Zelfde model, betere omgeving: codeeragent stijgt van plek 30 naar 5"
     }
    ]
   },
@@ -15340,6 +15681,11 @@
    "term": "streaming table",
    "explanation": "Een tabel in Databricks die nieuwe data steeds incrementeel verwerkt zodra die binnenkomt.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "6fe732895cb9",
+     "title": "Delta-schrijfacties worden strenger; metric views gaan naar Power BI"
+    },
     {
      "kind": "v",
      "id": "eigen-wat-houdt-lakeflow-in",
@@ -15365,6 +15711,17 @@
      "kind": "v",
      "id": "ingestion-basis",
      "title": "Hoe komt data in Databricks? De basis van ingestion"
+    }
+   ]
+  },
+  {
+   "term": "structs",
+   "explanation": "Een kolom die zelf weer velden bevat, zoals een adres met straat, postcode en plaats in één kolom. Vaak het resultaat van geneste JSON.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "6fe732895cb9",
+     "title": "Delta-schrijfacties worden strenger; metric views gaan naar Power BI"
     }
    ]
   },
@@ -15399,6 +15756,11 @@
    "term": "subagents",
    "explanation": "Hulpagents die één deel van een taak uitvoeren, zoals zoeken of testen, met een eigen, leeg contextvenster. De hoofdagent krijgt alleen hun samenvatting.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "6fe732895cb9",
+     "title": "Delta-schrijfacties worden strenger; metric views gaan naar Power BI"
+    },
     {
      "kind": "a",
      "id": "6d403bbe9379",
@@ -15571,6 +15933,11 @@
      "kind": "a",
      "id": "6fd4c32fe34a",
      "title": "Hugging Face: zo bouw en onderhoud je een eerlijke test voor agents"
+    },
+    {
+     "kind": "a",
+     "id": "4cc09a1d9883",
+     "title": "Zelfde model, betere omgeving: codeeragent stijgt van plek 30 naar 5"
     },
     {
      "kind": "v",
@@ -16386,7 +16753,7 @@
   "fetched_items": 909,
   "unique_after_dedupe": 840,
   "merged_duplicates": 62,
-  "shown": 67,
+  "shown": 69,
   "decisions": {
    "excluded": 329,
    "area_cap": 10,
@@ -16397,33 +16764,32 @@
    "source_cap": 32
   },
   "processing": {
-   "enriched": 67
+   "enriched": 69
   },
   "without_date": 0,
   "per_group": {
+   "overig": 7,
+   "claude": 15,
    "dbt": 6,
    "ai_context": 29,
-   "claude": 15,
-   "agents": 7,
+   "agents": 8,
    "kwaliteit": 2,
-   "overig": 6,
    "architectuur": 2
   },
   "per_source": {
+   "azure_databricks_release_notes": 4,
+   "claude_code_releases": 4,
    "dbt_developer_blog": 5,
-   "azure_databricks_release_notes": 3,
    "databricks_blog": 18,
    "claude_blog": 10,
    "simon_spati": 3,
-   "claude_code_releases": 3,
    "simon_whiteley": 3,
    "dbt_labs_blog": 10,
    "chris_webb": 2,
    "anthropic_engineering": 1,
-   "simon_willison": 1,
    "dbt_core_releases": 1,
    "huggingface_blog": 1,
-   "langchain_blog": 2,
+   "langchain_blog": 3,
    "sqlbi": 2,
    "fabric_blog": 1,
    "powerbi_blog": 1
@@ -16476,9 +16842,9 @@
    "api_key_present": false,
    "processed": 0,
    "failed": [],
-   "skipped_no_key": 183
+   "skipped_no_key": 181
   },
-  "queue_size": 3,
+  "queue_size": 1,
   "invalid_enrichment": [],
   "invalid_deepdives": [],
   "invalid_inspiratie": [],
@@ -16489,22 +16855,6 @@
   "threshold": 60,
   "max_per_source": 12,
   "not_shown": [
-   {
-    "title": "Claude Code: wat is er nieuw in week 49 (v2.1.333 t/m v2.1.337)",
-    "source_id": "claude_code_releases",
-    "url": "https://github.com/anthropics/claude-code/releases?week=2026-W49",
-    "relevance_score": 90,
-    "decision": "included",
-    "excluded_by": []
-   },
-   {
-    "title": "Azure Databricks: wat is er nieuw in week 49",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W49",
-    "relevance_score": 88,
-    "decision": "included",
-    "excluded_by": []
-   },
    {
     "title": "Use GitHub Copilot subscriptions and the Copilot app with Unity Gateway",
     "source_id": "azure_databricks_release_notes",
@@ -16615,6 +16965,14 @@
     "excluded_by": [
      "weekoverzicht"
     ]
+   },
+   {
+    "title": "Three LLM inflection points in twelve months",
+    "source_id": "simon_willison",
+    "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+    "relevance_score": 83,
+    "decision": "area_cap",
+    "excluded_by": []
    },
    {
     "title": "The agentic code converter is generally available for SQL conversion",
@@ -17054,6 +17412,16 @@
     "title": "Allow ChatGPT and Claude as partner platforms in context-based ingress policies",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#allow-chatgpt-and-claude-as-partner-platforms-in-context-based-ingress-policies",
+    "relevance_score": 77,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Connect GitHub Copilot CLI and GitHub Copilot in Visual Studio Code with Unity Gateway",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#connect-github-copilot-cli-and-github-copilot-in-visual-studio-code-with-unity-gateway",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
