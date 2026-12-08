@@ -1,0 +1,62 @@
+{
+  "format_version": 2,
+  "article_id": "93417fd8c24b",
+  "url": "https://www.databricks.com/blog/accelerating-vector-search-lakehouse-vector-optimization",
+  "headline": "Zoeken op betekenis gaat nu met een index, gewoon op je Delta-tabel",
+  "summary": "Databricks zet met één ALTER TABLE een vectorindex op een kolom met embeddings. Een NEAREST BY-join in SQL gebruikt die index dan vanzelf. De functie is in bèta.",
+  "story": [
+    "Databricks heeft Vector Optimization in bèta uitgebracht. Je zet het met één SQL-opdracht aan op een kolom met embeddings in een gewone tabel. Daarna gebruikt een zoekopdracht op betekenis een index, in plaats van elke rij langs te gaan. Bij batchzoekopdrachten over miljarden vectoren noemt Databricks een versnelling van meer dan 20 keer.",
+    "Het werkt samen met NEAREST BY, een join die al algemeen beschikbaar is. Zo'n join zoekt bij elke rij links de rijen rechts die er qua betekenis het meest op lijken. Met EXACT vergelijkt hij elke vector met elke andere, net als een bibliothecaris die elk boek uit de kast pakt. Met APPROX gebruikt hij de vectorindex, zoals de catalogus van die bibliotheek: veel sneller, maar bij benadering.",
+    "De index bouwt zichzelf op de achtergrond, via Predictive Optimization. Nieuwe rijen zijn al te vinden voordat ze in de index staan. De tabel moet wel aan voorwaarden voldoen: een managed tabel in Unity Catalog, row tracking aan, en een kolom van het type ARRAY<FLOAT>. Volgens de documentatie is Databricks Runtime 19 nodig.",
+    "Dit is interessant voor AI op je eigen data. Je embeddings blijven in een tabel in Silver of Gold staan, met dezelfde rechten en herkomst als de rest. Het voorbeeld in de blog laat het nut zien: dubbele supporttickets vinden voordat ze in een trainingsset komen. Je zoekt per ticket de tien meest gelijkende en noemt alles met een score van 0,95 of hoger een dubbele.",
+    "Let wel op bij gevoelige data. Staan er row filters, column masks of ABAC-regels op de tabel, dan valt de zoekopdracht terug op elke rij langsgaan. Dat blijft correct, maar je verliest de snelheidswinst."
+  ],
+  "key_facts": [
+    "Vector Optimization is op 7 december 2026 in bèta aangekondigd; NEAREST BY zelf is algemeen beschikbaar (GA).",
+    "Aanzetten: een workspacebeheerder zet 'SQL: Vector Index Optimization' aan in de Previews-portal.",
+    "APPROX NEAREST BY gebruikt de index; EXACT NEAREST BY vergelijkt met elke vector (brute force).",
+    "Databricks noemt meer dan 20 keer snellere batchzoekopdrachten op datasets met miljarden vectoren.",
+    "Vereisten volgens de documentatie: Databricks Runtime 19 of hoger, managed Delta- of Iceberg-tabel in Unity Catalog, row tracking en Predictive Optimization aan, kolom ARRAY<FLOAT>; hooguit 1 miljard rijen en 4.096 elementen per vector.",
+    "Met time travel, row filters, column masks, ABAC-regels of OpenSharing valt de zoekopdracht terug op brute force."
+  ],
+  "personal_relevance": "Zo kun je zoeken op betekenis bouwen op tabellen die al in je lakehouse staan, met dezelfde Unity Catalog-rechten, zonder apart vectorsysteem.",
+  "experiment": "Maak in een testschema een kleine tabel met openbare teksten (bijvoorbeeld KNMI-stationsbeschrijvingen), laat embeddings berekenen en vergelijk een EXACT NEAREST BY-join met APPROX, als je workspace de bèta en Runtime 19 heeft.",
+  "limitations": [
+    "Het is een bèta; quantisatie en automatisch hertrainen van de index zijn volgens Databricks nog in ontwikkeling.",
+    "Met row filters of column masks werkt de index niet: dan geen snelheidswinst.",
+    "De blog en documentatie zeggen niets over beschikbaarheid in Azure Databricks of Free Edition."
+  ],
+  "availability_status": "preview",
+  "official_docs": [
+    {"label": "Vector optimization (documentatie)", "url": "https://docs.databricks.com/aws/en/optimizations/vector-optimization"},
+    {"label": "NEAREST BY-syntax", "url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-nearest-by"},
+    {"label": "Predictive Optimization", "url": "https://docs.databricks.com/aws/en/optimizations/predictive-optimization"},
+    {"label": "Engineeringblog over NEAREST BY", "url": "https://www.databricks.com/blog/nearest-join-scaling-vector-search-databricks-runtime"}
+  ],
+  "topics": ["ai_on_data_platform", "ai_agents_rag", "sql_spark_sql", "databricks_data_engineering"],
+  "quality": {"depth": 0.7, "practicality": 0.6, "novelty": 0.7},
+  "development_key": "vector-optimization-nearest-by-dec-2026",
+  "date_note": "",
+  "exceptional": false,
+  "article_type": "nieuws",
+  "soort": "aankondiging",
+  "fit": {"score": 0.6, "why": "AI op tabellen in je eigen lakehouse, zoals je duim bij Genie Agents die documenten uit volumes lezen."},
+  "labels": ["vector-search", "rag-op-delta", "nearest-by"],
+  "project_ref": null,
+  "terms": [
+    {"term": "embeddings", "explanation": "Rijen getallen die de betekenis van een tekst vastleggen, zodat je teksten op betekenis kunt vergelijken en zoeken."},
+    {"term": "vectorindex", "explanation": "Een zoekindex op embeddings, waarmee je stukken tekst vindt die qua betekenis op een vraag lijken."},
+    {"term": "NEAREST BY", "explanation": "Een SQL-join in Databricks die bij elke rij de rijen uit een andere tabel zoekt waarvan de vector er het meest op lijkt."},
+    {"term": "Predictive Optimization", "explanation": "Een Databricks-functie die onderhoud van tabellen, zoals opschonen en indexen bijwerken, zelf op de achtergrond uitvoert."},
+    {"term": "row tracking", "explanation": "Een functie van Delta-tabellen die per rij bijhoudt wanneer hij is toegevoegd of gewijzigd. Databricks gebruikt dat om alleen de wijzigingen te verwerken."}
+  ],
+  "showcase": {
+    "caption": "Eerst zet je de index aan op de kolom met embeddings. Daarna zoekt een join per vraag de tien documenten die er qua betekenis het meest op lijken.",
+    "language": "sql",
+    "code": "ALTER TABLE main.analytics.documents\nALTER COLUMN embedding\nENABLE VECTOR OPTIMIZATION USING vector_cosine_similarity;\n\nSELECT\n  q.query_id,\n  d.document_id\nFROM main.analytics.query_vectors AS q\nINNER JOIN main.analytics.documents AS d\n  APPROX NEAREST 10 BY SIMILARITY\n    vector_cosine_similarity(q.embedding, d.embedding);",
+    "note": "Deze notatie komt uit de Databricks-documentatie. Row tracking moet op beide tabellen aanstaan, en de vergelijkingsfunctie in de join moet dezelfde zijn als bij het aanzetten."
+  },
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-08T03:30:00Z",
+  "prompt_version": "taak-v2"
+}

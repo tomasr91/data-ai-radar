@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "article_id": "0c3423d88ec9",
+  "url": "https://www.databricks.com/blog/how-verana-health-accelerated-clinical-research-and-patient-treatments-databricks-genie",
+  "headline": "Een agent op klinische registerdata, met SQL en bron bij elk antwoord",
+  "summary": "Verana Health bouwde met Genie Agents een agent die onderzoekers vragen laat stellen aan klinische registerdata. Elk antwoord toont de SQL en de bronnen; de agents staan als code in een bundel.",
+  "story": [
+    "Verana Health maakt van ruwe klinische data onderzoeksklare datasets, onder meer uit registers voor oogheelkunde en urologie. Daarop bouwden ze Agent Claire: een set agents per ziektegebied, waarmee life-sciences-teams in gewone taal vragen stellen. De agents draaien op Databricks Genie Agents en zitten via de Genie Conversation API in hun eigen product.",
+    "Bij een lastige vraag maakt de agent eerst een onderzoeksplan (Agent Mode). Daarna voert hij meerdere query's uit en levert een rapport met tabellen en grafieken. Elk antwoord toont de SQL en de bronnen. Zo kan een onderzoeker nagaan hoe een getal tot stand kwam, zoals je een rekensom controleert door de tussenstappen te bekijken.",
+    "De kennis van de agent zit in Unity Catalog: tabellen, views en metrics, aangevuld met voorbeeld-SQL, bedrijfsdefinities en instructies. Unity Catalog past ook de rechten van de gebruiker toe, met row filters en column masks. De agents zelf staan als code in Declarative Automation Bundles, met een variabele per omgeving (ontwikkel, test en productie) en code-review vóór elke uitrol.",
+    "Voor Dataflow, waar je nu in fase 5 met je eerste bundel bezig bent, laat dit zien dat ook een Genie-agent later als code in zo'n bundel kan, net als je jobs. Voor je werk in de zorg is het een voorbeeld van een agent op Gold-achtige datasets, waarbij controleerbaarheid (SQL en bronnen) de kern is.",
+    "Wees voorzichtig met de cijfers. Verana noemt 97 procent nauwkeurigheid en een bouwtijd van 6 weken in plaats van 6 maanden. Het stuk is samen met Databricks gepubliceerd en legt niet uit hoe die 97 procent gemeten is."
+  ],
+  "key_facts": [
+    "Blog op de Databricks-site van 7 december 2026, geschreven door onder anderen Ravi Rangaswamy (CTO van Verana Health).",
+    "Agent Claire for Life Sciences is gebouwd op Databricks Genie Agents en via de Genie Conversation API ingebouwd in het product Qdata Explorer.",
+    "Agent Mode maakt eerst een onderzoeksplan, voert meerdere query's uit en levert een rapport; elk antwoord bevat de SQL en citaties.",
+    "Context in Unity Catalog: tabellen, views en metrics met voorbeeld-SQL, bedrijfsdefinities en instructies; rechten via row filters en column masks.",
+    "Uitrol via Declarative Automation Bundles met bundelvariabelen per omgeving (dev, staging, prod), versiebeheer en peer review.",
+    "Zelf gerapporteerde cijfers: 97% nauwkeurigheid op longitudinale EHR-data, 6 weken in plaats van 6 maanden bouwtijd, doorlooptijd van 5 werkdagen naar soms 1 uur."
+  ],
+  "personal_relevance": "Een concreet voorbeeld van een agent op zorgdata uit een gecontroleerde laag, met controleerbare antwoorden en uitrol als code.",
+  "experiment": "Zet in je Free Edition een Genie-ruimte op een openbare KNMI-tabel, voeg drie voorbeeldvragen met de juiste SQL toe als instructie, en kijk of de antwoorden de SQL tonen die je verwacht. Gebruik geen werkdata.",
+  "limitations": [
+    "De cijfers komen van de klant en Databricks zelf en zijn niet onafhankelijk gecontroleerd.",
+    "Hoe de 97% nauwkeurigheid is gemeten en hoe de klinische guardrails werken, staat er niet in.",
+    "Voor gebruik op eigen zorgdata zijn eerst privacy-, beveiligings- en toegangsafspraken nodig."
+  ],
+  "availability_status": "onbekend",
+  "official_docs": [
+    {"label": "Genie Conversation API", "url": "https://docs.databricks.com/aws/en/genie/conversation-api"},
+    {"label": "Declarative Automation Bundles", "url": "https://docs.databricks.com/aws/en/dev-tools/bundles/"}
+  ],
+  "topics": ["ai_on_data_platform", "ai_in_healthcare", "ai_agents_rag", "cicd_data_deployment"],
+  "quality": {"depth": 0.5, "practicality": 0.5, "novelty": 0.5},
+  "development_key": "genie-agents-verana-dec-2026",
+  "date_note": "",
+  "exceptional": false,
+  "article_type": "nieuws",
+  "soort": "praktijk",
+  "fit": {"score": 0.6, "why": "Genie op zorgdata, zoals je duimen bij Genie Agents en zorgkennis voor AI-assistenten; wel een klantverhaal met eigen cijfers."},
+  "labels": ["genie-agents", "ai-in-de-zorg", "agents-als-code"],
+  "project_ref": {"fase": 5, "quote": "laat dit zien dat ook een Genie-agent later als code in zo'n bundel kan", "why": "Je werkt nu aan je eerste bundel; dit toont wat er later nog in kan."},
+  "terms": [
+    {"term": "Genie Conversation API", "explanation": "Een programmeerkoppeling waarmee je de vragen-en-antwoordenfunctie van Genie in je eigen app of product inbouwt."},
+    {"term": "Agent Mode", "explanation": "Een stand van Genie waarin de agent eerst een plan maakt en dan zelf meerdere query's na elkaar uitvoert, in plaats van één vraag met één query te beantwoorden."},
+    {"term": "Declarative Automation Bundles", "explanation": "De nieuwe naam van Databricks Asset Bundles: een Databricks-project, zoals jobs en pipelines, als code beschrijven en naar meerdere omgevingen uitrollen."},
+    {"term": "row filters", "explanation": "Regels in Unity Catalog die bepalen welke rijen van een tabel een gebruiker te zien krijgt."},
+    {"term": "column masks", "explanation": "Regels in Unity Catalog die de inhoud van een kolom afschermen, bijvoorbeeld door een waarde te verbergen voor wie er geen recht op heeft."}
+  ],
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-08T03:34:00Z",
+  "prompt_version": "taak-v2"
+}

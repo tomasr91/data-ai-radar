@@ -1,0 +1,56 @@
+{
+  "format_version": 2,
+  "article_id": "411c59930323",
+  "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+  "headline": "Anthropic deelt zijn 13 stappen van idee naar agent in productie",
+  "summary": "De engineers die Anthropic bij grote klanten neerzet, volgen vijf fasen en dertien stappen. De kern: vooraf vastleggen wat goed is, testen op echte gevallen en de agent eerst alleen laten meedraaien.",
+  "story": [
+    "Anthropic beschrijft hoe zijn forward deployed engineers (engineers die bij de klant meebouwen) één agent van idee naar productie brengen. Het proces telt vijf fasen en dertien stappen: prioriteren, ontdekken en ontwerpen, bouwen en bewijzen, live gaan en onderhouden. Het stuk is lang en praktisch; er staan weinig harde cijfers in.",
+    "Het begint met de vraag of een taak wel 'agentvormig' is. Is het werk meerstaps, vraagt het oordeel en kun je de uitkomst controleren? Volledig voorspelbaar werk krijgt gewone code, geen agent. Daarna leggen de engineers in een Agent Requirement Document vast wat de agent moet doen, welke grenzen gelden en hoe je succes meet. Die criteria liggen vast vóórdat er gebouwd wordt.",
+    "Het hart van de aanpak zijn de evals. Je verzamelt een golden dataset: echte gevallen met het goede antwoord, liefst kopieën uit productie, die de agent ziet via nagebouwde MCP-servers. Een harnas draait alle gevallen en geeft een score. Daarna verbeter je in rondes: traces lezen, fouten groeperen, de grootste groep eerst oplossen en opnieuw testen. Claude Code helpt daarbij met het analyseren van runs en het groeperen van fouten.",
+    "Voor live gaan draait de agent eerst in shadow mode: hij doet mee op echte gevallen, maar zijn uitkomst wordt niet gebruikt. Vakexperts beoordelen agent en bestaand proces met dezelfde maatstaf. Elke fout gaat terug in de golden dataset. Pas daarna volgt een go/no-go en een geleidelijke uitrol, met een vaste eigenaar en een duidelijke reden om terug te draaien.",
+    "Voor Dataflow is stap 07 direct bruikbaar in fase 7: leg vóór je eigen agent een kleine set vragen met bekende antwoorden vast, zodat je elke wijziging kunt meten. Het idee 'één MCP-server per bronsysteem' past ook bij een agent die zowel Unity Catalog als je dbt-artifacts leest."
+  ],
+  "key_facts": [
+    "Artikel van Abby Sticha (Anthropic) van 7 december 2026, over de werkwijze van Anthropics forward deployed engineers.",
+    "Het proces heeft 5 fasen en 13 stappen: prioriteren (01), ontdekken en ontwerpen (02-05), bouwen, evalueren en bewijzen (06-10), live gaan (11), onderhouden (12-13).",
+    "Eisen en acceptatiecriteria gaan in een Agent Requirement Document en liggen vast vóór de bouw; deterministisch werk krijgt gewone code in plaats van een agent.",
+    "Evals gebruiken een golden dataset van echte gevallen, liefst snapshots uit productie via mock-MCP-servers, met een held-out set; graders zijn code- of modelgebaseerd met een rubric.",
+    "Shadow mode: de agent draait naast het bestaande proces zonder uitvoering; fouten worden nieuwe eval-gevallen.",
+    "Genoemde bouwstenen: Claude Agent SDK, Claude Managed Agents (public beta), MCP-servers (meestal één per bronsysteem), skills en systeemprompts."
+  ],
+  "personal_relevance": "Een vaste volgorde om een agent op data eerlijk te testen voordat iemand op de uitkomst vertrouwt.",
+  "experiment": "Schrijf voor een eigen data-agent tien vragen over openbare KNMI-data met het juiste antwoord erbij. Laat Claude Code ze beantwoorden via je read-only SQL en tel hoeveel kloppen. Bewaar de set in Git als je eerste golden dataset.",
+  "limitations": [
+    "Het stuk beschrijft werk bij grote organisaties; voor één persoon is een kleinere versie nodig.",
+    "Er staan geen cijfers in over hoe goed agents na dit proces presteren; de grafieken zijn volgens de bron illustratief.",
+    "Anthropic raadt echte productiegegevens aan voor evals; in de zorg mag dat met externe AI niet zonder werkdata-afspraken."
+  ],
+  "availability_status": "onbekend",
+  "official_docs": [
+    {"label": "Building effective agents", "url": "https://www.anthropic.com/research/building-effective-agents"},
+    {"label": "Demystifying evals for AI agents", "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"},
+    {"label": "Claude Agent SDK", "url": "https://docs.claude.com/en/docs/agent-sdk/overview"},
+    {"label": "Writing effective tools for agents", "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"}
+  ],
+  "topics": ["ai_evaluation_observability", "ai_agents_rag", "claude_ai_development"],
+  "quality": {"depth": 0.7, "practicality": 0.6, "novelty": 0.5},
+  "development_key": "anthropic-fde-agent-proces-dec-2026",
+  "date_note": "",
+  "exceptional": false,
+  "article_type": "nieuws",
+  "soort": "praktisch",
+  "fit": {"score": 0.55, "why": "Werkwijze voor agents met evals, zoals je duim bij dbt Wizard; eerdere praktijkstukken over agents vond je minder."},
+  "labels": ["agent-evals", "golden-dataset", "agent-harness"],
+  "project_ref": {"fase": 7, "quote": "Voor Dataflow is stap 07 direct bruikbaar in fase 7", "why": "Een kleine evalset hoort bij het bouwen van je eigen agent."},
+  "terms": [
+    {"term": "forward deployed engineers", "explanation": "Engineers van een leverancier die bij een klant meewerken om een toepassing samen te bouwen en in gebruik te nemen."},
+    {"term": "golden dataset", "explanation": "Een vaste verzameling echte voorbeelden met het juiste antwoord, waarmee je meet of een AI-toepassing goed werkt."},
+    {"term": "evals", "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."},
+    {"term": "shadow mode", "explanation": "Een proefstand waarin een nieuw systeem meedraait op echte gevallen, maar zijn uitkomst nog niet wordt gebruikt. Je vergelijkt het met de huidige werkwijze."},
+    {"term": "MCP-servers", "explanation": "Programma's die via het Model Context Protocol tools en databronnen aanbieden aan een AI-assistent, zoals een stekker die op veel apparaten past."}
+  ],
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-08T03:38:00Z",
+  "prompt_version": "taak-v2"
+}
