@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-08T03:28:27.189070Z",
+ "generated_at": "2026-12-08T04:13:49.986958Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-08T03:42:00Z",
@@ -3414,7 +3414,7 @@
    "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.78,
+    "recency": 0.77,
     "source": 0.51,
     "quality": 0.67,
     "feedback": -0.03,
@@ -4649,7 +4649,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.41,
+    "recency": 0.4,
     "source": 0.85,
     "quality": 0.6,
     "feedback": -0.04,
@@ -12029,64 +12029,63 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-07T04:13:42Z",
+  "generated_at": "2026-12-08T04:13:31Z",
   "options": [
    {
-    "id": "toegang-op-attributen",
-    "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
-    "question": "Hoe regel je toegang tot gevoelige kolommen op basis van tags en classificatie in plaats van per tabel, en hoe werkt een ABAC-beleid in Unity Catalog?",
-    "why": "Deze week zet Databricks zelf een beheerd ABAC-beleid op de nieuwe MCP-connectoren in system.connectors, een mooi moment om te snappen hoe zulke beleidsregels werken.",
+    "id": "incrementeel-of-volledig-herbouwen",
+    "title": "Incrementeel bijwerken of elke nacht alles herbouwen: wanneer kies je wat?",
+    "question": "Wanneer werk je eindtabellen incrementeel bij en wanneer bouw je ze elke run volledig opnieuw op, en wat kost en levert elke aanpak op?",
+    "why": "OpenAlex leest zijn bronnen incrementeel in maar bouwt de eindtabellen elke nacht helemaal opnieuw, zodat een nieuwe regel meteen overal geldt (Databricks-blog, 3 december).",
     "topics": [
-     "data_governance_privacy",
-     "metadata_lineage_catalogs"
+     "data_ingestion",
+     "dbt_analytics_engineering",
+     "databricks_data_engineering"
     ],
     "area": "data_engineering"
    },
    {
-    "id": "open-tabelformaten",
-    "title": "Delta, Iceberg en het open lakehouse: waarom de catalogus het verschil maakt",
-    "question": "Wat is het verschil tussen Delta en Iceberg, en waarom maakt de catalogus steeds meer uit dan het tabelformaat zelf?",
-    "why": "Tags die via Iceberg meereizen en metadata die tussen platforms gedeeld wordt kwamen de afgelopen weken vaak langs; dit legt de basis eronder.",
+    "id": "ltap-en-datamodellering",
+    "title": "Lakebase en LTAP: wat verandert er aan datamodelleren?",
+    "question": "Wat is LTAP met Lakebase, wat haalt het weg uit de datastack, en welk modelleerwerk blijft nodig?",
+    "why": "Ashley Warren (Advancing Analytics) betoogde deze week dat datamodelleren ook met LTAP mensenwerk blijft.",
     "topics": [
      "data_architecture_modeling",
-     "databricks_data_engineering",
-     "metadata_lineage_catalogs"
+     "databricks_data_engineering"
     ],
     "area": "data_engineering"
    },
    {
-    "id": "metric-views-combineren",
-    "title": "Metric views combineren zonder dubbeltellingen: joins en relaties",
-    "question": "Hoe combineer je losse metric views in één vraag zonder dat sommen verdubbelen, en wanneer kies je een vaste join, een relatie of een query-time join?",
-    "why": "Databricks beschreef op 3 december query-time joins en relaties tussen metric views (beide Beta), zodat een agent vragen over meerdere feiten kan beantwoorden zonder één groot model.",
+    "id": "zoeken-op-betekenis-in-delta",
+    "title": "Zoeken op betekenis in een gewone Delta-tabel: embeddings en NEAREST BY",
+    "question": "Hoe werken embeddings en een vectorindex, en hoe zoek je met NEAREST BY en Vector Optimization op betekenis in je eigen tabellen?",
+    "why": "Databricks bracht op 7 december Vector Optimization in bèta uit: een vectorindex op een kolom in een gewone tabel, met dezelfde rechten als de rest.",
     "topics": [
      "ai_on_data_platform",
-     "powerbi_semantic_models",
-     "data_architecture_modeling"
+     "ai_agents_rag"
     ],
     "area": "ai_op_data"
    },
    {
-    "id": "context-voor-agents-in-dbt",
-    "title": "Context voor AI-agents beheren in je dbt-project, zoals Okta",
-    "question": "Hoe leg je de instructies en vakkennis voor een AI-agent vast naast je dbt-modellen, zodat je ziet wie wat aanpaste en context meeverandert met het model?",
-    "why": "Past bij de trend 'Context voor AI-agents komt in het dataplatform zelf': Okta verhuisde de context van zijn agents naar dbt, in drie lagen.",
+    "id": "controleerbare-antwoorden-van-data-agent",
+    "title": "Een data-agent die bij elk antwoord SQL en bron laat zien",
+    "question": "Hoe maak je de antwoorden van een agent op je gold-laag controleerbaar, en welke context in Unity Catalog heeft hij daarvoor nodig?",
+    "why": "Past bij de trend 'Context voor AI-agents komt in het dataplatform zelf': Verana Health bouwde agents op Genie die bij elk antwoord de SQL en bronnen tonen.",
     "topics": [
+     "ai_agents_rag",
      "ai_context_engineering",
-     "dbt_analytics_engineering",
-     "metadata_lineage_catalogs"
+     "ai_evaluation_observability"
     ],
     "area": "context_agents"
    },
    {
-    "id": "agent-bewijst-eigen-werk",
-    "title": "Een coding agent zijn eigen werk laten bewijzen met tests",
-    "question": "Welke soorten controles (end-to-end tests, property tests en andere) laten een coding agent zelf aantonen dat zijn werk klopt, en hoe vertaal je dat naar een dbt-project?",
-    "why": "Past bij de trend 'Coding agents krijgen vaste controles': het Claude Code-team beschreef hoe zelf gedraaide controles meer agents tegelijk mogelijk maken.",
+    "id": "is-dit-werk-voor-een-agent",
+    "title": "Is dit werk voor een agent? Eisen en succes vastleggen vóór je bouwt",
+    "question": "Hoe beslis je of een taak geschikt is voor een agent, en hoe leg je eisen, grenzen en succescriteria vast voordat je gaat bouwen?",
+    "why": "Anthropic deelde op 7 december de 13 stappen waarmee zijn engineers een agent van idee naar productie brengen, te beginnen met de vraag of een taak 'agentvormig' is.",
     "topics": [
      "claude_ai_development",
-     "ai_evaluation_observability",
-     "dbt_analytics_engineering"
+     "ai_agents_rag",
+     "ai_evaluation_observability"
     ],
     "area": "claude"
    }
@@ -17371,16 +17370,6 @@
     ]
    },
    {
-    "title": "Genie Search is now generally available",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-search-is-now-generally-available",
-    "relevance_score": 78,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Provision Claude desktop with MDM using Unity Gateway",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#provision-claude-desktop-with-mdm-using-unity-gateway",
@@ -17555,6 +17544,16 @@
     "title": "Claude Code auto mode for Anthropic and non-Anthropic models",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#claude-code-auto-mode-for-anthropic-and-non-anthropic-models",
+    "relevance_score": 77,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Anthropic Claude Fable 5.2 is now available on Unity Gateway",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#anthropic-claude-fable-52-is-now-available-on-unity-gateway",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
