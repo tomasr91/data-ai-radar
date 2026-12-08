@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-08T04:15:39.761692Z",
+ "generated_at": "2026-12-08T05:13:25.435534Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-08T03:42:00Z",
@@ -1014,7 +1014,7 @@
    "relevance_score": 98,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.81,
+    "recency": 0.8,
     "source": 0.85,
     "quality": 0.67,
     "feedback": -0.03,
@@ -1391,7 +1391,7 @@
    "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.5,
+    "recency": 0.49,
     "source": 0.51,
     "quality": 0.63,
     "feedback": 0.03,
@@ -1755,7 +1755,7 @@
    "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.73,
+    "recency": 0.72,
     "source": 0.85,
     "quality": 0.58,
     "feedback": -0.03,
@@ -2295,7 +2295,7 @@
    "relevance_score": 92,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.98,
+    "recency": 0.97,
     "source": 0.85,
     "quality": 0.5,
     "feedback": -0.06,
@@ -2731,7 +2731,7 @@
    "relevance_score": 91,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.97,
+    "recency": 0.96,
     "source": 0.85,
     "quality": 0.47,
     "feedback": 0.02,
@@ -4053,7 +4053,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.47,
+    "recency": 0.46,
     "source": 0.68,
     "quality": 0.7,
     "fit": 0.2
@@ -5276,7 +5276,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.8,
+    "recency": 0.79,
     "source": 0.85,
     "quality": 0.62,
     "feedback": -0.05,
@@ -5748,115 +5748,6 @@
    }
   },
   {
-   "id": "6d403bbe9379",
-   "title": "Building agents: When to fold subagents into your main agent loop",
-   "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
-   "source_id": "claude_blog",
-   "published_at": "2026-10-22T00:00:00Z",
-   "fetched_at": "2026-11-01T11:05:55.569159Z",
-   "summary": "Anthropic ziet bij grote klanten dat één agent die skills en tools pas laadt als het nodig is, vaak beter, sneller en goedkoper werkt dan een stelsel van subagents. Het artikel geeft een stappenplan om om te bouwen.",
-   "personal_relevance": "Voor je AI-contextlaag op dbt en Databricks is dit een duidelijke ontwerpkeuze: start met één agent en smalle tools, niet met een stelsel van subagents.",
-   "experiment": "Schrijf tien vragen met een bekend goed antwoord over een openbare of verzonnen dbt-demo (bijv. jaffle_shop). Laat Claude Code ze beantwoorden met één skill die de manifest.json leest, draai elke vraag twee keer en tel hoe vaak het antwoord klopt.",
-   "limitations": [
-    "De resultaten komen van Anthropic-klanten en zijn niet openbaar te controleren; er staan geen benchmarks of code in het stuk.",
-    "Anthropic verkoopt zelf het platform waarvoor dit advies geldt.",
-    "Bij taken die echt parallel moeten of aparte rechten nodig hebben, blijven subagents volgens het artikel de betere keuze."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Origineel artikel",
-     "url": "https://claude.com/blog/building-agents-when-to-fold-subagents-into-your-main-agent-loop"
-    }
-   ],
-   "topics": [
-    "ai_agents_rag",
-    "ai_context_engineering",
-    "claude_ai_development",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "agents",
-    "ai_context",
-    "claude"
-   ],
-   "relevance_score": 83,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.1,
-    "source": 0.51,
-    "quality": 0.68,
-    "feedback": -0.03,
-    "fit": 0.25,
-    "project": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-04T03:45:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Eén agent met skills werkt vaak beter dan een team van subagents",
-   "story": [
-    "Veel bedrijven bouwen hun AI-agent als een team: een verdeler die werk doorgeeft aan gespecialiseerde subagents. Anthropic schrijft dat één agent met skills dat bij verschillende grote klanten vaak beter deed. Hij was ook goedkoper en sneller. Eén klant zag de looptijd ongeveer halveren.",
-    "Waarom gaat een team van agents mis? Bij elke overdracht gaat context verloren, net als bij een telefoonketting. Het aantal subagents groeit, en de centrale instructie wordt een lappendeken van regels die elkaar tegenspreken. Elk team test bovendien alleen zijn eigen stukje, niet het geheel.",
-    "Het alternatief is één lus: één model met één contextvenster, dat skills en tools pas helemaal inleest als een taak erom vraagt (progressive disclosure). Harde regels, zoals een validatie of een goedkeuringsstap, horen in een tool en niet in de prompt. Anthropic noemt als voorbeeld dat de systeemprompt van Claude Code voor nieuwere modellen meer dan 80 procent korter is geworden.",
-    "Het stappenplan begint met evals: tien goede voorbeelden van begin tot eind zijn al genoeg. Daarna roep je bestaande subagents eerst aan als tool, voeg je nauw verwante specialisten samen, en zet je ze één voor één om naar skills of MCP-tools. Na elke stap vergelijk je met en zonder. Draai elke taak meerdere keren, want een fout zat in een voorbeeld maar in één van twee runs.",
-    "Subagents blijven nuttig voor controle achteraf, voor werk dat parallel moet en voor aparte rechten. Voor een AI-assistent op dbt-metadata betekent dit: begin met één agent en een paar smalle datatools, het artikel noemt er 4 à 5. Boven de 30 à 50 tooldefinities kiest een model volgens Anthropic slechter. Voor Dataflow is dat in fase 7 een goed startpunt: één agent met een paar read-only datatools."
-   ],
-   "key_facts": [
-    "Gepubliceerd op 22 oktober 2026 door Diane Sarkis (Claude Platform, categorie best practices).",
-    "Bij verschillende enterprise-klanten presteerde één agent met skills vaak beter dan een ontwerp met één grote prompt of met subagents, tegen lagere kosten en latentie.",
-    "Eén klant zag een ongeveer twee keer snellere looptijd na de overstap naar één lus.",
-    "De systeemprompt van Claude Code is voor geavanceerdere modellen met meer dan 80% ingekort.",
-    "Advies: begin met een eval-set van tien golden examples; boven 30 à 50 tooldefinities daalt de toolkeuze doorgaans.",
-    "Anthropic biedt een migratiekit op GitHub (anthropics/single-agent-loop-kit) met de skills build-eval, prompt-audit, hillclimb en cost-optimize."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "subagents",
-     "explanation": "Hulpagents die één deel van een taak uitvoeren, zoals zoeken of testen, met een eigen, leeg contextvenster. De hoofdagent krijgt alleen hun samenvatting."
-    },
-    {
-     "term": "skills",
-     "explanation": "Een map met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
-    },
-    {
-     "term": "progressive disclosure",
-     "explanation": "Informatie pas laden als die nodig is: eerst een korte beschrijving, de details pas als de taak erom vraagt."
-    },
-    {
-     "term": "evals",
-     "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
-    },
-    {
-     "term": "contextvenster",
-     "explanation": "De hoeveelheid tekst die een taalmodel in één keer kan meenemen: instructies, gesprek en toolresultaten samen."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.75,
-    "why": "Gaat over het harnas rond het model, zoals je duimen voor dbt Wizard en de proef van dbt Labs."
-   },
-   "labels": [
-    "agent-skills",
-    "multi-agent",
-    "agent-tooling"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -3
-   },
-   "project_ref": {
-    "fase": 7,
-    "quote": "Voor Dataflow is dat in fase 7 een goed startpunt: één agent met een paar read-only datatools",
-    "why": "Fase 7 bouwt een eigen data-platform-agent met tools naar Databricks."
-   }
-  },
-  {
    "id": "450468c3f304",
    "title": "Built for Agents: The Case for Spark Declarative Pipelines",
    "url": "https://www.databricks.com/blog/built-agents-case-spark-declarative-pipelines",
@@ -6103,7 +5994,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.07,
+    "recency": 0.06,
     "source": 0.68,
     "quality": 0.75,
     "feedback": -0.03,
@@ -6300,6 +6191,115 @@
     "v": 1,
     "s": 70,
     "pts": 3
+   }
+  },
+  {
+   "id": "6d403bbe9379",
+   "title": "Building agents: When to fold subagents into your main agent loop",
+   "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+   "source_id": "claude_blog",
+   "published_at": "2026-10-22T00:00:00Z",
+   "fetched_at": "2026-11-01T11:05:55.569159Z",
+   "summary": "Anthropic ziet bij grote klanten dat één agent die skills en tools pas laadt als het nodig is, vaak beter, sneller en goedkoper werkt dan een stelsel van subagents. Het artikel geeft een stappenplan om om te bouwen.",
+   "personal_relevance": "Voor je AI-contextlaag op dbt en Databricks is dit een duidelijke ontwerpkeuze: start met één agent en smalle tools, niet met een stelsel van subagents.",
+   "experiment": "Schrijf tien vragen met een bekend goed antwoord over een openbare of verzonnen dbt-demo (bijv. jaffle_shop). Laat Claude Code ze beantwoorden met één skill die de manifest.json leest, draai elke vraag twee keer en tel hoe vaak het antwoord klopt.",
+   "limitations": [
+    "De resultaten komen van Anthropic-klanten en zijn niet openbaar te controleren; er staan geen benchmarks of code in het stuk.",
+    "Anthropic verkoopt zelf het platform waarvoor dit advies geldt.",
+    "Bij taken die echt parallel moeten of aparte rechten nodig hebben, blijven subagents volgens het artikel de betere keuze."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Origineel artikel",
+     "url": "https://claude.com/blog/building-agents-when-to-fold-subagents-into-your-main-agent-loop"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "ai_context_engineering",
+    "claude_ai_development",
+    "ai_evaluation_observability"
+   ],
+   "groups": [
+    "agents",
+    "ai_context",
+    "claude"
+   ],
+   "relevance_score": 82,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.1,
+    "source": 0.51,
+    "quality": 0.68,
+    "feedback": -0.03,
+    "fit": 0.25,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-04T03:45:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Eén agent met skills werkt vaak beter dan een team van subagents",
+   "story": [
+    "Veel bedrijven bouwen hun AI-agent als een team: een verdeler die werk doorgeeft aan gespecialiseerde subagents. Anthropic schrijft dat één agent met skills dat bij verschillende grote klanten vaak beter deed. Hij was ook goedkoper en sneller. Eén klant zag de looptijd ongeveer halveren.",
+    "Waarom gaat een team van agents mis? Bij elke overdracht gaat context verloren, net als bij een telefoonketting. Het aantal subagents groeit, en de centrale instructie wordt een lappendeken van regels die elkaar tegenspreken. Elk team test bovendien alleen zijn eigen stukje, niet het geheel.",
+    "Het alternatief is één lus: één model met één contextvenster, dat skills en tools pas helemaal inleest als een taak erom vraagt (progressive disclosure). Harde regels, zoals een validatie of een goedkeuringsstap, horen in een tool en niet in de prompt. Anthropic noemt als voorbeeld dat de systeemprompt van Claude Code voor nieuwere modellen meer dan 80 procent korter is geworden.",
+    "Het stappenplan begint met evals: tien goede voorbeelden van begin tot eind zijn al genoeg. Daarna roep je bestaande subagents eerst aan als tool, voeg je nauw verwante specialisten samen, en zet je ze één voor één om naar skills of MCP-tools. Na elke stap vergelijk je met en zonder. Draai elke taak meerdere keren, want een fout zat in een voorbeeld maar in één van twee runs.",
+    "Subagents blijven nuttig voor controle achteraf, voor werk dat parallel moet en voor aparte rechten. Voor een AI-assistent op dbt-metadata betekent dit: begin met één agent en een paar smalle datatools, het artikel noemt er 4 à 5. Boven de 30 à 50 tooldefinities kiest een model volgens Anthropic slechter. Voor Dataflow is dat in fase 7 een goed startpunt: één agent met een paar read-only datatools."
+   ],
+   "key_facts": [
+    "Gepubliceerd op 22 oktober 2026 door Diane Sarkis (Claude Platform, categorie best practices).",
+    "Bij verschillende enterprise-klanten presteerde één agent met skills vaak beter dan een ontwerp met één grote prompt of met subagents, tegen lagere kosten en latentie.",
+    "Eén klant zag een ongeveer twee keer snellere looptijd na de overstap naar één lus.",
+    "De systeemprompt van Claude Code is voor geavanceerdere modellen met meer dan 80% ingekort.",
+    "Advies: begin met een eval-set van tien golden examples; boven 30 à 50 tooldefinities daalt de toolkeuze doorgaans.",
+    "Anthropic biedt een migratiekit op GitHub (anthropics/single-agent-loop-kit) met de skills build-eval, prompt-audit, hillclimb en cost-optimize."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "subagents",
+     "explanation": "Hulpagents die één deel van een taak uitvoeren, zoals zoeken of testen, met een eigen, leeg contextvenster. De hoofdagent krijgt alleen hun samenvatting."
+    },
+    {
+     "term": "skills",
+     "explanation": "Een map met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
+    },
+    {
+     "term": "progressive disclosure",
+     "explanation": "Informatie pas laden als die nodig is: eerst een korte beschrijving, de details pas als de taak erom vraagt."
+    },
+    {
+     "term": "evals",
+     "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
+    },
+    {
+     "term": "contextvenster",
+     "explanation": "De hoeveelheid tekst die een taalmodel in één keer kan meenemen: instructies, gesprek en toolresultaten samen."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.75,
+    "why": "Gaat over het harnas rond het model, zoals je duimen voor dbt Wizard en de proef van dbt Labs."
+   },
+   "labels": [
+    "agent-skills",
+    "multi-agent",
+    "agent-tooling"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -3
+   },
+   "project_ref": {
+    "fase": 7,
+    "quote": "Voor Dataflow is dat in fase 7 een goed startpunt: één agent met een paar read-only datatools",
+    "why": "Fase 7 bouwt een eigen data-platform-agent met tools naar Databricks."
    }
   },
   {
@@ -6592,7 +6592,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.35,
+    "recency": 0.34,
     "source": 0.85,
     "quality": 0.6,
     "feedback": -0.02,
@@ -6659,106 +6659,6 @@
     "name": "databricks_blog",
     "pts": -2
    }
-  },
-  {
-   "id": "6fd4c32fe34a",
-   "title": "How to build and maintain an agentic evaluation",
-   "url": "https://huggingface.co/blog/agentic-evals",
-   "source_id": "huggingface_blog",
-   "published_at": "2026-11-23T00:00:00Z",
-   "fetched_at": "2026-11-24T03:13:12.019420Z",
-   "summary": "Een stappenplan van Hugging Face voor een eigen agent-eval: van een smalle claim via controles op valsspelen tot rapporteren met pass@k en pass^k.",
-   "personal_relevance": "Als je een AI-assistent op je eigen data wilt testen, geeft dit stappenplan je een manier om te voorkomen dat je test zelf de fout is.",
-   "experiment": "Maak vijf vragen over een verzonnen dbt-project met een vast goed antwoord. Laat Claude ze elk drie keer beantwoorden en reken pass@3 en pass^3 uit. Voeg daarna één 'sluiproute'-vraag toe en kijk of je controle die vangt.",
-   "limitations": [
-    "Het tweede deel van het stuk (latere stappen en de bijlage met commando's) was niet volledig letterlijk te lezen.",
-    "Het voorbeeld is een natuurkundetaak; vertalen naar data-vragen moet je zelf doen.",
-    "Het stuk gaat over open evals op de Hugging Face Hub; voor interne evals met werkdata gelden andere afwegingen."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Harbor-documentatie",
-     "url": "https://docs.harborframework.com/"
-    },
-    {
-     "label": "raman-lab dataset",
-     "url": "https://huggingface.co/datasets/burtenshaw/raman-lab"
-    },
-    {
-     "label": "Agent traces op de Hub",
-     "url": "https://huggingface.co/docs/hub/en/agent-traces"
-    }
-   ],
-   "topics": [
-    "ai_agents_rag",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "agents"
-   ],
-   "relevance_score": 82,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.47,
-    "source": 0.51,
-    "quality": 0.67,
-    "fit": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-24T03:27:44Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Hugging Face: zo bouw en onderhoud je een eerlijke test voor agents",
-   "story": [
-    "Hugging Face schreef een uitgebreide handleiding voor het bouwen van een test voor AI-agents (agentic evaluation). De aanleiding: kleine fouten in een test verschuiven de uitkomst flink. In een audit van Terminal-Bench scheelde de score tot bijna 30 procentpunt, alleen doordat het harnas om hetzelfde model anders was.",
-    "De onderdelen zijn steeds dezelfde. Een taak geeft de opdracht. Het harnas zet model en tools in een vaste omgeving. Een verifier beoordeelt de eindtoestand, dus wat er echt is opgeslagen, niet wat de agent zegt. Elke poging laat een spoor (trace) achter dat je later naleest.",
-    "Het voorbeeld is een natuurkundetaak: pieken fitten in een spectrum. Eerst draaien de auteurs drie controles: de echte oplossing moet slagen, een agent die niets doet moet zakken, en een sluiproute moet zakken. Die sluiproute slaagde toch op alle 8 taken, zonder echt te fitten. Daarom kwamen er extra controles per piek bij. Zo'n 'kan de test bedrogen worden?'-check is het nuttigste idee uit het stuk.",
-    "Daarna meet je op twee manieren. Pass@k telt een taak als geslaagd als minstens één van k pogingen goed is. Pass^k vraagt dat alle pogingen goed zijn. Bij gpt-oss-120b was dat 7 van 8 tegen 1 van 8: het model kan het, maar niet betrouwbaar. Voor een data-assistent die collega's één keer iets vragen, is pass^k de eerlijke maat.",
-    "Tot slot vraagt onderhoud aandacht. Leg elke correctie vast: wat er mis was, hoe je het vond en of oude scores nog vergelijkbaar zijn. Voor je eigen evals voor een AI-assistent op dbt-metadata kun je dit stappenplan bijna letterlijk volgen, met verzonnen data waarvan je het goede antwoord kent."
-   ],
-   "key_facts": [
-    "Gepubliceerd op 23 november 2026 door Avijit Ghosh, Ben Burtenshaw en Irene Solaiman (Hugging Face).",
-    "Een Terminal-Bench-audit (ICML 2026) vond tot 29,9 procentpunt verschil in nauwkeurigheid als alleen het harnas veranderde.",
-    "Controles voor een eval: de referentieoplossing slaagt, een agent die niets doet zakt, een sluiproute zakt; in het voorbeeld slaagde de sluiproute op alle 8 taken, waarna fitcontroles per piek zijn toegevoegd.",
-    "gpt-oss-120b haalde 11 van 24 pogingen (8 taken x 3); pass@3 was 7/8 taken, pass^3 1/8 taken; gemiddelde 0,46 met een standaardfout van ongeveer 0,11.",
-    "Terminal-Bench 2.1 herstelde 28 van 89 taken na meldingen van gebruikers; OpenAI vond in een audit van SWE-bench Verified problemen in 59,4% van 138 onderzochte taken.",
-    "Volgens het stuk wordt 98,2% van de scores van model-benchmarks door maar één partij gerapporteerd."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "harnas",
-     "explanation": "Alles wat om een taalmodel heen gebouwd is: welke tools het mag gebruiken, welke context het krijgt en wanneer het zijn werk controleert."
-    },
-    {
-     "term": "verifier",
-     "explanation": "Het deel van een test dat na afloop controleert of de agent het goed deed, door te kijken naar wat er echt is opgeslagen of veranderd."
-    },
-    {
-     "term": "Pass@k",
-     "explanation": "Een maat bij AI-tests: een vraag telt als geslaagd als het antwoord minstens één keer in k pogingen goed is."
-    },
-    {
-     "term": "Pass^k",
-     "explanation": "Een strengere maat: het antwoord moet in alle k pogingen goed zijn. Die telt als gebruikers één keer vragen en op het antwoord vertrouwen."
-    },
-    {
-     "term": "trace",
-     "explanation": "Een spoor van wat een AI-agent stap voor stap deed: welke vragen, toolaanroepen en antwoorden. Je gebruikt het om fouten te zoeken."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.55,
-    "why": "Praktisch over evals, een onderwerp uit je profiel, maar met een natuurkundevoorbeeld in plaats van data; nog geen duimen bij evals."
-   },
-   "labels": [
-    "agent-evals",
-    "benchmark-kwaliteit"
-   ]
   },
   {
    "id": "6ff348e652c9",
@@ -7149,6 +7049,106 @@
     "name": "ai_context_engineering",
     "pts": 1
    }
+  },
+  {
+   "id": "6fd4c32fe34a",
+   "title": "How to build and maintain an agentic evaluation",
+   "url": "https://huggingface.co/blog/agentic-evals",
+   "source_id": "huggingface_blog",
+   "published_at": "2026-11-23T00:00:00Z",
+   "fetched_at": "2026-11-24T03:13:12.019420Z",
+   "summary": "Een stappenplan van Hugging Face voor een eigen agent-eval: van een smalle claim via controles op valsspelen tot rapporteren met pass@k en pass^k.",
+   "personal_relevance": "Als je een AI-assistent op je eigen data wilt testen, geeft dit stappenplan je een manier om te voorkomen dat je test zelf de fout is.",
+   "experiment": "Maak vijf vragen over een verzonnen dbt-project met een vast goed antwoord. Laat Claude ze elk drie keer beantwoorden en reken pass@3 en pass^3 uit. Voeg daarna één 'sluiproute'-vraag toe en kijk of je controle die vangt.",
+   "limitations": [
+    "Het tweede deel van het stuk (latere stappen en de bijlage met commando's) was niet volledig letterlijk te lezen.",
+    "Het voorbeeld is een natuurkundetaak; vertalen naar data-vragen moet je zelf doen.",
+    "Het stuk gaat over open evals op de Hugging Face Hub; voor interne evals met werkdata gelden andere afwegingen."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Harbor-documentatie",
+     "url": "https://docs.harborframework.com/"
+    },
+    {
+     "label": "raman-lab dataset",
+     "url": "https://huggingface.co/datasets/burtenshaw/raman-lab"
+    },
+    {
+     "label": "Agent traces op de Hub",
+     "url": "https://huggingface.co/docs/hub/en/agent-traces"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "ai_evaluation_observability"
+   ],
+   "groups": [
+    "agents"
+   ],
+   "relevance_score": 81,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.47,
+    "source": 0.51,
+    "quality": 0.67,
+    "fit": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-24T03:27:44Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Hugging Face: zo bouw en onderhoud je een eerlijke test voor agents",
+   "story": [
+    "Hugging Face schreef een uitgebreide handleiding voor het bouwen van een test voor AI-agents (agentic evaluation). De aanleiding: kleine fouten in een test verschuiven de uitkomst flink. In een audit van Terminal-Bench scheelde de score tot bijna 30 procentpunt, alleen doordat het harnas om hetzelfde model anders was.",
+    "De onderdelen zijn steeds dezelfde. Een taak geeft de opdracht. Het harnas zet model en tools in een vaste omgeving. Een verifier beoordeelt de eindtoestand, dus wat er echt is opgeslagen, niet wat de agent zegt. Elke poging laat een spoor (trace) achter dat je later naleest.",
+    "Het voorbeeld is een natuurkundetaak: pieken fitten in een spectrum. Eerst draaien de auteurs drie controles: de echte oplossing moet slagen, een agent die niets doet moet zakken, en een sluiproute moet zakken. Die sluiproute slaagde toch op alle 8 taken, zonder echt te fitten. Daarom kwamen er extra controles per piek bij. Zo'n 'kan de test bedrogen worden?'-check is het nuttigste idee uit het stuk.",
+    "Daarna meet je op twee manieren. Pass@k telt een taak als geslaagd als minstens één van k pogingen goed is. Pass^k vraagt dat alle pogingen goed zijn. Bij gpt-oss-120b was dat 7 van 8 tegen 1 van 8: het model kan het, maar niet betrouwbaar. Voor een data-assistent die collega's één keer iets vragen, is pass^k de eerlijke maat.",
+    "Tot slot vraagt onderhoud aandacht. Leg elke correctie vast: wat er mis was, hoe je het vond en of oude scores nog vergelijkbaar zijn. Voor je eigen evals voor een AI-assistent op dbt-metadata kun je dit stappenplan bijna letterlijk volgen, met verzonnen data waarvan je het goede antwoord kent."
+   ],
+   "key_facts": [
+    "Gepubliceerd op 23 november 2026 door Avijit Ghosh, Ben Burtenshaw en Irene Solaiman (Hugging Face).",
+    "Een Terminal-Bench-audit (ICML 2026) vond tot 29,9 procentpunt verschil in nauwkeurigheid als alleen het harnas veranderde.",
+    "Controles voor een eval: de referentieoplossing slaagt, een agent die niets doet zakt, een sluiproute zakt; in het voorbeeld slaagde de sluiproute op alle 8 taken, waarna fitcontroles per piek zijn toegevoegd.",
+    "gpt-oss-120b haalde 11 van 24 pogingen (8 taken x 3); pass@3 was 7/8 taken, pass^3 1/8 taken; gemiddelde 0,46 met een standaardfout van ongeveer 0,11.",
+    "Terminal-Bench 2.1 herstelde 28 van 89 taken na meldingen van gebruikers; OpenAI vond in een audit van SWE-bench Verified problemen in 59,4% van 138 onderzochte taken.",
+    "Volgens het stuk wordt 98,2% van de scores van model-benchmarks door maar één partij gerapporteerd."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "harnas",
+     "explanation": "Alles wat om een taalmodel heen gebouwd is: welke tools het mag gebruiken, welke context het krijgt en wanneer het zijn werk controleert."
+    },
+    {
+     "term": "verifier",
+     "explanation": "Het deel van een test dat na afloop controleert of de agent het goed deed, door te kijken naar wat er echt is opgeslagen of veranderd."
+    },
+    {
+     "term": "Pass@k",
+     "explanation": "Een maat bij AI-tests: een vraag telt als geslaagd als het antwoord minstens één keer in k pogingen goed is."
+    },
+    {
+     "term": "Pass^k",
+     "explanation": "Een strengere maat: het antwoord moet in alle k pogingen goed zijn. Die telt als gebruikers één keer vragen en op het antwoord vertrouwen."
+    },
+    {
+     "term": "trace",
+     "explanation": "Een spoor van wat een AI-agent stap voor stap deed: welke vragen, toolaanroepen en antwoorden. Je gebruikt het om fouten te zoeken."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.55,
+    "why": "Praktisch over evals, een onderwerp uit je profiel, maar met een natuurkundevoorbeeld in plaats van data; nog geen duimen bij evals."
+   },
+   "labels": [
+    "agent-evals",
+    "benchmark-kwaliteit"
+   ]
   },
   {
    "id": "b8bd8dd7742b",
@@ -12095,7 +12095,7 @@
   {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
-   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities in Unity Catalog, werkwijzen als skill in Genie One en tags die via Iceberg meereizen naar andere tools. Volgens LangChain en Simon Späti bepaalt vastgelegde vakkennis of een agent goede antwoorden geeft, en in Unity Catalog leg je nu relaties tussen metric views vast (bèta). Nieuw deze week: een metric view kun je in bèta publiceren als semantisch model in Power BI, zodat de definitie op één plek blijft, en een Genie Agent kan andere Genie Agents als subagents inzetten (bèta).",
+   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities en metrics in Unity Catalog, werkwijzen als skill en tags die via Iceberg meereizen naar andere tools. Volgens LangChain en Simon Späti bepaalt vastgelegde vakkennis of een agent goede antwoorden geeft, en een metric view kun je nu in bèta publiceren als semantisch model in Power BI. Nieuw deze week: Verana Health bouwde agents op klinische registerdata met Genie, waarbij de kennis in Unity Catalog zit (metrics, voorbeeld-SQL, definities) en elk antwoord de SQL en bronnen toont.",
    "topics": [
     "ai_context_engineering",
     "ai_on_data_platform",
@@ -12103,6 +12103,7 @@
     "powerbi_semantic_models"
    ],
    "article_ids": [
+    "0c3423d88ec9",
     "6fe732895cb9",
     "ce627ddeb03d",
     "32dcf119bfc3",
@@ -12114,23 +12115,24 @@
     "9fa51654bab7",
     "9204ea2d5973"
    ],
-   "generated_at": "2026-12-07T05:13:10Z",
+   "generated_at": "2026-12-08T05:13:04Z",
    "since": "2026-11-19",
-   "last": "2026-12-06",
-   "week": 3,
+   "last": "2026-12-07",
+   "week": 4,
    "prev_week": 1,
    "status": "groeit"
   },
   {
    "id": "grenzen-rond-coding-agents",
-   "title": "Coding agents krijgen vaste controles: grenzen, tests en goedkeuring",
-   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er Deny-regels, hooks en een sandbox omheen te zetten, en het team van Claude Code laat Claude elke wijziging zelf controleren met tests en een verify-skill. Anthropic test ook lokvogels (honeytokens) die een agent stilzetten zodra hij ze leest, en Databricks liet zien dat opnieuw mogen proberen na een mislukte test veel meer taken oplost. Nieuw deze week: /code-review in Claude Code volgt een REVIEW.md van de standaardbranch, zodat niemand de regels in een eigen branch soepeler maakt, en claude -p stopt met een fout als auto mode een actie niet kon controleren.",
+   "title": "Agents krijgen vaste controles: grenzen, tests en goedkeuring",
+   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er Deny-regels, hooks en een sandbox omheen te zetten, en test lokvogels (honeytokens) die een agent stilzetten zodra hij ze leest. Databricks liet zien dat opnieuw mogen proberen na een mislukte test veel meer taken oplost, en /code-review in Claude Code volgt nu een REVIEW.md van de standaardbranch. Nieuw deze week: Anthropic beschrijft hoe zijn engineers een agent naar productie brengen, met vooraf vastgelegde criteria, een golden dataset als eval, eerst shadow mode en daarna een go/no-go.",
    "topics": [
     "claude_ai_development",
     "veilige_agents",
     "ai_evaluation_observability"
    ],
    "article_ids": [
+    "411c59930323",
     "ae3a7df9447a",
     "7c9dac1b864a",
     "c93038010010",
@@ -12139,10 +12141,10 @@
     "e277391e1ad3",
     "e7332a78bea8"
    ],
-   "generated_at": "2026-12-07T05:13:10Z",
+   "generated_at": "2026-12-08T05:13:04Z",
    "since": "2026-11-22",
-   "last": "2026-12-06",
-   "week": 3,
+   "last": "2026-12-07",
+   "week": 4,
    "prev_week": 1,
    "status": "groeit"
   },
@@ -12160,7 +12162,7 @@
     "f4ce43f9b4bd",
     "408df9c189db"
    ],
-   "generated_at": "2026-12-07T05:13:10Z",
+   "generated_at": "2026-12-08T05:13:04Z",
    "since": "2026-11-19",
    "last": "2026-12-03",
    "week": 1,
@@ -16732,6 +16734,17 @@
  "runs": {
   "date": "2026-12-08",
   "tasks": {
+   "verdiepen": {
+    "status": "ok",
+    "summary": "Geen verdieping (er was niets gekozen); 5 nieuwe keuzes klaargezet en een inspiratiekaart met 4 ideeën gemaakt",
+    "finished_at": "2026-12-08T04:14:26Z",
+    "problems": [],
+    "counts": {
+     "verdiepingen": 0,
+     "keuzes": 5,
+     "inspiratie": 1
+    }
+   },
    "uitleggen": {
     "status": "ok",
     "summary": "4 artikelen vol uitgelegd (1 met voorbeeld, alle 4 via WebSearch geopend), 4 overgeslagen (3 zonder openen); werklijst is op.",
@@ -16747,17 +16760,6 @@
      "met_voorbeeld": 1,
      "via_websearch": 4,
      "overgeslagen_zonder_openen": 3
-    }
-   },
-   "verdiepen": {
-    "status": "ok",
-    "summary": "Geen verdieping (er was niets gekozen); 5 nieuwe keuzes klaargezet en een inspiratiekaart met 4 ideeën gemaakt",
-    "finished_at": "2026-12-08T04:14:26Z",
-    "problems": [],
-    "counts": {
-     "verdiepingen": 0,
-     "keuzes": 5,
-     "inspiratie": 1
     }
    }
   }
@@ -16972,8 +16974,8 @@
    "chris_webb": 2,
    "anthropic_engineering": 1,
    "dbt_core_releases": 1,
-   "huggingface_blog": 1,
    "simon_willison": 1,
+   "huggingface_blog": 1,
    "langchain_blog": 2,
    "sqlbi": 2,
    "fabric_blog": 1,
