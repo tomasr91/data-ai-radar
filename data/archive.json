@@ -1586,14 +1586,6 @@
    "fetched_at": "2026-10-29T11:08:44.075994Z",
    "excerpt": "How we built a model router into Open SWE's harness that cut median cost per coding task by 64% with no measurable drop in quality, and how to build your own."
   },
-  "langchain_blog:23a8bca94f2e": {
-   "source_id": "langchain_blog",
-   "title": "How Snyk Turned an Internal Support Agent into a Customer Feature",
-   "url": "https://www.langchain.com/blog/how-snyk-turned-an-internal-support-agent-into-a-customer-feature",
-   "published_raw": "Fri, 09 Oct 2026 10:29:19 GMT",
-   "fetched_at": "2026-10-29T11:08:44.075994Z",
-   "excerpt": "Discover how Snyk transformed an internal support agent into Snyk Assist, a customer-facing AI feature powered by LangChain, LangGraph, and LangSmith."
-  },
   "huggingface_blog:85d975255b4f": {
    "source_id": "huggingface_blog",
    "title": "Introducing AnySpeechRecognizer and AnyDecisionModel: Open Models for Speech and Decisions on Apple Platforms",
@@ -7457,8 +7449,16 @@
    "published_raw": "2026-12-07T21:46:56+00:00",
    "fetched_at": "2026-12-08T03:13:26.728558Z",
    "excerpt": "<p>Cohere <a href=\"https://cohere.com/blog/transcribe-2\">released their new Transcribe 2 family</a> of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription.</p>\n<p>The new models score well on <a href=\"https://huggingface.co/spaces/hf-audio/open_asr_leaderboard\">the Hugging Face OpenASR leaderboard</a>. The <a href=\"https://huggingface.co/CohereLabs/cohere-transcribe-2.0/tree/main\">full model</a> is 4.32GB while <a href=\"https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/tree/main\">the Nano model</a> is just 933MB. Cohere are running <a href=\"https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0\">a live demo here</a>.</p>\n\n<p>I read about the new models on my phone this morning, and since I have <a href=\"https://code.claude.com/docs/en/remote-control\">Claude Code Remote Control</a> configured I kicked off a remote session on my MacBook Pro to have Claude install the model and figure out how to run it.</p>\n\n<p>After some iteration - almost all of it through my phone, previewing the app via  <a href=\"https://tailscale.com\">Tailscale</a> - I had something that worked really well.</p>\n\n<p>The code is at <a href=\"https://github.com/simonw/cohere-transcribe-ui\">simonw/cohere-transcribe-ui</a>. The app lets you upload audio, or record from a microphone to transcribe audio against either of the two models (or both of them at once).</p>\n\n<p><img src=\"https://static.simonwillison.net/static/2026/cohere-transcribe-basic.webp\" alt=\"Screenshot of a web app interface for audio transcription. Heading: &quot;Cohere Transcribe 2&quot;. Subheading: &quot;Cohere Transcribe 2 · running locally on mps&quot;. A dashed-border drop zone reads &quot;Drop an audio or video file here&quot; with three buttons: &quot;Choose file&quot;, &quot;Record from microphone&quot;, &quot;Live transcription&quot;. Below are controls: &quot;Model&quot; dropdown set to &quot;Nano (450M)&quot;, &quot;Language&quot; dropdown set to &quot;Auto-detect&quot;, &quot;Mode&quot; dropdown set to &quot;Verbatim (keep fillers)&quot;, a checked checkbox labeled &quot;Word timestamps&quot;, a blue &quot;Transcribe&quot; button, and a greyed-out &quot;Compare models&quot; button.\" /></p>\n\n<p>The best feature is the <strong>live transcription</strong> mode, which displays results directly as you talk.</p>\n\n<p>Live transcription isn't supported directly by the models, but Claude Opus 5.5 figured out we could detect small pauses in the audio and process everything from the starting point to that pause, then continually re-process the clip as it grows longer up to a cap of 20 seconds.</p>\n<p>Here's <a href=\"https://www.youtube.com/watch?v=Zru_YHvgCFM\">a video demo</a> showing that in action. The UI occasionally has to replace a word - \"ocean\" becoming \"oceonography\" for example - when the extended audio clip reveals that the original guess was incorrect.</p>\n<p><lite-youtube videoid=\"Zru_YHvgCFM\" js-api=\"js-api\"\n  title=\"A web UI for the Cohere Transcribe 2 speech to text models\"\n  playlabel=\"Play: A web UI for the Cohere Transcribe 2 speech to text models\"\n> </lite-youtube></p><p><em>You are only seeing the long-form articles from my blog. Subscribe to <a href=\"https://simonwillison.net/atom/everything/\">/atom/everything/</a> to get all of my posts, or take a look at my <a href=\"https://simonwillison.net/about/#subscribe\">other subscription options</a>.</em></p>"
+  },
+  "huggingface_blog:58b934a41ffd": {
+   "source_id": "huggingface_blog",
+   "title": "Post-quantum SSH on the Hub",
+   "url": "https://huggingface.co/blog/ssh-post-quantum",
+   "published_raw": "Tue, 08 Dec 2026 00:00:00 GMT",
+   "fetched_at": "2026-12-08T12:23:56.483895Z",
+   "excerpt": ""
   }
  },
- "updated_at": "2026-12-08T03:13:09.238511Z",
+ "updated_at": "2026-12-08T12:23:43.685619Z",
  "note": "Gestart met de momentopname van 28-10-2026."
 }
