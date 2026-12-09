@@ -1,7 +1,65 @@
 {
  "format_version": 1,
- "generated_at": "2026-12-08T04:13:31Z",
+ "generated_at": "2026-12-09T04:13:23Z",
  "options": [
+  {
+   "id": "pas-publiceren-als-controles-slagen",
+   "title": "Pas publiceren als de controles slagen: een veilige nachtelijke release",
+   "question": "Hoe richt je een nachtelijke pipeline zo in dat nieuwe data pas zichtbaar wordt voor gebruikers als alle controles geslaagd zijn, en wat doe je als een controle faalt?",
+   "why": "OpenAlex ging deze week van weekbatches naar een dagelijkse release op Databricks door pas te publiceren als de controles slagen.",
+   "topics": [
+    "data_quality_observability",
+    "databricks_data_engineering",
+    "cicd_data_deployment"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "ml-workflow-met-genie-code",
+   "title": "Een ML-model van notebook tot wekelijkse job, gebouwd met Genie Code",
+   "question": "Welke stappen zet je om een voorspelmodel op Databricks van een eerste notebook naar een bewaakte, wekelijks hertrainde job in een bundel te krijgen, en wat laat je daarbij aan Genie Code over?",
+   "why": "Databricks liet deze week zien hoe Genie Code in drie stappen een model bouwt, tunet en als bundeljob uitrolt.",
+   "topics": [
+    "ai_on_data_platform",
+    "cicd_data_deployment",
+    "databricks_data_engineering"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "lokvogels-voor-agents",
+   "title": "Lokvogels (honeytokens): een agent stilzetten die buiten zijn taak gaat",
+   "question": "Hoe werken honeytokens als rem op een AI-agent, wat vangen ze wel en niet, en hoe passen ze naast sandbox en rechten?",
+   "why": "Past bij de trend 'Agents krijgen vaste controles: grenzen, tests en goedkeuring'; Anthropic publiceerde deze week een test met lokvogels.",
+   "topics": [
+    "veilige_agents",
+    "ai_agents_rag"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "welk-claude-model-voor-welke-taak",
+   "title": "Welk Claude-model kies je voor welke taak?",
+   "question": "Hoe kies je tussen de Claude-modellen voor programmeren, analyse en agents, en hoe weeg je kwaliteit, snelheid en kosten tegen elkaar af?",
+   "why": "Anthropic gaf recent een eigen handleiding voor de modelkeuze, en T gebruikt Claude dagelijks bij dbt- en Databricks-werk.",
+   "topics": [
+    "claude_ai_development"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "zorgskills-voor-ai-assistent",
+   "title": "Zorgkennis meegeven aan een AI-assistent met skills (Vital Skills)",
+   "question": "Wat zijn de open-source Vital Skills van Databricks, wat leert zo'n skill een AI-assistent over werken met zorgdata, en wat is bruikbaar buiten de Amerikaanse regels?",
+   "why": "Databricks bracht open-source zorgskills uit voor Genie Code, en zorgdata is T's werkveld.",
+   "topics": [
+    "ai_in_healthcare",
+    "ai_context_engineering"
+   ],
+   "area": "new_tech"
+  }
+ ],
+ "history": [
   {
    "id": "incrementeel-of-volledig-herbouwen",
    "title": "Incrementeel bijwerken of elke nacht alles herbouwen: wanneer kies je wat?",
@@ -59,9 +117,7 @@
     "ai_evaluation_observability"
    ],
    "area": "claude"
-  }
- ],
- "history": [
+  },
   {
    "id": "claude-code-skills-hooks-subagents",
    "title": "Skills, hooks en subagents in Claude Code: wanneer gebruik je wat?",
@@ -699,65 +755,6 @@
     "ai_in_healthcare"
    ],
    "area": "new_tech"
-  },
-  {
-   "id": "toegang-op-attributen",
-   "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
-   "question": "Hoe regel je toegang tot gevoelige kolommen op basis van tags en classificatie in plaats van per tabel, en hoe werkt een ABAC-beleid in Unity Catalog?",
-   "why": "Deze week zet Databricks zelf een beheerd ABAC-beleid op de nieuwe MCP-connectoren in system.connectors, een mooi moment om te snappen hoe zulke beleidsregels werken.",
-   "topics": [
-    "data_governance_privacy",
-    "metadata_lineage_catalogs"
-   ],
-   "area": "data_engineering"
-  },
-  {
-   "id": "open-tabelformaten",
-   "title": "Delta, Iceberg en het open lakehouse: waarom de catalogus het verschil maakt",
-   "question": "Wat is het verschil tussen Delta en Iceberg, en waarom maakt de catalogus steeds meer uit dan het tabelformaat zelf?",
-   "why": "Tags die via Iceberg meereizen en metadata die tussen platforms gedeeld wordt kwamen de afgelopen weken vaak langs; dit legt de basis eronder.",
-   "topics": [
-    "data_architecture_modeling",
-    "databricks_data_engineering",
-    "metadata_lineage_catalogs"
-   ],
-   "area": "data_engineering"
-  },
-  {
-   "id": "metric-views-combineren",
-   "title": "Metric views combineren zonder dubbeltellingen: joins en relaties",
-   "question": "Hoe combineer je losse metric views in één vraag zonder dat sommen verdubbelen, en wanneer kies je een vaste join, een relatie of een query-time join?",
-   "why": "Databricks beschreef op 3 december query-time joins en relaties tussen metric views (beide Beta), zodat een agent vragen over meerdere feiten kan beantwoorden zonder één groot model.",
-   "topics": [
-    "ai_on_data_platform",
-    "powerbi_semantic_models",
-    "data_architecture_modeling"
-   ],
-   "area": "ai_op_data"
-  },
-  {
-   "id": "context-voor-agents-in-dbt",
-   "title": "Context voor AI-agents beheren in je dbt-project, zoals Okta",
-   "question": "Hoe leg je de instructies en vakkennis voor een AI-agent vast naast je dbt-modellen, zodat je ziet wie wat aanpaste en context meeverandert met het model?",
-   "why": "Past bij de trend 'Context voor AI-agents komt in het dataplatform zelf': Okta verhuisde de context van zijn agents naar dbt, in drie lagen.",
-   "topics": [
-    "ai_context_engineering",
-    "dbt_analytics_engineering",
-    "metadata_lineage_catalogs"
-   ],
-   "area": "context_agents"
-  },
-  {
-   "id": "agent-bewijst-eigen-werk",
-   "title": "Een coding agent zijn eigen werk laten bewijzen met tests",
-   "question": "Welke soorten controles (end-to-end tests, property tests en andere) laten een coding agent zelf aantonen dat zijn werk klopt, en hoe vertaal je dat naar een dbt-project?",
-   "why": "Past bij de trend 'Coding agents krijgen vaste controles': het Claude Code-team beschreef hoe zelf gedraaide controles meer agents tegelijk mogelijk maken.",
-   "topics": [
-    "claude_ai_development",
-    "ai_evaluation_observability",
-    "dbt_analytics_engineering"
-   ],
-   "area": "claude"
   }
  ]
 }
