@@ -1,41 +1,41 @@
 {
  "format_version": 1,
- "generated_at": "2026-12-09T04:13:23Z",
+ "generated_at": "2026-12-10T04:20:00Z",
  "options": [
   {
-   "id": "pas-publiceren-als-controles-slagen",
-   "title": "Pas publiceren als de controles slagen: een veilige nachtelijke release",
-   "question": "Hoe richt je een nachtelijke pipeline zo in dat nieuwe data pas zichtbaar wordt voor gebruikers als alle controles geslaagd zijn, en wat doe je als een controle faalt?",
-   "why": "OpenAlex ging deze week van weekbatches naar een dagelijkse release op Databricks door pas te publiceren als de controles slagen.",
-   "topics": [
-    "data_quality_observability",
-    "databricks_data_engineering",
-    "cicd_data_deployment"
-   ],
-   "area": "data_engineering"
-  },
-  {
-   "id": "ml-workflow-met-genie-code",
-   "title": "Een ML-model van notebook tot wekelijkse job, gebouwd met Genie Code",
-   "question": "Welke stappen zet je om een voorspelmodel op Databricks van een eerste notebook naar een bewaakte, wekelijks hertrainde job in een bundel te krijgen, en wat laat je daarbij aan Genie Code over?",
-   "why": "Databricks liet deze week zien hoe Genie Code in drie stappen een model bouwt, tunet en als bundeljob uitrolt.",
+   "id": "metric-views-combineren-voor-agent",
+   "title": "Kleine metric views combineren zonder dubbel tellen, voor mens en agent",
+   "question": "Hoe voorkomen query-time joins en relaties tussen metric views dat sommen dubbel tellen, en wanneer kies je een vaste join, een relatie of een join in de query?",
+   "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Databricks bracht deze week query-time joins en relaties tussen metric views in bèta, zodat een assistent over meerdere feiten kan rekenen zonder één groot model.",
    "topics": [
     "ai_on_data_platform",
-    "cicd_data_deployment",
-    "databricks_data_engineering"
+    "ai_context_engineering",
+    "powerbi_semantic_models"
    ],
    "area": "ai_op_data"
   },
   {
-   "id": "lokvogels-voor-agents",
-   "title": "Lokvogels (honeytokens): een agent stilzetten die buiten zijn taak gaat",
-   "question": "Hoe werken honeytokens als rem op een AI-agent, wat vangen ze wel en niet, en hoe passen ze naast sandbox en rechten?",
-   "why": "Past bij de trend 'Agents krijgen vaste controles: grenzen, tests en goedkeuring'; Anthropic publiceerde deze week een test met lokvogels.",
+   "id": "agent-in-shadow-mode",
+   "title": "Een agent eerst laten meedraaien in shadow mode, en dan pas live",
+   "question": "Hoe laat je een nieuwe agent veilig meedraaien op echte gevallen zonder dat zijn uitkomst telt, hoe vergelijk je hem met het bestaande proces, en wanneer zeg je go of no-go?",
+   "why": "Trend 'Agents krijgen vaste controles': Anthropic beschreef deze week hoe zijn engineers een agent via een golden dataset en shadow mode naar productie brengen.",
    "topics": [
-    "veilige_agents",
-    "ai_agents_rag"
+    "ai_evaluation_observability",
+    "ai_agents_rag",
+    "veilige_agents"
    ],
    "area": "context_agents"
+  },
+  {
+   "id": "replace-using-momentopnamen",
+   "title": "Een tabel bijhouden met gedeeltelijke momentopnamen (REPLACE USING)",
+   "question": "Wat is een gedeeltelijke momentopname (partial snapshot), hoe houdt een REPLACE USING-flow een streaming table daarmee actueel, en wanneer kies je dit in plaats van CDC of een volledige load?",
+   "why": "REPLACE USING-flows in Lakeflow-pipelines zijn deze week algemeen beschikbaar geworden, en het past bij je wens om ingestion vanaf de basis te snappen.",
+   "topics": [
+    "data_ingestion",
+    "databricks_data_engineering"
+   ],
+   "area": "data_engineering"
   },
   {
    "id": "welk-claude-model-voor-welke-taak",
@@ -60,64 +60,6 @@
   }
  ],
  "history": [
-  {
-   "id": "incrementeel-of-volledig-herbouwen",
-   "title": "Incrementeel bijwerken of elke nacht alles herbouwen: wanneer kies je wat?",
-   "question": "Wanneer werk je eindtabellen incrementeel bij en wanneer bouw je ze elke run volledig opnieuw op, en wat kost en levert elke aanpak op?",
-   "why": "OpenAlex leest zijn bronnen incrementeel in maar bouwt de eindtabellen elke nacht helemaal opnieuw, zodat een nieuwe regel meteen overal geldt (Databricks-blog, 3 december).",
-   "topics": [
-    "data_ingestion",
-    "dbt_analytics_engineering",
-    "databricks_data_engineering"
-   ],
-   "area": "data_engineering"
-  },
-  {
-   "id": "ltap-en-datamodellering",
-   "title": "Lakebase en LTAP: wat verandert er aan datamodelleren?",
-   "question": "Wat is LTAP met Lakebase, wat haalt het weg uit de datastack, en welk modelleerwerk blijft nodig?",
-   "why": "Ashley Warren (Advancing Analytics) betoogde deze week dat datamodelleren ook met LTAP mensenwerk blijft.",
-   "topics": [
-    "data_architecture_modeling",
-    "databricks_data_engineering"
-   ],
-   "area": "data_engineering"
-  },
-  {
-   "id": "zoeken-op-betekenis-in-delta",
-   "title": "Zoeken op betekenis in een gewone Delta-tabel: embeddings en NEAREST BY",
-   "question": "Hoe werken embeddings en een vectorindex, en hoe zoek je met NEAREST BY en Vector Optimization op betekenis in je eigen tabellen?",
-   "why": "Databricks bracht op 7 december Vector Optimization in bèta uit: een vectorindex op een kolom in een gewone tabel, met dezelfde rechten als de rest.",
-   "topics": [
-    "ai_on_data_platform",
-    "ai_agents_rag"
-   ],
-   "area": "ai_op_data"
-  },
-  {
-   "id": "controleerbare-antwoorden-van-data-agent",
-   "title": "Een data-agent die bij elk antwoord SQL en bron laat zien",
-   "question": "Hoe maak je de antwoorden van een agent op je gold-laag controleerbaar, en welke context in Unity Catalog heeft hij daarvoor nodig?",
-   "why": "Past bij de trend 'Context voor AI-agents komt in het dataplatform zelf': Verana Health bouwde agents op Genie die bij elk antwoord de SQL en bronnen tonen.",
-   "topics": [
-    "ai_agents_rag",
-    "ai_context_engineering",
-    "ai_evaluation_observability"
-   ],
-   "area": "context_agents"
-  },
-  {
-   "id": "is-dit-werk-voor-een-agent",
-   "title": "Is dit werk voor een agent? Eisen en succes vastleggen vóór je bouwt",
-   "question": "Hoe beslis je of een taak geschikt is voor een agent, en hoe leg je eisen, grenzen en succescriteria vast voordat je gaat bouwen?",
-   "why": "Anthropic deelde op 7 december de 13 stappen waarmee zijn engineers een agent van idee naar productie brengen, te beginnen met de vraag of een taak 'agentvormig' is.",
-   "topics": [
-    "claude_ai_development",
-    "ai_agents_rag",
-    "ai_evaluation_observability"
-   ],
-   "area": "claude"
-  },
   {
    "id": "claude-code-skills-hooks-subagents",
    "title": "Skills, hooks en subagents in Claude Code: wanneer gebruik je wat?",
@@ -753,6 +695,62 @@
     "ai_research_data",
     "data_governance_privacy",
     "ai_in_healthcare"
+   ],
+   "area": "new_tech"
+  },
+  {
+   "id": "pas-publiceren-als-controles-slagen",
+   "title": "Pas publiceren als de controles slagen: een veilige nachtelijke release",
+   "question": "Hoe richt je een nachtelijke pipeline zo in dat nieuwe data pas zichtbaar wordt voor gebruikers als alle controles geslaagd zijn, en wat doe je als een controle faalt?",
+   "why": "OpenAlex ging deze week van weekbatches naar een dagelijkse release op Databricks door pas te publiceren als de controles slagen.",
+   "topics": [
+    "data_quality_observability",
+    "databricks_data_engineering",
+    "cicd_data_deployment"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "ml-workflow-met-genie-code",
+   "title": "Een ML-model van notebook tot wekelijkse job, gebouwd met Genie Code",
+   "question": "Welke stappen zet je om een voorspelmodel op Databricks van een eerste notebook naar een bewaakte, wekelijks hertrainde job in een bundel te krijgen, en wat laat je daarbij aan Genie Code over?",
+   "why": "Databricks liet deze week zien hoe Genie Code in drie stappen een model bouwt, tunet en als bundeljob uitrolt.",
+   "topics": [
+    "ai_on_data_platform",
+    "cicd_data_deployment",
+    "databricks_data_engineering"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "lokvogels-voor-agents",
+   "title": "Lokvogels (honeytokens): een agent stilzetten die buiten zijn taak gaat",
+   "question": "Hoe werken honeytokens als rem op een AI-agent, wat vangen ze wel en niet, en hoe passen ze naast sandbox en rechten?",
+   "why": "Past bij de trend 'Agents krijgen vaste controles: grenzen, tests en goedkeuring'; Anthropic publiceerde deze week een test met lokvogels.",
+   "topics": [
+    "veilige_agents",
+    "ai_agents_rag"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "welk-claude-model-voor-welke-taak",
+   "title": "Welk Claude-model kies je voor welke taak?",
+   "question": "Hoe kies je tussen de Claude-modellen voor programmeren, analyse en agents, en hoe weeg je kwaliteit, snelheid en kosten tegen elkaar af?",
+   "why": "Anthropic gaf recent een eigen handleiding voor de modelkeuze, en T gebruikt Claude dagelijks bij dbt- en Databricks-werk.",
+   "topics": [
+    "claude_ai_development"
+   ],
+   "area": "claude"
+  },
+  {
+   "id": "zorgskills-voor-ai-assistent",
+   "title": "Zorgkennis meegeven aan een AI-assistent met skills (Vital Skills)",
+   "question": "Wat zijn de open-source Vital Skills van Databricks, wat leert zo'n skill een AI-assistent over werken met zorgdata, en wat is bruikbaar buiten de Amerikaanse regels?",
+   "why": "Databricks bracht open-source zorgskills uit voor Genie Code, en zorgdata is T's werkveld.",
+   "topics": [
+    "ai_in_healthcare",
+    "ai_context_engineering"
    ],
    "area": "new_tech"
   }
