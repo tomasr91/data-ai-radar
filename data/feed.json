@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-10T04:15:10.572282Z",
+ "generated_at": "2026-12-10T05:13:57.184085Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-08T03:42:00Z",
@@ -1588,125 +1588,6 @@
    }
   },
   {
-   "id": "411c59930323",
-   "title": "How Anthropic's engineers turn ideas into AI agents",
-   "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
-   "source_id": "claude_blog",
-   "published_at": "2026-12-07T00:00:00Z",
-   "fetched_at": "2026-12-08T03:13:11.101944Z",
-   "summary": "De engineers die Anthropic bij grote klanten neerzet, volgen vijf fasen en dertien stappen. De kern: vooraf vastleggen wat goed is, testen op echte gevallen en de agent eerst alleen laten meedraaien.",
-   "personal_relevance": "Een vaste volgorde om een agent op data eerlijk te testen voordat iemand op de uitkomst vertrouwt.",
-   "experiment": "Schrijf voor een eigen data-agent tien vragen over openbare KNMI-data met het juiste antwoord erbij. Laat Claude Code ze beantwoorden via je read-only SQL en tel hoeveel kloppen. Bewaar de set in Git als je eerste golden dataset.",
-   "limitations": [
-    "Het stuk beschrijft werk bij grote organisaties; voor één persoon is een kleinere versie nodig.",
-    "Er staan geen cijfers in over hoe goed agents na dit proces presteren; de grafieken zijn volgens de bron illustratief.",
-    "Anthropic raadt echte productiegegevens aan voor evals; in de zorg mag dat met externe AI niet zonder werkdata-afspraken."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Building effective agents",
-     "url": "https://www.anthropic.com/research/building-effective-agents"
-    },
-    {
-     "label": "Demystifying evals for AI agents",
-     "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
-    },
-    {
-     "label": "Claude Agent SDK",
-     "url": "https://docs.claude.com/en/docs/agent-sdk/overview"
-    },
-    {
-     "label": "Writing effective tools for agents",
-     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
-    }
-   ],
-   "topics": [
-    "ai_agents_rag",
-    "claude_ai_development",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "agents",
-    "claude"
-   ],
-   "relevance_score": 93,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.85,
-    "source": 0.51,
-    "quality": 0.6,
-    "feedback": 0.02,
-    "fit": 0.05,
-    "project": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-08T03:38:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Anthropic deelt zijn 13 stappen van idee naar agent in productie",
-   "story": [
-    "Anthropic beschrijft hoe zijn forward deployed engineers (engineers die bij de klant meebouwen) één agent van idee naar productie brengen. Het proces telt vijf fasen en dertien stappen: prioriteren, ontdekken en ontwerpen, bouwen en bewijzen, live gaan en onderhouden. Het stuk is lang en praktisch; er staan weinig harde cijfers in.",
-    "Het begint met de vraag of een taak wel 'agentvormig' is. Is het werk meerstaps, vraagt het oordeel en kun je de uitkomst controleren? Volledig voorspelbaar werk krijgt gewone code, geen agent. Daarna leggen de engineers in een Agent Requirement Document vast wat de agent moet doen, welke grenzen gelden en hoe je succes meet. Die criteria liggen vast vóórdat er gebouwd wordt.",
-    "Het hart van de aanpak zijn de evals. Je verzamelt een golden dataset: echte gevallen met het goede antwoord, liefst kopieën uit productie, die de agent ziet via nagebouwde MCP-servers. Een harnas draait alle gevallen en geeft een score. Daarna verbeter je in rondes: traces lezen, fouten groeperen, de grootste groep eerst oplossen en opnieuw testen. Claude Code helpt daarbij met het analyseren van runs en het groeperen van fouten.",
-    "Voor live gaan draait de agent eerst in shadow mode: hij doet mee op echte gevallen, maar zijn uitkomst wordt niet gebruikt. Vakexperts beoordelen agent en bestaand proces met dezelfde maatstaf. Elke fout gaat terug in de golden dataset. Pas daarna volgt een go/no-go en een geleidelijke uitrol, met een vaste eigenaar en een duidelijke reden om terug te draaien.",
-    "Voor Dataflow is stap 07 direct bruikbaar in fase 7: leg vóór je eigen agent een kleine set vragen met bekende antwoorden vast, zodat je elke wijziging kunt meten. Het idee 'één MCP-server per bronsysteem' past ook bij een agent die zowel Unity Catalog als je dbt-artifacts leest."
-   ],
-   "key_facts": [
-    "Artikel van Abby Sticha (Anthropic) van 7 december 2026, over de werkwijze van Anthropics forward deployed engineers.",
-    "Het proces heeft 5 fasen en 13 stappen: prioriteren (01), ontdekken en ontwerpen (02-05), bouwen, evalueren en bewijzen (06-10), live gaan (11), onderhouden (12-13).",
-    "Eisen en acceptatiecriteria gaan in een Agent Requirement Document en liggen vast vóór de bouw; deterministisch werk krijgt gewone code in plaats van een agent.",
-    "Evals gebruiken een golden dataset van echte gevallen, liefst snapshots uit productie via mock-MCP-servers, met een held-out set; graders zijn code- of modelgebaseerd met een rubric.",
-    "Shadow mode: de agent draait naast het bestaande proces zonder uitvoering; fouten worden nieuwe eval-gevallen.",
-    "Genoemde bouwstenen: Claude Agent SDK, Claude Managed Agents (public beta), MCP-servers (meestal één per bronsysteem), skills en systeemprompts."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "forward deployed engineers",
-     "explanation": "Engineers van een leverancier die bij een klant meewerken om een toepassing samen te bouwen en in gebruik te nemen."
-    },
-    {
-     "term": "golden dataset",
-     "explanation": "Een vaste verzameling echte voorbeelden met het juiste antwoord, waarmee je meet of een AI-toepassing goed werkt."
-    },
-    {
-     "term": "evals",
-     "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
-    },
-    {
-     "term": "shadow mode",
-     "explanation": "Een proefstand waarin een nieuw systeem meedraait op echte gevallen, maar zijn uitkomst nog niet wordt gebruikt. Je vergelijkt het met de huidige werkwijze."
-    },
-    {
-     "term": "MCP-servers",
-     "explanation": "Programma's die via het Model Context Protocol tools en databronnen aanbieden aan een AI-assistent, zoals een stekker die op veel apparaten past."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.55,
-    "why": "Werkwijze voor agents met evals, zoals je duim bij dbt Wizard; eerdere praktijkstukken over agents vond je minder."
-   },
-   "labels": [
-    "agent-evals",
-    "golden-dataset",
-    "agent-harness"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "claude_ai_development",
-    "pts": 2
-   },
-   "project_ref": {
-    "fase": 7,
-    "quote": "Voor Dataflow is stap 07 direct bruikbaar in fase 7",
-    "why": "Een kleine evalset hoort bij het bouwen van je eigen agent."
-   }
-  },
-  {
    "id": "9fa51654bab7",
    "title": "Business Knowledge Is Still King: Agentic Data Analysis Without a Data Team",
    "url": "https://www.ssp.sh/blog/business-knowledge-still-king/",
@@ -1837,149 +1718,6 @@
     "fase": 6,
     "quote": "Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata",
     "why": "Fase 6 onderzoekt wat Claude met MCP op je eigen openbare data kan; dit stuk doet precies dat."
-   }
-  },
-  {
-   "id": "f4ce43f9b4bd",
-   "title": "Azure Databricks: wat is er nieuw in week 48",
-   "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W48",
-   "source_id": "azure_databricks_release_notes",
-   "published_at": "2026-11-29T23:59:59Z",
-   "date_note": "De meldingen vallen in week 48 (23–29 november 2026); de release notes van Databricks dateren ze op 23 en 24 november 2026.",
-   "fetched_at": "2026-12-02T23:24:05.701669Z",
-   "summary": "In week 48 krijgt Unity Catalog in bèta een impactanalyse op de lineage. Genie Migrate zet T-SQL nu algemeen beschikbaar om naar Lakeflow-pipelines, en oude OpenSharing-tokens verlopen op 25 februari 2027.",
-   "personal_relevance": "Met de impactanalyse zie je vóór een wijziging in Silver of Gold welke modellen en dashboards erop leunen en wie de eigenaar is.",
-   "experiment": "Zet in een proefwerkruimte de impactanalyse aan en kies een Silver-tabel uit een openbare dataset. Vergelijk de lijst met wat dbt docs als downstream modellen toont, en kijk of Genie Code een bruikbare samenvatting met eigenaren geeft.",
-   "limitations": [
-    "Impactanalyse, Genie Search voor SharePoint en Genie Code voor alerts zijn nog bèta.",
-    "Dit overzicht is gemaakt uit de korte teksten van de release notes en de release notes van Databricks zelf; details per functie staan in de documentatie.",
-    "Of deze functies in Databricks Free Edition werken, staat niet in de release notes."
-   ],
-   "availability_status": "preview",
-   "official_docs": [
-    {
-     "label": "Azure Databricks release notes (week 48)",
-     "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W48"
-    },
-    {
-     "label": "Impact analysis in Unity Catalog lineage",
-     "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/impact-analysis"
-    },
-    {
-     "label": "OpenSharing: token roteren",
-     "url": "https://docs.databricks.com/aws/en/opensharing/create-recipient-token#rotate-token"
-    },
-    {
-     "label": "Artifact Registry",
-     "url": "https://docs.databricks.com/aws/en/artifact-registry/"
-    }
-   ],
-   "topics": [
-    "metadata_lineage_catalogs",
-    "ai_on_data_platform",
-    "databricks_data_engineering",
-    "data_governance_privacy"
-   ],
-   "groups": [
-    "kwaliteit",
-    "ai_context",
-    "databricks"
-   ],
-   "relevance_score": 92,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.6,
-    "source": 1.0,
-    "quality": 0.62,
-    "feedback": 0.01,
-    "fit": 0.2
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-30T03:21:00Z",
-   "reading_minutes": 4,
-   "format_version": 2,
-   "headline": "Unity Catalog laat zien wat breekt als je een tabel wijzigt",
-   "story": [
-    "Eerst iets waar je zelf op moet letten. Deel je tabellen met OpenSharing via een token voor open ontvangers, dan verlopen oude tokens vanzelf op 25 februari 2027. Het gaat om tokens van vóór 25 februari 2026 zonder einddatum of met een latere einddatum. Eerder lag die grens op 8 december 2026. Databricks raadt aan zulke tokens vóór die datum te vervangen (roteren); nieuwe tokens krijgen een eigen adres per ontvanger.",
-    "Het grootste nieuws voor jouw werk is de impactanalyse (impact analysis) in de lineage van Unity Catalog, nu in bèta. Kies een tabel of kolom en je ziet welke tabellen, views en andere objecten verderop ervan afhangen. Bij elk object staat hoe zwaar het geraakt wordt en wie de eigenaar is. Het werkt als een stamboom die je naar beneden volgt: verander je de grootouder, dan zie je meteen alle kleinkinderen. Genie Code kan die impact samenvatten en een CSV met de eigenaren maken, zodat je weet wie je moet waarschuwen.",
-    "Ook Genie Migrate gaat een stap verder. Het zet T-SQL-scripts uit SQL Server en Azure Synapse om naar Lakeflow-pipelines, en dat is nu algemeen beschikbaar (GA). Je kiest Spark Declarative Pipelines als doel, groepeert je bestanden en kiest per groep een catalogus en schema. Elke groep wordt één serverless pipeline, die eerst met een proefrun (dry run) wordt gecontroleerd.",
-    "Voor AI op je eigen data zijn er twee bèta's met Genie. Genie Search kan nu bestanden uit SharePoint Online indexeren, zodat Genie One die samen met je andere bronnen doorzoekt. Gebruikers zien alleen bestanden die ze in SharePoint al mogen openen. En een alert kan Genie Code laten onderzoeken waarom hij afging, zodra hij op Triggered of Error springt.",
-    "Tot slot twee dingen voor het platform. Artifact Registry is algemeen beschikbaar: je bewaart containerimages als objecten in Unity Catalog, met rechten zoals bij een tabel. En vanaf januari 2027 staat versie 2 van ai_forecast standaard aan in werkruimten met het compliance security profile, de extra beveiligde instelling voor strenge regels. Die versie gebruikt een foundation model voor de voorspelling."
-   ],
-   "key_facts": [
-    "Actie: legacy OpenSharing open recipient tokens van vóór 25 februari 2026, zonder einddatum of met een einddatum na 25 februari 2027, verlopen nu automatisch op 25 februari 2027 in plaats van 8 december 2026. Roteren vóór die datum; geroteerde tokens gebruiken het nieuwe recipient-specifieke adres.",
-    "Beta: Impact analysis in Unity Catalog lineage toont de downstream objecten die van een tabel of kolom afhangen, met impactniveau en eigenaar; Genie Code kan de impact samenvatten en een CSV met eigenaren exporteren.",
-    "GA: Genie Migrate zet T-SQL-scripts uit SQL Server en Azure Synapse dedicated SQL pools om naar Lakeflow-pipelines; doel Spark Declarative Pipelines, per groep een catalogus en schema, elke groep wordt één serverless pipeline die met een dry run wordt gevalideerd.",
-    "Beta: Genie Search indexeert SharePoint Online-bestanden voor Genie One; gebruikers zien alleen bestanden waar ze in SharePoint al toegang toe hebben. Beta: Genie Code-analyse voor alerts start een onderzoek als een alert naar Triggered of Error gaat (vereist de Alertv2 Genie Analysis-preview).",
-    "GA: Artifact Registry bewaart containerimages als governed assets in Unity Catalog, te bekijken in Catalog Explorer en te beheren met de databricks software-artifacts-commando's.",
-    "Aangekondigd: vanaf januari 2027 is ai_forecast versie 2 (gebruikt een foundation model) standaard beschikbaar in werkruimten met het compliance security profile."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Het idee achter impactanalyse: volg de lineage naar beneden en zie alles wat van silver.metingen afhangt, met het aantal stappen ertussen.",
-    "language": "sql",
-    "code": "WITH RECURSIVE afhankelijk AS (\n  SELECT doel, 1 AS stap FROM lineage WHERE bron = 'silver.metingen'\n  UNION ALL\n  SELECT l.doel, a.stap + 1 FROM lineage l JOIN afhankelijk a ON l.bron = a.doel\n)\nSELECT doel, min(stap) AS stappen_verderop\nFROM afhankelijk GROUP BY doel ORDER BY stappen_verderop, doel;",
-    "result": {
-     "columns": [
-      "doel",
-      "stappen_verderop"
-     ],
-     "rows": [
-      [
-       "gold.dag_temperatuur",
-       1
-      ],
-      [
-       "gold.maand_neerslag",
-       1
-      ],
-      [
-       "dashboard.weer",
-       2
-      ]
-     ]
-    },
-    "note": "Zo werkt het idee in gewone SQL op een eigen lineage-tabel; Unity Catalog toont de impactanalyse in de lineage-weergave, met impactniveau en eigenaar erbij."
-   },
-   "terms": [
-    {
-     "term": "impactanalyse",
-     "explanation": "Een overzicht van alles wat verderop afhangt van een tabel of kolom, zodat je vóór een wijziging ziet wat kan breken en wie je moet waarschuwen."
-    },
-    {
-     "term": "OpenSharing",
-     "explanation": "Het open deelprotocol van Databricks waarmee je tabellen en nu ook skills aan een ander deelt zonder kopie te maken."
-    },
-    {
-     "term": "Spark Declarative Pipelines",
-     "explanation": "Een manier om een pipeline te beschrijven als welke tabellen er moeten komen en hoe, waarna Spark zelf de volgorde en verwerking regelt."
-    },
-    {
-     "term": "Genie Code",
-     "explanation": "De AI-assistent in Databricks die in notebooks, dashboards en de editor code en objecten voor je maakt en aanpast."
-    },
-    {
-     "term": "compliance security profile",
-     "explanation": "Een instelling voor een Databricks-werkruimte met extra beveiliging en controles voor strenge regels, zoals HIPAA voor zorgdata."
-    }
-   ],
-   "soort": "release",
-   "fit": {
-    "score": 0.7,
-    "why": "Weekoverzicht met lineage- en Genie-nieuws, zoals je duim bij het vorige Databricks-weekoverzicht."
-   },
-   "labels": [
-    "databricks-weekoverzicht",
-    "impactanalyse-lineage",
-    "genie-migrate",
-    "opensharing"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "release",
-    "pts": 1
    }
   },
   {
@@ -2252,6 +1990,268 @@
     "by": "source",
     "name": "databricks_blog",
     "pts": -3
+   }
+  },
+  {
+   "id": "411c59930323",
+   "title": "How Anthropic's engineers turn ideas into AI agents",
+   "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+   "source_id": "claude_blog",
+   "published_at": "2026-12-07T00:00:00Z",
+   "fetched_at": "2026-12-08T03:13:11.101944Z",
+   "summary": "De engineers die Anthropic bij grote klanten neerzet, volgen vijf fasen en dertien stappen. De kern: vooraf vastleggen wat goed is, testen op echte gevallen en de agent eerst alleen laten meedraaien.",
+   "personal_relevance": "Een vaste volgorde om een agent op data eerlijk te testen voordat iemand op de uitkomst vertrouwt.",
+   "experiment": "Schrijf voor een eigen data-agent tien vragen over openbare KNMI-data met het juiste antwoord erbij. Laat Claude Code ze beantwoorden via je read-only SQL en tel hoeveel kloppen. Bewaar de set in Git als je eerste golden dataset.",
+   "limitations": [
+    "Het stuk beschrijft werk bij grote organisaties; voor één persoon is een kleinere versie nodig.",
+    "Er staan geen cijfers in over hoe goed agents na dit proces presteren; de grafieken zijn volgens de bron illustratief.",
+    "Anthropic raadt echte productiegegevens aan voor evals; in de zorg mag dat met externe AI niet zonder werkdata-afspraken."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Building effective agents",
+     "url": "https://www.anthropic.com/research/building-effective-agents"
+    },
+    {
+     "label": "Demystifying evals for AI agents",
+     "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+    },
+    {
+     "label": "Claude Agent SDK",
+     "url": "https://docs.claude.com/en/docs/agent-sdk/overview"
+    },
+    {
+     "label": "Writing effective tools for agents",
+     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "claude_ai_development",
+    "ai_evaluation_observability"
+   ],
+   "groups": [
+    "agents",
+    "claude"
+   ],
+   "relevance_score": 92,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.85,
+    "source": 0.51,
+    "quality": 0.6,
+    "feedback": 0.02,
+    "fit": 0.05,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-08T03:38:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Anthropic deelt zijn 13 stappen van idee naar agent in productie",
+   "story": [
+    "Anthropic beschrijft hoe zijn forward deployed engineers (engineers die bij de klant meebouwen) één agent van idee naar productie brengen. Het proces telt vijf fasen en dertien stappen: prioriteren, ontdekken en ontwerpen, bouwen en bewijzen, live gaan en onderhouden. Het stuk is lang en praktisch; er staan weinig harde cijfers in.",
+    "Het begint met de vraag of een taak wel 'agentvormig' is. Is het werk meerstaps, vraagt het oordeel en kun je de uitkomst controleren? Volledig voorspelbaar werk krijgt gewone code, geen agent. Daarna leggen de engineers in een Agent Requirement Document vast wat de agent moet doen, welke grenzen gelden en hoe je succes meet. Die criteria liggen vast vóórdat er gebouwd wordt.",
+    "Het hart van de aanpak zijn de evals. Je verzamelt een golden dataset: echte gevallen met het goede antwoord, liefst kopieën uit productie, die de agent ziet via nagebouwde MCP-servers. Een harnas draait alle gevallen en geeft een score. Daarna verbeter je in rondes: traces lezen, fouten groeperen, de grootste groep eerst oplossen en opnieuw testen. Claude Code helpt daarbij met het analyseren van runs en het groeperen van fouten.",
+    "Voor live gaan draait de agent eerst in shadow mode: hij doet mee op echte gevallen, maar zijn uitkomst wordt niet gebruikt. Vakexperts beoordelen agent en bestaand proces met dezelfde maatstaf. Elke fout gaat terug in de golden dataset. Pas daarna volgt een go/no-go en een geleidelijke uitrol, met een vaste eigenaar en een duidelijke reden om terug te draaien.",
+    "Voor Dataflow is stap 07 direct bruikbaar in fase 7: leg vóór je eigen agent een kleine set vragen met bekende antwoorden vast, zodat je elke wijziging kunt meten. Het idee 'één MCP-server per bronsysteem' past ook bij een agent die zowel Unity Catalog als je dbt-artifacts leest."
+   ],
+   "key_facts": [
+    "Artikel van Abby Sticha (Anthropic) van 7 december 2026, over de werkwijze van Anthropics forward deployed engineers.",
+    "Het proces heeft 5 fasen en 13 stappen: prioriteren (01), ontdekken en ontwerpen (02-05), bouwen, evalueren en bewijzen (06-10), live gaan (11), onderhouden (12-13).",
+    "Eisen en acceptatiecriteria gaan in een Agent Requirement Document en liggen vast vóór de bouw; deterministisch werk krijgt gewone code in plaats van een agent.",
+    "Evals gebruiken een golden dataset van echte gevallen, liefst snapshots uit productie via mock-MCP-servers, met een held-out set; graders zijn code- of modelgebaseerd met een rubric.",
+    "Shadow mode: de agent draait naast het bestaande proces zonder uitvoering; fouten worden nieuwe eval-gevallen.",
+    "Genoemde bouwstenen: Claude Agent SDK, Claude Managed Agents (public beta), MCP-servers (meestal één per bronsysteem), skills en systeemprompts."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "forward deployed engineers",
+     "explanation": "Engineers van een leverancier die bij een klant meewerken om een toepassing samen te bouwen en in gebruik te nemen."
+    },
+    {
+     "term": "golden dataset",
+     "explanation": "Een vaste verzameling echte voorbeelden met het juiste antwoord, waarmee je meet of een AI-toepassing goed werkt."
+    },
+    {
+     "term": "evals",
+     "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
+    },
+    {
+     "term": "shadow mode",
+     "explanation": "Een proefstand waarin een nieuw systeem meedraait op echte gevallen, maar zijn uitkomst nog niet wordt gebruikt. Je vergelijkt het met de huidige werkwijze."
+    },
+    {
+     "term": "MCP-servers",
+     "explanation": "Programma's die via het Model Context Protocol tools en databronnen aanbieden aan een AI-assistent, zoals een stekker die op veel apparaten past."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.55,
+    "why": "Werkwijze voor agents met evals, zoals je duim bij dbt Wizard; eerdere praktijkstukken over agents vond je minder."
+   },
+   "labels": [
+    "agent-evals",
+    "golden-dataset",
+    "agent-harness"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "claude_ai_development",
+    "pts": 2
+   },
+   "project_ref": {
+    "fase": 7,
+    "quote": "Voor Dataflow is stap 07 direct bruikbaar in fase 7",
+    "why": "Een kleine evalset hoort bij het bouwen van je eigen agent."
+   }
+  },
+  {
+   "id": "f4ce43f9b4bd",
+   "title": "Azure Databricks: wat is er nieuw in week 48",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W48",
+   "source_id": "azure_databricks_release_notes",
+   "published_at": "2026-11-29T23:59:59Z",
+   "date_note": "De meldingen vallen in week 48 (23–29 november 2026); de release notes van Databricks dateren ze op 23 en 24 november 2026.",
+   "fetched_at": "2026-12-02T23:24:05.701669Z",
+   "summary": "In week 48 krijgt Unity Catalog in bèta een impactanalyse op de lineage. Genie Migrate zet T-SQL nu algemeen beschikbaar om naar Lakeflow-pipelines, en oude OpenSharing-tokens verlopen op 25 februari 2027.",
+   "personal_relevance": "Met de impactanalyse zie je vóór een wijziging in Silver of Gold welke modellen en dashboards erop leunen en wie de eigenaar is.",
+   "experiment": "Zet in een proefwerkruimte de impactanalyse aan en kies een Silver-tabel uit een openbare dataset. Vergelijk de lijst met wat dbt docs als downstream modellen toont, en kijk of Genie Code een bruikbare samenvatting met eigenaren geeft.",
+   "limitations": [
+    "Impactanalyse, Genie Search voor SharePoint en Genie Code voor alerts zijn nog bèta.",
+    "Dit overzicht is gemaakt uit de korte teksten van de release notes en de release notes van Databricks zelf; details per functie staan in de documentatie.",
+    "Of deze functies in Databricks Free Edition werken, staat niet in de release notes."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "Azure Databricks release notes (week 48)",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W48"
+    },
+    {
+     "label": "Impact analysis in Unity Catalog lineage",
+     "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/impact-analysis"
+    },
+    {
+     "label": "OpenSharing: token roteren",
+     "url": "https://docs.databricks.com/aws/en/opensharing/create-recipient-token#rotate-token"
+    },
+    {
+     "label": "Artifact Registry",
+     "url": "https://docs.databricks.com/aws/en/artifact-registry/"
+    }
+   ],
+   "topics": [
+    "metadata_lineage_catalogs",
+    "ai_on_data_platform",
+    "databricks_data_engineering",
+    "data_governance_privacy"
+   ],
+   "groups": [
+    "kwaliteit",
+    "ai_context",
+    "databricks"
+   ],
+   "relevance_score": 91,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.6,
+    "source": 1.0,
+    "quality": 0.62,
+    "feedback": 0.01,
+    "fit": 0.2
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-30T03:21:00Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "Unity Catalog laat zien wat breekt als je een tabel wijzigt",
+   "story": [
+    "Eerst iets waar je zelf op moet letten. Deel je tabellen met OpenSharing via een token voor open ontvangers, dan verlopen oude tokens vanzelf op 25 februari 2027. Het gaat om tokens van vóór 25 februari 2026 zonder einddatum of met een latere einddatum. Eerder lag die grens op 8 december 2026. Databricks raadt aan zulke tokens vóór die datum te vervangen (roteren); nieuwe tokens krijgen een eigen adres per ontvanger.",
+    "Het grootste nieuws voor jouw werk is de impactanalyse (impact analysis) in de lineage van Unity Catalog, nu in bèta. Kies een tabel of kolom en je ziet welke tabellen, views en andere objecten verderop ervan afhangen. Bij elk object staat hoe zwaar het geraakt wordt en wie de eigenaar is. Het werkt als een stamboom die je naar beneden volgt: verander je de grootouder, dan zie je meteen alle kleinkinderen. Genie Code kan die impact samenvatten en een CSV met de eigenaren maken, zodat je weet wie je moet waarschuwen.",
+    "Ook Genie Migrate gaat een stap verder. Het zet T-SQL-scripts uit SQL Server en Azure Synapse om naar Lakeflow-pipelines, en dat is nu algemeen beschikbaar (GA). Je kiest Spark Declarative Pipelines als doel, groepeert je bestanden en kiest per groep een catalogus en schema. Elke groep wordt één serverless pipeline, die eerst met een proefrun (dry run) wordt gecontroleerd.",
+    "Voor AI op je eigen data zijn er twee bèta's met Genie. Genie Search kan nu bestanden uit SharePoint Online indexeren, zodat Genie One die samen met je andere bronnen doorzoekt. Gebruikers zien alleen bestanden die ze in SharePoint al mogen openen. En een alert kan Genie Code laten onderzoeken waarom hij afging, zodra hij op Triggered of Error springt.",
+    "Tot slot twee dingen voor het platform. Artifact Registry is algemeen beschikbaar: je bewaart containerimages als objecten in Unity Catalog, met rechten zoals bij een tabel. En vanaf januari 2027 staat versie 2 van ai_forecast standaard aan in werkruimten met het compliance security profile, de extra beveiligde instelling voor strenge regels. Die versie gebruikt een foundation model voor de voorspelling."
+   ],
+   "key_facts": [
+    "Actie: legacy OpenSharing open recipient tokens van vóór 25 februari 2026, zonder einddatum of met een einddatum na 25 februari 2027, verlopen nu automatisch op 25 februari 2027 in plaats van 8 december 2026. Roteren vóór die datum; geroteerde tokens gebruiken het nieuwe recipient-specifieke adres.",
+    "Beta: Impact analysis in Unity Catalog lineage toont de downstream objecten die van een tabel of kolom afhangen, met impactniveau en eigenaar; Genie Code kan de impact samenvatten en een CSV met eigenaren exporteren.",
+    "GA: Genie Migrate zet T-SQL-scripts uit SQL Server en Azure Synapse dedicated SQL pools om naar Lakeflow-pipelines; doel Spark Declarative Pipelines, per groep een catalogus en schema, elke groep wordt één serverless pipeline die met een dry run wordt gevalideerd.",
+    "Beta: Genie Search indexeert SharePoint Online-bestanden voor Genie One; gebruikers zien alleen bestanden waar ze in SharePoint al toegang toe hebben. Beta: Genie Code-analyse voor alerts start een onderzoek als een alert naar Triggered of Error gaat (vereist de Alertv2 Genie Analysis-preview).",
+    "GA: Artifact Registry bewaart containerimages als governed assets in Unity Catalog, te bekijken in Catalog Explorer en te beheren met de databricks software-artifacts-commando's.",
+    "Aangekondigd: vanaf januari 2027 is ai_forecast versie 2 (gebruikt een foundation model) standaard beschikbaar in werkruimten met het compliance security profile."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Het idee achter impactanalyse: volg de lineage naar beneden en zie alles wat van silver.metingen afhangt, met het aantal stappen ertussen.",
+    "language": "sql",
+    "code": "WITH RECURSIVE afhankelijk AS (\n  SELECT doel, 1 AS stap FROM lineage WHERE bron = 'silver.metingen'\n  UNION ALL\n  SELECT l.doel, a.stap + 1 FROM lineage l JOIN afhankelijk a ON l.bron = a.doel\n)\nSELECT doel, min(stap) AS stappen_verderop\nFROM afhankelijk GROUP BY doel ORDER BY stappen_verderop, doel;",
+    "result": {
+     "columns": [
+      "doel",
+      "stappen_verderop"
+     ],
+     "rows": [
+      [
+       "gold.dag_temperatuur",
+       1
+      ],
+      [
+       "gold.maand_neerslag",
+       1
+      ],
+      [
+       "dashboard.weer",
+       2
+      ]
+     ]
+    },
+    "note": "Zo werkt het idee in gewone SQL op een eigen lineage-tabel; Unity Catalog toont de impactanalyse in de lineage-weergave, met impactniveau en eigenaar erbij."
+   },
+   "terms": [
+    {
+     "term": "impactanalyse",
+     "explanation": "Een overzicht van alles wat verderop afhangt van een tabel of kolom, zodat je vóór een wijziging ziet wat kan breken en wie je moet waarschuwen."
+    },
+    {
+     "term": "OpenSharing",
+     "explanation": "Het open deelprotocol van Databricks waarmee je tabellen en nu ook skills aan een ander deelt zonder kopie te maken."
+    },
+    {
+     "term": "Spark Declarative Pipelines",
+     "explanation": "Een manier om een pipeline te beschrijven als welke tabellen er moeten komen en hoe, waarna Spark zelf de volgorde en verwerking regelt."
+    },
+    {
+     "term": "Genie Code",
+     "explanation": "De AI-assistent in Databricks die in notebooks, dashboards en de editor code en objecten voor je maakt en aanpast."
+    },
+    {
+     "term": "compliance security profile",
+     "explanation": "Een instelling voor een Databricks-werkruimte met extra beveiliging en controles voor strenge regels, zoals HIPAA voor zorgdata."
+    }
+   ],
+   "soort": "release",
+   "fit": {
+    "score": 0.7,
+    "why": "Weekoverzicht met lineage- en Genie-nieuws, zoals je duim bij het vorige Databricks-weekoverzicht."
+   },
+   "labels": [
+    "databricks-weekoverzicht",
+    "impactanalyse-lineage",
+    "genie-migrate",
+    "opensharing"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "release",
+    "pts": 1
    }
   },
   {
@@ -3927,7 +3927,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.37,
+    "recency": 0.36,
     "source": 0.85,
     "quality": 0.8,
     "feedback": -0.05,
@@ -4506,7 +4506,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.73,
+    "recency": 0.72,
     "source": 0.85,
     "quality": 0.68,
     "feedback": -0.07,
@@ -12111,11 +12111,10 @@
     "44f76c8bfa0f",
     "216eab677a97",
     "9cdcaec08381",
-    "9fa51654bab7",
-    "9204ea2d5973"
+    "9fa51654bab7"
    ],
-   "generated_at": "2026-12-09T05:13:13Z",
-   "since": "2026-11-19",
+   "generated_at": "2026-12-10T05:20:00Z",
+   "since": "2026-11-20",
    "last": "2026-12-07",
    "week": 4,
    "prev_week": 2,
@@ -12140,7 +12139,7 @@
     "e277391e1ad3",
     "e7332a78bea8"
    ],
-   "generated_at": "2026-12-09T05:13:13Z",
+   "generated_at": "2026-12-10T05:20:00Z",
    "since": "2026-11-22",
    "last": "2026-12-07",
    "week": 3,
@@ -12149,8 +12148,8 @@
   },
   {
    "id": "genie-onderzoekt-storingen",
-   "title": "Genie neemt pipelinewerk over: bouwen, bewaken en storingen uitzoeken",
-   "summary": "Databricks laat Genie steeds meer engineeringwerk doen: Genie ZeroOps (publieke bèta) bewaakt jobs en pipelines, zoekt bij een fout de oorzaak in logs, code en lineage en wijzigt niets zonder jouw goedkeuring, en een alert kan Genie Code laten uitzoeken waarom hij afging. De impactanalyse in Unity Catalog (bèta) laat zien wat verderop breekt als je een tabel wijzigt. Nieuw deze week: Genie Code bouwde een compleet ML-traject, van notebook tot bundel met dev en prod die elke maandag draait; de auteur zegt wel steeds dat je de code moet controleren.",
+   "title": "AI-agents nemen pipelinewerk over: bouwen, bewaken en storingen uitzoeken",
+   "summary": "Databricks laat Genie steeds meer engineeringwerk doen: de impactanalyse in Unity Catalog (bèta) laat zien wat verderop breekt als je een tabel wijzigt, en een alert kan Genie Code laten uitzoeken waarom hij afging. Genie Code bouwde een compleet ML-traject, van notebook tot bundel met dev en prod die elke maandag draait; de auteur zegt wel steeds dat je de code moet controleren. Nieuw erbij: OpenAlex laat bijna alle wijzigingen aan zijn nachtelijke pipeline door AI-codeeragents maken, met Claude-skills die de pipeline beschrijven en mensen die de uitkomst goedkeuren.",
    "topics": [
     "databricks_data_engineering",
     "data_quality_observability",
@@ -12158,15 +12157,15 @@
    ],
    "article_ids": [
     "99c9ff9d2194",
-    "f4ce43f9b4bd",
-    "408df9c189db"
+    "e5da10cba9ec",
+    "f4ce43f9b4bd"
    ],
-   "generated_at": "2026-12-09T05:13:13Z",
-   "since": "2026-11-19",
+   "generated_at": "2026-12-10T05:20:00Z",
+   "since": "2026-11-29",
    "last": "2026-12-03",
-   "week": 1,
+   "week": 2,
    "prev_week": 1,
-   "status": "speelt"
+   "status": "groeit"
   }
  ],
  "weekly": {
