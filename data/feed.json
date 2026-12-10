@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-10T05:14:44.592400Z",
+ "generated_at": "2026-12-10T06:33:30.188083Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-08T03:42:00Z",
@@ -1150,7 +1150,7 @@
    "relevance_score": 95,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.74,
+    "recency": 0.73,
     "source": 0.68,
     "quality": 0.75,
     "feedback": 0.01,
@@ -1769,7 +1769,7 @@
    "relevance_score": 92,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.66,
+    "recency": 0.65,
     "source": 0.85,
     "quality": 0.58,
     "feedback": -0.03,
@@ -3052,7 +3052,7 @@
    "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.89,
+    "recency": 0.88,
     "source": 0.85,
     "quality": 0.67,
     "feedback": -0.03,
@@ -4966,7 +4966,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.37,
+    "recency": 0.36,
     "source": 0.85,
     "quality": 0.6,
     "feedback": -0.04,
@@ -16732,20 +16732,6 @@
  "runs": {
   "date": "2026-12-10",
   "tasks": {
-   "uitleggen": {
-    "status": "mislukt",
-    "summary": "Geen artikelen uitgelegd: geen van de 12 artikelen op de werklijst was vannacht te openen, ze blijven staan voor Inhalen.",
-    "finished_at": "2026-12-10T03:30:07Z",
-    "problems": [
-     "WebFetch weigerde alle 12 artikeladressen (PROVENANCE_REQUIRED: toestemmingsverzoek niet beantwoord).",
-     "Ook via WebSearch op exacte titel plus site werd geen van de 12 artikelen gevonden (vermoedelijk nog niet geïndexeerd); ze blijven op de werklijst: dbt lint, Claude-PR-review, SPECTER3, Claude Tag GA, Purview-labels in Claude Enterprise, Unhobbling agent harnesses, Supply Chain Scanner, Lakehouse//RT op Postgres-opslag, Lakebase vs Lakehouse, Spark real-time, Unity Gateway Smart Router, Fabric data agent query templates.",
-     "add_repo was niet beschikbaar als tool; personal-data-platform stond al gekloond en is opgehaald met --depth 200, Dataflow-stap gelukt."
-    ],
-    "counts": {
-     "uitgelegd": 0,
-     "overgeslagen": 0
-    }
-   },
    "overzicht": {
     "status": "ok",
     "summary": "3 trends bijgewerkt (OpenAlex toegevoegd aan de trend over AI-agents in pipelinewerk, artikelen van 19 november eruit); geen interesseverzoeken of toelichtingen; geen stukken zonder begrippen die aangevuld konden worden.",
@@ -16767,6 +16753,34 @@
      "verdiepingen": 0,
      "keuzes": 5,
      "inspiratie": 1
+    }
+   },
+   "inhalen": {
+    "status": "mislukt",
+    "summary": "Uitleggen opnieuw geprobeerd, maar geen van de 12 artikelen was te openen; ze blijven op de werklijst.",
+    "finished_at": "2026-12-10T06:33:14Z",
+    "problems": [
+     "Alleen uitleggen ontbrak; WebFetch weigerde de adressen (PROVENANCE_REQUIRED) en WebSearch vond geen link naar dezelfde artikelen."
+    ],
+    "counts": {
+     "ingehaald_taken": 0,
+     "uitgelegd": 0,
+     "overgeslagen": 0,
+     "niet_bereikbaar": 12
+    }
+   },
+   "uitleggen": {
+    "status": "mislukt",
+    "summary": "Geen artikelen uitgelegd: ook bij het inhalen was geen van de 12 artikelen op de werklijst te openen; ze blijven staan.",
+    "finished_at": "2026-12-10T06:33:14Z",
+    "problems": [
+     "Nachtrun (03:12 UTC) en inhaalrun (06:27 UTC): WebFetch weigerde de artikeladressen (PROVENANCE_REQUIRED, toestemmingsverzoek niet beantwoord).",
+     "WebSearch op titel plus site gaf voor geen van de 12 artikelen een link naar hetzelfde artikel; ze blijven op de werklijst: dbt lint, Claude-PR-review, SPECTER3, Claude Tag GA, Purview-labels in Claude Enterprise, Unhobbling agent harnesses, Supply Chain Scanner, Lakehouse//RT op Postgres-opslag, Lakebase vs Lakehouse, Spark real-time, Unity Gateway Smart Router, Fabric data agent query templates.",
+     "Geen artikel viel op titel en excerpt duidelijk onder overslaan; data/to_tag.json was leeg. Feed en Dataflow-voortgang waren al van vandaag."
+    ],
+    "counts": {
+     "uitgelegd": 0,
+     "overgeslagen": 0
     }
    }
   }
@@ -16869,7 +16883,7 @@
   "kinds": {
    "praktijk": 0.52,
    "praktisch": 0.84,
-   "achtergrond": 0.57,
+   "achtergrond": 0.56,
    "aankondiging": 0.93,
    "mening": 0.32,
    "release": 0.57
