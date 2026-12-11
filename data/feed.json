@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-11T05:14:30.507089Z",
+ "generated_at": "2026-12-11T06:35:16.107460Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
- "last_article_added_at": "2026-12-11T03:26:36Z",
+ "last_article_added_at": "2026-12-11T06:34:52Z",
  "last_successful_update": "2026-12-11T03:13:13.323146Z",
  "groups": [
   {
@@ -895,7 +895,7 @@
    "relevance_score": 98,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.41,
+    "recency": 0.4,
     "source": 1.0,
     "quality": 0.62,
     "feedback": 0.01,
@@ -1119,7 +1119,7 @@
    "relevance_score": 97,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.9,
+    "recency": 0.89,
     "source": 0.68,
     "quality": 0.73,
     "feedback": 0.02,
@@ -1371,7 +1371,7 @@
    "relevance_score": 97,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.99,
+    "recency": 0.98,
     "source": 0.85,
     "quality": 0.75,
     "feedback": -0.02,
@@ -1594,129 +1594,6 @@
    }
   },
   {
-   "id": "17c7e0f0f732",
-   "title": "How to cost-effectively use warehouse AI functions in your dbt project",
-   "url": "https://docs.getdbt.com/blog/ai-function-guardrails",
-   "source_id": "dbt_developer_blog",
-   "published_at": "2026-12-04T00:00:00Z",
-   "fetched_at": "2026-12-04T16:43:31.365308Z",
-   "summary": "dbt Labs laat zien hoe je AI-functies in SQL betaalbaar houdt: een steekproef buiten productie, vooraf de kosten schatten, incrementeel bouwen en een volledige herbouw blokkeren.",
-   "personal_relevance": "Wie AI-functies op Silver-data in een dbt-model zet, wil dat niet elke run alles opnieuw door het model gaat; dit zijn vier eenvoudige configuraties om dat te voorkomen.",
-   "experiment": "Maak een klein incrementeel dbt-model op een openbare dataset met teksten (bijv. 200 openbare productreviews) dat ai_classify aanroept, met de 50-rijen-steekproef buiten productie en de full_refresh-vangrail. Draai dbt run --full-refresh en kijk of het model echt alleen nieuwe rijen verwerkt.",
-   "limitations": [
-    "De voorbeelden en prijzen gaan over Snowflake Cortex; voor Databricks verwijst de post alleen naar de documentatie.",
-    "Een willekeurige steekproef van 50 rijen kan dure, lange teksten missen, dus de schatting is grof.",
-    "De full_refresh-vangrail beschermt ook tegen een herbouw die je wél nodig hebt, bijvoorbeeld na een nieuwe prompt; dat moet je dan zelf onthouden."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "dbt: speciale omgevingsvariabelen",
-     "url": "https://docs.getdbt.com/docs/build/environment-variables#special-environment-variables"
-    },
-    {
-     "label": "dbt: full_refresh-config",
-     "url": "https://docs.getdbt.com/reference/resource-configs/full_refresh"
-    },
-    {
-     "label": "Databricks: AI-functies",
-     "url": "https://docs.databricks.com/aws/en/large-language-models/ai-functions"
-    },
-    {
-     "label": "Snowflake: verbruik van Cortex AI-functies",
-     "url": "https://docs.snowflake.com/en/sql-reference/account-usage/cortex_ai_functions_usage_history"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "dbt_analytics_engineering",
-    "sql_spark_sql"
-   ],
-   "groups": [
-    "ai_context",
-    "dbt",
-    "databricks"
-   ],
-   "relevance_score": 95,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.7,
-    "source": 0.68,
-    "quality": 0.75,
-    "feedback": 0.01,
-    "fit": 0.3
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-05T06:40:09Z",
-   "reading_minutes": 4,
-   "format_version": 2,
-   "headline": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening",
-   "story": [
-    "AI-functies in SQL, zoals AI_CLASSIFY en AI_COMPLETE in Snowflake Cortex, schrijf je in één regel. Maar je betaalt per token. Draait een model elke keer alle rijen opnieuw door het taalmodel, in ontwikkeling, in CI én elke nacht in productie, dan loopt de rekening snel op. Drie developer advocates van dbt Labs beschrijven daarom vier vangrails, met een verzonnen winkel die klantreviews in thema's indeelt.",
-    "De eerste vangrail: buiten productie alleen een steekproef. Een Jinja-voorwaarde op de omgevingsvariabele DBT_CLOUD_ENVIRONMENT_TYPE zet er in ontwikkeling en CI een filter op van 50 willekeurige rijen. In dbt Core gebruik je target.name of een eigen variabele. De tweede: schat de kosten vóór je uitrolt. Je draait de steekproef, kijkt in het verbruiksoverzicht van je warehouse wat die kostte en rekent door naar alle rijen. Kostten 50 rijen 4 cent, dan kosten 60.000 rijen ongeveer 48 dollar. Die schatting zet je in de pull request.",
-    "De derde: bouw incrementeel, zodat elke review maar één keer wordt ingedeeld en het resultaat bewaard blijft. De vierde is de slimste. Met de config full_refresh = var('refresh_review_tags', false) negeert het model de vlag --full-refresh. Een gewone volledige herbouw (full refresh) van het hele project verwerkt dan toch alleen de nieuwe reviews. Wil je het model echt opnieuw opbouwen, dan geef je de variabele de waarde null mee én de vlag. Zo gebeurt het alleen met opzet.",
-    "Hoeveel het kost, hangt af van de hoeveelheid tekst. De auteurs schatten 50.000 korte reviews op ongeveer 4 miljoen tokens (10 tot 12 dollar); supporttickets kunnen tien tot honderd keer meer kosten. De voorbeelden gaan over Snowflake, maar de vangrails zijn gewone dbt-configuratie. De post verwijst ook naar de AI-functies van Databricks. Gebruik je ai_query of ai_classify in een dbt-model op Silver-data, dan werken dezelfde vier stappen daar ook."
-   ],
-   "key_facts": [
-    "Blog van Benoit Perigaud, Doug Beatty en Mirna Wong (dbt Labs), gepubliceerd op 4 december 2026.",
-    "Vier vangrails: steekproef buiten productie, kosten vooraf schatten, incrementeel bouwen, en een per ongeluk volledige herbouw blokkeren.",
-    "Buiten productie filtert het voorbeeld op 50 willekeurige rijen via de omgevingsvariabele DBT_CLOUD_ENVIRONMENT_TYPE, die het dbt-platform zelf zet; target.name kan ook.",
-    "Rekenvoorbeeld: kostten 50 rijen $0,04, dan kosten 60.000 rijen ongeveer $48.",
-    "Verbruiksgegevens kunnen per warehouse enkele minuten tot 24 uur achterlopen.",
-    "Het incrementele model gebruikt unique_key = 'review_id' en filtert in incrementele runs op _fivetran_synced.",
-    "full_refresh = var('refresh_review_tags', false) voorkomt dat --full-refresh het model herbouwt; opzettelijk herbouwen met --full-refresh en --vars '{\"refresh_review_tags\": null}'.",
-    "Schatting: 50.000 reviews van tweetlengte zijn ongeveer 4 miljoen tokens (ongeveer $10–12); supporttickets één tot twee ordes van grootte meer.",
-    "Snowflake Decision (public preview) kost volgens de post 4,2 cent per miljoen tokens voor classificatie in grote volumes.",
-    "Dit is deel 1 van een reeks; deel 2 en 3 gaan over door AI voorgestelde onderwerpen en het sorteren van een supportinbox."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "De twee vangrails uit de post die je in elk dbt-model kunt zetten: buiten productie alleen 50 willekeurige rijen, en een volledige herbouw alleen met opzet.",
-    "language": "sql",
-    "code": "-- In de config van het model: --full-refresh wordt genegeerd\n-- tenzij je refresh_review_tags op null zet\n{{ config(\n    materialized = 'incremental',\n    unique_key = 'review_id',\n    full_refresh = var('refresh_review_tags', false)\n) }}\n\n-- Onderaan de query: buiten productie maar 50 rijen\n{% if env_var('DBT_CLOUD_ENVIRONMENT_TYPE', '') != 'prod' %}\n    qualify row_number() over (order by random()) <= 50\n{% endif %}\n\n-- Bewust opnieuw opbouwen:\n-- dbt run -s reviews_classified --full-refresh --vars '{\"refresh_review_tags\": null}'",
-    "note": "De regels komen uit de post; de config-regel is daar in stukken getoond en hier samengezet. In dbt Core zet niemand DBT_CLOUD_ENVIRONMENT_TYPE: gebruik daar target.name."
-   },
-   "terms": [
-    {
-     "term": "AI_CLASSIFY",
-     "explanation": "Een SQL-functie in Snowflake Cortex die een taalmodel een tekst laat indelen in een van de categorieën die je opgeeft."
-    },
-    {
-     "term": "Jinja",
-     "explanation": "De sjabloontaal in dbt waarmee je voorwaarden, lussen en variabelen in je SQL zet voordat de query naar het warehouse gaat."
-    },
-    {
-     "term": "CI",
-     "explanation": "Continuous integration: bij elke wijziging draaien automatisch tests en controles, zodat fouten snel opvallen."
-    },
-    {
-     "term": "full refresh",
-     "explanation": "Een dbt-run die een incrementeel model helemaal opnieuw opbouwt in plaats van alleen nieuwe rijen toe te voegen."
-    },
-    {
-     "term": "tokens",
-     "explanation": "De stukjes tekst waarin een taalmodel rekent. Meer tokens betekent meer kosten en vaak een tragere agent."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.8,
-    "why": "Praktisch dbt-stuk met code over kosten en incrementeel bouwen, zoals je duimen voor dbt State en 'dbt hoeft niet elke nacht alles opnieuw te bouwen'."
-   },
-   "labels": [
-    "ai-functies-in-sql",
-    "incrementele-modellen",
-    "query-kosten"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "dbt_developer_blog",
-    "pts": 1
-   }
-  },
-  {
    "id": "905562b7af62",
    "title": "Azure Databricks: wat is er nieuw in week 46",
    "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W46",
@@ -1828,6 +1705,129 @@
     "fase": 5,
     "quote": "Voor Dataflow kun je in fase 5 zo een job steeds de data van de vorige dag laten ophalen.",
     "why": "Datumparameters in jobs passen bij het plannen van het dagelijkse ophalen."
+   }
+  },
+  {
+   "id": "17c7e0f0f732",
+   "title": "How to cost-effectively use warehouse AI functions in your dbt project",
+   "url": "https://docs.getdbt.com/blog/ai-function-guardrails",
+   "source_id": "dbt_developer_blog",
+   "published_at": "2026-12-04T00:00:00Z",
+   "fetched_at": "2026-12-04T16:43:31.365308Z",
+   "summary": "dbt Labs laat zien hoe je AI-functies in SQL betaalbaar houdt: een steekproef buiten productie, vooraf de kosten schatten, incrementeel bouwen en een volledige herbouw blokkeren.",
+   "personal_relevance": "Wie AI-functies op Silver-data in een dbt-model zet, wil dat niet elke run alles opnieuw door het model gaat; dit zijn vier eenvoudige configuraties om dat te voorkomen.",
+   "experiment": "Maak een klein incrementeel dbt-model op een openbare dataset met teksten (bijv. 200 openbare productreviews) dat ai_classify aanroept, met de 50-rijen-steekproef buiten productie en de full_refresh-vangrail. Draai dbt run --full-refresh en kijk of het model echt alleen nieuwe rijen verwerkt.",
+   "limitations": [
+    "De voorbeelden en prijzen gaan over Snowflake Cortex; voor Databricks verwijst de post alleen naar de documentatie.",
+    "Een willekeurige steekproef van 50 rijen kan dure, lange teksten missen, dus de schatting is grof.",
+    "De full_refresh-vangrail beschermt ook tegen een herbouw die je wél nodig hebt, bijvoorbeeld na een nieuwe prompt; dat moet je dan zelf onthouden."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "dbt: speciale omgevingsvariabelen",
+     "url": "https://docs.getdbt.com/docs/build/environment-variables#special-environment-variables"
+    },
+    {
+     "label": "dbt: full_refresh-config",
+     "url": "https://docs.getdbt.com/reference/resource-configs/full_refresh"
+    },
+    {
+     "label": "Databricks: AI-functies",
+     "url": "https://docs.databricks.com/aws/en/large-language-models/ai-functions"
+    },
+    {
+     "label": "Snowflake: verbruik van Cortex AI-functies",
+     "url": "https://docs.snowflake.com/en/sql-reference/account-usage/cortex_ai_functions_usage_history"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "dbt_analytics_engineering",
+    "sql_spark_sql"
+   ],
+   "groups": [
+    "ai_context",
+    "dbt",
+    "databricks"
+   ],
+   "relevance_score": 94,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.7,
+    "source": 0.68,
+    "quality": 0.75,
+    "feedback": 0.01,
+    "fit": 0.3
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-05T06:40:09Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening",
+   "story": [
+    "AI-functies in SQL, zoals AI_CLASSIFY en AI_COMPLETE in Snowflake Cortex, schrijf je in één regel. Maar je betaalt per token. Draait een model elke keer alle rijen opnieuw door het taalmodel, in ontwikkeling, in CI én elke nacht in productie, dan loopt de rekening snel op. Drie developer advocates van dbt Labs beschrijven daarom vier vangrails, met een verzonnen winkel die klantreviews in thema's indeelt.",
+    "De eerste vangrail: buiten productie alleen een steekproef. Een Jinja-voorwaarde op de omgevingsvariabele DBT_CLOUD_ENVIRONMENT_TYPE zet er in ontwikkeling en CI een filter op van 50 willekeurige rijen. In dbt Core gebruik je target.name of een eigen variabele. De tweede: schat de kosten vóór je uitrolt. Je draait de steekproef, kijkt in het verbruiksoverzicht van je warehouse wat die kostte en rekent door naar alle rijen. Kostten 50 rijen 4 cent, dan kosten 60.000 rijen ongeveer 48 dollar. Die schatting zet je in de pull request.",
+    "De derde: bouw incrementeel, zodat elke review maar één keer wordt ingedeeld en het resultaat bewaard blijft. De vierde is de slimste. Met de config full_refresh = var('refresh_review_tags', false) negeert het model de vlag --full-refresh. Een gewone volledige herbouw (full refresh) van het hele project verwerkt dan toch alleen de nieuwe reviews. Wil je het model echt opnieuw opbouwen, dan geef je de variabele de waarde null mee én de vlag. Zo gebeurt het alleen met opzet.",
+    "Hoeveel het kost, hangt af van de hoeveelheid tekst. De auteurs schatten 50.000 korte reviews op ongeveer 4 miljoen tokens (10 tot 12 dollar); supporttickets kunnen tien tot honderd keer meer kosten. De voorbeelden gaan over Snowflake, maar de vangrails zijn gewone dbt-configuratie. De post verwijst ook naar de AI-functies van Databricks. Gebruik je ai_query of ai_classify in een dbt-model op Silver-data, dan werken dezelfde vier stappen daar ook."
+   ],
+   "key_facts": [
+    "Blog van Benoit Perigaud, Doug Beatty en Mirna Wong (dbt Labs), gepubliceerd op 4 december 2026.",
+    "Vier vangrails: steekproef buiten productie, kosten vooraf schatten, incrementeel bouwen, en een per ongeluk volledige herbouw blokkeren.",
+    "Buiten productie filtert het voorbeeld op 50 willekeurige rijen via de omgevingsvariabele DBT_CLOUD_ENVIRONMENT_TYPE, die het dbt-platform zelf zet; target.name kan ook.",
+    "Rekenvoorbeeld: kostten 50 rijen $0,04, dan kosten 60.000 rijen ongeveer $48.",
+    "Verbruiksgegevens kunnen per warehouse enkele minuten tot 24 uur achterlopen.",
+    "Het incrementele model gebruikt unique_key = 'review_id' en filtert in incrementele runs op _fivetran_synced.",
+    "full_refresh = var('refresh_review_tags', false) voorkomt dat --full-refresh het model herbouwt; opzettelijk herbouwen met --full-refresh en --vars '{\"refresh_review_tags\": null}'.",
+    "Schatting: 50.000 reviews van tweetlengte zijn ongeveer 4 miljoen tokens (ongeveer $10–12); supporttickets één tot twee ordes van grootte meer.",
+    "Snowflake Decision (public preview) kost volgens de post 4,2 cent per miljoen tokens voor classificatie in grote volumes.",
+    "Dit is deel 1 van een reeks; deel 2 en 3 gaan over door AI voorgestelde onderwerpen en het sorteren van een supportinbox."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "De twee vangrails uit de post die je in elk dbt-model kunt zetten: buiten productie alleen 50 willekeurige rijen, en een volledige herbouw alleen met opzet.",
+    "language": "sql",
+    "code": "-- In de config van het model: --full-refresh wordt genegeerd\n-- tenzij je refresh_review_tags op null zet\n{{ config(\n    materialized = 'incremental',\n    unique_key = 'review_id',\n    full_refresh = var('refresh_review_tags', false)\n) }}\n\n-- Onderaan de query: buiten productie maar 50 rijen\n{% if env_var('DBT_CLOUD_ENVIRONMENT_TYPE', '') != 'prod' %}\n    qualify row_number() over (order by random()) <= 50\n{% endif %}\n\n-- Bewust opnieuw opbouwen:\n-- dbt run -s reviews_classified --full-refresh --vars '{\"refresh_review_tags\": null}'",
+    "note": "De regels komen uit de post; de config-regel is daar in stukken getoond en hier samengezet. In dbt Core zet niemand DBT_CLOUD_ENVIRONMENT_TYPE: gebruik daar target.name."
+   },
+   "terms": [
+    {
+     "term": "AI_CLASSIFY",
+     "explanation": "Een SQL-functie in Snowflake Cortex die een taalmodel een tekst laat indelen in een van de categorieën die je opgeeft."
+    },
+    {
+     "term": "Jinja",
+     "explanation": "De sjabloontaal in dbt waarmee je voorwaarden, lussen en variabelen in je SQL zet voordat de query naar het warehouse gaat."
+    },
+    {
+     "term": "CI",
+     "explanation": "Continuous integration: bij elke wijziging draaien automatisch tests en controles, zodat fouten snel opvallen."
+    },
+    {
+     "term": "full refresh",
+     "explanation": "Een dbt-run die een incrementeel model helemaal opnieuw opbouwt in plaats van alleen nieuwe rijen toe te voegen."
+    },
+    {
+     "term": "tokens",
+     "explanation": "De stukjes tekst waarin een taalmodel rekent. Meer tokens betekent meer kosten en vaak een tragere agent."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.8,
+    "why": "Praktisch dbt-stuk met code over kosten en incrementeel bouwen, zoals je duimen voor dbt State en 'dbt hoeft niet elke nacht alles opnieuw te bouwen'."
+   },
+   "labels": [
+    "ai-functies-in-sql",
+    "incrementele-modellen",
+    "query-kosten"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "dbt_developer_blog",
+    "pts": 1
    }
   },
   {
@@ -1950,139 +1950,6 @@
     "fase": 7,
     "quote": "Voor Dataflow is dit interessant voor fase 7",
     "why": "In fase 7 bouw je een eigen MCP-server; die kan nu skills meeleveren en om akkoord vragen."
-   }
-  },
-  {
-   "id": "9fa51654bab7",
-   "title": "Business Knowledge Is Still King: Agentic Data Analysis Without a Data Team",
-   "url": "https://www.ssp.sh/blog/business-knowledge-still-king/",
-   "source_id": "simon_spati",
-   "published_at": "2026-11-20T04:40:08Z",
-   "date_note": "Ook verschenen op het MotherDuck-blog op 13 november 2026.",
-   "fetched_at": "2026-11-23T03:13:10.530143Z",
-   "summary": "Simon Späti laat zien hoe iemand zonder datateam met Claude en MCP een hele analyse bouwt, van ophalen tot dashboard. Zijn punt: de agent verlaagt de drempel, maar alleen kennis van het vak vangt de fouten.",
-   "personal_relevance": "Het laat concreet zien waar een data-assistent voor collega's fout kan gaan en waarom controle en definities bij het datateam blijven.",
-   "experiment": "Laat Claude Code met de DuckDB-CLI een openbaar KNMI-bestand verkennen en vraag hem expliciet om controles: hoeveel rijen, hoeveel datums konden niet worden gelezen, welke waarden zijn vreemd. Vergelijk zijn bevindingen met wat je zelf ziet.",
-   "limitations": [
-    "Het stuk verscheen ook op het blog van MotherDuck en laat vooral producten van MotherDuck zien.",
-    "Het voorbeeld is één analyse op openbare data; rechten, persoonsgegevens en beheer op schaal noemt Späti zelf als onopgelost.",
-    "Agents geven per run andere uitkomsten, dus de fouten die hier gevonden werden, worden niet altijd gevonden."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Artikel op het MotherDuck-blog",
-     "url": "https://motherduck.com/blog/business-knowledge-agentic-data-analysis-without-data-team/"
-    },
-    {
-     "label": "MotherDuck MCP-server instellen",
-     "url": "https://motherduck.com/docs/key-tasks/ai-and-motherduck/mcp-setup/"
-    },
-    {
-     "label": "MotherDuck Dives",
-     "url": "https://motherduck.com/docs/key-tasks/dives/"
-    }
-   ],
-   "topics": [
-    "ai_agents_rag",
-    "ai_context_engineering",
-    "claude_ai_development",
-    "data_quality_observability"
-   ],
-   "groups": [
-    "agents",
-    "ai_context",
-    "claude",
-    "kwaliteit"
-   ],
-   "relevance_score": 92,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.35,
-    "source": 0.68,
-    "quality": 0.63,
-    "feedback": 0.03,
-    "fit": 0.15,
-    "project": 0.06
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-23T03:23:10Z",
-   "reading_minutes": 4,
-   "format_version": 2,
-   "headline": "Späti: een agent doet de SQL, maar jouw vakkennis bepaalt of het klopt",
-   "story": [
-    "Simon Späti vindt dat agents de drempel voor data-analyse flink verlagen. Iemand met weinig SQL kan volgens hem nu zelf een hele analyse maken, van het ophalen van data tot een gedeeld dashboard. Maar hij zegt er meteen bij: of de cijfers kloppen, hangt nog steeds af van iemand die het vak kent. Dat bewijst hij met een uitgewerkt voorbeeld.",
-    "In dat voorbeeld koppelt hij Claude via een MCP-server aan MotherDuck, een clouddienst rond DuckDB. Hij geeft Claude een vraag en drie openbare bronnen: Zwitserse weerdata, stroomverbruik per kwartier en de grenzen van de kantons. Claude verkent eerst de tabellen met INFORMATION_SCHEMA en een paar voorbeeldrijen, en vraagt de gebruiker wat kolommen betekenen. Daarna bouwt hij een Python-job die de data laadt, een uitleg van wat er is gebouwd en een interactief dashboard.",
-    "Het interessante zit in de controle. Späti verwachtte dat het verbruik vanaf ongeveer 12 graden gaat stijgen. De agent vond rond 13,5 graden en controleerde dat op het jaar ervoor. Bij die controle bleek dat het bestand van 2025 de tijdstippen als tekst bewaarde. Een eerste run las de datums verkeerd en raakte zo 61 procent van de rijen kwijt. De agent repareerde dat en schreef het op. Zonder iemand die vraagt 'klopt dit wel?' was die fout blijven zitten.",
-    "Späti verdeelt het werk van een analist in vijf stappen: data halen, inlezen, vragen stellen, laten zien en automatisch verversen. De eerste vier kan iemand uit het vak volgens hem nu zelf. Het laatste deel, met snelheid, schaal, rechten en beheer, blijft werk voor het datateam. Hij waarschuwt ook voor zware queries op productie, te ruime rechten en toegang tot persoonsgegevens. Agents zijn niet voorspelbaar: een nieuwe run kan andere fouten vinden. Daarom moet er volgens hem altijd een mens aan het stuur zitten.",
-    "Voor jou sluit dit aan bij wat de semantische laag-stukken ook zeggen: de agent is snel, maar de definities en de controle moeten ergens vandaan komen. Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata, zoals je KNMI-metingen."
-   ],
-   "key_facts": [
-    "Späti: agents verlagen de drempel zodat iemand uit het vak met weinig SQL een analyse van begin tot eind kan doen; zijn vakkennis bepaalt nog steeds of de cijfers kloppen.",
-    "Werkwijze in het voorbeeld: Claude via de MotherDuck MCP-server, met openbare data van MeteoSwiss (159 stations), Swissgrid (verbruik per 15 minuten) en een GeoJSON van 26 kantons; Claude bouwt een Flight (geplande Python-job), een Guide en een Dive (dashboard).",
-    "De agent verkent onbekende tabellen met INFORMATION_SCHEMA-queries en voorbeeldrijen en vraagt de gebruiker de betekenis te bevestigen.",
-    "Resultaat: verbruik stijgt in 2026 vanaf ongeveer 13,5 °C (95%-bereik 11,6 tot 15,2) bij station Bern, niet de aangenomen 12 °C; controle op januari–september 2025 gaf 14,2 °C.",
-    "Bij de controle bleek dat het 2025-bestand tijdstippen als tekst opsloeg; een eerste run las de datums verkeerd en verloor 61% van de rijen. De agent herstelde de parser en voegde controles toe.",
-    "Späti: stap 1 tot 4 (halen, inlezen, vragen, delen) kan iemand uit het vak zelf; stap 5 (automatiseren, prestaties, schaal) blijft bij het datateam. Runs zijn niet deterministisch; 'models are best used with a human in the driver's seat'."
-   ],
-   "article_type": "opinie",
-   "author": "Simon Späti, data-engineer en auteur van het vakblog ssp.sh",
-   "showcase": {
-    "caption": "Zo vang je de fout uit het artikel: tel hoeveel tijdstippen in een tekstkolom niet in het verwachte formaat te lezen zijn. Hier raken 2 van de 6 rijen stilletjes kwijt.",
-    "language": "sql",
-    "code": "CREATE TABLE verbruik AS SELECT * FROM (VALUES\n ('01.01.2025 00:15', 1520.4),\n ('01.01.2025 00:30', 1498.1),\n ('2025-01-01 00:45', 1475.9),\n ('13.01.2025 08:00', 1890.2),\n ('2025-01-13 08:15', 1902.7),\n ('13.01.2025 08:30', 1911.0)\n) t(tijdstip_tekst, kwh);\n\nSELECT\n  count(*) AS rijen,\n  count(try_strptime(tijdstip_tekst, '%d.%m.%Y %H:%M')) AS goed_gelezen,\n  count(*) - count(try_strptime(tijdstip_tekst, '%d.%m.%Y %H:%M')) AS kwijt\nFROM verbruik;",
-    "result": {
-     "columns": [
-      "rijen",
-      "goed_gelezen",
-      "kwijt"
-     ],
-     "rows": [
-      [
-       6,
-       4,
-       2
-      ]
-     ]
-    },
-    "note": "Nagebouwd idee in DuckDB-SQL; het artikel toont de code van de agent niet."
-   },
-   "terms": [
-    {
-     "term": "MCP-server",
-     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
-    },
-    {
-     "term": "MotherDuck",
-     "explanation": "Een clouddienst rond DuckDB: je bewaart en bevraagt daar data met DuckDB-SQL, zonder zelf een server te beheren."
-    },
-    {
-     "term": "INFORMATION_SCHEMA",
-     "explanation": "Een standaardset systeemtabellen in een database die beschrijft welke tabellen en kolommen er zijn. Handig om een onbekende database te verkennen."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.65,
-    "why": "Onderbouwde mening over AI-analisten met een uitgewerkt voorbeeld, zoals je duim bij het Noonan-stuk over de semantische laag."
-   },
-   "labels": [
-    "data-agent",
-    "human-in-the-loop",
-    "duckdb-mcp",
-    "agentic-analyse"
-   ],
-   "fb_why": {
-    "by": "label",
-    "name": "human-in-the-loop",
-    "pts": 3
-   },
-   "project_ref": {
-    "fase": 6,
-    "quote": "Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata",
-    "why": "Fase 6 onderzoekt wat Claude met MCP op je eigen openbare data kan; dit stuk doet precies dat."
    }
   },
   {
@@ -2589,6 +2456,139 @@
    }
   },
   {
+   "id": "9fa51654bab7",
+   "title": "Business Knowledge Is Still King: Agentic Data Analysis Without a Data Team",
+   "url": "https://www.ssp.sh/blog/business-knowledge-still-king/",
+   "source_id": "simon_spati",
+   "published_at": "2026-11-20T04:40:08Z",
+   "date_note": "Ook verschenen op het MotherDuck-blog op 13 november 2026.",
+   "fetched_at": "2026-11-23T03:13:10.530143Z",
+   "summary": "Simon Späti laat zien hoe iemand zonder datateam met Claude en MCP een hele analyse bouwt, van ophalen tot dashboard. Zijn punt: de agent verlaagt de drempel, maar alleen kennis van het vak vangt de fouten.",
+   "personal_relevance": "Het laat concreet zien waar een data-assistent voor collega's fout kan gaan en waarom controle en definities bij het datateam blijven.",
+   "experiment": "Laat Claude Code met de DuckDB-CLI een openbaar KNMI-bestand verkennen en vraag hem expliciet om controles: hoeveel rijen, hoeveel datums konden niet worden gelezen, welke waarden zijn vreemd. Vergelijk zijn bevindingen met wat je zelf ziet.",
+   "limitations": [
+    "Het stuk verscheen ook op het blog van MotherDuck en laat vooral producten van MotherDuck zien.",
+    "Het voorbeeld is één analyse op openbare data; rechten, persoonsgegevens en beheer op schaal noemt Späti zelf als onopgelost.",
+    "Agents geven per run andere uitkomsten, dus de fouten die hier gevonden werden, worden niet altijd gevonden."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Artikel op het MotherDuck-blog",
+     "url": "https://motherduck.com/blog/business-knowledge-agentic-data-analysis-without-data-team/"
+    },
+    {
+     "label": "MotherDuck MCP-server instellen",
+     "url": "https://motherduck.com/docs/key-tasks/ai-and-motherduck/mcp-setup/"
+    },
+    {
+     "label": "MotherDuck Dives",
+     "url": "https://motherduck.com/docs/key-tasks/dives/"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "ai_context_engineering",
+    "claude_ai_development",
+    "data_quality_observability"
+   ],
+   "groups": [
+    "agents",
+    "ai_context",
+    "claude",
+    "kwaliteit"
+   ],
+   "relevance_score": 91,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.35,
+    "source": 0.68,
+    "quality": 0.63,
+    "feedback": 0.03,
+    "fit": 0.15,
+    "project": 0.06
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-23T03:23:10Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "Späti: een agent doet de SQL, maar jouw vakkennis bepaalt of het klopt",
+   "story": [
+    "Simon Späti vindt dat agents de drempel voor data-analyse flink verlagen. Iemand met weinig SQL kan volgens hem nu zelf een hele analyse maken, van het ophalen van data tot een gedeeld dashboard. Maar hij zegt er meteen bij: of de cijfers kloppen, hangt nog steeds af van iemand die het vak kent. Dat bewijst hij met een uitgewerkt voorbeeld.",
+    "In dat voorbeeld koppelt hij Claude via een MCP-server aan MotherDuck, een clouddienst rond DuckDB. Hij geeft Claude een vraag en drie openbare bronnen: Zwitserse weerdata, stroomverbruik per kwartier en de grenzen van de kantons. Claude verkent eerst de tabellen met INFORMATION_SCHEMA en een paar voorbeeldrijen, en vraagt de gebruiker wat kolommen betekenen. Daarna bouwt hij een Python-job die de data laadt, een uitleg van wat er is gebouwd en een interactief dashboard.",
+    "Het interessante zit in de controle. Späti verwachtte dat het verbruik vanaf ongeveer 12 graden gaat stijgen. De agent vond rond 13,5 graden en controleerde dat op het jaar ervoor. Bij die controle bleek dat het bestand van 2025 de tijdstippen als tekst bewaarde. Een eerste run las de datums verkeerd en raakte zo 61 procent van de rijen kwijt. De agent repareerde dat en schreef het op. Zonder iemand die vraagt 'klopt dit wel?' was die fout blijven zitten.",
+    "Späti verdeelt het werk van een analist in vijf stappen: data halen, inlezen, vragen stellen, laten zien en automatisch verversen. De eerste vier kan iemand uit het vak volgens hem nu zelf. Het laatste deel, met snelheid, schaal, rechten en beheer, blijft werk voor het datateam. Hij waarschuwt ook voor zware queries op productie, te ruime rechten en toegang tot persoonsgegevens. Agents zijn niet voorspelbaar: een nieuwe run kan andere fouten vinden. Daarom moet er volgens hem altijd een mens aan het stuur zitten.",
+    "Voor jou sluit dit aan bij wat de semantische laag-stukken ook zeggen: de agent is snel, maar de definities en de controle moeten ergens vandaan komen. Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata, zoals je KNMI-metingen."
+   ],
+   "key_facts": [
+    "Späti: agents verlagen de drempel zodat iemand uit het vak met weinig SQL een analyse van begin tot eind kan doen; zijn vakkennis bepaalt nog steeds of de cijfers kloppen.",
+    "Werkwijze in het voorbeeld: Claude via de MotherDuck MCP-server, met openbare data van MeteoSwiss (159 stations), Swissgrid (verbruik per 15 minuten) en een GeoJSON van 26 kantons; Claude bouwt een Flight (geplande Python-job), een Guide en een Dive (dashboard).",
+    "De agent verkent onbekende tabellen met INFORMATION_SCHEMA-queries en voorbeeldrijen en vraagt de gebruiker de betekenis te bevestigen.",
+    "Resultaat: verbruik stijgt in 2026 vanaf ongeveer 13,5 °C (95%-bereik 11,6 tot 15,2) bij station Bern, niet de aangenomen 12 °C; controle op januari–september 2025 gaf 14,2 °C.",
+    "Bij de controle bleek dat het 2025-bestand tijdstippen als tekst opsloeg; een eerste run las de datums verkeerd en verloor 61% van de rijen. De agent herstelde de parser en voegde controles toe.",
+    "Späti: stap 1 tot 4 (halen, inlezen, vragen, delen) kan iemand uit het vak zelf; stap 5 (automatiseren, prestaties, schaal) blijft bij het datateam. Runs zijn niet deterministisch; 'models are best used with a human in the driver's seat'."
+   ],
+   "article_type": "opinie",
+   "author": "Simon Späti, data-engineer en auteur van het vakblog ssp.sh",
+   "showcase": {
+    "caption": "Zo vang je de fout uit het artikel: tel hoeveel tijdstippen in een tekstkolom niet in het verwachte formaat te lezen zijn. Hier raken 2 van de 6 rijen stilletjes kwijt.",
+    "language": "sql",
+    "code": "CREATE TABLE verbruik AS SELECT * FROM (VALUES\n ('01.01.2025 00:15', 1520.4),\n ('01.01.2025 00:30', 1498.1),\n ('2025-01-01 00:45', 1475.9),\n ('13.01.2025 08:00', 1890.2),\n ('2025-01-13 08:15', 1902.7),\n ('13.01.2025 08:30', 1911.0)\n) t(tijdstip_tekst, kwh);\n\nSELECT\n  count(*) AS rijen,\n  count(try_strptime(tijdstip_tekst, '%d.%m.%Y %H:%M')) AS goed_gelezen,\n  count(*) - count(try_strptime(tijdstip_tekst, '%d.%m.%Y %H:%M')) AS kwijt\nFROM verbruik;",
+    "result": {
+     "columns": [
+      "rijen",
+      "goed_gelezen",
+      "kwijt"
+     ],
+     "rows": [
+      [
+       6,
+       4,
+       2
+      ]
+     ]
+    },
+    "note": "Nagebouwd idee in DuckDB-SQL; het artikel toont de code van de agent niet."
+   },
+   "terms": [
+    {
+     "term": "MCP-server",
+     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    },
+    {
+     "term": "MotherDuck",
+     "explanation": "Een clouddienst rond DuckDB: je bewaart en bevraagt daar data met DuckDB-SQL, zonder zelf een server te beheren."
+    },
+    {
+     "term": "INFORMATION_SCHEMA",
+     "explanation": "Een standaardset systeemtabellen in een database die beschrijft welke tabellen en kolommen er zijn. Handig om een onbekende database te verkennen."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.65,
+    "why": "Onderbouwde mening over AI-analisten met een uitgewerkt voorbeeld, zoals je duim bij het Noonan-stuk over de semantische laag."
+   },
+   "labels": [
+    "data-agent",
+    "human-in-the-loop",
+    "duckdb-mcp",
+    "agentic-analyse"
+   ],
+   "fb_why": {
+    "by": "label",
+    "name": "human-in-the-loop",
+    "pts": 3
+   },
+   "project_ref": {
+    "fase": 6,
+    "quote": "Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata",
+    "why": "Fase 6 onderzoekt wat Claude met MCP op je eigen openbare data kan; dit stuk doet precies dat."
+   }
+  },
+  {
    "id": "f4ce43f9b4bd",
    "title": "Azure Databricks: wat is er nieuw in week 48",
    "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W48",
@@ -2775,7 +2775,7 @@
    "relevance_score": 91,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.7,
+    "recency": 0.69,
     "source": 0.85,
     "quality": 0.73,
     "feedback": -0.03,
@@ -3229,7 +3229,7 @@
    "relevance_score": 90,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.66,
+    "recency": 0.65,
     "source": 0.85,
     "quality": 0.6,
     "feedback": -0.07,
@@ -3797,7 +3797,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.41,
+    "recency": 0.4,
     "source": 0.8,
     "quality": 0.6,
     "feedback": 0.05,
@@ -4415,7 +4415,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.67,
+    "recency": 0.66,
     "source": 0.51,
     "quality": 0.67,
     "feedback": -0.03,
@@ -5268,7 +5268,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.9,
+    "recency": 0.89,
     "source": 0.51,
     "quality": 0.68,
     "feedback": -0.02,
@@ -5324,6 +5324,136 @@
    "fb_why": {
     "by": "kind",
     "name": "achtergrond",
+    "pts": -2
+   }
+  },
+  {
+   "id": "fc0437947a9c",
+   "title": "Query templates in Fabric data agents: Faster, more consistent answers for SQL and semantic models (Preview)",
+   "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Query-templates-in-Fabric-data-agents-Faster-more-consistent/ba-p/5462763",
+   "source_id": "fabric_blog",
+   "published_at": "2026-12-09T18:01:08Z",
+   "fetched_at": "2026-12-10T03:13:25.162870Z",
+   "summary": "Data agents in Fabric kunnen nu een goedgekeurde query met parameters hergebruiken voor vragen die steeds terugkomen, ook op Power BI-semantische modellen. Dat moet sneller en consistenter zijn; het is preview.",
+   "personal_relevance": "Laat zien hoe je een AI-agent op een semantisch model betrouwbaarder maakt: vaste vragen krijgen een geteste query met parameters in plaats van een gok.",
+   "experiment": "Schrijf voor een verzonnen verkooptabel drie vaste vragen als query met parameters. Laat Claude bij tien vragen eerst kiezen welke query past en welke waarden erin horen, en kijk hoe vaak het klopt tegenover zelf SQL laten schrijven.",
+   "limitations": [
+    "Preview: de agent moet op de Preview-runtime draaien.",
+    "De winst in snelheid komt van Microsoft zelf, zonder meetmethode.",
+    "Het artikel toont niet hoe je parameters precies noteert.",
+    "Werkt binnen Fabric; voor data in Databricks zit hetzelfde idee niet automatisch in Genie."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "Data agent: voorbeeldquery's en query templates",
+     "url": "https://learn.microsoft.com/fabric/data-science/data-agent-example-queries"
+    },
+    {
+     "label": "Fabric skills (GitHub)",
+     "url": "https://github.com/microsoft/skills-for-fabric"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "powerbi_semantic_models",
+    "ai_context_engineering",
+    "ai_agents_rag"
+   ],
+   "groups": [
+    "ai_context",
+    "overig",
+    "agents"
+   ],
+   "relevance_score": 86,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.93,
+    "source": 0.6,
+    "quality": 0.57,
+    "feedback": -0.02,
+    "fit": 0.1
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-11T06:34:52Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "Fabric-data-agent hergebruikt vaste query's met invulbare parameters",
+   "story": [
+    "Een data agent in Microsoft Fabric beantwoordt vragen in gewone taal door zelf SQL, DAX of KQL te schrijven. Veel vragen zijn steeds dezelfde, alleen met een andere regio, een ander product of een andere periode. Daarvoor zijn er nu query templates (preview): een voorbeeldquery met parameters die een hele familie vragen dekt.",
+    "Je kende al voorbeeldquery's: een vraag met de bijbehorende query, als few-shot voorbeeld voor de agent. Een template gaat verder. Je voegt parameters toe, plus voorbeeldvragen en aanwijzingen wanneer hij past. Komt er een vraag binnen die past, dan kiest de agent het beste template, haalt de waarden zoals regio of jaar uit de vraag, vult ze in en draait de goedgekeurde query. Past geen template, bijvoorbeeld een vraag over marge bij een template voor omzet, dan valt hij terug op zijn gewone NL2SQL-, NL2DAX- of NL2KQL-stap. Je voorbeelden helpen die nieuwe query dan nog steeds.",
+    "Het werkt op SQL-bronnen (lakehouses, warehouses, SQL-databases en mirrored databases), op Power BI-semantische modellen en op KQL-databases in Eventhouse. De query draait onder de identiteit en rechten van de gebruiker zelf. In de stappen van een run zie je welk template is gekozen en met welke waarden. Microsoft meldt 20 tot 30 procent minder wachttijd en steeds dezelfde query op dezelfde vraag; hoe dat gemeten is, staat er niet bij.",
+    "Templates maak je met Build with AI in de data agent, die voorstellen doet en pas iets toevoegt als jij het bevestigt. Of je gebruikt de skill voor contextbeheer uit Fabric skills, vanuit Copilot CLI of een andere codeerassistent: die toont per voorstel de vragen, query, parameters en geldige waarden, draait de query met voorbeeldwaarden en hergebruikt bij een semantisch model de bestaande measures. Om het te proberen zet je de agent op de Preview-runtime.",
+    "Voor jou is dit vooral interessant als idee: de antwoorden op vaste vragen niet elke keer opnieuw laten bedenken, maar een geteste query met parameters laten invullen. Dat past bij wat je al ziet bij Genie en de semantische laag: hoe meer vastligt, hoe minder de AI kan misrekenen."
+   ],
+   "key_facts": [
+    "Gepubliceerd op 9 december 2026 op de Fabric Updates Blog; query templates zijn in preview.",
+    "Een query template is een voorbeeldquery (SQL, DAX of KQL) met parameters, voorbeeldvragen en aanwijzingen voor gebruik.",
+    "Ondersteunde bronnen: lakehouses, warehouses, SQL-databases, mirrored databases, Power BI-semantische modellen en Eventhouse KQL-databases.",
+    "Past geen template, dan gebruikt de agent zijn gewone NL2SQL-, NL2KQL- of NL2DAX-tools.",
+    "Template-query's draaien onder de identiteit en bestaande rechten van de gebruiker.",
+    "Microsoft meldt 20 tot 30 procent minder wachttijd en dezelfde query bij dezelfde vraag; de meetmethode wordt niet genoemd.",
+    "Maken kan met Build with AI in de data agent of met de contextbeheer-skill in Fabric skills (github.com/microsoft/skills-for-fabric).",
+    "Bestaande voorbeeldquery's blijven werken en kun je omzetten naar templates.",
+    "Om het te gebruiken zet je de data agent op de Preview-runtime."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Eén query met parameters beantwoordt een hele familie vragen. 'Top 2 producten in Noord in 2025' vult regio, jaar en aantal in; een vraag over Zuid gebruikt dezelfde query.",
+    "language": "sql",
+    "code": "-- Template: top-N producten op omzet voor een regio en jaar\nSELECT product, SUM(omzet) AS omzet\nFROM verkoop\nWHERE regio = $regio AND jaar = $jaar\nGROUP BY product\nORDER BY omzet DESC\nLIMIT $aantal;\n\n-- Vraag: \"Wat waren in 2025 de 2 best verkopende producten in Noord?\"\n-- Ingevuld: regio = 'Noord', jaar = 2025, aantal = 2",
+    "result": {
+     "columns": [
+      "product",
+      "omzet"
+     ],
+     "rows": [
+      [
+       "Fiets",
+       1200
+      ],
+      [
+       "Step",
+       800
+      ]
+     ]
+    },
+    "note": "Zo werkt het idee in gewone SQL met parameters; hoe je parameters in een Fabric-template noteert, staat niet in het artikel."
+   },
+   "terms": [
+    {
+     "term": "data agent",
+     "explanation": "Een AI-assistent in Microsoft Fabric die vragen in gewone taal beantwoordt door zelf een query op je data te schrijven en uit te voeren."
+    },
+    {
+     "term": "few-shot",
+     "explanation": "Je geeft het model naast de opdracht een paar uitgewerkte voorbeelden, zodat het ziet wat een goed antwoord is."
+    },
+    {
+     "term": "NL2SQL",
+     "explanation": "Natural language to SQL: een AI zet een vraag in gewone taal om in een SQL-query. NL2DAX en NL2KQL doen hetzelfde voor DAX en KQL."
+    },
+    {
+     "term": "KQL",
+     "explanation": "Kusto Query Language: de querytaal voor de tijdreeks- en logdatabases van Microsoft, zoals Eventhouse in Fabric."
+    }
+   ],
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.6,
+    "why": "Gaat over vaste definities voor een AI op een semantisch model, zoals je duimen bij Noonan en metric views, maar dan in Fabric."
+   },
+   "labels": [
+    "data-agent",
+    "power-bi-ai",
+    "semantische-laag-ai",
+    "voorbeeldquerys"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "fabric_blog",
     "pts": -2
    }
   },
@@ -5788,7 +5918,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.41,
+    "recency": 0.4,
     "source": 0.51,
     "quality": 0.67,
     "feedback": -0.03,
@@ -7009,7 +7139,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.41,
+    "recency": 0.4,
     "source": 0.51,
     "quality": 0.6,
     "feedback": 0.03,
@@ -7408,7 +7538,7 @@
    "relevance_score": 81,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.41,
+    "recency": 0.4,
     "source": 0.51,
     "quality": 0.67,
     "fit": 0.05
@@ -13670,6 +13800,17 @@
    ]
   },
   {
+   "term": "data agent",
+   "explanation": "Een AI-assistent in Microsoft Fabric die vragen in gewone taal beantwoordt door zelf een query op je data te schrijven en uit te voeren.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "fc0437947a9c",
+     "title": "Fabric-data-agent hergebruikt vaste query's met invulbare parameters"
+    }
+   ]
+  },
+  {
    "term": "data diffing",
    "explanation": "Twee versies van een tabel rij voor rij vergelijken, om te bewijzen dat een nieuw model hetzelfde oplevert als het oude.",
    "refs": [
@@ -14257,6 +14398,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "fc0437947a9c",
+     "title": "Fabric-data-agent hergebruikt vaste query's met invulbare parameters"
+    },
+    {
+     "kind": "a",
      "id": "ea585dd9c0fa",
      "title": "Beslismodellen getest: ai_decide in Databricks blijft achter bij fijne keuzes"
     }
@@ -14836,6 +14982,17 @@
    ]
   },
   {
+   "term": "KQL",
+   "explanation": "Kusto Query Language: de querytaal voor de tijdreeks- en logdatabases van Microsoft, zoals Eventhouse in Fabric.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "fc0437947a9c",
+     "title": "Fabric-data-agent hergebruikt vaste query's met invulbare parameters"
+    }
+   ]
+  },
+  {
    "term": "kritieke pad",
    "explanation": "De keten van modellen die na elkaar moeten draaien en samen de totale duur van een run bepalen.",
    "refs": [
@@ -15354,6 +15511,17 @@
      "kind": "v",
      "id": "vakkennis-bij-analyse-door-agent",
      "title": "Een agent schrijft de SQL, vakkennis in je gold-laag vangt de fouten"
+    }
+   ]
+  },
+  {
+   "term": "NL2SQL",
+   "explanation": "Natural language to SQL: een AI zet een vraag in gewone taal om in een SQL-query. NL2DAX en NL2KQL doen hetzelfde voor DAX en KQL.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "fc0437947a9c",
+     "title": "Fabric-data-agent hergebruikt vaste query's met invulbare parameters"
     }
    ]
   },
@@ -17329,7 +17497,7 @@
   "fetched_items": 999,
   "unique_after_dedupe": 926,
   "merged_duplicates": 66,
-  "shown": 73,
+  "shown": 74,
   "decisions": {
    "excluded": 370,
    "area_cap": 8,
@@ -17340,14 +17508,14 @@
    "source_cap": 43
   },
   "processing": {
-   "enriched": 73
+   "enriched": 74
   },
   "without_date": 0,
   "per_group": {
    "claude": 16,
    "overig": 7,
    "dbt": 7,
-   "ai_context": 28,
+   "ai_context": 29,
    "agents": 9,
    "architectuur": 4,
    "kwaliteit": 2
@@ -17362,12 +17530,12 @@
    "dbt_labs_blog": 10,
    "simon_whiteley": 4,
    "chris_webb": 2,
+   "fabric_blog": 2,
    "anthropic_engineering": 1,
    "dbt_core_releases": 1,
    "huggingface_blog": 1,
    "langchain_blog": 2,
    "sqlbi": 2,
-   "fabric_blog": 1,
    "powerbi_blog": 1
   },
   "date_flags": [
@@ -17418,9 +17586,9 @@
    "api_key_present": false,
    "processed": 0,
    "failed": [],
-   "skipped_no_key": 196
+   "skipped_no_key": 195
   },
-  "queue_size": 2,
+  "queue_size": 0,
   "invalid_enrichment": [],
   "invalid_deepdives": [],
   "invalid_inspiratie": [],
@@ -17739,14 +17907,6 @@
     ]
    },
    {
-    "title": "Query templates in Fabric data agents: Faster, more consistent answers for SQL and semantic models (Preview)",
-    "source_id": "fabric_blog",
-    "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Query-templates-in-Fabric-data-agents-Faster-more-consistent/ba-p/5462763",
-    "relevance_score": 80,
-    "decision": "included",
-    "excluded_by": []
-   },
-   {
     "title": "Claude Platform now supports native OpenTelemetry observability in Databricks MLflow",
     "source_id": "databricks_blog",
     "url": "https://www.databricks.com/blog/claude-platform-now-supports-native-opentelemetry-observability-databricks-mlflow",
@@ -17995,6 +18155,16 @@
     "title": "Provision Claude desktop with MDM using Unity Gateway",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#provision-claude-desktop-with-mdm-using-unity-gateway",
+    "relevance_score": 77,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Anthropic Claude Fable 5.2 is now available on Unity Gateway",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#anthropic-claude-fable-52-is-now-available-on-unity-gateway",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
