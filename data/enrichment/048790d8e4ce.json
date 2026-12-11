@@ -1,0 +1,82 @@
+{
+ "format_version": 2,
+ "article_id": "048790d8e4ce",
+ "url": "https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router",
+ "headline": "Databricks: model per taak kiezen halveert kosten van coding agents",
+ "summary": "Smart Router in Unity Gateway verdeelt het werk van een coding agent zoals Claude Code over dure en goedkope modellen. Databricks meldt tot 50% lagere kosten in eigen gebruik, zonder kwaliteitsverlies.",
+ "story": [
+  "Databricks zegt dat het de kosten van zijn eigen coding agents tot 50 procent heeft verlaagd met Smart Router. Dat is een router in Unity Gateway die per stuk werk een model kiest. Dure frontiermodellen doen het moeilijke werk, goedkopere en open modellen de rest.",
+  "Een coding agent zoals Claude Code stuurt zijn verzoeken dan via Unity Gateway. De router verdeelt het werk binnen één sessie over meerdere modellen. In een voorbeeld leidde Opus 5.5 het onderzoek, terwijl een goedkoper model logs doorzocht. In Claude Code ging zo 43 procent van de taken naar open-weight modellen.",
+  "De routeregels ('recepten') komen uit een lus van onderzoeksagents die nieuwe modellen testen op echte sessies van Databricks-engineers. Hoe de router per taak precies kiest, staat niet in het artikel. Beheerders zetten het één keer aan in Unity Gateway en zien daarna welke modellen het werk deden en wat het bespaarde.",
+  "Het sterkste bewijs is een proef van twee weken met bijna 800 engineers, die om en om een week met en zonder router werkten. De langste sessies kostten bijna de helft minder, zonder meetbaar verlies aan kwaliteit of productiviteit. De benchmarkcijfers, met tot 94 procent besparing, zijn eigen metingen van Databricks en niet onderling te vergelijken.",
+  "Voor een datateam is vooral het principe interessant: niet elke stap van een agent heeft het duurste model nodig. Wat het kost, welke status het heeft en of het in jouw workspace kan, staat niet in het artikel: kijk daarvoor in de documentatie."
+ ],
+ "key_facts": [
+  "Blog van het AI Product- en Engineeringteam van Databricks, 9 december 2026.",
+  "Smart Router zit in Unity Gateway en werkt direct met Claude Code en Codex; het kan elk goedgekeurd model gebruiken, ook open-weight en eigen modellen.",
+  "Smart Router stuurde 43% van de taken naar open-weight modellen in Claude Code en 38% in Codex.",
+  "Interne proef: bijna 800 engineers, twee weken, één week met en één zonder; tot 50% lagere kosten; geen meetbaar verlies aan kwaliteit of productiviteit; minder dan 2% van de sessies zette het uit.",
+  "Intern gebruikte 82% van de sessies een frontiermodel, maar had 12% het sterkste model nodig.",
+  "Offline over 17 modellen: haalbaar taaksucces van 72,6% naar 87,6%, kosten per taak van $3,61 naar $0,35.",
+  "Het artikel noemt geen status (preview of GA), geen configuratie en niet hoe de router per taak kiest."
+ ],
+ "personal_relevance": "Laat zien hoe je de kosten van een coding agent als Claude Code kunt sturen via de gateway van je dataplatform.",
+ "experiment": "Lees de Smart Router-documentatie en zoek uit of je in een testworkspace Claude Code via Unity Gateway kunt laten lopen. Vergelijk een vaste oefentaak met en zonder router op kosten en resultaat.",
+ "limitations": [
+  "Bijna alle cijfers zijn eigen metingen van Databricks, op werk van eigen engineers.",
+  "Geen status, prijs of configuratie in het artikel.",
+  "Hoe de router per taak kiest, wordt niet uitgelegd."
+ ],
+ "availability_status": "onbekend",
+ "official_docs": [
+  {
+   "label": "Smart Router",
+   "url": "https://docs.databricks.com/aws/en/ai-gateway/smart-router"
+  },
+  {
+   "label": "Smart routing instellen",
+   "url": "https://docs.databricks.com/aws/en/ai-gateway/coding-agent-model-selection#use-smart-routing"
+  }
+ ],
+ "topics": [
+  "ai_agents_rag",
+  "claude_ai_development",
+  "databricks_data_engineering"
+ ],
+ "quality": {
+  "depth": 0.55,
+  "practicality": 0.45,
+  "novelty": 0.6
+ },
+ "development_key": "unity-gateway-smart-router-dec-2026",
+ "soort": "praktijk",
+ "fit": {
+  "score": 0.5,
+  "why": "Kosten van coding agents via de Databricks-gateway; je duim bij Fable 5.2 ging over modelkeuze, maar hier is veel eigen claim."
+ },
+ "labels": [
+  "unity-ai-gateway",
+  "claude-code-kosten"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "Unity Gateway",
+   "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd."
+  },
+  {
+   "term": "frontiermodellen",
+   "explanation": "De sterkste en duurste AI-modellen van dit moment, zoals Claude Opus."
+  },
+  {
+   "term": "open-weight modellen",
+   "explanation": "Modellen waarvan de gewichten openbaar zijn, zodat je ze zelf kunt draaien of laten hosten."
+  }
+ ],
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-11T03:26:55Z",
+ "prompt_version": "taak-v2"
+}

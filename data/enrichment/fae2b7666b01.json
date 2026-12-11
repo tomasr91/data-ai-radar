@@ -1,0 +1,95 @@
+{
+ "format_version": 2,
+ "article_id": "fae2b7666b01",
+ "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+ "headline": "Haal oude trucs uit je agentinstructies: ze maken Claude duurder, niet beter",
+ "summary": "Anthropic noemt gewoontes in agentinstructies die nieuwe Claude-modellen afremmen, zoals 'controleer je werk nog eens'. Met nieuwe audits in de claude-api-skill spoor je ze op.",
+ "story": [
+  "Lance Martin van Anthropic beschrijft gewoontes in agent-harnessen die nieuwe Claude-modellen juist afremmen. Een harness is alles wat om het model heen zit: instructies, tools en controles. Veel van die structuur is ooit toegevoegd om zwakke punten van oudere modellen op te vangen. Bij nieuwe modellen kost hij vooral geld.",
+  "Neem 'controleer je werk nog eens'. Vanaf Opus 5 controleert Claude zijn werk uit zichzelf. In een testopstelling met een klantenservice maakte zo'n extra controle elk ticket ongeveer 23 procent duurder, zonder betere antwoorden. Een verplichte specialist voor het zoekwerk maakte het 55 procent duurder, omdat Claude dat werk vaak dubbel deed.",
+  "Het advies: geef het doel, de reden en wanneer het klaar is, en schrijf geen vaste stappen voor als de volgorde er niet toe doet. Kies algemene tools zoals een shell of SQL in plaats van veel smalle tools. Laat woorden als IMPORTANT en MUST weg en gebruik de effort-instelling voor meer inzet. Toon echte tijd- en tokenlimieten, want een te krappe limiet laat Claude te vroeg stoppen.",
+  "Anthropic heeft de lessen in de claude-api-skill gestopt. In Claude Code loop je met /doctor prompt-audit je CLAUDE.md en skills na. Voor een eigen agent zijn er /claude-api prompt-audit en harness-audit. In de eigen test daalden de kosten per ticket met ongeveer 23 procent, maar die fouten waren er bewust ingestopt.",
+  "Voor Dataflow is dit bruikbaar in fase 7: geef je eigen agent liever één read-only SQL-tool dan veel smalle tools. En meet vóór en na een wijziging aan je instructies, zoals het artikel aanraadt."
+ ],
+ "key_facts": [
+  "Blog van Lance Martin op claude.dev, 8 december 2026.",
+  "Extra controle-instructie bij Opus 5.5: kosten per ticket ongeveer 23% hoger (1,59 naar 1,95 cent) zonder betere nauwkeurigheid; een reviewer bij elke toolaanroep ongeveer 89% hoger.",
+  "Verplichte delegatie aan een specialist: ongeveer 55% duurder (1,63 naar 2,52 cent); 'wees extra voorzichtig' ongeveer 11% duurder.",
+  "Voor Opus 5 en Claude Fable 5 haalde Claude Code meer dan 80% van zijn systeemprompt weg, zonder meetbaar verlies op code-evaluaties.",
+  "Te krap tokenbudget: 6.000 tokens loste 41% van de late tickets op (37 van 90), 40.000 tokens 100%.",
+  "Audits in de claude-api-skill: /doctor prompt-audit (CLAUDE.md en skills), /claude-api prompt-audit en /claude-api harness-audit (eigen harness).",
+  "Met acht bewust ingestopte fouten daalden de kosten per ticket met de audits van 2,23 naar 1,72 cent en steeg de nauwkeurigheid van 99,1% naar 99,9%."
+ ],
+ "personal_relevance": "Je CLAUDE.md en skills kun je nu laten nalopen op instructies die Claude alleen trager en duurder maken.",
+ "experiment": "Draai /doctor prompt-audit in een eigen oefenproject met een CLAUDE.md. Pas één voorgestelde wijziging toe en vergelijk een vaste taak vóór en na: tijd, kosten en resultaat.",
+ "limitations": [
+  "De cijfers komen uit een testopstelling van Anthropic met bewust ingebouwde fouten.",
+  "Wat werkt hangt af van het model; bij een nieuw model moet je opnieuw meten."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "claude-api-skill (GitHub)",
+   "url": "https://github.com/anthropics/skills/tree/main/skills/claude-api"
+  },
+  {
+   "label": "Effort-instelling",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/effort"
+  },
+  {
+   "label": "Prompting Claude Opus 5",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#task-scope-and-over-verification"
+  }
+ ],
+ "topics": [
+  "claude_ai_development",
+  "ai_context_engineering",
+  "ai_agents_rag"
+ ],
+ "quality": {
+  "depth": 0.8,
+  "practicality": 0.8,
+  "novelty": 0.75
+ },
+ "development_key": "claude-harness-audit-dec-2026",
+ "soort": "praktisch",
+ "fit": {
+  "score": 0.75,
+  "why": "Praktisch Claude-stuk over instructies en context, zoals je duimen bij dbt Wizard en 'regels per veld voor een agent'."
+ },
+ "labels": [
+  "agent-harness",
+  "claude-code-skills"
+ ],
+ "project_ref": {
+  "fase": 7,
+  "quote": "geef je eigen agent liever één read-only SQL-tool dan veel smalle tools",
+  "why": "Fase 7 bouwt een eigen agent met read-only SQL als tool."
+ },
+ "terms": [
+  {
+   "term": "harness",
+   "explanation": "Alles wat om een taalmodel heen gebouwd is: welke tools het mag gebruiken, welke context het krijgt en wanneer het zijn werk controleert."
+  },
+  {
+   "term": "effort-instelling",
+   "explanation": "Een instelling bij Claude die bepaalt hoeveel denkwerk het model in een taak steekt, van laag tot extra hoog."
+  },
+  {
+   "term": "CLAUDE.md",
+   "explanation": "Een bestand in je project dat Claude Code bij elke sessie inleest, met vaste afspraken en instructies."
+  }
+ ],
+ "showcase": {
+  "caption": "De audits uit de blog. Eerst Claude Code bijwerken, dan in een sessie het commando typen.",
+  "language": "bash",
+  "code": "claude update\nclaude\n\n# binnen de sessie:\n> /doctor prompt-audit        # CLAUDE.md en skills nalopen\n> /claude-api prompt-audit    # prompts en tools van een eigen agent\n> /claude-api harness-audit   # code van een eigen harness",
+  "note": "De regels met > typ je binnen een Claude Code-sessie, niet in de terminal."
+ },
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-11T03:26:36Z",
+ "prompt_version": "taak-v2"
+}

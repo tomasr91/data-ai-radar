@@ -1,0 +1,113 @@
+{
+ "format_version": 2,
+ "article_id": "bc63ef1a0f4b",
+ "url": "https://www.databricks.com/blog/sql-supply-chain-scanner-gets-sequel",
+ "headline": "Databricks jaagt op malware met Delta-tabellen en streng begrensde agents",
+ "summary": "Het beveiligingsteam van Databricks bewaart elk npm-pakket in Delta-tabellen, vervangt wachtrijen door tabellogica en laat agents alleen lezen. Een bruikbaar patroon voor elke agent op je dataplatform.",
+ "story": [
+  "Het beveiligingsteam van Databricks speurt naar kwaadaardige pakketten in npm. Hun eerste scanner op AWS gooide de meeste data na één controle weg. De nieuwe versie, Malware Aquarium, bewaart alles in Delta-tabellen in Unity Catalog. Zo kunnen ze later nieuwe vragen stellen aan alle oude data.",
+  "Opvallend is hoe ze wachtrijen vervangen door tabellen. Elke stap pakt de rijen op waar de vorige stap klaar is en de eigen kolom nog leeg. Dubbel werk is geen probleem, omdat elke stap idempotent schrijft met MERGE op een vaste sleutel. Mislukt iets, dan maak je de kolom leeg en pakt de volgende ronde de rij weer op.",
+  "Jagen gebeurt met SQL-query's met een versienummer, op een vaste Delta-versie, zodat je revisies eerlijk kunt vergelijken. Na een melding over een aanval via GitHub Actions vond de eerste query 236 commits. Een bredere revisie vond er 11.072, omdat de aanvallers hun commitbericht hadden veranderd.",
+  "Bovenop draait een 'onderzoeksfabriek' van agents in Lakeflow Jobs. Eerst rekent gewone SQL controles uit; het model komt pas in actie als een controle faalt. De agent draait onder een eigen service principal, mag alleen lezen via een read-only SQL-tool en kan GitHub en Slack niet zelf bereiken. Hij zet berichten in een uitgaande tabel, die een apart proces doorstuurt.",
+  "Voor Dataflow is dit een goed voorbeeld voor fase 7: zo begrens je een eigen agent met een service principal en read-only SQL. Het patroon 'eerst SQL, dan pas het model' houdt bovendien de kosten laag."
+ ],
+ "key_facts": [
+  "Blog van Ariel Ropek en Databricks Threat Research, 8 december 2026; vervolg op een npm-malwarescanner op AWS die ongeveer 20.000 pakketten per dag ophaalde.",
+  "Malware Aquarium bewaart alles in Delta-tabellen in Unity Catalog, met schema's per domein (npm, github, corpus, detections, operations, factory).",
+  "Wachtrijen zijn vervangen door tabellogica: rijen oppakken waar de vorige kolom gevuld is en de eigen kolom leeg; idempotente MERGE op identiteit; foutafhandeling door een kolom leeg te maken.",
+  "GhostAction-zaak: revisie 1 vond 236 commits, revisie 2 18.421 en revisie 3 11.072; revisie 3 vond 8.310 repositories met een 'Add security audit workflow'-commit, revisie 1 geen.",
+  "Agentrollen draaien in Lakeflow Jobs; een conditietaak roept het model alleen aan als minstens één controle faalt.",
+  "Grenzen: eigen service principal die alleen naar het factory-schema mag schrijven, read-only SQL-tool met syntactische controle, geen directe toegang tot GitHub of Slack (outbox-tabel, elke 15 minuten doorgestuurd), geen pull requests of deploys.",
+  "Het artikel bevat geen code; alleen tabellen en beschrijvingen."
+ ],
+ "personal_relevance": "Concreet voorbeeld van een agent die zelf in je lakehouse werkt maar alleen mag lezen, met de grenzen in Unity Catalog en jobs.",
+ "experiment": "Bouw in een testschema een tabel met een paar verzonnen 'te verwerken' rijen en twee stapkolommen. Schrijf één job die rijen oppakt waar stap 1 klaar is en stap 2 leeg, en schrijf terug met MERGE. Draai hem twee keer en controleer dat er niets dubbel gebeurt.",
+ "limitations": [
+  "Het artikel bevat geen code; de patronen moet je zelf uitwerken.",
+  "Het gaat over beveiligingsonderzoek; de domeinkennis (npm, malware) is niet nodig om de patronen te gebruiken."
+ ],
+ "availability_status": "onbekend",
+ "official_docs": [
+  {
+   "label": "Blog: SQL: The Supply Chain Scanner Gets a Sequel",
+   "url": "https://www.databricks.com/blog/sql-supply-chain-scanner-gets-sequel"
+  }
+ ],
+ "topics": [
+  "databricks_data_engineering",
+  "veilige_agents",
+  "data_architecture_modeling",
+  "ai_agents_rag"
+ ],
+ "quality": {
+  "depth": 0.85,
+  "practicality": 0.6,
+  "novelty": 0.75
+ },
+ "development_key": "databricks-malware-aquarium-dec-2026",
+ "soort": "praktijk",
+ "fit": {
+  "score": 0.6,
+  "why": "Praktijk met concrete architectuur en agentgrenzen; je duimen gaan naar 'welke tools en hoe het werkt'."
+ },
+ "labels": [
+  "agent-sandbox",
+  "lakeflow-jobs",
+  "idempotente-verwerking"
+ ],
+ "project_ref": {
+  "fase": 7,
+  "quote": "zo begrens je een eigen agent met een service principal en read-only SQL",
+  "why": "Fase 7 is een eigen agent met read-only SQL op Databricks."
+ },
+ "terms": [
+  {
+   "term": "npm",
+   "explanation": "De grote openbare bibliotheek met JavaScript-pakketten die ontwikkelaars in hun software laden."
+  },
+  {
+   "term": "idempotent",
+   "explanation": "Twee keer uitvoeren geeft hetzelfde resultaat als één keer. Belangrijk bij opnieuw laden of opnieuw proberen."
+  },
+  {
+   "term": "MERGE",
+   "explanation": "Een SQL-opdracht die een rij bijwerkt als de sleutel al bestaat en anders toevoegt, in één stap."
+  },
+  {
+   "term": "Lakeflow Jobs",
+   "explanation": "De dienst in Databricks waarmee je taken zoals notebooks, SQL en pipelines op een schema of na elkaar laat draaien."
+  },
+  {
+   "term": "service principal",
+   "explanation": "Een technisch account voor een pipeline of app in plaats van een persoon, met eigen rechten. Zo hoeft er geen persoonlijk wachtwoord in een pipeline."
+  }
+ ],
+ "showcase": {
+  "caption": "Een tabel als wachtrij: de YARA-stap pakt alleen de rijen op waar de vorige stap klaar is en de eigen stap nog leeg.",
+  "language": "sql",
+  "code": "CREATE TABLE releases (pakket TEXT, versie TEXT,\n                       metadata_klaar BOOLEAN, yara_klaar BOOLEAN);\nINSERT INTO releases VALUES\n  ('kleurtjes', '1.0.2', TRUE,  TRUE),\n  ('kleurtjes', '1.0.3', TRUE,  NULL),\n  ('datumhulp', '4.1.0', NULL,  NULL),\n  ('tekstknip', '0.9.0', TRUE,  NULL);\n\n-- Werk voor de YARA-stap: vorige stap klaar, eigen stap nog leeg\nSELECT pakket, versie\nFROM releases\nWHERE metadata_klaar IS NOT NULL\n  AND yara_klaar IS NULL\nORDER BY pakket;",
+  "result": {
+   "columns": [
+    "pakket",
+    "versie"
+   ],
+   "rows": [
+    [
+     "kleurtjes",
+     "1.0.3"
+    ],
+    [
+     "tekstknip",
+     "0.9.0"
+    ]
+   ]
+  },
+  "note": "De blog bevat zelf geen code; dit is het beschreven patroon in gewone SQL."
+ },
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-11T03:26:18Z",
+ "prompt_version": "taak-v2"
+}

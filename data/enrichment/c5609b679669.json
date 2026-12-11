@@ -1,0 +1,92 @@
+{
+ "format_version": 2,
+ "article_id": "c5609b679669",
+ "url": "https://www.databricks.com/blog/surface-and-govern-cloud-secrets-unity-catalog",
+ "headline": "Wachtwoorden uit Key Vault nu per stuk te beheren in Unity Catalog",
+ "summary": "Unity Catalog toont en beheert nu geheimen uit Azure Key Vault en andere cloudkluizen. Je geeft per geheim leesrecht, en een nieuw wachtwoord in de kluis werkt meteen overal (GA).",
+ "story": [
+  "Unity Catalog kan nu geheimen (secrets) uit je cloudkluis tonen en beheren. Denk aan wachtwoorden, tokens en API-sleutels in Azure Key Vault, AWS Secrets Manager of Google Cloud Secret Manager. De functie is algemeen beschikbaar op alle drie de clouds, zonder extra kosten van Databricks.",
+  "Tot nu toe zette je zo'n geheim per workspace in een secret scope, of soms gewoon in de code. Veranderde een wachtwoord, dan moest je elke kopie bijwerken. En een recht gaf toegang tot een hele scope tegelijk.",
+  "Nu maak je een verbinding met de kluis en zet je die aan op een schema in Unity Catalog. De geheimen verschijnen dan in dat schema, een beetje zoals tabellen. Met het recht READ SECRET bepaal je per schema of per geheim wie het mag lezen. Databricks haalt de waarde pas op als je hem gebruikt, dus een nieuw wachtwoord in de kluis werkt meteen overal.",
+  "Je verwijst naar een geheim met catalogus, schema en naam: in Python met dbutils.secrets.get, en in een verbinding met een plaatshouder. Dat kan onder meer bij Lakeflow Connect, bij Lakehouse Federation en voor API-sleutels van modellen en MCP-servers in Unity Gateway. Op klassieke compute heb je Databricks Runtime 17.3 LTS of hoger nodig.",
+  "Op Azure Databricks blijft Key Vault dus de enige plek voor het geheim, en regelt Unity Catalog wie het mag gebruiken. Wie een geheim leest, staat in de auditlogs. Dat helpt als je in een zorginstelling moet kunnen laten zien wie bij welke sleutel kon."
+ ],
+ "key_facts": [
+  "Blog van Databricks (Khoo Qi Xuan en Jakob Mund), 10 december 2026: Unity Catalog ondersteunt AWS Secrets Manager, Azure Key Vault en Google Cloud Secret Manager; algemeen beschikbaar (GA), zonder extra kosten van Databricks.",
+  "Werkwijze: verbinding met de kluis maken en aanzetten op een Unity Catalog-schema; filteren kan op scopes (Azure), tags (AWS) of labels (GCP).",
+  "Recht READ SECRET per schema of per geheim, voor gebruikers, groepen of service principals; lezen staat in de Unity Catalog-auditlogs.",
+  "Gebruik in code: dbutils.secrets.get(catalog=..., schema=..., key=...); in verbindingen met de plaatshouder {{secrets/catalog.schema.secret_name}}.",
+  "Te gebruiken in verbindingen voor Lakeflow Connect en Lakehouse Federation, API-sleutels voor Unity Gateway-modellen, MCP-servers en externe service policies, en sleutels in maskeerfuncties.",
+  "Werkt in serverless notebooks en jobs; klassieke compute vraagt Databricks Runtime 17.3 LTS of hoger. Geldt in alle workspaces aan dezelfde metastore.",
+  "Databricks raadt aan Unity Catalog-secrets te gebruiken waar ze ondersteund worden, in plaats van secret scopes."
+ ],
+ "personal_relevance": "Eén plek voor sleutels (Key Vault) en rechten per sleutel in Unity Catalog, met audit: handig voor koppelingen met bronsystemen.",
+ "experiment": "Maak in een testomgeving een testgeheim zonder echte waarde in Key Vault, koppel de kluis aan een testschema en geef één groep READ SECRET. Controleer met dbutils.secrets.get wie het wel en niet kan lezen, en zoek het in de auditlogs.",
+ "limitations": [
+  "Setup, rechten en grenzen staan alleen in de documentatie, niet in de blog.",
+  "Niet elke functie ondersteunt al verwijzingen naar zulke geheimen; de lijst staat in de documentatie.",
+  "Free Edition wordt niet genoemd."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Secrets in Unity Catalog",
+   "url": "https://docs.databricks.com/aws/en/security/secrets/unity-catalog-secrets"
+  },
+  {
+   "label": "Best practices voor secrets",
+   "url": "https://docs.databricks.com/aws/en/security/secrets/best-practices"
+  }
+ ],
+ "topics": [
+  "data_governance_privacy",
+  "databricks_data_engineering",
+  "data_ingestion"
+ ],
+ "quality": {
+  "depth": 0.6,
+  "practicality": 0.75,
+  "novelty": 0.6
+ },
+ "development_key": "uc-secrets-ga-dec-2026",
+ "soort": "aankondiging",
+ "fit": {
+  "score": 0.55,
+  "why": "Unity Catalog-functie die GA wordt; je duimen gaan vaker naar AI op je data, dus middenmoot."
+ },
+ "labels": [
+  "unity-catalog-secrets",
+  "databricks-beveiliging"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "secret scope",
+   "explanation": "Een verzameling geheimen binnen één Databricks-workspace. Rechten gelden voor de hele verzameling tegelijk."
+  },
+  {
+   "term": "Azure Key Vault",
+   "explanation": "De dienst van Microsoft Azure om wachtwoorden, sleutels en certificaten veilig op één plek te bewaren."
+  },
+  {
+   "term": "Lakeflow Connect",
+   "explanation": "Het deel van Databricks met kant-en-klare koppelingen naar databases, apps en bestandsbronnen, die data incrementeel in Unity Catalog laden."
+  },
+  {
+   "term": "Lakehouse Federation",
+   "explanation": "Een functie van Databricks waarmee je tabellen in andere databases vanuit Unity Catalog bevraagt, zonder ze eerst te kopiëren."
+  }
+ ],
+ "showcase": {
+  "caption": "Zo haal je een geheim uit Unity Catalog op in een notebook of job, en zo verwijs je ernaar in een verbinding.",
+  "language": "python",
+  "code": "# Geheim ophalen in een notebook of job\nwachtwoord = dbutils.secrets.get(\n    catalog=\"catalog\", schema=\"schema\", key=\"secret_name\"\n)\n\n# In een verbinding (via de REST API) gebruik je een plaatshouder:\n# \"password\": \"{{secrets/catalog.schema.secret_name}}\"",
+  "note": "De notatie komt uit de blog; hoe je READ SECRET in SQL toekent, staat in de documentatie."
+ },
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-11T03:25:58Z",
+ "prompt_version": "taak-v2"
+}
