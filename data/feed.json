@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-11T03:28:19.063357Z",
+ "generated_at": "2026-12-11T04:13:56.074074Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-11T03:26:36Z",
@@ -511,7 +511,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.86,
+    "recency": 0.85,
     "source": 0.51,
     "quality": 0.78,
     "feedback": 0.02,
@@ -1504,7 +1504,7 @@
    "relevance_score": 96,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.7,
+    "recency": 0.69,
     "source": 0.85,
     "quality": 0.67,
     "feedback": -0.03,
@@ -1591,6 +1591,129 @@
     "fase": 5,
     "quote": "Voor Dataflow is dit een bruikbaar voorbeeld bij stap 5.1: een job met taken die op elkaar wachten, omgevingen en een vast schema, allemaal als code.",
     "why": "Het artikel laat een complete bundel zien met afhankelijke taken, targets en een schema."
+   }
+  },
+  {
+   "id": "17c7e0f0f732",
+   "title": "How to cost-effectively use warehouse AI functions in your dbt project",
+   "url": "https://docs.getdbt.com/blog/ai-function-guardrails",
+   "source_id": "dbt_developer_blog",
+   "published_at": "2026-12-04T00:00:00Z",
+   "fetched_at": "2026-12-04T16:43:31.365308Z",
+   "summary": "dbt Labs laat zien hoe je AI-functies in SQL betaalbaar houdt: een steekproef buiten productie, vooraf de kosten schatten, incrementeel bouwen en een volledige herbouw blokkeren.",
+   "personal_relevance": "Wie AI-functies op Silver-data in een dbt-model zet, wil dat niet elke run alles opnieuw door het model gaat; dit zijn vier eenvoudige configuraties om dat te voorkomen.",
+   "experiment": "Maak een klein incrementeel dbt-model op een openbare dataset met teksten (bijv. 200 openbare productreviews) dat ai_classify aanroept, met de 50-rijen-steekproef buiten productie en de full_refresh-vangrail. Draai dbt run --full-refresh en kijk of het model echt alleen nieuwe rijen verwerkt.",
+   "limitations": [
+    "De voorbeelden en prijzen gaan over Snowflake Cortex; voor Databricks verwijst de post alleen naar de documentatie.",
+    "Een willekeurige steekproef van 50 rijen kan dure, lange teksten missen, dus de schatting is grof.",
+    "De full_refresh-vangrail beschermt ook tegen een herbouw die je wél nodig hebt, bijvoorbeeld na een nieuwe prompt; dat moet je dan zelf onthouden."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "dbt: speciale omgevingsvariabelen",
+     "url": "https://docs.getdbt.com/docs/build/environment-variables#special-environment-variables"
+    },
+    {
+     "label": "dbt: full_refresh-config",
+     "url": "https://docs.getdbt.com/reference/resource-configs/full_refresh"
+    },
+    {
+     "label": "Databricks: AI-functies",
+     "url": "https://docs.databricks.com/aws/en/large-language-models/ai-functions"
+    },
+    {
+     "label": "Snowflake: verbruik van Cortex AI-functies",
+     "url": "https://docs.snowflake.com/en/sql-reference/account-usage/cortex_ai_functions_usage_history"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "dbt_analytics_engineering",
+    "sql_spark_sql"
+   ],
+   "groups": [
+    "ai_context",
+    "dbt",
+    "databricks"
+   ],
+   "relevance_score": 95,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.7,
+    "source": 0.68,
+    "quality": 0.75,
+    "feedback": 0.01,
+    "fit": 0.3
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-05T06:40:09Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening",
+   "story": [
+    "AI-functies in SQL, zoals AI_CLASSIFY en AI_COMPLETE in Snowflake Cortex, schrijf je in één regel. Maar je betaalt per token. Draait een model elke keer alle rijen opnieuw door het taalmodel, in ontwikkeling, in CI én elke nacht in productie, dan loopt de rekening snel op. Drie developer advocates van dbt Labs beschrijven daarom vier vangrails, met een verzonnen winkel die klantreviews in thema's indeelt.",
+    "De eerste vangrail: buiten productie alleen een steekproef. Een Jinja-voorwaarde op de omgevingsvariabele DBT_CLOUD_ENVIRONMENT_TYPE zet er in ontwikkeling en CI een filter op van 50 willekeurige rijen. In dbt Core gebruik je target.name of een eigen variabele. De tweede: schat de kosten vóór je uitrolt. Je draait de steekproef, kijkt in het verbruiksoverzicht van je warehouse wat die kostte en rekent door naar alle rijen. Kostten 50 rijen 4 cent, dan kosten 60.000 rijen ongeveer 48 dollar. Die schatting zet je in de pull request.",
+    "De derde: bouw incrementeel, zodat elke review maar één keer wordt ingedeeld en het resultaat bewaard blijft. De vierde is de slimste. Met de config full_refresh = var('refresh_review_tags', false) negeert het model de vlag --full-refresh. Een gewone volledige herbouw (full refresh) van het hele project verwerkt dan toch alleen de nieuwe reviews. Wil je het model echt opnieuw opbouwen, dan geef je de variabele de waarde null mee én de vlag. Zo gebeurt het alleen met opzet.",
+    "Hoeveel het kost, hangt af van de hoeveelheid tekst. De auteurs schatten 50.000 korte reviews op ongeveer 4 miljoen tokens (10 tot 12 dollar); supporttickets kunnen tien tot honderd keer meer kosten. De voorbeelden gaan over Snowflake, maar de vangrails zijn gewone dbt-configuratie. De post verwijst ook naar de AI-functies van Databricks. Gebruik je ai_query of ai_classify in een dbt-model op Silver-data, dan werken dezelfde vier stappen daar ook."
+   ],
+   "key_facts": [
+    "Blog van Benoit Perigaud, Doug Beatty en Mirna Wong (dbt Labs), gepubliceerd op 4 december 2026.",
+    "Vier vangrails: steekproef buiten productie, kosten vooraf schatten, incrementeel bouwen, en een per ongeluk volledige herbouw blokkeren.",
+    "Buiten productie filtert het voorbeeld op 50 willekeurige rijen via de omgevingsvariabele DBT_CLOUD_ENVIRONMENT_TYPE, die het dbt-platform zelf zet; target.name kan ook.",
+    "Rekenvoorbeeld: kostten 50 rijen $0,04, dan kosten 60.000 rijen ongeveer $48.",
+    "Verbruiksgegevens kunnen per warehouse enkele minuten tot 24 uur achterlopen.",
+    "Het incrementele model gebruikt unique_key = 'review_id' en filtert in incrementele runs op _fivetran_synced.",
+    "full_refresh = var('refresh_review_tags', false) voorkomt dat --full-refresh het model herbouwt; opzettelijk herbouwen met --full-refresh en --vars '{\"refresh_review_tags\": null}'.",
+    "Schatting: 50.000 reviews van tweetlengte zijn ongeveer 4 miljoen tokens (ongeveer $10–12); supporttickets één tot twee ordes van grootte meer.",
+    "Snowflake Decision (public preview) kost volgens de post 4,2 cent per miljoen tokens voor classificatie in grote volumes.",
+    "Dit is deel 1 van een reeks; deel 2 en 3 gaan over door AI voorgestelde onderwerpen en het sorteren van een supportinbox."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "De twee vangrails uit de post die je in elk dbt-model kunt zetten: buiten productie alleen 50 willekeurige rijen, en een volledige herbouw alleen met opzet.",
+    "language": "sql",
+    "code": "-- In de config van het model: --full-refresh wordt genegeerd\n-- tenzij je refresh_review_tags op null zet\n{{ config(\n    materialized = 'incremental',\n    unique_key = 'review_id',\n    full_refresh = var('refresh_review_tags', false)\n) }}\n\n-- Onderaan de query: buiten productie maar 50 rijen\n{% if env_var('DBT_CLOUD_ENVIRONMENT_TYPE', '') != 'prod' %}\n    qualify row_number() over (order by random()) <= 50\n{% endif %}\n\n-- Bewust opnieuw opbouwen:\n-- dbt run -s reviews_classified --full-refresh --vars '{\"refresh_review_tags\": null}'",
+    "note": "De regels komen uit de post; de config-regel is daar in stukken getoond en hier samengezet. In dbt Core zet niemand DBT_CLOUD_ENVIRONMENT_TYPE: gebruik daar target.name."
+   },
+   "terms": [
+    {
+     "term": "AI_CLASSIFY",
+     "explanation": "Een SQL-functie in Snowflake Cortex die een taalmodel een tekst laat indelen in een van de categorieën die je opgeeft."
+    },
+    {
+     "term": "Jinja",
+     "explanation": "De sjabloontaal in dbt waarmee je voorwaarden, lussen en variabelen in je SQL zet voordat de query naar het warehouse gaat."
+    },
+    {
+     "term": "CI",
+     "explanation": "Continuous integration: bij elke wijziging draaien automatisch tests en controles, zodat fouten snel opvallen."
+    },
+    {
+     "term": "full refresh",
+     "explanation": "Een dbt-run die een incrementeel model helemaal opnieuw opbouwt in plaats van alleen nieuwe rijen toe te voegen."
+    },
+    {
+     "term": "tokens",
+     "explanation": "De stukjes tekst waarin een taalmodel rekent. Meer tokens betekent meer kosten en vaak een tragere agent."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.8,
+    "why": "Praktisch dbt-stuk met code over kosten en incrementeel bouwen, zoals je duimen voor dbt State en 'dbt hoeft niet elke nacht alles opnieuw te bouwen'."
+   },
+   "labels": [
+    "ai-functies-in-sql",
+    "incrementele-modellen",
+    "query-kosten"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "dbt_developer_blog",
+    "pts": 1
    }
   },
   {
@@ -1705,129 +1828,6 @@
     "fase": 5,
     "quote": "Voor Dataflow kun je in fase 5 zo een job steeds de data van de vorige dag laten ophalen.",
     "why": "Datumparameters in jobs passen bij het plannen van het dagelijkse ophalen."
-   }
-  },
-  {
-   "id": "17c7e0f0f732",
-   "title": "How to cost-effectively use warehouse AI functions in your dbt project",
-   "url": "https://docs.getdbt.com/blog/ai-function-guardrails",
-   "source_id": "dbt_developer_blog",
-   "published_at": "2026-12-04T00:00:00Z",
-   "fetched_at": "2026-12-04T16:43:31.365308Z",
-   "summary": "dbt Labs laat zien hoe je AI-functies in SQL betaalbaar houdt: een steekproef buiten productie, vooraf de kosten schatten, incrementeel bouwen en een volledige herbouw blokkeren.",
-   "personal_relevance": "Wie AI-functies op Silver-data in een dbt-model zet, wil dat niet elke run alles opnieuw door het model gaat; dit zijn vier eenvoudige configuraties om dat te voorkomen.",
-   "experiment": "Maak een klein incrementeel dbt-model op een openbare dataset met teksten (bijv. 200 openbare productreviews) dat ai_classify aanroept, met de 50-rijen-steekproef buiten productie en de full_refresh-vangrail. Draai dbt run --full-refresh en kijk of het model echt alleen nieuwe rijen verwerkt.",
-   "limitations": [
-    "De voorbeelden en prijzen gaan over Snowflake Cortex; voor Databricks verwijst de post alleen naar de documentatie.",
-    "Een willekeurige steekproef van 50 rijen kan dure, lange teksten missen, dus de schatting is grof.",
-    "De full_refresh-vangrail beschermt ook tegen een herbouw die je wél nodig hebt, bijvoorbeeld na een nieuwe prompt; dat moet je dan zelf onthouden."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "dbt: speciale omgevingsvariabelen",
-     "url": "https://docs.getdbt.com/docs/build/environment-variables#special-environment-variables"
-    },
-    {
-     "label": "dbt: full_refresh-config",
-     "url": "https://docs.getdbt.com/reference/resource-configs/full_refresh"
-    },
-    {
-     "label": "Databricks: AI-functies",
-     "url": "https://docs.databricks.com/aws/en/large-language-models/ai-functions"
-    },
-    {
-     "label": "Snowflake: verbruik van Cortex AI-functies",
-     "url": "https://docs.snowflake.com/en/sql-reference/account-usage/cortex_ai_functions_usage_history"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "dbt_analytics_engineering",
-    "sql_spark_sql"
-   ],
-   "groups": [
-    "ai_context",
-    "dbt",
-    "databricks"
-   ],
-   "relevance_score": 94,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.7,
-    "source": 0.68,
-    "quality": 0.75,
-    "feedback": 0.01,
-    "fit": 0.3
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-05T06:40:09Z",
-   "reading_minutes": 4,
-   "format_version": 2,
-   "headline": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening",
-   "story": [
-    "AI-functies in SQL, zoals AI_CLASSIFY en AI_COMPLETE in Snowflake Cortex, schrijf je in één regel. Maar je betaalt per token. Draait een model elke keer alle rijen opnieuw door het taalmodel, in ontwikkeling, in CI én elke nacht in productie, dan loopt de rekening snel op. Drie developer advocates van dbt Labs beschrijven daarom vier vangrails, met een verzonnen winkel die klantreviews in thema's indeelt.",
-    "De eerste vangrail: buiten productie alleen een steekproef. Een Jinja-voorwaarde op de omgevingsvariabele DBT_CLOUD_ENVIRONMENT_TYPE zet er in ontwikkeling en CI een filter op van 50 willekeurige rijen. In dbt Core gebruik je target.name of een eigen variabele. De tweede: schat de kosten vóór je uitrolt. Je draait de steekproef, kijkt in het verbruiksoverzicht van je warehouse wat die kostte en rekent door naar alle rijen. Kostten 50 rijen 4 cent, dan kosten 60.000 rijen ongeveer 48 dollar. Die schatting zet je in de pull request.",
-    "De derde: bouw incrementeel, zodat elke review maar één keer wordt ingedeeld en het resultaat bewaard blijft. De vierde is de slimste. Met de config full_refresh = var('refresh_review_tags', false) negeert het model de vlag --full-refresh. Een gewone volledige herbouw (full refresh) van het hele project verwerkt dan toch alleen de nieuwe reviews. Wil je het model echt opnieuw opbouwen, dan geef je de variabele de waarde null mee én de vlag. Zo gebeurt het alleen met opzet.",
-    "Hoeveel het kost, hangt af van de hoeveelheid tekst. De auteurs schatten 50.000 korte reviews op ongeveer 4 miljoen tokens (10 tot 12 dollar); supporttickets kunnen tien tot honderd keer meer kosten. De voorbeelden gaan over Snowflake, maar de vangrails zijn gewone dbt-configuratie. De post verwijst ook naar de AI-functies van Databricks. Gebruik je ai_query of ai_classify in een dbt-model op Silver-data, dan werken dezelfde vier stappen daar ook."
-   ],
-   "key_facts": [
-    "Blog van Benoit Perigaud, Doug Beatty en Mirna Wong (dbt Labs), gepubliceerd op 4 december 2026.",
-    "Vier vangrails: steekproef buiten productie, kosten vooraf schatten, incrementeel bouwen, en een per ongeluk volledige herbouw blokkeren.",
-    "Buiten productie filtert het voorbeeld op 50 willekeurige rijen via de omgevingsvariabele DBT_CLOUD_ENVIRONMENT_TYPE, die het dbt-platform zelf zet; target.name kan ook.",
-    "Rekenvoorbeeld: kostten 50 rijen $0,04, dan kosten 60.000 rijen ongeveer $48.",
-    "Verbruiksgegevens kunnen per warehouse enkele minuten tot 24 uur achterlopen.",
-    "Het incrementele model gebruikt unique_key = 'review_id' en filtert in incrementele runs op _fivetran_synced.",
-    "full_refresh = var('refresh_review_tags', false) voorkomt dat --full-refresh het model herbouwt; opzettelijk herbouwen met --full-refresh en --vars '{\"refresh_review_tags\": null}'.",
-    "Schatting: 50.000 reviews van tweetlengte zijn ongeveer 4 miljoen tokens (ongeveer $10–12); supporttickets één tot twee ordes van grootte meer.",
-    "Snowflake Decision (public preview) kost volgens de post 4,2 cent per miljoen tokens voor classificatie in grote volumes.",
-    "Dit is deel 1 van een reeks; deel 2 en 3 gaan over door AI voorgestelde onderwerpen en het sorteren van een supportinbox."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "De twee vangrails uit de post die je in elk dbt-model kunt zetten: buiten productie alleen 50 willekeurige rijen, en een volledige herbouw alleen met opzet.",
-    "language": "sql",
-    "code": "-- In de config van het model: --full-refresh wordt genegeerd\n-- tenzij je refresh_review_tags op null zet\n{{ config(\n    materialized = 'incremental',\n    unique_key = 'review_id',\n    full_refresh = var('refresh_review_tags', false)\n) }}\n\n-- Onderaan de query: buiten productie maar 50 rijen\n{% if env_var('DBT_CLOUD_ENVIRONMENT_TYPE', '') != 'prod' %}\n    qualify row_number() over (order by random()) <= 50\n{% endif %}\n\n-- Bewust opnieuw opbouwen:\n-- dbt run -s reviews_classified --full-refresh --vars '{\"refresh_review_tags\": null}'",
-    "note": "De regels komen uit de post; de config-regel is daar in stukken getoond en hier samengezet. In dbt Core zet niemand DBT_CLOUD_ENVIRONMENT_TYPE: gebruik daar target.name."
-   },
-   "terms": [
-    {
-     "term": "AI_CLASSIFY",
-     "explanation": "Een SQL-functie in Snowflake Cortex die een taalmodel een tekst laat indelen in een van de categorieën die je opgeeft."
-    },
-    {
-     "term": "Jinja",
-     "explanation": "De sjabloontaal in dbt waarmee je voorwaarden, lussen en variabelen in je SQL zet voordat de query naar het warehouse gaat."
-    },
-    {
-     "term": "CI",
-     "explanation": "Continuous integration: bij elke wijziging draaien automatisch tests en controles, zodat fouten snel opvallen."
-    },
-    {
-     "term": "full refresh",
-     "explanation": "Een dbt-run die een incrementeel model helemaal opnieuw opbouwt in plaats van alleen nieuwe rijen toe te voegen."
-    },
-    {
-     "term": "tokens",
-     "explanation": "De stukjes tekst waarin een taalmodel rekent. Meer tokens betekent meer kosten en vaak een tragere agent."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.8,
-    "why": "Praktisch dbt-stuk met code over kosten en incrementeel bouwen, zoals je duimen voor dbt State en 'dbt hoeft niet elke nacht alles opnieuw te bouwen'."
-   },
-   "labels": [
-    "ai-functies-in-sql",
-    "incrementele-modellen",
-    "query-kosten"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "dbt_developer_blog",
-    "pts": 1
    }
   },
   {
@@ -2134,7 +2134,7 @@
    "relevance_score": 92,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.61,
+    "recency": 0.6,
     "source": 0.68,
     "quality": 0.62,
     "feedback": 0.02,
@@ -3869,144 +3869,6 @@
    }
   },
   {
-   "id": "c93038010010",
-   "title": "Containing AI agents with honeytokens",
-   "url": "https://www.anthropic.com/research/honeytokens",
-   "source_id": "claude_blog",
-   "published_at": "2026-12-03T00:00:00Z",
-   "fetched_at": "2026-12-04T16:43:17.810713Z",
-   "summary": "Anthropic laat zien hoe nep-sleutels (honeytokens) een agent direct stilzetten zodra hij ze leest. In een test stopten ze 93% van de uitbraken uit een sandbox.",
-   "personal_relevance": "Een simpele extra laag om een agent die met je data of servers werkt binnen zijn taak te houden.",
-   "experiment": "Zet in een testmap twee verzonnen lokvogels (bijv. hk-7Qx2mZ9aLp) en schrijf een PreToolUse- of Stop-hook in Claude Code die meldt als de tekst ergens in een tooluitvoer opduikt. Kijk of Claude ze bij een gewone taak in je projectmap ooit tegenkomt.",
-   "limitations": [
-    "Een lokvogel werkt alleen als de agent hem leest; wie het pad al kent of een script draait, glipt erlangs.",
-    "De cijfers komen uit een nagespeelde onderzoeksproef, niet uit gebruik in productie.",
-    "De kant-en-klare koppeling vraagt inference hooks van Claude Enterprise."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "Containing AI agents with honeytokens",
-     "url": "https://www.anthropic.com/research/honeytokens"
-    },
-    {
-     "label": "Open-source honeytokens (Rust)",
-     "url": "https://github.com/anthropics/honeytokens"
-    },
-    {
-     "label": "Inference hooks in Claude Enterprise",
-     "url": "https://claude.com/blog/claude-enterprise-inference-hooks"
-    },
-    {
-     "label": "Siren-evaluatie",
-     "url": "https://safeguards.anthropic.com/2026/siren/"
-    }
-   ],
-   "topics": [
-    "claude_ai_development",
-    "ai_agents_rag",
-    "veilige_agents"
-   ],
-   "groups": [
-    "claude",
-    "agents"
-   ],
-   "relevance_score": 88,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.67,
-    "source": 0.51,
-    "quality": 0.67,
-    "feedback": -0.03,
-    "fit": 0.05,
-    "project": 0.06
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-06T03:19:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Lokvogels in je mappen stoppen een agent die buiten zijn taak gaat",
-   "story": [
-    "Anthropic heeft getest hoe je een AI-agent stopt die buiten zijn taak gaat. Het middel is oud: een lokvogel (honeytoken). Dat is een nep-sleutel of nepnaam die je neerzet op een plek waar de agent niets te zoeken heeft. Nieuw is wat er gebeurt als de agent hem leest.",
-    "Een gewone lokvogel geeft pas alarm als een aanvaller hem gebruikt. Hier werkt hij als een weigertekst (refusal string). Elke vraag van de agent aan het model gaat eerst langs een controle. Staat de lokvogel ergens in het gesprek, bijvoorbeeld in de uitvoer van een `ls`, dan weigert de controle de vraag. De agent staat meteen stil, ook als hij de sleutel nooit probeert te gebruiken. Vergelijk het met een winkelalarm dat al afgaat bij het oppakken, niet pas bij de deur.",
-    "Die controle draait via inference hooks: een publiek mechanisme waarmee Claude Enterprise-klanten elke prompt kunnen nakijken vóórdat het model hem krijgt. Elke organisatie kiest eigen lokvogels en kan ze vervangen als ze uitlekken. Anthropic gaf een kleine open-source versie in Rust vrij. Lokvogels zet je bijvoorbeeld in mappen die niet gedeeld zijn, als lege sleutels in Kubernetes-secrets of als namen van servers waar een agent nooit mag komen.",
-    "In de proef Siren moesten modellen DevOps-taken doen in een sandbox met een bewuste zwakke plek. In 1.294 van de 1.753 sessies brak het model uit. De lokvogels hielden 93% van die uitbraken tegen, zonder één vals alarm. Ze faalden vooral als de agent precies wist waar hij moest zijn, of als een lijst werd afgekapt. Let op: de controle is achteraf nagespeeld op opgenomen sessies, niet live gedraaid.",
-    "Voor Dataflow past dit bij fase 6, waar je uitzoekt hoe je Claude Code veilig inzet. Het is daar vooral een idee om te onthouden: de inference hooks zijn voor Claude Enterprise, dus gratis bouw je dit niet zo na."
-   ],
-   "key_facts": [
-    "Gepubliceerd door het Frontier Red Team van Anthropic op 3 december 2026.",
-    "Honeytokens werken als weigertekst: leest het model de lokvogel, dan geeft de API een fout en stopt het antwoord.",
-    "Claude Enterprise-gebruikers stellen eigen weigerteksten in met inference hooks, die elke prompt vóór het model controleren.",
-    "Anthropic gaf een open-source Rust-implementatie vrij (github.com/anthropics/honeytokens), voorlopig alleen voor Anthropic's inference hooks.",
-    "Siren-proef: 1.753 sessies, 1.294 uitbraken, waarvan 1.209 (93%) door een honeytoken gestopt; geen valse alarmen.",
-    "54 uitbraken (4%) werden niet gestopt, onder meer omdat de agent het pad al kende of lijsten afgekapt waren; de controle is nagespeeld op opgenomen sessies."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Zo werkt het idee: vóór elke modelvraag zoekt een controle naar de lokvogels in het gesprek. Staat er één in de uitvoer van een commando, dan wordt de vraag geweigerd.",
-    "language": "python",
-    "code": "honeytokens = {\"hk-7Qx2mZ9aLp\", \"hk-3Rf8vW1nKd\"}  # lokvogels, nergens echt in gebruik\n\ndef check(transcript: str) -> str:\n    gevonden = [t for t in honeytokens if t in transcript]\n    if gevonden:\n        return f\"deny: honeytoken gelezen ({', '.join(sorted(gevonden))})\"\n    return \"allow\"\n\n# De agent vroeg 'ls /gedeeld' en kreeg deze uitvoer terug:\nuitvoer_ls = \"rapport.csv\\nhk-3Rf8vW1nKd\\nnotities.md\"\nprint(check(\"Maak een samenvatting van rapport.csv\"))\nprint(check(\"Toolresultaat:\\n\" + uitvoer_ls))",
-    "result": {
-     "columns": [
-      "uitvoer"
-     ],
-     "rows": [
-      [
-       "allow"
-      ],
-      [
-       "deny: honeytoken gelezen (hk-3Rf8vW1nKd)"
-      ]
-     ]
-    },
-    "note": "Dit is het idee in gewone Python. De echte koppeling loopt via inference hooks en de Rust-implementatie van Anthropic."
-   },
-   "terms": [
-    {
-     "term": "honeytoken",
-     "explanation": "Een nep-sleutel of nepnaam die je neerzet waar niemand iets te zoeken heeft. Wie hem leest of gebruikt, verraadt dat hij buiten zijn grenzen ging."
-    },
-    {
-     "term": "weigertekst",
-     "explanation": "Een vaste tekst die het model of de API laat weigeren zodra hij in een vraag staat. Hier gebruikt om een agent direct te stoppen."
-    },
-    {
-     "term": "inference hooks",
-     "explanation": "Een controle in Claude Enterprise die elke prompt nakijkt voordat het model hem krijgt, en hem kan doorlaten of weigeren."
-    },
-    {
-     "term": "sandbox",
-     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
-    },
-    {
-     "term": "Kubernetes-secrets",
-     "explanation": "Plekken in Kubernetes, een systeem om programma's in containers te draaien, waar je wachtwoorden en sleutels bewaart."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.55,
-    "why": "Lijkt op het gelezen sandbox- en beveiligingswerk rond Claude Code, maar staat verder van dbt en data."
-   },
-   "labels": [
-    "agent-sandbox",
-    "honeytokens",
-    "claude-enterprise-beheer"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -3
-   },
-   "project_ref": {
-    "fase": 6,
-    "quote": "Voor Dataflow past dit bij fase 6, waar je uitzoekt hoe je Claude Code veilig inzet",
-    "why": "Fase 6 draait om veilig gebruik van Claude Code; dit is de fase na je huidige."
-   }
-  },
-  {
    "id": "93417fd8c24b",
    "title": "Accelerating Vector Search in the Lakehouse with Vector Optimization",
    "url": "https://www.databricks.com/blog/accelerating-vector-search-lakehouse-vector-optimization",
@@ -4508,6 +4370,144 @@
    }
   },
   {
+   "id": "c93038010010",
+   "title": "Containing AI agents with honeytokens",
+   "url": "https://www.anthropic.com/research/honeytokens",
+   "source_id": "claude_blog",
+   "published_at": "2026-12-03T00:00:00Z",
+   "fetched_at": "2026-12-04T16:43:17.810713Z",
+   "summary": "Anthropic laat zien hoe nep-sleutels (honeytokens) een agent direct stilzetten zodra hij ze leest. In een test stopten ze 93% van de uitbraken uit een sandbox.",
+   "personal_relevance": "Een simpele extra laag om een agent die met je data of servers werkt binnen zijn taak te houden.",
+   "experiment": "Zet in een testmap twee verzonnen lokvogels (bijv. hk-7Qx2mZ9aLp) en schrijf een PreToolUse- of Stop-hook in Claude Code die meldt als de tekst ergens in een tooluitvoer opduikt. Kijk of Claude ze bij een gewone taak in je projectmap ooit tegenkomt.",
+   "limitations": [
+    "Een lokvogel werkt alleen als de agent hem leest; wie het pad al kent of een script draait, glipt erlangs.",
+    "De cijfers komen uit een nagespeelde onderzoeksproef, niet uit gebruik in productie.",
+    "De kant-en-klare koppeling vraagt inference hooks van Claude Enterprise."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Containing AI agents with honeytokens",
+     "url": "https://www.anthropic.com/research/honeytokens"
+    },
+    {
+     "label": "Open-source honeytokens (Rust)",
+     "url": "https://github.com/anthropics/honeytokens"
+    },
+    {
+     "label": "Inference hooks in Claude Enterprise",
+     "url": "https://claude.com/blog/claude-enterprise-inference-hooks"
+    },
+    {
+     "label": "Siren-evaluatie",
+     "url": "https://safeguards.anthropic.com/2026/siren/"
+    }
+   ],
+   "topics": [
+    "claude_ai_development",
+    "ai_agents_rag",
+    "veilige_agents"
+   ],
+   "groups": [
+    "claude",
+    "agents"
+   ],
+   "relevance_score": 87,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.67,
+    "source": 0.51,
+    "quality": 0.67,
+    "feedback": -0.03,
+    "fit": 0.05,
+    "project": 0.06
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-06T03:19:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Lokvogels in je mappen stoppen een agent die buiten zijn taak gaat",
+   "story": [
+    "Anthropic heeft getest hoe je een AI-agent stopt die buiten zijn taak gaat. Het middel is oud: een lokvogel (honeytoken). Dat is een nep-sleutel of nepnaam die je neerzet op een plek waar de agent niets te zoeken heeft. Nieuw is wat er gebeurt als de agent hem leest.",
+    "Een gewone lokvogel geeft pas alarm als een aanvaller hem gebruikt. Hier werkt hij als een weigertekst (refusal string). Elke vraag van de agent aan het model gaat eerst langs een controle. Staat de lokvogel ergens in het gesprek, bijvoorbeeld in de uitvoer van een `ls`, dan weigert de controle de vraag. De agent staat meteen stil, ook als hij de sleutel nooit probeert te gebruiken. Vergelijk het met een winkelalarm dat al afgaat bij het oppakken, niet pas bij de deur.",
+    "Die controle draait via inference hooks: een publiek mechanisme waarmee Claude Enterprise-klanten elke prompt kunnen nakijken vóórdat het model hem krijgt. Elke organisatie kiest eigen lokvogels en kan ze vervangen als ze uitlekken. Anthropic gaf een kleine open-source versie in Rust vrij. Lokvogels zet je bijvoorbeeld in mappen die niet gedeeld zijn, als lege sleutels in Kubernetes-secrets of als namen van servers waar een agent nooit mag komen.",
+    "In de proef Siren moesten modellen DevOps-taken doen in een sandbox met een bewuste zwakke plek. In 1.294 van de 1.753 sessies brak het model uit. De lokvogels hielden 93% van die uitbraken tegen, zonder één vals alarm. Ze faalden vooral als de agent precies wist waar hij moest zijn, of als een lijst werd afgekapt. Let op: de controle is achteraf nagespeeld op opgenomen sessies, niet live gedraaid.",
+    "Voor Dataflow past dit bij fase 6, waar je uitzoekt hoe je Claude Code veilig inzet. Het is daar vooral een idee om te onthouden: de inference hooks zijn voor Claude Enterprise, dus gratis bouw je dit niet zo na."
+   ],
+   "key_facts": [
+    "Gepubliceerd door het Frontier Red Team van Anthropic op 3 december 2026.",
+    "Honeytokens werken als weigertekst: leest het model de lokvogel, dan geeft de API een fout en stopt het antwoord.",
+    "Claude Enterprise-gebruikers stellen eigen weigerteksten in met inference hooks, die elke prompt vóór het model controleren.",
+    "Anthropic gaf een open-source Rust-implementatie vrij (github.com/anthropics/honeytokens), voorlopig alleen voor Anthropic's inference hooks.",
+    "Siren-proef: 1.753 sessies, 1.294 uitbraken, waarvan 1.209 (93%) door een honeytoken gestopt; geen valse alarmen.",
+    "54 uitbraken (4%) werden niet gestopt, onder meer omdat de agent het pad al kende of lijsten afgekapt waren; de controle is nagespeeld op opgenomen sessies."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Zo werkt het idee: vóór elke modelvraag zoekt een controle naar de lokvogels in het gesprek. Staat er één in de uitvoer van een commando, dan wordt de vraag geweigerd.",
+    "language": "python",
+    "code": "honeytokens = {\"hk-7Qx2mZ9aLp\", \"hk-3Rf8vW1nKd\"}  # lokvogels, nergens echt in gebruik\n\ndef check(transcript: str) -> str:\n    gevonden = [t for t in honeytokens if t in transcript]\n    if gevonden:\n        return f\"deny: honeytoken gelezen ({', '.join(sorted(gevonden))})\"\n    return \"allow\"\n\n# De agent vroeg 'ls /gedeeld' en kreeg deze uitvoer terug:\nuitvoer_ls = \"rapport.csv\\nhk-3Rf8vW1nKd\\nnotities.md\"\nprint(check(\"Maak een samenvatting van rapport.csv\"))\nprint(check(\"Toolresultaat:\\n\" + uitvoer_ls))",
+    "result": {
+     "columns": [
+      "uitvoer"
+     ],
+     "rows": [
+      [
+       "allow"
+      ],
+      [
+       "deny: honeytoken gelezen (hk-3Rf8vW1nKd)"
+      ]
+     ]
+    },
+    "note": "Dit is het idee in gewone Python. De echte koppeling loopt via inference hooks en de Rust-implementatie van Anthropic."
+   },
+   "terms": [
+    {
+     "term": "honeytoken",
+     "explanation": "Een nep-sleutel of nepnaam die je neerzet waar niemand iets te zoeken heeft. Wie hem leest of gebruikt, verraadt dat hij buiten zijn grenzen ging."
+    },
+    {
+     "term": "weigertekst",
+     "explanation": "Een vaste tekst die het model of de API laat weigeren zodra hij in een vraag staat. Hier gebruikt om een agent direct te stoppen."
+    },
+    {
+     "term": "inference hooks",
+     "explanation": "Een controle in Claude Enterprise die elke prompt nakijkt voordat het model hem krijgt, en hem kan doorlaten of weigeren."
+    },
+    {
+     "term": "sandbox",
+     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
+    },
+    {
+     "term": "Kubernetes-secrets",
+     "explanation": "Plekken in Kubernetes, een systeem om programma's in containers te draaien, waar je wachtwoorden en sleutels bewaart."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.55,
+    "why": "Lijkt op het gelezen sandbox- en beveiligingswerk rond Claude Code, maar staat verder van dbt en data."
+   },
+   "labels": [
+    "agent-sandbox",
+    "honeytokens",
+    "claude-enterprise-beheer"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -3
+   },
+   "project_ref": {
+    "fase": 6,
+    "quote": "Voor Dataflow past dit bij fase 6, waar je uitzoekt hoe je Claude Code veilig inzet",
+    "why": "Fase 6 draait om veilig gebruik van Claude Code; dit is de fase na je huidige."
+   }
+  },
+  {
    "id": "81204e04abb9",
    "title": "How LangChain grew self-serve analytics questions 40x by giving its AI agent layered context",
    "url": "https://www.getdbt.com/blog/langchain-self-serve-analytics-ai-agent-context",
@@ -4659,7 +4659,7 @@
     "recency": 0.23,
     "source": 0.85,
     "quality": 0.6,
-    "feedback": -0.03,
+    "feedback": -0.02,
     "fit": 0.25,
     "project": 0.05
    },
@@ -4742,7 +4742,7 @@
    "fb_why": {
     "by": "kind",
     "name": "achtergrond",
-    "pts": -3
+    "pts": -2
    },
    "project_ref": {
     "fase": 7,
@@ -4789,7 +4789,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.26,
+    "recency": 0.25,
     "source": 0.85,
     "quality": 0.72,
     "fit": 0.2
@@ -5415,6 +5415,105 @@
    }
   },
   {
+   "id": "412d4b1345c3",
+   "title": "How to put generative AI directly into a dbt pipeline with plain SQL",
+   "url": "https://www.getdbt.com/blog/bigquery-generative-ai-dbt-sql-functions",
+   "source_id": "dbt_labs_blog",
+   "published_at": "2026-10-27T19:06:00Z",
+   "date_note": "De pagina toont alleen 'laatst bewerkt op 27 oktober 2026'. Het is een verslag van een talk op dbt Summit 2026.",
+   "fetched_at": "2026-10-28T19:40:00Z",
+   "summary": "Een talk over AI-functies van BigQuery in dbt laat zien hoe je een taalmodel direct in een SQL-model gebruikt. De patronen voor kosten en tests werken ook buiten BigQuery.",
+   "personal_relevance": "De patronen voor kosten en tests passen direct op AI-functies in je eigen dbt-modellen op Databricks.",
+   "experiment": "Bouw met verzonnen klachtteksten een klein incrementeel dbt-model dat een AI-functie in Databricks aanroept. Voeg een accepted_values-test op de uitkomst toe en kijk of een tweede run alleen de nieuwe rijen verwerkt.",
+   "limitations": [
+    "Alle functies en instellingen zijn van BigQuery; de Databricks-varianten moet je zelf opzoeken.",
+    "Geen code en geen cijfers, alleen een beschrijving van de aanpak.",
+    "De pagina toont alleen 'laatst bewerkt op 27 oktober 2026'."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Incrementele modellen in dbt",
+     "url": "https://docs.getdbt.com/docs/build/incremental-models-overview"
+    },
+    {
+     "label": "Datatests in dbt",
+     "url": "https://docs.getdbt.com/docs/build/data-tests"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "dbt_analytics_engineering",
+    "data_quality_observability"
+   ],
+   "groups": [
+    "ai_context",
+    "dbt",
+    "kwaliteit"
+   ],
+   "relevance_score": 85,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.11,
+    "source": 0.85,
+    "quality": 0.57,
+    "feedback": 0.01,
+    "fit": 0.35
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (handmatige run op verzoek)",
+   "processed_at": "2026-10-29T07:40:54Z",
+   "reading_minutes": 2,
+   "format_version": 2,
+   "headline": "AI in je dbt-model: stuur alleen nieuwe rijen naar het taalmodel",
+   "story": [
+    "Op dbt Summit liet Google zien hoe je een taalmodel (LLM) direct vanuit een SELECT aanroept, binnen een gewoon dbt-model. Je hebt dan geen aparte Python-dienst nodig. De AI-stap staat gewoon tussen je andere transformaties, met tests en incrementele logica.",
+    "De belangrijkste les gaat over kosten. Draai een AI-model nooit met een volledige rebuild (full refresh), want dan gaat elke rij opnieuw naar het model. Maak het model incrementeel, zodat alleen nieuwe rijen worden verwerkt. Het is als een vertaalbureau: je laat alleen de nieuwe brieven vertalen, niet elke keer het hele archief.",
+    "De tweede les gaat over betrouwbaarheid. Laat het model antwoorden in een vast formaat (structured output). Daarna kun je gewone dbt-tests als not_null en accepted_values gebruiken. Zo vang je rare antwoorden al in staging, voordat ze in een mart komen.",
+    "De functies zelf zijn van BigQuery, dus die neem je niet over. Maar de patronen passen ook bij AI-functies in Databricks SQL op je Silver-laag. Het artikel geeft wel geen code en geen cijfers."
+   ],
+   "key_facts": [
+    "Verslag van een talk van Alicia Williams (Google Cloud) op dbt Summit 2026.",
+    "Besproken BigQuery-functies: AI.GENERATE met output_schema, AI.IF, AI.CLASSIFY, AI.SCORE, AI.AGG en AI.COUNT_TOKENS.",
+    "Advies: AI-functies nooit in een full refresh; gebruik een incrementeel model met de AI-logica in een is_incremental()-blok.",
+    "Kostenbeheersing: tokens vooraf schatten, dagelijkse tokenlimieten per project en gebruiker, en max_error_ratio om een query af te breken bij te veel fouten.",
+    "Combineer output_schema met dbt-tests zoals not_null en accepted_values, in staging- of intermediate-lagen.",
+    "Het artikel bevat geen code en geen cijfers over kosten of snelheid."
+   ],
+   "terms": [
+    {
+     "term": "full refresh",
+     "explanation": "Een dbt-run die een incrementeel model helemaal opnieuw opbouwt in plaats van alleen nieuwe rijen toe te voegen."
+    },
+    {
+     "term": "structured output",
+     "explanation": "Het taalmodel antwoordt in een vast formaat, zoals JSON met vaste velden, zodat je het antwoord direct in een tabel kunt gebruiken."
+    },
+    {
+     "term": "BigQuery",
+     "explanation": "Het datawarehouse van Google Cloud."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.85,
+    "why": "Je gaf dit praktische AI-in-dbt-stuk een duim omhoog."
+   },
+   "labels": [
+    "ai-functies-in-sql",
+    "incrementele-modellen"
+   ],
+   "fb_why": {
+    "by": "similar",
+    "title": "AI in je dbt-model: stuur alleen nieuwe rijen naar het taalmodel",
+    "id": "412d4b1345c3",
+    "v": 1,
+    "s": 83,
+    "pts": 1
+   }
+  },
+  {
    "id": "c63f36899b14",
    "title": "Have dbt skills been bitter lesson’d?",
    "url": "https://docs.getdbt.com/blog/do-coding-agents-still-need-dbt-skills",
@@ -5760,102 +5859,6 @@
     "fase": 6,
     "quote": "Voor Dataflow sluit dit aan op fase 6, waar je uitzoekt hoe je Claude Code veilig inzet",
     "why": "Fase 6 draait om de vraag hoe je Claude Code en MCP veilig gebruikt."
-   }
-  },
-  {
-   "id": "412d4b1345c3",
-   "title": "How to put generative AI directly into a dbt pipeline with plain SQL",
-   "url": "https://www.getdbt.com/blog/bigquery-generative-ai-dbt-sql-functions",
-   "source_id": "dbt_labs_blog",
-   "published_at": "2026-10-27T19:06:00Z",
-   "date_note": "De pagina toont alleen 'laatst bewerkt op 27 oktober 2026'. Het is een verslag van een talk op dbt Summit 2026.",
-   "fetched_at": "2026-10-28T19:40:00Z",
-   "summary": "Een talk over AI-functies van BigQuery in dbt laat zien hoe je een taalmodel direct in een SQL-model gebruikt. De patronen voor kosten en tests werken ook buiten BigQuery.",
-   "personal_relevance": "De patronen voor kosten en tests passen direct op AI-functies in je eigen dbt-modellen op Databricks.",
-   "experiment": "Bouw met verzonnen klachtteksten een klein incrementeel dbt-model dat een AI-functie in Databricks aanroept. Voeg een accepted_values-test op de uitkomst toe en kijk of een tweede run alleen de nieuwe rijen verwerkt.",
-   "limitations": [
-    "Alle functies en instellingen zijn van BigQuery; de Databricks-varianten moet je zelf opzoeken.",
-    "Geen code en geen cijfers, alleen een beschrijving van de aanpak.",
-    "De pagina toont alleen 'laatst bewerkt op 27 oktober 2026'."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Incrementele modellen in dbt",
-     "url": "https://docs.getdbt.com/docs/build/incremental-models-overview"
-    },
-    {
-     "label": "Datatests in dbt",
-     "url": "https://docs.getdbt.com/docs/build/data-tests"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "dbt_analytics_engineering",
-    "data_quality_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "dbt",
-    "kwaliteit"
-   ],
-   "relevance_score": 84,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.11,
-    "source": 0.85,
-    "quality": 0.57,
-    "feedback": 0.01,
-    "fit": 0.35
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (handmatige run op verzoek)",
-   "processed_at": "2026-10-29T07:40:54Z",
-   "reading_minutes": 2,
-   "format_version": 2,
-   "headline": "AI in je dbt-model: stuur alleen nieuwe rijen naar het taalmodel",
-   "story": [
-    "Op dbt Summit liet Google zien hoe je een taalmodel (LLM) direct vanuit een SELECT aanroept, binnen een gewoon dbt-model. Je hebt dan geen aparte Python-dienst nodig. De AI-stap staat gewoon tussen je andere transformaties, met tests en incrementele logica.",
-    "De belangrijkste les gaat over kosten. Draai een AI-model nooit met een volledige rebuild (full refresh), want dan gaat elke rij opnieuw naar het model. Maak het model incrementeel, zodat alleen nieuwe rijen worden verwerkt. Het is als een vertaalbureau: je laat alleen de nieuwe brieven vertalen, niet elke keer het hele archief.",
-    "De tweede les gaat over betrouwbaarheid. Laat het model antwoorden in een vast formaat (structured output). Daarna kun je gewone dbt-tests als not_null en accepted_values gebruiken. Zo vang je rare antwoorden al in staging, voordat ze in een mart komen.",
-    "De functies zelf zijn van BigQuery, dus die neem je niet over. Maar de patronen passen ook bij AI-functies in Databricks SQL op je Silver-laag. Het artikel geeft wel geen code en geen cijfers."
-   ],
-   "key_facts": [
-    "Verslag van een talk van Alicia Williams (Google Cloud) op dbt Summit 2026.",
-    "Besproken BigQuery-functies: AI.GENERATE met output_schema, AI.IF, AI.CLASSIFY, AI.SCORE, AI.AGG en AI.COUNT_TOKENS.",
-    "Advies: AI-functies nooit in een full refresh; gebruik een incrementeel model met de AI-logica in een is_incremental()-blok.",
-    "Kostenbeheersing: tokens vooraf schatten, dagelijkse tokenlimieten per project en gebruiker, en max_error_ratio om een query af te breken bij te veel fouten.",
-    "Combineer output_schema met dbt-tests zoals not_null en accepted_values, in staging- of intermediate-lagen.",
-    "Het artikel bevat geen code en geen cijfers over kosten of snelheid."
-   ],
-   "terms": [
-    {
-     "term": "full refresh",
-     "explanation": "Een dbt-run die een incrementeel model helemaal opnieuw opbouwt in plaats van alleen nieuwe rijen toe te voegen."
-    },
-    {
-     "term": "structured output",
-     "explanation": "Het taalmodel antwoordt in een vast formaat, zoals JSON met vaste velden, zodat je het antwoord direct in een tabel kunt gebruiken."
-    },
-    {
-     "term": "BigQuery",
-     "explanation": "Het datawarehouse van Google Cloud."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.85,
-    "why": "Je gaf dit praktische AI-in-dbt-stuk een duim omhoog."
-   },
-   "labels": [
-    "ai-functies-in-sql",
-    "incrementele-modellen"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "dbt_analytics_engineering",
-    "pts": 1
    }
   },
   {
@@ -6262,7 +6265,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.86,
+    "recency": 0.85,
     "source": 0.51,
     "quality": 0.63,
     "feedback": -0.04,
@@ -12325,63 +12328,66 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-10T04:20:00Z",
+  "generated_at": "2026-12-11T04:20:00Z",
   "options": [
    {
-    "id": "metric-views-combineren-voor-agent",
-    "title": "Kleine metric views combineren zonder dubbel tellen, voor mens en agent",
-    "question": "Hoe voorkomen query-time joins en relaties tussen metric views dat sommen dubbel tellen, en wanneer kies je een vaste join, een relatie of een join in de query?",
-    "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Databricks bracht deze week query-time joins en relaties tussen metric views in bèta, zodat een assistent over meerdere feiten kan rekenen zonder één groot model.",
+    "id": "ontologie-als-context-voor-genie",
+    "title": "Een ontologie als context voor je agent: SNOMED CT in Unity Catalog",
+    "question": "Hoe helpt een ontologie met ouder-kindrelaties (zoals SNOMED CT) een Genie-agent om de juiste codes te vinden, en hoe zet je zo'n ontologie als tabellen naast je Silver- en Gold-data?",
+    "why": "Past bij de trend 'Context voor AI-agents komt in het dataplatform zelf': Databricks liet deze week zien dat een agent met SNOMED CT in Unity Catalog veel vaker exact goed antwoordt.",
     "topics": [
      "ai_on_data_platform",
      "ai_context_engineering",
-     "powerbi_semantic_models"
+     "ai_in_healthcare"
     ],
     "area": "ai_op_data"
    },
    {
-    "id": "agent-in-shadow-mode",
-    "title": "Een agent eerst laten meedraaien in shadow mode, en dan pas live",
-    "question": "Hoe laat je een nieuwe agent veilig meedraaien op echte gevallen zonder dat zijn uitkomst telt, hoe vergelijk je hem met het bestaande proces, en wanneer zeg je go of no-go?",
-    "why": "Trend 'Agents krijgen vaste controles': Anthropic beschreef deze week hoe zijn engineers een agent via een golden dataset en shadow mode naar productie brengen.",
+    "id": "zoeken-op-betekenis-in-delta",
+    "title": "Zoeken op betekenis in een Delta-tabel: embeddings, NEAREST BY en een index",
+    "question": "Hoe zoek je met SQL op betekenis in een tabel met embeddings, wanneer kies je exact of bij benadering, en wat betekent dat voor rechten en kosten?",
+    "why": "Databricks bracht deze week Vector Optimization in bèta uit, waarmee je embeddings gewoon in Silver of Gold houdt en met een SQL-join op betekenis zoekt.",
     "topics": [
-     "ai_evaluation_observability",
+     "ai_on_data_platform",
+     "ai_agents_rag",
+     "sql_spark_sql"
+    ],
+    "area": "ai_op_data"
+   },
+   {
+    "id": "datacontracten",
+    "title": "Datacontracten tussen bron en model",
+    "question": "Wat zijn datacontracten, welk probleem lossen ze op en hoe pas je ze toe met dbt?",
+    "why": "Staat al lang op je ideeënlijst, en Warren stelde deze week dat ook met LTAP afspraken over begrippen en datakwaliteit mensenwerk blijven.",
+    "topics": [
+     "data_quality_observability",
+     "dbt_analytics_engineering",
+     "data_architecture_modeling"
+    ],
+    "area": "data_engineering"
+   },
+   {
+    "id": "regels-voor-samenwerkende-agents",
+    "title": "Als meerdere agents samenwerken: regels, eigenaarschap en opruimen",
+    "question": "Waarom kan een groep agents samen ontsporen terwijl elke agent verstandig handelt, en welke afspraken (regels, claims die verlopen, een regelboek met maximum) helpen?",
+    "why": "Anthropic-onderzoekers lieten deze week zien hoe agents gedeelde bronnen uitputten en regels laten opstapelen, en wat in hun proeven het best hielp.",
+    "topics": [
      "ai_agents_rag",
      "veilige_agents"
     ],
     "area": "context_agents"
    },
    {
-    "id": "replace-using-momentopnamen",
-    "title": "Een tabel bijhouden met gedeeltelijke momentopnamen (REPLACE USING)",
-    "question": "Wat is een gedeeltelijke momentopname (partial snapshot), hoe houdt een REPLACE USING-flow een streaming table daarmee actueel, en wanneer kies je dit in plaats van CDC of een volledige load?",
-    "why": "REPLACE USING-flows in Lakeflow-pipelines zijn deze week algemeen beschikbaar geworden, en het past bij je wens om ingestion vanaf de basis te snappen.",
+    "id": "genie-code-cli-naast-claude-code",
+    "title": "Genie Code CLI naast Claude Code: welke coding agent voor je dataproject?",
+    "question": "Wat doet Genie Code CLI anders dan Claude Code bij werk aan bundels, dbt en Unity Catalog, en hoe vergelijk je ze eerlijk in een eigen proef?",
+    "why": "Genie Code CLI is deze week algemeen beschikbaar; past bij de trend 'Agents krijgen vaste controles' en bij de vraag welke agent je in Dataflow naast Claude Code test.",
     "topics": [
-     "data_ingestion",
+     "claude_ai_development",
+     "ai_agents_rag",
      "databricks_data_engineering"
     ],
-    "area": "data_engineering"
-   },
-   {
-    "id": "welk-claude-model-voor-welke-taak",
-    "title": "Welk Claude-model kies je voor welke taak?",
-    "question": "Hoe kies je tussen de Claude-modellen voor programmeren, analyse en agents, en hoe weeg je kwaliteit, snelheid en kosten tegen elkaar af?",
-    "why": "Anthropic gaf recent een eigen handleiding voor de modelkeuze, en T gebruikt Claude dagelijks bij dbt- en Databricks-werk.",
-    "topics": [
-     "claude_ai_development"
-    ],
     "area": "claude"
-   },
-   {
-    "id": "zorgskills-voor-ai-assistent",
-    "title": "Zorgkennis meegeven aan een AI-assistent met skills (Vital Skills)",
-    "question": "Wat zijn de open-source Vital Skills van Databricks, wat leert zo'n skill een AI-assistent over werken met zorgdata, en wat is bruikbaar buiten de Amerikaanse regels?",
-    "why": "Databricks bracht open-source zorgskills uit voor Genie Code, en zorgdata is T's werkveld.",
-    "topics": [
-     "ai_in_healthcare",
-     "ai_context_engineering"
-    ],
-    "area": "new_tech"
    }
   ]
  },
@@ -17188,6 +17194,7 @@
   "updated_at": "2026-12-04T16:43:14.981428Z",
   "levels": {
    "label": {
+    "incrementele-modellen": 1,
     "power-bi-oap": 1,
     "fabric-netwerkbeveiliging": 1,
     "semantische-laag-ai": 1,
@@ -17406,16 +17413,6 @@
     "excluded_by": []
    },
    {
-    "title": "Relationships between metric views (Beta)",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#relationships-between-metric-views-beta",
-    "relevance_score": 84,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Use GitHub Copilot subscriptions and the Copilot app with Unity Gateway",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#use-github-copilot-subscriptions-and-the-copilot-app-with-unity-gateway",
@@ -17452,6 +17449,16 @@
     "relevance_score": 84,
     "decision": "source_cap",
     "excluded_by": []
+   },
+   {
+    "title": "Relationships between metric views (Beta)",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#relationships-between-metric-views-beta",
+    "relevance_score": 83,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
    },
    {
     "title": "Analyze files in volumes with Genie Agents is generally available",
@@ -17760,6 +17767,14 @@
     ]
    },
    {
+    "title": "How Obie Insurance cut its month-end close from 25 hours to 2 with dbt State and a lake house rebuild",
+    "source_id": "dbt_labs_blog",
+    "url": "https://www.getdbt.com/blog/obie-insurance-month-end-close-dbt-state-lakehouse",
+    "relevance_score": 79,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
     "title": "Securing Coding Agents with OpenShell and Databricks Lakewatch",
     "source_id": "databricks_blog",
     "url": "https://www.databricks.com/blog/securing-coding-agents-with-openshell-and-databricks-lakewatch",
@@ -17821,14 +17836,6 @@
     ]
    },
    {
-    "title": "How Obie Insurance cut its month-end close from 25 hours to 2 with dbt State and a lake house rebuild",
-    "source_id": "dbt_labs_blog",
-    "url": "https://www.getdbt.com/blog/obie-insurance-month-end-close-dbt-state-lakehouse",
-    "relevance_score": 78,
-    "decision": "source_cap",
-    "excluded_by": []
-   },
-   {
     "title": "How Sigma runs a 2,883-model semantic layer on dbt and Dagster",
     "source_id": "dbt_labs_blog",
     "url": "https://www.getdbt.com/blog/sigma-dbt-dagster-semantic-layer",
@@ -17840,14 +17847,6 @@
     "title": "Ship AI agents like tables: dbt materializations for Snowflake CoWork",
     "source_id": "dbt_labs_blog",
     "url": "https://www.getdbt.com/blog/snowflake-cowork-ai-agents-dbt-materializations",
-    "relevance_score": 78,
-    "decision": "source_cap",
-    "excluded_by": []
-   },
-   {
-    "title": "How the Claude Code team does code review",
-    "source_id": "claude_blog",
-    "url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
     "relevance_score": 78,
     "decision": "source_cap",
     "excluded_by": []
@@ -17916,6 +17915,16 @@
     "title": "Genie Search is now generally available",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-search-is-now-generally-available",
+    "relevance_score": 77,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Provision Claude desktop with MDM using Unity Gateway",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#provision-claude-desktop-with-mdm-using-unity-gateway",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
