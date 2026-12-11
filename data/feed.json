@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-11T03:24:55.378071Z",
+ "generated_at": "2026-12-11T03:27:17.189253Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
- "last_article_added_at": "2026-12-11T03:24:31Z",
+ "last_article_added_at": "2026-12-11T03:26:36Z",
  "last_successful_update": "2026-12-11T03:13:13.323146Z",
  "groups": [
   {
@@ -462,13 +462,126 @@
   }
  ],
  "daily_top": [
+  "fae2b7666b01",
   "6fe732895cb9",
   "cdd3a17ed9ed",
   "216eab677a97",
-  "ae3a7df9447a",
-  "d322e7f3236f"
+  "ae3a7df9447a"
  ],
  "articles": [
+  {
+   "id": "fae2b7666b01",
+   "title": "Unhobbling agent harnesses",
+   "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+   "source_id": "claude_blog",
+   "published_at": "2026-12-08T00:00:00Z",
+   "fetched_at": "2026-12-10T03:13:13.274131Z",
+   "summary": "Anthropic noemt gewoontes in agentinstructies die nieuwe Claude-modellen afremmen, zoals 'controleer je werk nog eens'. Met nieuwe audits in de claude-api-skill spoor je ze op.",
+   "personal_relevance": "Je CLAUDE.md en skills kun je nu laten nalopen op instructies die Claude alleen trager en duurder maken.",
+   "experiment": "Draai /doctor prompt-audit in een eigen oefenproject met een CLAUDE.md. Pas één voorgestelde wijziging toe en vergelijk een vaste taak vóór en na: tijd, kosten en resultaat.",
+   "limitations": [
+    "De cijfers komen uit een testopstelling van Anthropic met bewust ingebouwde fouten.",
+    "Wat werkt hangt af van het model; bij een nieuw model moet je opnieuw meten."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "claude-api-skill (GitHub)",
+     "url": "https://github.com/anthropics/skills/tree/main/skills/claude-api"
+    },
+    {
+     "label": "Effort-instelling",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/effort"
+    },
+    {
+     "label": "Prompting Claude Opus 5",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#task-scope-and-over-verification"
+    }
+   ],
+   "topics": [
+    "claude_ai_development",
+    "ai_context_engineering",
+    "ai_agents_rag"
+   ],
+   "groups": [
+    "claude",
+    "ai_context",
+    "agents"
+   ],
+   "relevance_score": 100,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.86,
+    "source": 0.51,
+    "quality": 0.78,
+    "feedback": 0.02,
+    "fit": 0.25,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-11T03:26:36Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Haal oude trucs uit je agentinstructies: ze maken Claude duurder, niet beter",
+   "story": [
+    "Lance Martin van Anthropic beschrijft gewoontes in agent-harnessen die nieuwe Claude-modellen juist afremmen. Een harness is alles wat om het model heen zit: instructies, tools en controles. Veel van die structuur is ooit toegevoegd om zwakke punten van oudere modellen op te vangen. Bij nieuwe modellen kost hij vooral geld.",
+    "Neem 'controleer je werk nog eens'. Vanaf Opus 5 controleert Claude zijn werk uit zichzelf. In een testopstelling met een klantenservice maakte zo'n extra controle elk ticket ongeveer 23 procent duurder, zonder betere antwoorden. Een verplichte specialist voor het zoekwerk maakte het 55 procent duurder, omdat Claude dat werk vaak dubbel deed.",
+    "Het advies: geef het doel, de reden en wanneer het klaar is, en schrijf geen vaste stappen voor als de volgorde er niet toe doet. Kies algemene tools zoals een shell of SQL in plaats van veel smalle tools. Laat woorden als IMPORTANT en MUST weg en gebruik de effort-instelling voor meer inzet. Toon echte tijd- en tokenlimieten, want een te krappe limiet laat Claude te vroeg stoppen.",
+    "Anthropic heeft de lessen in de claude-api-skill gestopt. In Claude Code loop je met /doctor prompt-audit je CLAUDE.md en skills na. Voor een eigen agent zijn er /claude-api prompt-audit en harness-audit. In de eigen test daalden de kosten per ticket met ongeveer 23 procent, maar die fouten waren er bewust ingestopt.",
+    "Voor Dataflow is dit bruikbaar in fase 7: geef je eigen agent liever één read-only SQL-tool dan veel smalle tools. En meet vóór en na een wijziging aan je instructies, zoals het artikel aanraadt."
+   ],
+   "key_facts": [
+    "Blog van Lance Martin op claude.dev, 8 december 2026.",
+    "Extra controle-instructie bij Opus 5.5: kosten per ticket ongeveer 23% hoger (1,59 naar 1,95 cent) zonder betere nauwkeurigheid; een reviewer bij elke toolaanroep ongeveer 89% hoger.",
+    "Verplichte delegatie aan een specialist: ongeveer 55% duurder (1,63 naar 2,52 cent); 'wees extra voorzichtig' ongeveer 11% duurder.",
+    "Voor Opus 5 en Claude Fable 5 haalde Claude Code meer dan 80% van zijn systeemprompt weg, zonder meetbaar verlies op code-evaluaties.",
+    "Te krap tokenbudget: 6.000 tokens loste 41% van de late tickets op (37 van 90), 40.000 tokens 100%.",
+    "Audits in de claude-api-skill: /doctor prompt-audit (CLAUDE.md en skills), /claude-api prompt-audit en /claude-api harness-audit (eigen harness).",
+    "Met acht bewust ingestopte fouten daalden de kosten per ticket met de audits van 2,23 naar 1,72 cent en steeg de nauwkeurigheid van 99,1% naar 99,9%."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "De audits uit de blog. Eerst Claude Code bijwerken, dan in een sessie het commando typen.",
+    "language": "bash",
+    "code": "claude update\nclaude\n\n# binnen de sessie:\n> /doctor prompt-audit        # CLAUDE.md en skills nalopen\n> /claude-api prompt-audit    # prompts en tools van een eigen agent\n> /claude-api harness-audit   # code van een eigen harness",
+    "note": "De regels met > typ je binnen een Claude Code-sessie, niet in de terminal."
+   },
+   "terms": [
+    {
+     "term": "harness",
+     "explanation": "Alles wat om een taalmodel heen gebouwd is: welke tools het mag gebruiken, welke context het krijgt en wanneer het zijn werk controleert."
+    },
+    {
+     "term": "effort-instelling",
+     "explanation": "Een instelling bij Claude die bepaalt hoeveel denkwerk het model in een taak steekt, van laag tot extra hoog."
+    },
+    {
+     "term": "CLAUDE.md",
+     "explanation": "Een bestand in je project dat Claude Code bij elke sessie inleest, met vaste afspraken en instructies."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.75,
+    "why": "Praktisch Claude-stuk over instructies en context, zoals je duimen bij dbt Wizard en 'regels per veld voor een agent'."
+   },
+   "labels": [
+    "agent-harness",
+    "claude-code-skills"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "ai_context_engineering",
+    "pts": 2
+   },
+   "project_ref": {
+    "fase": 7,
+    "quote": "geef je eigen agent liever één read-only SQL-tool dan veel smalle tools",
+    "why": "Fase 7 bouwt een eigen agent met read-only SQL als tool."
+   }
+  },
   {
    "id": "6fe732895cb9",
    "title": "Azure Databricks: wat is er nieuw in week 49",
@@ -2342,6 +2455,137 @@
     "fase": 7,
     "quote": "Voor Dataflow is stap 07 direct bruikbaar in fase 7",
     "why": "Een kleine evalset hoort bij het bouwen van je eigen agent."
+   }
+  },
+  {
+   "id": "bc63ef1a0f4b",
+   "title": "SQL: The Supply Chain Scanner Gets a Sequel",
+   "url": "https://www.databricks.com/blog/sql-supply-chain-scanner-gets-sequel",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-08T20:34:10Z",
+   "fetched_at": "2026-12-09T03:13:05.789840Z",
+   "summary": "Het beveiligingsteam van Databricks bewaart elk npm-pakket in Delta-tabellen, vervangt wachtrijen door tabellogica en laat agents alleen lezen. Een bruikbaar patroon voor elke agent op je dataplatform.",
+   "personal_relevance": "Concreet voorbeeld van een agent die zelf in je lakehouse werkt maar alleen mag lezen, met de grenzen in Unity Catalog en jobs.",
+   "experiment": "Bouw in een testschema een tabel met een paar verzonnen 'te verwerken' rijen en twee stapkolommen. Schrijf één job die rijen oppakt waar stap 1 klaar is en stap 2 leeg, en schrijf terug met MERGE. Draai hem twee keer en controleer dat er niets dubbel gebeurt.",
+   "limitations": [
+    "Het artikel bevat geen code; de patronen moet je zelf uitwerken.",
+    "Het gaat over beveiligingsonderzoek; de domeinkennis (npm, malware) is niet nodig om de patronen te gebruiken."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Blog: SQL: The Supply Chain Scanner Gets a Sequel",
+     "url": "https://www.databricks.com/blog/sql-supply-chain-scanner-gets-sequel"
+    }
+   ],
+   "topics": [
+    "data_architecture_modeling",
+    "ai_agents_rag",
+    "databricks_data_engineering",
+    "veilige_agents"
+   ],
+   "groups": [
+    "architectuur",
+    "agents",
+    "databricks"
+   ],
+   "relevance_score": 92,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.89,
+    "source": 0.85,
+    "quality": 0.73,
+    "feedback": -0.06,
+    "fit": 0.1,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-11T03:26:18Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Databricks jaagt op malware met Delta-tabellen en streng begrensde agents",
+   "story": [
+    "Het beveiligingsteam van Databricks speurt naar kwaadaardige pakketten in npm. Hun eerste scanner op AWS gooide de meeste data na één controle weg. De nieuwe versie, Malware Aquarium, bewaart alles in Delta-tabellen in Unity Catalog. Zo kunnen ze later nieuwe vragen stellen aan alle oude data.",
+    "Opvallend is hoe ze wachtrijen vervangen door tabellen. Elke stap pakt de rijen op waar de vorige stap klaar is en de eigen kolom nog leeg. Dubbel werk is geen probleem, omdat elke stap idempotent schrijft met MERGE op een vaste sleutel. Mislukt iets, dan maak je de kolom leeg en pakt de volgende ronde de rij weer op.",
+    "Jagen gebeurt met SQL-query's met een versienummer, op een vaste Delta-versie, zodat je revisies eerlijk kunt vergelijken. Na een melding over een aanval via GitHub Actions vond de eerste query 236 commits. Een bredere revisie vond er 11.072, omdat de aanvallers hun commitbericht hadden veranderd.",
+    "Bovenop draait een 'onderzoeksfabriek' van agents in Lakeflow Jobs. Eerst rekent gewone SQL controles uit; het model komt pas in actie als een controle faalt. De agent draait onder een eigen service principal, mag alleen lezen via een read-only SQL-tool en kan GitHub en Slack niet zelf bereiken. Hij zet berichten in een uitgaande tabel, die een apart proces doorstuurt.",
+    "Voor Dataflow is dit een goed voorbeeld voor fase 7: zo begrens je een eigen agent met een service principal en read-only SQL. Het patroon 'eerst SQL, dan pas het model' houdt bovendien de kosten laag."
+   ],
+   "key_facts": [
+    "Blog van Ariel Ropek en Databricks Threat Research, 8 december 2026; vervolg op een npm-malwarescanner op AWS die ongeveer 20.000 pakketten per dag ophaalde.",
+    "Malware Aquarium bewaart alles in Delta-tabellen in Unity Catalog, met schema's per domein (npm, github, corpus, detections, operations, factory).",
+    "Wachtrijen zijn vervangen door tabellogica: rijen oppakken waar de vorige kolom gevuld is en de eigen kolom leeg; idempotente MERGE op identiteit; foutafhandeling door een kolom leeg te maken.",
+    "GhostAction-zaak: revisie 1 vond 236 commits, revisie 2 18.421 en revisie 3 11.072; revisie 3 vond 8.310 repositories met een 'Add security audit workflow'-commit, revisie 1 geen.",
+    "Agentrollen draaien in Lakeflow Jobs; een conditietaak roept het model alleen aan als minstens één controle faalt.",
+    "Grenzen: eigen service principal die alleen naar het factory-schema mag schrijven, read-only SQL-tool met syntactische controle, geen directe toegang tot GitHub of Slack (outbox-tabel, elke 15 minuten doorgestuurd), geen pull requests of deploys.",
+    "Het artikel bevat geen code; alleen tabellen en beschrijvingen."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Een tabel als wachtrij: de YARA-stap pakt alleen de rijen op waar de vorige stap klaar is en de eigen stap nog leeg.",
+    "language": "sql",
+    "code": "CREATE TABLE releases (pakket TEXT, versie TEXT,\n                       metadata_klaar BOOLEAN, yara_klaar BOOLEAN);\nINSERT INTO releases VALUES\n  ('kleurtjes', '1.0.2', TRUE,  TRUE),\n  ('kleurtjes', '1.0.3', TRUE,  NULL),\n  ('datumhulp', '4.1.0', NULL,  NULL),\n  ('tekstknip', '0.9.0', TRUE,  NULL);\n\n-- Werk voor de YARA-stap: vorige stap klaar, eigen stap nog leeg\nSELECT pakket, versie\nFROM releases\nWHERE metadata_klaar IS NOT NULL\n  AND yara_klaar IS NULL\nORDER BY pakket;",
+    "result": {
+     "columns": [
+      "pakket",
+      "versie"
+     ],
+     "rows": [
+      [
+       "kleurtjes",
+       "1.0.3"
+      ],
+      [
+       "tekstknip",
+       "0.9.0"
+      ]
+     ]
+    },
+    "note": "De blog bevat zelf geen code; dit is het beschreven patroon in gewone SQL."
+   },
+   "terms": [
+    {
+     "term": "npm",
+     "explanation": "De grote openbare bibliotheek met JavaScript-pakketten die ontwikkelaars in hun software laden."
+    },
+    {
+     "term": "idempotent",
+     "explanation": "Twee keer uitvoeren geeft hetzelfde resultaat als één keer. Belangrijk bij opnieuw laden of opnieuw proberen."
+    },
+    {
+     "term": "MERGE",
+     "explanation": "Een SQL-opdracht die een rij bijwerkt als de sleutel al bestaat en anders toevoegt, in één stap."
+    },
+    {
+     "term": "Lakeflow Jobs",
+     "explanation": "De dienst in Databricks waarmee je taken zoals notebooks, SQL en pipelines op een schema of na elkaar laat draaien."
+    },
+    {
+     "term": "service principal",
+     "explanation": "Een technisch account voor een pipeline of app in plaats van een persoon, met eigen rechten. Zo hoeft er geen persoonlijk wachtwoord in een pipeline."
+    }
+   ],
+   "soort": "praktijk",
+   "fit": {
+    "score": 0.6,
+    "why": "Praktijk met concrete architectuur en agentgrenzen; je duimen gaan naar 'welke tools en hoe het werkt'."
+   },
+   "labels": [
+    "agent-sandbox",
+    "lakeflow-jobs",
+    "idempotente-verwerking"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "praktijk",
+    "pts": -6
+   },
+   "project_ref": {
+    "fase": 7,
+    "quote": "zo begrens je een eigen agent met een service principal en read-only SQL",
+    "why": "Fase 7 is een eigen agent met read-only SQL op Databricks."
    }
   },
   {
@@ -5401,113 +5645,6 @@
    }
   },
   {
-   "id": "408df9c189db",
-   "title": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
-   "url": "https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer",
-   "source_id": "databricks_blog",
-   "published_at": "2026-11-19T21:30:00Z",
-   "fetched_at": "2026-11-20T03:13:44.690161Z",
-   "summary": "De agent van Databricks die pipelines bewaakt en reparaties voorstelt, is publieke bèta. Nieuw: een gedeelde inbox, eigen instructies en een pull request met één klik.",
-   "personal_relevance": "Het laat zien welke informatie een agent nodig heeft om pipelinefouten te diagnosticeren: precies de bouwstenen voor je eigen platformagent later.",
-   "experiment": "Kijk in de Previews-pagina van je Free Edition-workspace of Genie ZeroOps erbij staat. Zo ja: laat je KNMI-job bewust falen (bijvoorbeeld een verkeerde kolomnaam) en bekijk welke oorzaak en welk voorstel ZeroOps geeft.",
-   "limitations": [
-    "De cijfers en de werkwijze komen van Databricks zelf; onafhankelijke metingen ontbreken.",
-    "Beschikbaarheid op Azure en in Free Edition is niet bevestigd.",
-    "De les over 80.000 problemen wordt niet verder onderbouwd met een verdeling of voorbeelden."
-   ],
-   "availability_status": "preview",
-   "official_docs": [
-    {
-     "label": "Genie ZeroOps: aan de slag",
-     "url": "https://docs.databricks.com/aws/en/zeroops/get-started"
-    },
-    {
-     "label": "Gegevensverwerking door ZeroOps",
-     "url": "https://docs.databricks.com/aws/en/zeroops/#data-processing"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "databricks_data_engineering",
-    "data_quality_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "databricks",
-    "kwaliteit"
-   ],
-   "relevance_score": 85,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.35,
-    "source": 0.85,
-    "quality": 0.6,
-    "feedback": -0.04,
-    "fit": 0.15,
-    "project": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-24T03:28:34Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta",
-   "story": [
-    "Databricks zette Genie ZeroOps open als publieke bèta. Het is een agent die jobs, pipelines en tabellen bewaakt en bij een probleem zelf de oorzaak zoekt. Volgens Databricks is hij verbeterd op basis van meer dan 80.000 problemen bij klanten in de besloten testfase. De belangrijkste les: meer dan de helft van die problemen vroeg kennis die alleen het eigen bedrijf heeft.",
-    "De agent werkt in vijf stappen. Hij ziet harde fouten in jobs en stille problemen, zoals een tabel die te laat of te leeg is. Dan onderzoekt hij logs, code, metadata van tabellen en herkomst (lineage), en draait SQL-query's om de oorzaak te vinden. Een voorgestelde oplossing test hij eerst in een sandbox met unittests en een proefrun (dry run). Daarna stuurt hij een melding naar Slack, Teams of PagerDuty.",
-    "Nieuw in deze bèta is dat een team samenwerkt in één gedeelde inbox. Je geeft de agent eigen instructies mee, zoals 'deze bron valt vaak even uit' of 'gebruik deze naamgeving'. Bij jobs die in Git staan maakt hij met één klik een pull request. ZeroOps wijzigt nooit zelf code of data zonder jouw goedkeuring, en houdt zich aan de rechten in Unity Catalog.",
-    "Voor Dataflow past dit bij fase 8, waar je monitoring en foutdiagnose van je jobs regelt. Nu je in fase 5 je eerste DAB-job bouwt, is het goed om te weten dat zo'n agent bestaat. Of ZeroOps in Free Edition of op Azure werkt, staat niet in het artikel. De documentatie die het noemt is die voor AWS."
-   ],
-   "key_facts": [
-    "Genie ZeroOps is sinds 19 november 2026 publieke bèta; een workspacebeheerder zet het aan via de Previews-pagina.",
-    "Gebaseerd op meer dan 80.000 echte problemen bij honderden klanten in de besloten testfase; meer dan de helft vroeg organisatie-specifieke kennis.",
-    "Vijf stappen: detecteren, onderzoeken (logs, code, tabelmetadata, lineage, SQL), verifiëren (unittests en dry runs in een sandbox), melden (Slack, Teams, PagerDuty) en herstellen (voorstel, of automatisch een pull request bij Git-jobs).",
-    "Nieuw in de bèta: gedeelde inbox, meldingen met filters, eigen agentinstructies en pull requests met één klik.",
-    "Volgens Databricks wijzigt ZeroOps nooit code of data zonder directe goedkeuring, volgt het de rechten in Unity Catalog en worden persoonsgegevens (PII) uit meldingen gehaald.",
-    "Het artikel noemt geen prijs en zegt niets over Azure of Free Edition; de gelinkte documentatie is die voor AWS."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "Genie ZeroOps",
-     "explanation": "Een Genie-functie in Beta die jobs, pipelines en tabellen bewaakt, bij fouten of kwaliteitsproblemen de oorzaak zoekt en een oplossing voorstelt."
-    },
-    {
-     "term": "dry run",
-     "explanation": "Een proefrun: je laat iets draaien zonder het echt toe te passen, om te zien of het zou werken."
-    },
-    {
-     "term": "sandbox",
-     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
-    },
-    {
-     "term": "lineage",
-     "explanation": "De herkomst van data: uit welke tabellen en stappen een tabel of kolom is ontstaan, en waar hij weer naartoe gaat."
-    }
-   ],
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.65,
-    "why": "Een Genie-agent die zelf werk doet met goedkeuring, zoals je duim omhoog bij Genie als agent voor lange taken."
-   },
-   "labels": [
-    "genie-zeroops",
-    "foutanalyse",
-    "human-in-the-loop"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -4
-   },
-   "project_ref": {
-    "fase": 8,
-    "quote": "Voor Dataflow past dit bij fase 8, waar je monitoring en foutdiagnose van je jobs regelt",
-    "why": "Fase 8 gaat over monitoring en foutdiagnose met een agent."
-   }
-  },
-  {
    "id": "89fabf4c9972",
    "title": "The enterprise guide to securing coding agents",
    "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
@@ -7327,97 +7464,6 @@
     "agent-evals",
     "benchmark-kwaliteit"
    ]
-  },
-  {
-   "id": "6ff348e652c9",
-   "title": "Three LLM inflection points in twelve months",
-   "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
-   "source_id": "simon_willison",
-   "published_at": "2026-11-24T23:02:07Z",
-   "fetched_at": "2026-11-25T03:13:36.837278Z",
-   "summary": "Simon Willison ziet drie omslagpunten in een jaar: agents die meestal goed code schrijven, modellen die een doel met tools zelf oplossen, en modellen die 3D en spellen snappen.",
-   "personal_relevance": "Bevestigt dat je meer bereikt met Claude Code door een helder doel en controle-tools te geven dan door stap voor stap te sturen.",
-   "experiment": "Geef Claude Code in een testproject met openbare data één helder doel (bijv. 'alle dbt-tests slagen en elk model heeft een beschrijving') plus het commando om dat te controleren, en laat hem zonder tussenkomst werken. Vergelijk het resultaat met stap-voor-stap sturen.",
-   "limitations": [
-    "Het bewijs is persoonlijk: eigen projecten en eigen smaak, geen metingen.",
-    "Het stuk gaat over softwareontwikkeling in het algemeen, niet over data- of analyticswerk."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Video van de keynote",
-     "url": "https://www.youtube.com/watch?v=9RKrSF9d2SE"
-    },
-    {
-     "label": "Claude Fable is relentlessly proactive",
-     "url": "https://simonwillison.net/2026/Jun/11/fable-is-relentlessly-proactive/"
-    }
-   ],
-   "topics": [
-    "claude_ai_development",
-    "ai_agents_rag"
-   ],
-   "groups": [
-    "claude",
-    "agents"
-   ],
-   "relevance_score": 81,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.45,
-    "source": 0.68,
-    "quality": 0.47,
-    "feedback": 0.01,
-    "fit": 0.1
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-25T03:22:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Willison: drie keer in één jaar werden coding agents écht beter",
-   "story": [
-    "Simon Willison vindt dat softwareontwikkeling in een jaar onherkenbaar is veranderd. Hij ziet drie omslagpunten (inflection points) in wat taalmodellen en coding agents kunnen. Hij schrijft dat hij de meeste code nooit meer met de hand zal typen.",
-    "Het eerste omslagpunt was november 2025, met Claude Opus 4.5. Daarvoor gebruikte hij Claude Code niet dagelijks, omdat hij het te vaak moest verbeteren. Met Opus 4.5 was het standaardresultaat volgens hem meestal goed, en sneller dan zelf doen. OpenAI's GPT-5.1-modellen deden volgens hem hetzelfde voor Codex.",
-    "Het tweede omslagpunt noemt hij 'Fable-klasse' modellen, vanaf juni 2026. Geef zo'n model een doel en de juiste tools, en het lost het probleem desnoods met brute kracht op. Zijn voorbeeld: Fable bouwde zelf een manier om schermafdrukken te maken om een weergavefout in Safari op te lossen. Hij rekent ook Opus 5.5 tot deze klasse en noemt het 'goedkope Fable'. Het derde omslagpunt is 3D en spellen: met Opus 5.5 maakte een agent een saai spel na 12 uur testen en bijstellen echt leuk.",
-    "Wat neem je hieruit mee voor je eigen werk met Claude Code? Willisons les zit vooral in zijn voorbeelden: beschrijf het doel helder, geef de agent tools waarmee hij zijn eigen werk kan controleren, en laat hem lang doorwerken. Dat sluit aan bij werken met dbt, waar tests en een build die slaagt zo'n controle kunnen zijn. Of Fable 5.2 een vierde omslagpunt is, weet hij nog niet.",
-    "Houd wel in je achterhoofd dat zijn bewijs vooral persoonlijk is. Het gaat om zijn eigen projecten, zijn eigen smaak en zijn eigen releasetempo, niet om metingen. Over data- of analyticswerk zegt het stuk niets."
-   ],
-   "key_facts": [
-    "Willison: omslagpunt 1 was november 2025, met Claude Opus 4.5; 'het standaardresultaat was meestal goed' in Claude Code.",
-    "Willison: omslagpunt 2 zijn 'Fable-klasse' modellen (vanaf Claude Fable 5, juni 2026): geef een doel en tools, en het model lost het op.",
-    "Willison rekent Claude Fable 5, 5.1, 5.2 en Opus 5.5 tot die klasse; Opus 5.5 noemt hij 'goedkope Fable'.",
-    "Willison: omslagpunt 3 is 3D-modelleren en spellen maken (september/oktober 2026); Opus 5.5 testte een spel 12 uur en maakte het leuk.",
-    "Willison twijfelt nog of Fable 5.2 een nieuw omslagpunt is.",
-    "Het stuk werkt zijn keynote op de AI Engineer Code Summit van november 2026 verder uit."
-   ],
-   "article_type": "opinie",
-   "author": "Simon Willison, maker van Datasette en medebedenker van Django, schrijft al jaren over werken met taalmodellen",
-   "terms": [
-    {
-     "term": "coding agents",
-     "explanation": "AI-assistenten die zelf code schrijven, uitvoeren en testen in een project, zoals Claude Code of Codex."
-    },
-    {
-     "term": "Codex",
-     "explanation": "De coding agent van OpenAI, vergelijkbaar met Claude Code."
-    }
-   ],
-   "soort": "mening",
-   "fit": {
-    "score": 0.6,
-    "why": "Onderbouwde mening over Claude-modellen, zoals je duimen voor Claude Fable 5.2 en Noonan; minder praktisch dan je dbt-duimen."
-   },
-   "labels": [
-    "claude-modellen",
-    "agent-harness"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "claude_ai_development",
-    "pts": 1
-   }
   },
   {
    "id": "966a182dbe00",
@@ -13360,6 +13406,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "fae2b7666b01",
+     "title": "Haal oude trucs uit je agentinstructies: ze maken Claude duurder, niet beter"
+    },
+    {
+     "kind": "a",
      "id": "42d09f3b24fa",
      "title": "Groepen AI-agents ontsporen samen, en heldere regels helpen het meest"
     },
@@ -13403,17 +13454,6 @@
    ]
   },
   {
-   "term": "Codex",
-   "explanation": "De coding agent van OpenAI, vergelijkbaar met Claude Code.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "6ff348e652c9",
-     "title": "Willison: drie keer in één jaar werden coding agents écht beter"
-    }
-   ]
-  },
-  {
    "term": "coding agent",
    "explanation": "Een AI-assistent die zelfstandig code schrijft, aanpast en uitvoert, bijvoorbeeld in je terminal.",
    "refs": [
@@ -13421,17 +13461,6 @@
      "kind": "a",
      "id": "707a85863df8",
      "title": "Databricks' eigen coding agent werkt nu ook in je terminal"
-    }
-   ]
-  },
-  {
-   "term": "coding agents",
-   "explanation": "AI-assistenten die zelf code schrijven, uitvoeren en testen in een project, zoals Claude Code of Codex.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "6ff348e652c9",
-     "title": "Willison: drie keer in één jaar werden coding agents écht beter"
     }
    ]
   },
@@ -13933,17 +13962,6 @@
    ]
   },
   {
-   "term": "dry run",
-   "explanation": "Een proefrun: je laat iets draaien zonder het echt toe te passen, om te zien of het zou werken.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "408df9c189db",
-     "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
-    }
-   ]
-  },
-  {
    "term": "DuckDB",
    "explanation": "Een kleine database die als bestand op je laptop draait, handig om SQL en dbt lokaal te proberen zonder server.",
    "refs": [
@@ -13967,6 +13985,17 @@
      "kind": "a",
      "id": "ffe8a09e969f",
      "title": "Claude Fable 5.2: sterker en goedkoper per taak, Opus blijft de werkpaard"
+    }
+   ]
+  },
+  {
+   "term": "effort-instelling",
+   "explanation": "Een instelling bij Claude die bepaalt hoeveel denkwerk het model in een taak steekt, van laag tot extra hoog.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "fae2b7666b01",
+     "title": "Haal oude trucs uit je agentinstructies: ze maken Claude duurder, niet beter"
     }
    ]
   },
@@ -14397,11 +14426,6 @@
    "refs": [
     {
      "kind": "a",
-     "id": "408df9c189db",
-     "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
-    },
-    {
-     "kind": "a",
      "id": "905562b7af62",
      "title": "Nieuwe jobs draaien standaard in Auto-modus, en Genie wordt breder"
     }
@@ -14482,6 +14506,11 @@
    "term": "harness",
    "explanation": "Alles wat om een taalmodel heen gebouwd is: welke tools het mag gebruiken, welke context het krijgt en wanneer het zijn werk controleert.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "fae2b7666b01",
+     "title": "Haal oude trucs uit je agentinstructies: ze maken Claude duurder, niet beter"
+    },
     {
      "kind": "v",
      "id": "claude-agents-in-eigen-netwerk",
@@ -14595,6 +14624,11 @@
    "term": "idempotent",
    "explanation": "Twee keer uitvoeren geeft hetzelfde resultaat als één keer. Belangrijk bij opnieuw laden of opnieuw proberen.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "bc63ef1a0f4b",
+     "title": "Databricks jaagt op malware met Delta-tabellen en streng begrensde agents"
+    },
     {
      "kind": "a",
      "id": "069078b2b4e3",
@@ -14835,6 +14869,11 @@
    "explanation": "De dienst in Databricks waarmee je taken zoals notebooks, SQL en pipelines op een schema of na elkaar laat draaien.",
    "refs": [
     {
+     "kind": "a",
+     "id": "bc63ef1a0f4b",
+     "title": "Databricks jaagt op malware met Delta-tabellen en streng begrensde agents"
+    },
+    {
      "kind": "v",
      "id": "eigen-wat-houdt-lakeflow-in",
      "title": "Lakeflow uitgelegd: ophalen, bewerken en plannen onder één naam"
@@ -14859,13 +14898,8 @@
   },
   {
    "term": "lineage",
-   "explanation": "De herkomst van data: uit welke tabellen en stappen een tabel of kolom is ontstaan, en waar hij weer naartoe gaat.",
+   "explanation": "Het overzicht van waar data vandaan komt en wat ervan afhangt, van bron tot dashboard of agent.",
    "refs": [
-    {
-     "kind": "a",
-     "id": "408df9c189db",
-     "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
-    },
     {
      "kind": "v",
      "id": "agents-uitrollen-als-code",
@@ -15098,6 +15132,17 @@
    ]
   },
   {
+   "term": "MERGE",
+   "explanation": "Een SQL-opdracht die een rij bijwerkt als de sleutel al bestaat en anders toevoegt, in één stap.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "bc63ef1a0f4b",
+     "title": "Databricks jaagt op malware met Delta-tabellen en streng begrensde agents"
+    }
+   ]
+  },
+  {
    "term": "metric view",
    "explanation": "Een object in Unity Catalog waarin je maatstaven en dimensies één keer definieert, zodat elk rapport en elke AI hetzelfde getal krijgt.",
    "refs": [
@@ -15256,6 +15301,17 @@
      "kind": "v",
      "id": "vakkennis-bij-analyse-door-agent",
      "title": "Een agent schrijft de SQL, vakkennis in je gold-laag vangt de fouten"
+    }
+   ]
+  },
+  {
+   "term": "npm",
+   "explanation": "De grote openbare bibliotheek met JavaScript-pakketten die ontwikkelaars in hun software laden.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "bc63ef1a0f4b",
+     "title": "Databricks jaagt op malware met Delta-tabellen en streng begrensde agents"
     }
    ]
   },
@@ -15777,11 +15833,6 @@
     },
     {
      "kind": "a",
-     "id": "408df9c189db",
-     "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
-    },
-    {
-     "kind": "a",
      "id": "89fabf4c9972",
      "title": "Anthropic: beveilig een coding agent met harde grenzen, niet met vertrouwen"
     },
@@ -15794,6 +15845,11 @@
      "kind": "v",
      "id": "claude-agents-in-eigen-netwerk",
      "title": "Agent in eigen huis: wat blijft binnen en wat gaat toch naar buiten"
+    },
+    {
+     "kind": "a",
+     "id": "0b6411ed8e60",
+     "title": "Stripe bouwde in een week een agent voor iedereen, met 1.000 skills"
     }
    ]
   },
@@ -15942,6 +15998,11 @@
    "term": "service principal",
    "explanation": "Een technisch account voor een pipeline of app in plaats van een persoon, met eigen rechten. Zo hoeft er geen persoonlijk wachtwoord in een pipeline.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "bc63ef1a0f4b",
+     "title": "Databricks jaagt op malware met Delta-tabellen en streng begrensde agents"
+    },
     {
      "kind": "a",
      "id": "6e9811dd23f2",
@@ -17229,29 +17290,29 @@
    "area_cap": 8,
    "included": 129,
    "no_topic": 202,
-   "below_threshold": 145,
+   "below_threshold": 141,
    "kort_vervallen": 33,
-   "source_cap": 39
+   "source_cap": 43
   },
   "processing": {
    "enriched": 73
   },
   "without_date": 0,
   "per_group": {
+   "claude": 16,
    "overig": 7,
    "dbt": 7,
-   "ai_context": 29,
-   "claude": 16,
+   "ai_context": 28,
    "agents": 9,
-   "kwaliteit": 2,
-   "architectuur": 3
+   "architectuur": 4,
+   "kwaliteit": 2
   },
   "per_source": {
+   "claude_blog": 13,
    "azure_databricks_release_notes": 4,
    "dbt_developer_blog": 6,
    "claude_code_releases": 4,
    "databricks_blog": 18,
-   "claude_blog": 12,
    "simon_spati": 3,
    "dbt_labs_blog": 10,
    "simon_whiteley": 4,
@@ -17259,7 +17320,6 @@
    "anthropic_engineering": 1,
    "dbt_core_releases": 1,
    "huggingface_blog": 1,
-   "simon_willison": 1,
    "langchain_blog": 2,
    "sqlbi": 2,
    "fabric_blog": 1,
@@ -17313,9 +17373,9 @@
    "api_key_present": false,
    "processed": 0,
    "failed": [],
-   "skipped_no_key": 200
+   "skipped_no_key": 196
   },
-  "queue_size": 11,
+  "queue_size": 2,
   "invalid_enrichment": [],
   "invalid_deepdives": [],
   "invalid_inspiratie": [],
@@ -17368,6 +17428,14 @@
      "minor_builds",
      "weekoverzicht"
     ]
+   },
+   {
+    "title": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
+    "source_id": "databricks_blog",
+    "url": "https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer",
+    "relevance_score": 85,
+    "decision": "source_cap",
+    "excluded_by": []
    },
    {
     "title": "Relationships between metric views (Beta)",
@@ -17538,6 +17606,14 @@
     ]
    },
    {
+    "title": "How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router",
+    "source_id": "databricks_blog",
+    "url": "https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router",
+    "relevance_score": 82,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
     "title": "Understanding the business value of Claude Code",
     "source_id": "claude_blog",
     "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
@@ -17605,6 +17681,14 @@
     "url": "https://www.databricks.com/blog/whats-new-genie-microsoft-copilot-cowork-and-chat-microsoft-teams-and-excel",
     "relevance_score": 81,
     "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
+    "title": "Three LLM inflection points in twelve months",
+    "source_id": "simon_willison",
+    "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+    "relevance_score": 81,
+    "decision": "area_cap",
     "excluded_by": []
    },
    {
@@ -17797,7 +17881,7 @@
     "source_id": "claude_blog",
     "url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
     "relevance_score": 78,
-    "decision": "area_cap",
+    "decision": "source_cap",
     "excluded_by": []
    },
    {
@@ -17864,36 +17948,6 @@
     "title": "Genie Search is now generally available",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-search-is-now-generally-available",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Provision Claude desktop with MDM using Unity Gateway",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#provision-claude-desktop-with-mdm-using-unity-gateway",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Anthropic Claude Fable 5.2 is now available on Unity Gateway",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#anthropic-claude-fable-52-is-now-available-on-unity-gateway",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Provision Claude desktop with MDM using Unity Gateway",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#provision-claude-desktop-with-mdm-using-unity-gateway",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
