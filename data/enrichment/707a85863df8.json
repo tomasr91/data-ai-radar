@@ -1,0 +1,102 @@
+{
+ "format_version": 2,
+ "article_id": "707a85863df8",
+ "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
+ "headline": "Databricks' eigen coding agent werkt nu ook in je terminal",
+ "summary": "Genie Code CLI is algemeen beschikbaar: een agent in je terminal die lokale bestanden aanpast en tegelijk tabellen, dashboards en pipelines in je workspace bouwt, onder jouw eigen rechten.",
+ "story": [
+  "Databricks heeft Genie Code CLI algemeen beschikbaar gemaakt. Het is een coding agent voor in je terminal, gericht op data- en AI-werk op Databricks. Hij past lokale bestanden aan en bouwt en bevraagt tegelijk dingen in je workspace.",
+  "Je start hem met het commando genie in je projectmap. De agent leest dan skills van Databricks, bijvoorbeeld voor dashboards of Unity Catalog, en laadt alleen wat bij de taak past. In een voorbeeld ruimde één opdracht lokale bestanden op, laadde de data als tabel in Unity Catalog en maakte er een dashboard bij.",
+  "Voor context gebruikt hij Genie Ontology: de laag met gecertificeerde tabellen, metric-definities en bedrijfsregels. Alles in de workspace draait onder jouw eigen identiteit, dus de agent mag niet meer dan jij. Wat hij op je eigen computer doet, zoals bestanden wijzigen of commando's draaien, valt niet onder het toezicht van Databricks.",
+  "De modellen komen via Unity Gateway, dus je hebt geen apart modelabonnement nodig. Je betaalt per gebruik, net als bij Genie Code in de workspace, en je gratis maandelijkse Genie-tegoed geldt ook hier. Of het in Databricks Free Edition werkt, zegt het artikel niet.",
+  "Voor Dataflow is dit een kandidaat om in fase 6 naast Claude Code te testen: welke agent helpt het best bij je bundels en je Unity Catalog? Kijk dan eerst of Genie Code CLI in Free Edition beschikbaar is."
+ ],
+ "key_facts": [
+  "Genie Code CLI is algemeen beschikbaar voor alle Databricks-gebruikers (blog van Tanishq Maheshwari, 10 december 2026).",
+  "Installatie op macOS en Linux met install.sh uit github.com/databricks/genie-code-cli, op Windows met install.ps1; starten met genie in je projectmap.",
+  "Gebruikt skills van Databricks voor data, dashboards en Unity Catalog; kan ook apps, pipelines, modellen en serving endpoints bouwen. Die skills werken ook in andere coding agents.",
+  "Heeft toegang tot Genie Ontology; volgens eigen onderzoek van Databricks met minder dan de helft van de tokens van andere frontier-agents.",
+  "Acties in de workspace draaien onder de identiteit van de gebruiker; acties op de eigen computer worden niet door Databricks beheerd.",
+  "Modellen via Unity Gateway; Genie pay-as-you-go-prijzen, gratis maandelijks Genie-tegoed; gebruik staat in system.billing.usage met usage_metadata.genie.surface = GENIE_CODE_CLI.",
+  "Designated Service: beschikbaarheid hangt af van regio en een geografie-instelling. Modelkeuze en effort-niveaus komen later.",
+  "Windows 11 (vanaf 0.5.1) isoleert lokale commando's standaard met Microsoft Execution Containers."
+ ],
+ "personal_relevance": "Een tweede agent naast Claude Code die Databricks van binnenuit kent, met dezelfde rechten als jijzelf.",
+ "experiment": "Installeer Genie Code CLI in een leeg oefenproject en vraag hem een openbare CSV (bijv. van CBS) als tabel in een testschema te laden en er een dashboard bij te maken. Kijk welke stappen hij zet en wat het kost in system.billing.usage.",
+ "limitations": [
+  "Lokale acties vallen niet onder Databricks-toezicht; zelf opletten wat hij op je computer doet.",
+  "Het tokenvoordeel komt uit eigen onderzoek van Databricks.",
+  "Beschikbaarheid hangt af van regio; Free Edition wordt niet genoemd."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Genie Code CLI (Azure Databricks)",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/genie-code/genie-code-cli"
+  },
+  {
+   "label": "Databricks agent skills (Azure)",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/agent-skills/"
+  },
+  {
+   "label": "Genie budgets",
+   "url": "https://docs.databricks.com/aws/en/genie/budgets"
+  }
+ ],
+ "topics": [
+  "databricks_data_engineering",
+  "ai_agents_rag",
+  "ai_context_engineering"
+ ],
+ "quality": {
+  "depth": 0.6,
+  "practicality": 0.7,
+  "novelty": 0.65
+ },
+ "development_key": "genie-code-cli-ga-dec-2026",
+ "soort": "aankondiging",
+ "fit": {
+  "score": 0.6,
+  "why": "Databricks-agent met skills en context, zoals je duim bij skills in Genie One."
+ },
+ "labels": [
+  "genie-code",
+  "agent-skills",
+  "genie-ontology"
+ ],
+ "project_ref": {
+  "fase": 6,
+  "quote": "Voor Dataflow is dit een kandidaat om in fase 6 naast Claude Code te testen",
+  "why": "Fase 6 onderzoekt welke AI-hulp bij Databricks past en wat gratis kan."
+ },
+ "terms": [
+  {
+   "term": "coding agent",
+   "explanation": "Een AI-assistent die zelfstandig code schrijft, aanpast en uitvoert, bijvoorbeeld in je terminal."
+  },
+  {
+   "term": "skills",
+   "explanation": "Mappen met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
+  },
+  {
+   "term": "Genie Ontology",
+   "explanation": "De contextlaag van Databricks die bedrijfsbegrippen koppelt aan tabellen, maatstaven en dashboards, zodat Genie en andere agents snappen wat termen betekenen."
+  },
+  {
+   "term": "Unity Gateway",
+   "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd."
+  }
+ ],
+ "showcase": {
+  "caption": "Installeren en starten op macOS of Linux, zoals in de blog. Daarna geef je opdrachten in gewone taal.",
+  "language": "bash",
+  "code": "# installeren (macOS of Linux)\ncurl -fsSL https://github.com/databricks/genie-code-cli/releases/latest/download/install.sh | bash\n\n# starten in je projectmap\ncd mijn-project\ngenie",
+  "note": "Op Windows gebruik je install.ps1 in PowerShell; de exacte regel staat in de documentatie."
+ },
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-11T03:23:35Z",
+ "prompt_version": "taak-v2"
+}

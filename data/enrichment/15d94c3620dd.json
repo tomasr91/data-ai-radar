@@ -1,0 +1,82 @@
+{
+ "format_version": 2,
+ "article_id": "15d94c3620dd",
+ "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+ "headline": "Anthropic laat AI bepalen welke code nog een menselijke reviewer nodig heeft",
+ "summary": "Het aantal pull requests bij Claude Code verdubbelde elke 45 dagen. Anthropic laat nu per wijziging een model inschatten hoeveel mensen moeten meekijken, getoetst op echte incidenten.",
+ "story": [
+  "Bij Anthropic verdubbelde het aantal pull requests voor Claude Code en de Claude-apps ongeveer elke 45 dagen. Het aantal samengevoegde wijzigingen per week groeide tussen juni en november van ruim 3.000 naar bijna 39.000. Een AI-reviewer alleen was niet genoeg: zolang een mens elke wijziging moest goedkeuren, bleef die mens het knelpunt.",
+  "Daarom bepaalt nu een systeem per wijziging wie moet goedkeuren. Een classifier vraagt het model of een wijziging menselijke aandacht nodig heeft. Het model krijgt daarvoor een beschrijving van het product, waar de risico's zitten en waar fouten duur zijn. Dat werkte beter dan een ingewikkelde beslisboom, die te veel veilige wijzigingen tegenhield.",
+  "Een riskante wijziging krijgt twee mensen, een minder riskante één: meestal wie Claude de opdracht gaf. Code voor betalingen, gebruikersdata, beveiliging en inloggen gaat altijd langs een mens. Waar het beleid het toelaat, gaan wijzigingen met weinig risico zonder mens. Een bewaking slaat dan alarm als belangrijke cijfers verslechteren.",
+  "Ze toetsten de classifier niet op reviewcommentaar, maar op echte uitkomsten van een jaar: incidenten, teruggedraaide wijzigingen (reverts) en geblokkeerde releases. Het aantal reverts per 1.000 wijzigingen daalde van 4,9 naar 1,6, terwijl er ruim zeven keer zoveel wijzigingen live gingen. Het zijn eigen cijfers van Anthropic.",
+  "Voor een datateam is het idee ook op kleine schaal bruikbaar. Je kunt in een dbt-repository vastleggen welke mappen altijd een mens nodig hebben, zoals modellen met gevoelige gegevens. De rest review je dan lichter."
+ ],
+ "key_facts": [
+  "Blog van Mohamed Hegazy (Anthropic), 8 december 2026.",
+  "Samengevoegde wijzigingen per week: van 3.099 naar 38.876 in 23 weken (juni tot november); pull requests verdubbelden ongeveer elke 45 dagen.",
+  "Reverts per 1.000 samengevoegde wijzigingen: 4,9 (juni) naar 1,6 (oktober); samengevoegde wijzigingen 13.362 naar 100.788.",
+  "Begin november had 96% van de wijzigingen één of geen menselijke reviewer; ongeveer een derde ging zonder mens, waar het beleid dat toestaat.",
+  "Altijd een mens: betalingen, gebruikersdata, beveiliging, inloggen en credentials, en paden met compliance-eisen.",
+  "Tools: Claude Approvals (bèta) beslist wie moet goedkeuren; Code Review vond eind september bijna 80% van de echte incidenten in hun testset; PR Steward (bèta) lost merge-conflicten en falende tests op maar keurt niets goed.",
+  "De classifier is getoetst op een jaar aan incidenten, reverts, fix-forwards en geblokkeerde canary-releases, met een aparte testset."
+ ],
+ "personal_relevance": "Laat zien hoe je reviews schaalt als Claude veel code schrijft: risico bepaalt hoeveel mensen meekijken.",
+ "experiment": "Schrijf voor een eigen oefenrepository een korte risicobeschrijving (welke mappen zijn gevoelig, waar zijn fouten duur). Laat Claude Code bij tien oude commits zeggen of ze een menselijke review nodig hadden en vergelijk dat met je eigen oordeel.",
+ "limitations": [
+  "Alle cijfers komen van Anthropic zelf, over hun eigen producten.",
+  "Er staat geen configuratie of code in het artikel.",
+  "Claude Approvals en PR Steward zijn nog bèta."
+ ],
+ "availability_status": "preview",
+ "official_docs": [
+  {
+   "label": "Code Review",
+   "url": "https://claude.com/product/code-review"
+  },
+  {
+   "label": "PR Steward",
+   "url": "https://code.claude.com/docs/en/pr-steward"
+  },
+  {
+   "label": "Eerder: How the Claude Code team does code review",
+   "url": "https://claude.dev/blog/solving-code-review-at-anthropic/"
+  }
+ ],
+ "topics": [
+  "claude_ai_development",
+  "cicd_data_deployment",
+  "ai_evaluation_observability"
+ ],
+ "quality": {
+  "depth": 0.7,
+  "practicality": 0.5,
+  "novelty": 0.7
+ },
+ "development_key": "claude-code-review-risico-dec-2026",
+ "soort": "praktijk",
+ "fit": {
+  "score": 0.6,
+  "why": "Praktijk van Claude in de ontwikkelstraat, zoals je duim bij Claude Code dat niet meer buiten je projectmap schrijft."
+ },
+ "labels": [
+  "ai-code-review",
+  "claude-code-pr-werkwijze"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "classifier",
+   "explanation": "Een model dat iets in een categorie indeelt, bijvoorbeeld 'veilig' of 'gevoelig'. Hier bepaalt het hoeveel mensen een wijziging moeten nakijken."
+  },
+  {
+   "term": "reverts",
+   "explanation": "Wijzigingen die al live stonden en weer teruggedraaid moesten worden, omdat ze iets kapotmaakten."
+  }
+ ],
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-11T03:24:09Z",
+ "prompt_version": "taak-v2"
+}

@@ -1,0 +1,118 @@
+{
+ "format_version": 2,
+ "article_id": "424fb6d4e281",
+ "url": "https://www.databricks.com/blog/power-genie-agents-snomed-ct-and-other-industry-ontologies",
+ "headline": "Met SNOMED CT in Unity Catalog vindt Genie ook alle subtypes van een ziekte",
+ "summary": "Databricks zet de medische terminologie SNOMED CT als gewone tabellen in Unity Catalog. Daardoor telt een Genie Agent bij een vraag over een ziekte ook alle subtypes mee: 86% exact goed in plaats van 63%.",
+ "story": [
+  "Vraag een Genie Agent naar patiënten met kanker in de buik, en hij vindt er misschien nul. In de data staat namelijk zelden die algemene code, maar wel een van de vele subtypes. Databricks laat zien hoe je dat oplost door de medische terminologie SNOMED CT als gewone tabellen in Unity Catalog te zetten. In hun voorbeeld vond de agent daarna 90 patiënten.",
+  "SNOMED CT is een ontologie: een groot overzicht van medische begrippen en hoe ze onder elkaar vallen. De kern is een tabel met alle paren 'valt onder', van elk begrip naar al zijn subtypes. Vergelijk het met een stamboom die je één keer helemaal uitschrijft, zodat je niet steeds hoeft terug te klimmen. De agent zoekt eerst het begrip bij een woord, en koppelt dan de diagnosecodes aan alle subtypes.",
+  "De invoer komt dus uit je eigen platform: diagnosetabellen, in jouw opzet uit Silver of Gold, met vier SNOMED-tabellen ernaast. Omdat alles in Unity Catalog staat, blijven rijfilters en kolommaskers gelden als de agent die tabellen samenvoegt. Gebruikers stellen hun vraag gewoon in gewone taal aan de Genie Agent.",
+  "Databricks testte het met 100 ziektedefinities uit de bibliotheek van OHDSI en 10.000 synthetische patiënten. Met SNOMED CT was de agent in 86 procent van de antwoorden exact goed, zonder in 63 procent. Hoe meer codes een definitie had, hoe slechter het zonder ging. Dezelfde aanpak werkt volgens de auteurs voor elke ontologie met namen en ouder-kindrelaties.",
+  "Het artikel gebruikt de Amerikaanse editie, met een UMLS-licentie. Welke editie en licentie bij jou gelden, moet je zelf nagaan. Echte patiëntdata gebruik je pas na toetsing aan de interne regels voor privacy en toegang."
+ ],
+ "key_facts": [
+  "Blog van Databricks (Christopher Messer, Michael McCarthy, Yen Low), 10 december 2026. Een status (preview of GA) noemt het artikel niet; de aanpak gebruikt gewone Unity Catalog-tabellen.",
+  "SNOMED CT US Edition via de National Library of Medicine, gratis met een UMLS-licentie; de RF2-bestanden worden als tabellen in Unity Catalog geladen.",
+  "De agent leest vier tabellen: concept_current, synonym, is_a en ancestor_closure; die laatste heeft 7.903.413 rijen. OMOP-gebruikers kunnen concept_ancestor gebruiken.",
+  "Recursieve SQL werd afgewezen: trager, en vanaf het hoogste begrip 4.663.952 padrijen, boven de standaardgrens van een miljoen.",
+  "Test: 100 definities uit de OHDSI Phenotype Library, 10.000 synthetische Synthea-patiënten, elke vraag drie keer. Exact goed: 63% (190/300) zonder en 86% (257/300) met SNOMED CT; gemiddelde F1 0,82 tegen 0,93.",
+  "Zonder SNOMED CT: 82% goed bij definities met één code, 17% bij zes of meer codes.",
+  "Rijfilters en kolommaskers blijven gelden bij het koppelen; volgens de auteurs werkt het ook voor bijvoorbeeld RxNorm en LOINC."
+ ],
+ "personal_relevance": "Een concreet patroon om een AI-assistent op zorgdata medische begrippen goed te laten tellen, met de data en rechten gewoon in Unity Catalog.",
+ "experiment": "Maak met Synthea een kleine synthetische dataset en zet een zelfgemaakte mini-hiërarchie van diagnoses als 'valt onder'-tabel in een testschema. Stel een Genie-ruimte dezelfde vraag met en zonder die tabel en vergelijk de aantallen.",
+ "limitations": [
+  "Getest met alleen SNOMED-codes en synthetische patiënten; echte data met gemengde codestelsels kan anders uitpakken.",
+  "SNOMED CT vraagt een licentie; het artikel gaat over de Amerikaanse editie.",
+  "Patiëntdata pas na toetsing aan privacy- en toegangsregels."
+ ],
+ "availability_status": "onbekend",
+ "official_docs": [
+  {
+   "label": "Genie (Databricks-documentatie)",
+   "url": "https://docs.databricks.com/aws/en/genie/"
+  },
+  {
+   "label": "Rijfilters en kolommaskers",
+   "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks"
+  },
+  {
+   "label": "OHDSI Phenotype Library",
+   "url": "https://github.com/OHDSI/PhenotypeLibrary"
+  },
+  {
+   "label": "Synthea",
+   "url": "https://synthetichealth.github.io/synthea/"
+  }
+ ],
+ "topics": [
+  "ai_on_data_platform",
+  "ai_in_healthcare",
+  "ai_context_engineering",
+  "ai_agents_rag"
+ ],
+ "quality": {
+  "depth": 0.85,
+  "practicality": 0.7,
+  "novelty": 0.7
+ },
+ "development_key": "genie-snomed-ct-dec-2026",
+ "soort": "praktisch",
+ "fit": {
+  "score": 0.8,
+  "why": "Zorg, Genie en tabellen in Unity Catalog, zoals je duim bij 'Databricks geeft AI-assistenten zorgkennis mee'."
+ },
+ "labels": [
+  "genie-agents",
+  "ai-in-de-zorg",
+  "medische-terminologie"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "SNOMED CT",
+   "explanation": "Een internationale medische terminologie met heel veel begrippen, zoals ziekten en verrichtingen, en hoe ze onder elkaar vallen."
+  },
+  {
+   "term": "ontologie",
+   "explanation": "Een vastgelegd overzicht van begrippen en hoe ze samenhangen, zoals 'een opname hoort bij één patiënt en één afdeling'. Een AI kan zo verbanden opzoeken."
+  },
+  {
+   "term": "Genie Agent",
+   "explanation": "Een AI-agent in Databricks die vragen in gewone taal beantwoordt op je tabellen en metric views in Unity Catalog."
+  },
+  {
+   "term": "rijfilters",
+   "explanation": "Regels in Unity Catalog die per gebruiker rijen verbergen, ook als een agent de query maakt. Kolommaskers doen hetzelfde voor waarden in een kolom."
+  },
+  {
+   "term": "OHDSI",
+   "explanation": "Een internationale open gemeenschap die standaarden en hulpmiddelen maakt voor onderzoek op zorgdata, zoals het OMOP-datamodel."
+  }
+ ],
+ "showcase": {
+  "caption": "Een mini-hiërarchie met verzonnen codes. Zoek je alleen op de algemene code, dan vind je niemand. Via de tabel met alle 'valt onder'-paren vind je iedereen met een subtype.",
+  "language": "sql",
+  "code": "-- Mini-hiërarchie: 1 = kanker in de buik, met subtypes 2, 3 en 4 (4 valt onder 3)\nCREATE TABLE ancestor_closure (ancestor_id INT, descendant_id INT);\nINSERT INTO ancestor_closure VALUES\n  (1,1),(1,2),(1,3),(1,4),(2,2),(3,3),(3,4),(4,4),(5,5);\nCREATE TABLE diagnose (persoon TEXT, code INT);\nINSERT INTO diagnose VALUES ('A',2),('B',4),('C',5),('D',3),('E',4);\n\nSELECT\n  (SELECT COUNT(DISTINCT persoon) FROM diagnose\n    WHERE code = 1) AS alleen_exacte_code,\n  (SELECT COUNT(DISTINCT d.persoon) FROM diagnose d\n    JOIN ancestor_closure a ON d.code = a.descendant_id\n    WHERE a.ancestor_id = 1) AS met_alle_subtypes;",
+  "result": {
+   "columns": [
+    "alleen_exacte_code",
+    "met_alle_subtypes"
+   ],
+   "rows": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  "note": "Het idee in gewone SQL; de echte SNOMED CT-tabellen en de query van Databricks staan in de blog."
+ },
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-11T03:24:31Z",
+ "prompt_version": "taak-v2"
+}

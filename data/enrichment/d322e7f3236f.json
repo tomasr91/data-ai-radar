@@ -1,0 +1,94 @@
+{
+ "format_version": 2,
+ "article_id": "d322e7f3236f",
+ "url": "https://docs.getdbt.com/blog/dbt-lint",
+ "headline": "dbt v2 controleert je SQL nu zelf, tot 100 keer sneller dan SQLFluff",
+ "summary": "dbt v2 heeft een ingebouwde SQL-controle: dbt lint. Hij leest je bestaande .sqlfluff-instellingen en is snel genoeg om bij elke keer opslaan te draaien.",
+ "story": [
+  "dbt v2 heeft nu een eigen SQL-controle ingebouwd: dbt lint. Het commando leest je bestaande .sqlfluff-bestand en gebruikt dezelfde regelcodes. Volgens dbt Labs is het tot 100 keer sneller dan SQLFluff met de dbt-templater. Dat maten ze op een project met 10.000 modellen.",
+  "Een linter is een programma dat je code naloopt op fouten en afspraken, een beetje als een spellingcontrole voor SQL. SQLFluff deed dat tot nu toe als los Python-pakket. dbt v2 leest je modellen en elke ref() al zelf. dbt lint bouwt daarop voort en heeft geen verbinding met je warehouse nodig, dus het werkt ook offline.",
+  "Lastig is de Jinja in je modellen. Standaard rekent dbt lint uit wat het zelf kan, en zet het een plaatshouder waar een vraag aan het platform nodig is. Een snellere stand (turbo) slaat de Jinja over, maar ziet dan geen SQL die uit macro's komt.",
+  "Je gebruikt het op drie plekken: in de terminal met dbt lint en dbt format, bij elke keer opslaan in de VS Code-extensie, en in CI met dbt format --check als poort voor pull requests. Er zijn ook vijf eigen dbt-regels, die standaard uit staan. Eén ervan meldt een vaste tabelnaam waar ref() of source() hoort.",
+  "Voor je generatorscripts is dit handig: gegenereerde modellen kun je meteen met dezelfde regels controleren. Let wel op: dbt lint is niet precies SQLFluff. Vooral inspringregels zoals LT02 wijken af, en niet elke regel kan een fout zelf herstellen."
+ ],
+ "key_facts": [
+  "Blog van dbt Labs door Sara Gawlinski en Anders Swanson, 9 december 2026.",
+  "dbt lint zit ingebouwd in dbt v2: in de CLI (lint en format) en in de Language Server van de VS Code-extensie (format bij opslaan).",
+  "Leest .sqlfluff en gebruikt dezelfde regelcodes, dezelfde .sqlfluffignore en dezelfde manier om regels te onderdrukken als SQLFluff.",
+  "Tot 100 keer sneller dan SQLFluff met de dbt-templater, gemeten op een project met 10.000 modellen.",
+  "Commando's: dbt lint, dbt lint --changed, dbt lint --fix, dbt format en dbt format --check (voor CI).",
+  "Drie rendermodi: symbolic (standaard), turbo (slaat Jinja over) en rendered (met nepwaarden, voor onderzoek).",
+  "Optionele regels DBT01 tot DBT05, standaard uit; DBT05 meldt vaste verwijzingen naar projecttabellen in plaats van ref() of source().",
+  "Dialecten nu: Snowflake, BigQuery, DuckDB, Redshift en Databricks/SparkSQL.",
+  "Verschillen met SQLFluff vooral bij inspringregels zoals LT02; de Studio IDE gebruikt nog SQLFluff. De koppeling van SQLFluff met dbt v2 (dbt2-templater) is experimenteel."
+ ],
+ "personal_relevance": "Snelle stijlcontrole op elk model, ook op de modellen die je scripts genereren, zonder extra Python-pakket.",
+ "experiment": "Neem een openbaar voorbeeldproject (zoals jaffle shop) in dbt v2 met DuckDB, zet in .sqlfluff een paar regels aan en draai dbt lint en dbt lint --fix. Vergelijk tijd en meldingen met SQLFluff.",
+ "limitations": [
+  "Niet identiek aan SQLFluff: dezelfde code kan in de Studio IDE andere meldingen geven dan in CI.",
+  "Niet elke regel herstelt zelf, vooral niet bij SQL binnen Jinja.",
+  "Werkt alleen in dbt v2."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "dbt lint is here (blog)",
+   "url": "https://docs.getdbt.com/blog/dbt-lint"
+  },
+  {
+   "label": "Upgraden naar dbt v2",
+   "url": "https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2"
+  }
+ ],
+ "topics": [
+  "dbt_analytics_engineering",
+  "cicd_data_deployment",
+  "sql_spark_sql"
+ ],
+ "quality": {
+  "depth": 0.75,
+  "practicality": 0.85,
+  "novelty": 0.6
+ },
+ "development_key": "dbt-lint-dec-2026",
+ "soort": "aankondiging",
+ "fit": {
+  "score": 0.75,
+  "why": "Praktisch dbt v2-stuk met commando's, zoals je duimen bij Advent of dbt en dbt State."
+ },
+ "labels": [
+  "dbt-lint",
+  "dbt-v2"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "linter",
+   "explanation": "Een programma dat code tijdens het schrijven naloopt op fouten en afspraken, zoals SQLFluff voor SQL."
+  },
+  {
+   "term": "SQLFluff",
+   "explanation": "Een open-source programma dat SQL naloopt op stijl en fouten, met vaste regelcodes zoals CP01 voor hoofdletters."
+  },
+  {
+   "term": "Jinja",
+   "explanation": "De sjabloontaal in dbt waarmee je voorwaarden, lussen en variabelen in je SQL zet voordat de query naar het warehouse gaat."
+  },
+  {
+   "term": "CI",
+   "explanation": "Continuous integration: bij elke wijziging draaien automatisch tests en controles, zodat fouten snel opvallen."
+  }
+ ],
+ "showcase": {
+  "caption": "De commando's uit de blog. Met --changed controleer je alleen wat je aanpaste; dbt format --check laat een pull request falen als de opmaak niet klopt.",
+  "language": "bash",
+  "code": "# het hele project controleren\ndbt lint\n\n# alleen wat je hebt aangepast\ndbt lint --changed\n\n# fouten automatisch herstellen\ndbt lint --fix\n\n# in CI: faal als de opmaak niet klopt\ndbt format --check",
+  "note": "Alleen in dbt v2. De Studio IDE gebruikt nog SQLFluff."
+ },
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-11T03:23:16Z",
+ "prompt_version": "taak-v2"
+}
