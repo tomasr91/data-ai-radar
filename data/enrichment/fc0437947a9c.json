@@ -1,0 +1,114 @@
+{
+  "format_version": 2,
+  "article_id": "fc0437947a9c",
+  "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Query-templates-in-Fabric-data-agents-Faster-more-consistent/ba-p/5462763",
+  "headline": "Fabric-data-agent hergebruikt vaste query's met invulbare parameters",
+  "summary": "Data agents in Fabric kunnen nu een goedgekeurde query met parameters hergebruiken voor vragen die steeds terugkomen, ook op Power BI-semantische modellen. Dat moet sneller en consistenter zijn; het is preview.",
+  "story": [
+    "Een data agent in Microsoft Fabric beantwoordt vragen in gewone taal door zelf SQL, DAX of KQL te schrijven. Veel vragen zijn steeds dezelfde, alleen met een andere regio, een ander product of een andere periode. Daarvoor zijn er nu query templates (preview): een voorbeeldquery met parameters die een hele familie vragen dekt.",
+    "Je kende al voorbeeldquery's: een vraag met de bijbehorende query, als few-shot voorbeeld voor de agent. Een template gaat verder. Je voegt parameters toe, plus voorbeeldvragen en aanwijzingen wanneer hij past. Komt er een vraag binnen die past, dan kiest de agent het beste template, haalt de waarden zoals regio of jaar uit de vraag, vult ze in en draait de goedgekeurde query. Past geen template, bijvoorbeeld een vraag over marge bij een template voor omzet, dan valt hij terug op zijn gewone NL2SQL-, NL2DAX- of NL2KQL-stap. Je voorbeelden helpen die nieuwe query dan nog steeds.",
+    "Het werkt op SQL-bronnen (lakehouses, warehouses, SQL-databases en mirrored databases), op Power BI-semantische modellen en op KQL-databases in Eventhouse. De query draait onder de identiteit en rechten van de gebruiker zelf. In de stappen van een run zie je welk template is gekozen en met welke waarden. Microsoft meldt 20 tot 30 procent minder wachttijd en steeds dezelfde query op dezelfde vraag; hoe dat gemeten is, staat er niet bij.",
+    "Templates maak je met Build with AI in de data agent, die voorstellen doet en pas iets toevoegt als jij het bevestigt. Of je gebruikt de skill voor contextbeheer uit Fabric skills, vanuit Copilot CLI of een andere codeerassistent: die toont per voorstel de vragen, query, parameters en geldige waarden, draait de query met voorbeeldwaarden en hergebruikt bij een semantisch model de bestaande measures. Om het te proberen zet je de agent op de Preview-runtime.",
+    "Voor jou is dit vooral interessant als idee: de antwoorden op vaste vragen niet elke keer opnieuw laten bedenken, maar een geteste query met parameters laten invullen. Dat past bij wat je al ziet bij Genie en de semantische laag: hoe meer vastligt, hoe minder de AI kan misrekenen."
+  ],
+  "key_facts": [
+    "Gepubliceerd op 9 december 2026 op de Fabric Updates Blog; query templates zijn in preview.",
+    "Een query template is een voorbeeldquery (SQL, DAX of KQL) met parameters, voorbeeldvragen en aanwijzingen voor gebruik.",
+    "Ondersteunde bronnen: lakehouses, warehouses, SQL-databases, mirrored databases, Power BI-semantische modellen en Eventhouse KQL-databases.",
+    "Past geen template, dan gebruikt de agent zijn gewone NL2SQL-, NL2KQL- of NL2DAX-tools.",
+    "Template-query's draaien onder de identiteit en bestaande rechten van de gebruiker.",
+    "Microsoft meldt 20 tot 30 procent minder wachttijd en dezelfde query bij dezelfde vraag; de meetmethode wordt niet genoemd.",
+    "Maken kan met Build with AI in de data agent of met de contextbeheer-skill in Fabric skills (github.com/microsoft/skills-for-fabric).",
+    "Bestaande voorbeeldquery's blijven werken en kun je omzetten naar templates.",
+    "Om het te gebruiken zet je de data agent op de Preview-runtime."
+  ],
+  "personal_relevance": "Laat zien hoe je een AI-agent op een semantisch model betrouwbaarder maakt: vaste vragen krijgen een geteste query met parameters in plaats van een gok.",
+  "experiment": "Schrijf voor een verzonnen verkooptabel drie vaste vragen als query met parameters. Laat Claude bij tien vragen eerst kiezen welke query past en welke waarden erin horen, en kijk hoe vaak het klopt tegenover zelf SQL laten schrijven.",
+  "limitations": [
+    "Preview: de agent moet op de Preview-runtime draaien.",
+    "De winst in snelheid komt van Microsoft zelf, zonder meetmethode.",
+    "Het artikel toont niet hoe je parameters precies noteert.",
+    "Werkt binnen Fabric; voor data in Databricks zit hetzelfde idee niet automatisch in Genie."
+  ],
+  "availability_status": "preview",
+  "official_docs": [
+    {
+      "label": "Data agent: voorbeeldquery's en query templates",
+      "url": "https://learn.microsoft.com/fabric/data-science/data-agent-example-queries"
+    },
+    {
+      "label": "Fabric skills (GitHub)",
+      "url": "https://github.com/microsoft/skills-for-fabric"
+    }
+  ],
+  "topics": [
+    "ai_on_data_platform",
+    "powerbi_semantic_models",
+    "ai_context_engineering",
+    "ai_agents_rag"
+  ],
+  "quality": {
+    "depth": 0.55,
+    "practicality": 0.55,
+    "novelty": 0.6
+  },
+  "development_key": "fabric-data-agent-query-templates-dec-2026",
+  "date_note": "",
+  "exceptional": false,
+  "article_type": "nieuws",
+  "soort": "aankondiging",
+  "fit": {
+    "score": 0.6,
+    "why": "Gaat over vaste definities voor een AI op een semantisch model, zoals je duimen bij Noonan en metric views, maar dan in Fabric."
+  },
+  "labels": [
+    "data-agent",
+    "power-bi-ai",
+    "semantische-laag-ai",
+    "voorbeeldquerys"
+  ],
+  "project_ref": null,
+  "showcase": {
+    "caption": "Eén query met parameters beantwoordt een hele familie vragen. 'Top 2 producten in Noord in 2025' vult regio, jaar en aantal in; een vraag over Zuid gebruikt dezelfde query.",
+    "language": "sql",
+    "code": "-- Template: top-N producten op omzet voor een regio en jaar\nSELECT product, SUM(omzet) AS omzet\nFROM verkoop\nWHERE regio = $regio AND jaar = $jaar\nGROUP BY product\nORDER BY omzet DESC\nLIMIT $aantal;\n\n-- Vraag: \"Wat waren in 2025 de 2 best verkopende producten in Noord?\"\n-- Ingevuld: regio = 'Noord', jaar = 2025, aantal = 2",
+    "result": {
+      "columns": [
+        "product",
+        "omzet"
+      ],
+      "rows": [
+        [
+          "Fiets",
+          1200
+        ],
+        [
+          "Step",
+          800
+        ]
+      ]
+    },
+    "note": "Zo werkt het idee in gewone SQL met parameters; hoe je parameters in een Fabric-template noteert, staat niet in het artikel."
+  },
+  "terms": [
+    {
+      "term": "data agent",
+      "explanation": "Een AI-assistent in Microsoft Fabric die vragen in gewone taal beantwoordt door zelf een query op je data te schrijven en uit te voeren."
+    },
+    {
+      "term": "few-shot",
+      "explanation": "Je geeft het model naast de opdracht een paar uitgewerkte voorbeelden, zodat het ziet wat een goed antwoord is."
+    },
+    {
+      "term": "NL2SQL",
+      "explanation": "Natural language to SQL: een AI zet een vraag in gewone taal om in een SQL-query. NL2DAX en NL2KQL doen hetzelfde voor DAX en KQL."
+    },
+    {
+      "term": "KQL",
+      "explanation": "Kusto Query Language: de querytaal voor de tijdreeks- en logdatabases van Microsoft, zoals Eventhouse in Fabric."
+    }
+  ],
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-11T06:34:52Z",
+  "prompt_version": "taak-v2"
+}
