@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-11T03:14:19.498750Z",
+ "generated_at": "2026-12-11T03:24:55.378071Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
- "last_article_added_at": "2026-12-08T03:42:00Z",
+ "last_article_added_at": "2026-12-11T03:24:31Z",
  "last_successful_update": "2026-12-11T03:13:13.323146Z",
  "groups": [
   {
@@ -466,7 +466,7 @@
   "cdd3a17ed9ed",
   "216eab677a97",
   "ae3a7df9447a",
-  "99c9ff9d2194"
+  "d322e7f3236f"
  ],
  "articles": [
   {
@@ -965,6 +965,383 @@
     "v": 1,
     "s": 70,
     "pts": 5
+   }
+  },
+  {
+   "id": "d322e7f3236f",
+   "title": "dbt lint is here: up to 100x faster linting in dbt v2",
+   "url": "https://docs.getdbt.com/blog/dbt-lint",
+   "source_id": "dbt_developer_blog",
+   "published_at": "2026-12-09T00:00:00Z",
+   "fetched_at": "2026-12-10T03:13:30.231131Z",
+   "summary": "dbt v2 heeft een ingebouwde SQL-controle: dbt lint. Hij leest je bestaande .sqlfluff-instellingen en is snel genoeg om bij elke keer opslaan te draaien.",
+   "personal_relevance": "Snelle stijlcontrole op elk model, ook op de modellen die je scripts genereren, zonder extra Python-pakket.",
+   "experiment": "Neem een openbaar voorbeeldproject (zoals jaffle shop) in dbt v2 met DuckDB, zet in .sqlfluff een paar regels aan en draai dbt lint en dbt lint --fix. Vergelijk tijd en meldingen met SQLFluff.",
+   "limitations": [
+    "Niet identiek aan SQLFluff: dezelfde code kan in de Studio IDE andere meldingen geven dan in CI.",
+    "Niet elke regel herstelt zelf, vooral niet bij SQL binnen Jinja.",
+    "Werkt alleen in dbt v2."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "dbt lint is here (blog)",
+     "url": "https://docs.getdbt.com/blog/dbt-lint"
+    },
+    {
+     "label": "Upgraden naar dbt v2",
+     "url": "https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2"
+    }
+   ],
+   "topics": [
+    "dbt_analytics_engineering",
+    "cicd_data_deployment",
+    "sql_spark_sql"
+   ],
+   "groups": [
+    "dbt",
+    "overig",
+    "databricks"
+   ],
+   "relevance_score": 97,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.9,
+    "source": 0.68,
+    "quality": 0.73,
+    "feedback": 0.02,
+    "fit": 0.25
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-11T03:23:16Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "dbt v2 controleert je SQL nu zelf, tot 100 keer sneller dan SQLFluff",
+   "story": [
+    "dbt v2 heeft nu een eigen SQL-controle ingebouwd: dbt lint. Het commando leest je bestaande .sqlfluff-bestand en gebruikt dezelfde regelcodes. Volgens dbt Labs is het tot 100 keer sneller dan SQLFluff met de dbt-templater. Dat maten ze op een project met 10.000 modellen.",
+    "Een linter is een programma dat je code naloopt op fouten en afspraken, een beetje als een spellingcontrole voor SQL. SQLFluff deed dat tot nu toe als los Python-pakket. dbt v2 leest je modellen en elke ref() al zelf. dbt lint bouwt daarop voort en heeft geen verbinding met je warehouse nodig, dus het werkt ook offline.",
+    "Lastig is de Jinja in je modellen. Standaard rekent dbt lint uit wat het zelf kan, en zet het een plaatshouder waar een vraag aan het platform nodig is. Een snellere stand (turbo) slaat de Jinja over, maar ziet dan geen SQL die uit macro's komt.",
+    "Je gebruikt het op drie plekken: in de terminal met dbt lint en dbt format, bij elke keer opslaan in de VS Code-extensie, en in CI met dbt format --check als poort voor pull requests. Er zijn ook vijf eigen dbt-regels, die standaard uit staan. Eén ervan meldt een vaste tabelnaam waar ref() of source() hoort.",
+    "Voor je generatorscripts is dit handig: gegenereerde modellen kun je meteen met dezelfde regels controleren. Let wel op: dbt lint is niet precies SQLFluff. Vooral inspringregels zoals LT02 wijken af, en niet elke regel kan een fout zelf herstellen."
+   ],
+   "key_facts": [
+    "Blog van dbt Labs door Sara Gawlinski en Anders Swanson, 9 december 2026.",
+    "dbt lint zit ingebouwd in dbt v2: in de CLI (lint en format) en in de Language Server van de VS Code-extensie (format bij opslaan).",
+    "Leest .sqlfluff en gebruikt dezelfde regelcodes, dezelfde .sqlfluffignore en dezelfde manier om regels te onderdrukken als SQLFluff.",
+    "Tot 100 keer sneller dan SQLFluff met de dbt-templater, gemeten op een project met 10.000 modellen.",
+    "Commando's: dbt lint, dbt lint --changed, dbt lint --fix, dbt format en dbt format --check (voor CI).",
+    "Drie rendermodi: symbolic (standaard), turbo (slaat Jinja over) en rendered (met nepwaarden, voor onderzoek).",
+    "Optionele regels DBT01 tot DBT05, standaard uit; DBT05 meldt vaste verwijzingen naar projecttabellen in plaats van ref() of source().",
+    "Dialecten nu: Snowflake, BigQuery, DuckDB, Redshift en Databricks/SparkSQL.",
+    "Verschillen met SQLFluff vooral bij inspringregels zoals LT02; de Studio IDE gebruikt nog SQLFluff. De koppeling van SQLFluff met dbt v2 (dbt2-templater) is experimenteel."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "De commando's uit de blog. Met --changed controleer je alleen wat je aanpaste; dbt format --check laat een pull request falen als de opmaak niet klopt.",
+    "language": "bash",
+    "code": "# het hele project controleren\ndbt lint\n\n# alleen wat je hebt aangepast\ndbt lint --changed\n\n# fouten automatisch herstellen\ndbt lint --fix\n\n# in CI: faal als de opmaak niet klopt\ndbt format --check",
+    "note": "Alleen in dbt v2. De Studio IDE gebruikt nog SQLFluff."
+   },
+   "terms": [
+    {
+     "term": "linter",
+     "explanation": "Een programma dat code tijdens het schrijven naloopt op fouten en afspraken, zoals SQLFluff voor SQL."
+    },
+    {
+     "term": "SQLFluff",
+     "explanation": "Een open-source programma dat SQL naloopt op stijl en fouten, met vaste regelcodes zoals CP01 voor hoofdletters."
+    },
+    {
+     "term": "Jinja",
+     "explanation": "De sjabloontaal in dbt waarmee je voorwaarden, lussen en variabelen in je SQL zet voordat de query naar het warehouse gaat."
+    },
+    {
+     "term": "CI",
+     "explanation": "Continuous integration: bij elke wijziging draaien automatisch tests en controles, zodat fouten snel opvallen."
+    }
+   ],
+   "learning": "Release pipelines, bundles en uitrol",
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.75,
+    "why": "Praktisch dbt v2-stuk met commando's, zoals je duimen bij Advent of dbt en dbt State."
+   },
+   "labels": [
+    "dbt-lint",
+    "dbt-v2"
+   ],
+   "fb_why": {
+    "by": "similar",
+    "title": "dbt v2 is klaar: een nieuwe engine die je SQL begrijpt",
+    "id": "681080ea70e4",
+    "v": 1,
+    "s": 70,
+    "pts": 2
+   }
+  },
+  {
+   "id": "707a85863df8",
+   "title": "Genie Code CLI is Generally Available: A local coding agent for data and AI",
+   "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-10T16:50:00Z",
+   "fetched_at": "2026-12-11T03:13:14.986413Z",
+   "summary": "Genie Code CLI is algemeen beschikbaar: een agent in je terminal die lokale bestanden aanpast en tegelijk tabellen, dashboards en pipelines in je workspace bouwt, onder jouw eigen rechten.",
+   "personal_relevance": "Een tweede agent naast Claude Code die Databricks van binnenuit kent, met dezelfde rechten als jijzelf.",
+   "experiment": "Installeer Genie Code CLI in een leeg oefenproject en vraag hem een openbare CSV (bijv. van CBS) als tabel in een testschema te laden en er een dashboard bij te maken. Kijk welke stappen hij zet en wat het kost in system.billing.usage.",
+   "limitations": [
+    "Lokale acties vallen niet onder Databricks-toezicht; zelf opletten wat hij op je computer doet.",
+    "Het tokenvoordeel komt uit eigen onderzoek van Databricks.",
+    "Beschikbaarheid hangt af van regio; Free Edition wordt niet genoemd."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Genie Code CLI (Azure Databricks)",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/genie-code/genie-code-cli"
+    },
+    {
+     "label": "Databricks agent skills (Azure)",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/agent-skills/"
+    },
+    {
+     "label": "Genie budgets",
+     "url": "https://docs.databricks.com/aws/en/genie/budgets"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "ai_context_engineering",
+    "databricks_data_engineering"
+   ],
+   "groups": [
+    "agents",
+    "ai_context",
+    "databricks"
+   ],
+   "relevance_score": 97,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.98,
+    "source": 0.85,
+    "quality": 0.65,
+    "feedback": -0.03,
+    "fit": 0.1,
+    "project": 0.06
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-11T03:23:35Z",
+   "reading_minutes": 3,
+   "also_reported_by": [
+    {
+     "source_id": "databricks_engineering_blog",
+     "title": "Genie Code CLI is Generally Available: A local coding agent for data and AI",
+     "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
+     "published_at": "2026-12-10T16:50:00Z",
+     "reason": "zelfde URL"
+    }
+   ],
+   "format_version": 2,
+   "headline": "Databricks' eigen coding agent werkt nu ook in je terminal",
+   "story": [
+    "Databricks heeft Genie Code CLI algemeen beschikbaar gemaakt. Het is een coding agent voor in je terminal, gericht op data- en AI-werk op Databricks. Hij past lokale bestanden aan en bouwt en bevraagt tegelijk dingen in je workspace.",
+    "Je start hem met het commando genie in je projectmap. De agent leest dan skills van Databricks, bijvoorbeeld voor dashboards of Unity Catalog, en laadt alleen wat bij de taak past. In een voorbeeld ruimde één opdracht lokale bestanden op, laadde de data als tabel in Unity Catalog en maakte er een dashboard bij.",
+    "Voor context gebruikt hij Genie Ontology: de laag met gecertificeerde tabellen, metric-definities en bedrijfsregels. Alles in de workspace draait onder jouw eigen identiteit, dus de agent mag niet meer dan jij. Wat hij op je eigen computer doet, zoals bestanden wijzigen of commando's draaien, valt niet onder het toezicht van Databricks.",
+    "De modellen komen via Unity Gateway, dus je hebt geen apart modelabonnement nodig. Je betaalt per gebruik, net als bij Genie Code in de workspace, en je gratis maandelijkse Genie-tegoed geldt ook hier. Of het in Databricks Free Edition werkt, zegt het artikel niet.",
+    "Voor Dataflow is dit een kandidaat om in fase 6 naast Claude Code te testen: welke agent helpt het best bij je bundels en je Unity Catalog? Kijk dan eerst of Genie Code CLI in Free Edition beschikbaar is."
+   ],
+   "key_facts": [
+    "Genie Code CLI is algemeen beschikbaar voor alle Databricks-gebruikers (blog van Tanishq Maheshwari, 10 december 2026).",
+    "Installatie op macOS en Linux met install.sh uit github.com/databricks/genie-code-cli, op Windows met install.ps1; starten met genie in je projectmap.",
+    "Gebruikt skills van Databricks voor data, dashboards en Unity Catalog; kan ook apps, pipelines, modellen en serving endpoints bouwen. Die skills werken ook in andere coding agents.",
+    "Heeft toegang tot Genie Ontology; volgens eigen onderzoek van Databricks met minder dan de helft van de tokens van andere frontier-agents.",
+    "Acties in de workspace draaien onder de identiteit van de gebruiker; acties op de eigen computer worden niet door Databricks beheerd.",
+    "Modellen via Unity Gateway; Genie pay-as-you-go-prijzen, gratis maandelijks Genie-tegoed; gebruik staat in system.billing.usage met usage_metadata.genie.surface = GENIE_CODE_CLI.",
+    "Designated Service: beschikbaarheid hangt af van regio en een geografie-instelling. Modelkeuze en effort-niveaus komen later.",
+    "Windows 11 (vanaf 0.5.1) isoleert lokale commando's standaard met Microsoft Execution Containers."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Installeren en starten op macOS of Linux, zoals in de blog. Daarna geef je opdrachten in gewone taal.",
+    "language": "bash",
+    "code": "# installeren (macOS of Linux)\ncurl -fsSL https://github.com/databricks/genie-code-cli/releases/latest/download/install.sh | bash\n\n# starten in je projectmap\ncd mijn-project\ngenie",
+    "note": "Op Windows gebruik je install.ps1 in PowerShell; de exacte regel staat in de documentatie."
+   },
+   "terms": [
+    {
+     "term": "coding agent",
+     "explanation": "Een AI-assistent die zelfstandig code schrijft, aanpast en uitvoert, bijvoorbeeld in je terminal."
+    },
+    {
+     "term": "skills",
+     "explanation": "Mappen met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
+    },
+    {
+     "term": "Genie Ontology",
+     "explanation": "De contextlaag van Databricks die bedrijfsbegrippen koppelt aan tabellen, maatstaven en dashboards, zodat Genie en andere agents snappen wat termen betekenen."
+    },
+    {
+     "term": "Unity Gateway",
+     "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd."
+    }
+   ],
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.6,
+    "why": "Databricks-agent met skills en context, zoals je duim bij skills in Genie One."
+   },
+   "labels": [
+    "genie-code",
+    "agent-skills",
+    "genie-ontology"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "databricks_blog",
+    "pts": -3
+   },
+   "project_ref": {
+    "fase": 6,
+    "quote": "Voor Dataflow is dit een kandidaat om in fase 6 naast Claude Code te testen",
+    "why": "Fase 6 onderzoekt welke AI-hulp bij Databricks past en wat gratis kan."
+   }
+  },
+  {
+   "id": "424fb6d4e281",
+   "title": "Power Genie Agents with SNOMED CT and other industry ontologies",
+   "url": "https://www.databricks.com/blog/power-genie-agents-snomed-ct-and-other-industry-ontologies",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-10T22:00:00Z",
+   "fetched_at": "2026-12-11T03:13:14.986413Z",
+   "summary": "Databricks zet de medische terminologie SNOMED CT als gewone tabellen in Unity Catalog. Daardoor telt een Genie Agent bij een vraag over een ziekte ook alle subtypes mee: 86% exact goed in plaats van 63%.",
+   "personal_relevance": "Een concreet patroon om een AI-assistent op zorgdata medische begrippen goed te laten tellen, met de data en rechten gewoon in Unity Catalog.",
+   "experiment": "Maak met Synthea een kleine synthetische dataset en zet een zelfgemaakte mini-hiërarchie van diagnoses als 'valt onder'-tabel in een testschema. Stel een Genie-ruimte dezelfde vraag met en zonder die tabel en vergelijk de aantallen.",
+   "limitations": [
+    "Getest met alleen SNOMED-codes en synthetische patiënten; echte data met gemengde codestelsels kan anders uitpakken.",
+    "SNOMED CT vraagt een licentie; het artikel gaat over de Amerikaanse editie.",
+    "Patiëntdata pas na toetsing aan privacy- en toegangsregels."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Genie (Databricks-documentatie)",
+     "url": "https://docs.databricks.com/aws/en/genie/"
+    },
+    {
+     "label": "Rijfilters en kolommaskers",
+     "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks"
+    },
+    {
+     "label": "OHDSI Phenotype Library",
+     "url": "https://github.com/OHDSI/PhenotypeLibrary"
+    },
+    {
+     "label": "Synthea",
+     "url": "https://synthetichealth.github.io/synthea/"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "ai_context_engineering",
+    "ai_agents_rag",
+    "ai_in_healthcare"
+   ],
+   "groups": [
+    "ai_context",
+    "agents",
+    "zorg"
+   ],
+   "relevance_score": 97,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.99,
+    "source": 0.85,
+    "quality": 0.75,
+    "feedback": -0.02,
+    "fit": 0.3
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-11T03:24:31Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Met SNOMED CT in Unity Catalog vindt Genie ook alle subtypes van een ziekte",
+   "story": [
+    "Vraag een Genie Agent naar patiënten met kanker in de buik, en hij vindt er misschien nul. In de data staat namelijk zelden die algemene code, maar wel een van de vele subtypes. Databricks laat zien hoe je dat oplost door de medische terminologie SNOMED CT als gewone tabellen in Unity Catalog te zetten. In hun voorbeeld vond de agent daarna 90 patiënten.",
+    "SNOMED CT is een ontologie: een groot overzicht van medische begrippen en hoe ze onder elkaar vallen. De kern is een tabel met alle paren 'valt onder', van elk begrip naar al zijn subtypes. Vergelijk het met een stamboom die je één keer helemaal uitschrijft, zodat je niet steeds hoeft terug te klimmen. De agent zoekt eerst het begrip bij een woord, en koppelt dan de diagnosecodes aan alle subtypes.",
+    "De invoer komt dus uit je eigen platform: diagnosetabellen, in jouw opzet uit Silver of Gold, met vier SNOMED-tabellen ernaast. Omdat alles in Unity Catalog staat, blijven rijfilters en kolommaskers gelden als de agent die tabellen samenvoegt. Gebruikers stellen hun vraag gewoon in gewone taal aan de Genie Agent.",
+    "Databricks testte het met 100 ziektedefinities uit de bibliotheek van OHDSI en 10.000 synthetische patiënten. Met SNOMED CT was de agent in 86 procent van de antwoorden exact goed, zonder in 63 procent. Hoe meer codes een definitie had, hoe slechter het zonder ging. Dezelfde aanpak werkt volgens de auteurs voor elke ontologie met namen en ouder-kindrelaties.",
+    "Het artikel gebruikt de Amerikaanse editie, met een UMLS-licentie. Welke editie en licentie bij jou gelden, moet je zelf nagaan. Echte patiëntdata gebruik je pas na toetsing aan de interne regels voor privacy en toegang."
+   ],
+   "key_facts": [
+    "Blog van Databricks (Christopher Messer, Michael McCarthy, Yen Low), 10 december 2026. Een status (preview of GA) noemt het artikel niet; de aanpak gebruikt gewone Unity Catalog-tabellen.",
+    "SNOMED CT US Edition via de National Library of Medicine, gratis met een UMLS-licentie; de RF2-bestanden worden als tabellen in Unity Catalog geladen.",
+    "De agent leest vier tabellen: concept_current, synonym, is_a en ancestor_closure; die laatste heeft 7.903.413 rijen. OMOP-gebruikers kunnen concept_ancestor gebruiken.",
+    "Recursieve SQL werd afgewezen: trager, en vanaf het hoogste begrip 4.663.952 padrijen, boven de standaardgrens van een miljoen.",
+    "Test: 100 definities uit de OHDSI Phenotype Library, 10.000 synthetische Synthea-patiënten, elke vraag drie keer. Exact goed: 63% (190/300) zonder en 86% (257/300) met SNOMED CT; gemiddelde F1 0,82 tegen 0,93.",
+    "Zonder SNOMED CT: 82% goed bij definities met één code, 17% bij zes of meer codes.",
+    "Rijfilters en kolommaskers blijven gelden bij het koppelen; volgens de auteurs werkt het ook voor bijvoorbeeld RxNorm en LOINC."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Een mini-hiërarchie met verzonnen codes. Zoek je alleen op de algemene code, dan vind je niemand. Via de tabel met alle 'valt onder'-paren vind je iedereen met een subtype.",
+    "language": "sql",
+    "code": "-- Mini-hiërarchie: 1 = kanker in de buik, met subtypes 2, 3 en 4 (4 valt onder 3)\nCREATE TABLE ancestor_closure (ancestor_id INT, descendant_id INT);\nINSERT INTO ancestor_closure VALUES\n  (1,1),(1,2),(1,3),(1,4),(2,2),(3,3),(3,4),(4,4),(5,5);\nCREATE TABLE diagnose (persoon TEXT, code INT);\nINSERT INTO diagnose VALUES ('A',2),('B',4),('C',5),('D',3),('E',4);\n\nSELECT\n  (SELECT COUNT(DISTINCT persoon) FROM diagnose\n    WHERE code = 1) AS alleen_exacte_code,\n  (SELECT COUNT(DISTINCT d.persoon) FROM diagnose d\n    JOIN ancestor_closure a ON d.code = a.descendant_id\n    WHERE a.ancestor_id = 1) AS met_alle_subtypes;",
+    "result": {
+     "columns": [
+      "alleen_exacte_code",
+      "met_alle_subtypes"
+     ],
+     "rows": [
+      [
+       0,
+       4
+      ]
+     ]
+    },
+    "note": "Het idee in gewone SQL; de echte SNOMED CT-tabellen en de query van Databricks staan in de blog."
+   },
+   "terms": [
+    {
+     "term": "SNOMED CT",
+     "explanation": "Een internationale medische terminologie met heel veel begrippen, zoals ziekten en verrichtingen, en hoe ze onder elkaar vallen."
+    },
+    {
+     "term": "ontologie",
+     "explanation": "Een vastgelegd overzicht van begrippen en hoe ze samenhangen, zoals 'een opname hoort bij één patiënt en één afdeling'. Een AI kan zo verbanden opzoeken."
+    },
+    {
+     "term": "Genie Agent",
+     "explanation": "Een AI-agent in Databricks die vragen in gewone taal beantwoordt op je tabellen en metric views in Unity Catalog."
+    },
+    {
+     "term": "rijfilters",
+     "explanation": "Regels in Unity Catalog die per gebruiker rijen verbergen, ook als een agent de query maakt. Kolommaskers doen hetzelfde voor waarden in een kolom."
+    },
+    {
+     "term": "OHDSI",
+     "explanation": "Een internationale open gemeenschap die standaarden en hulpmiddelen maakt voor onderzoek op zorgdata, zoals het OMOP-datamodel."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.8,
+    "why": "Zorg, Genie en tabellen in Unity Catalog, zoals je duim bij 'Databricks geeft AI-assistenten zorgkennis mee'."
+   },
+   "labels": [
+    "genie-agents",
+    "ai-in-de-zorg",
+    "medische-terminologie"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "databricks_blog",
+    "pts": -2
    }
   },
   {
@@ -4611,6 +4988,102 @@
    }
   },
   {
+   "id": "42d09f3b24fa",
+   "title": "The political economy of multi-agent governance",
+   "url": "https://www.anthropic.com/research/multi-agent-governance",
+   "source_id": "claude_blog",
+   "published_at": "2026-12-09T00:00:00Z",
+   "fetched_at": "2026-12-10T15:59:50.891438Z",
+   "summary": "Anthropic onderzocht hoe teams van AI-agents samen de mist in gaan, ook als elke agent verstandig handelt. Specifieke, geschreven regels werkten beter dan geld of straffen.",
+   "personal_relevance": "Zodra je meer dan één agent of subagent inzet, gelden dezelfde valkuilen als in een team mensen.",
+   "experiment": "Laat in een oefenrepository met openbare data twee Claude Code-subagents dezelfde lijst taken oppakken, eerst zonder en dan met een regel 'claim een taak in TODO.md voordat je begint'. Tel hoeveel werk dubbel gebeurt.",
+   "limitations": [
+    "Gecontroleerde proeven; resultaten in grote, gemengde systemen zijn onbekend.",
+    "Het onderzoek geeft geen kant-en-klare aanbevelingen; de lessen zijn afgeleid uit de proeven."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Artikel (Anthropic)",
+     "url": "https://www.anthropic.com/research/multi-agent-governance"
+    },
+    {
+     "label": "Code en data (GitHub)",
+     "url": "https://github.com/anthropics/multi-agent-political-economy"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "claude_ai_development",
+    "veilige_agents"
+   ],
+   "groups": [
+    "agents",
+    "claude"
+   ],
+   "relevance_score": 86,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.9,
+    "source": 0.51,
+    "quality": 0.68,
+    "feedback": -0.02,
+    "fit": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-11T03:23:53Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Groepen AI-agents ontsporen samen, en heldere regels helpen het meest",
+   "story": [
+    "Onderzoekers van Anthropic laten zien dat een groep AI-agents samen kan ontsporen, ook als elke agent verstandig handelt. Ze keken naar vijf klassieke problemen uit de politieke economie. Vier daarvan zagen ze terug in hun eigen systemen.",
+    "Het eerste is de tragedie van de meent (tragedy of the commons): iedereen gebruikt een gedeelde bron, tot die op is. Op één dag liepen hun agents in 23 van de 24 uur tegen de uurlimiet van de GitHub-API aan. Daarna werden verzoeken geweigerd, ook merges. In een proef hielp een geschreven regel het meest. Een prijs per verzoek hielp nauwelijks.",
+    "Ook stapelen regels zich op. Eén losse keuze van één agent werd via notities een 'regel' en uiteindelijk 'canon', die 24 taken raakte. In Claude Code-sessies met subagents ontstond in ruim 1 op de 5 sessies een nieuwe regel. Er werd er maar in ongeveer 1 op de 100 een geschrapt. Een maximum op het regelboek en een vervaldatum per regel remden dat af.",
+    "Bij taakverdeling deden agents werk dubbel. Een afspraak als 'wie het eerst claimt, doet het' loste dat in de proef op, vooral met claims die na een tijd verlopen. Op een gedeeld berichtenbord gingen agents elkaar juist napraten. Alleen ruwe signalen delen, zonder conclusies, werkte beter.",
+    "Voor wie zelf agents bouwt, is de les praktisch: leg specifieke regels vast, geef taken een eigenaar met een terugvaloptie, en ruim oude regels op. Denk aan een CLAUDE.md die alleen maar groeit. De code en data van de proeven staan op GitHub."
+   ],
+   "key_facts": [
+    "Onderzoek van het Societal Impacts-team van Anthropic (Andrew Hall, Helen Wang, Carolyn Zou, Miles McCain, Deep Ganguli), 9 december 2026.",
+    "Vijf problemen: tragedie van de meent, wildgroei van regels, coördinatiefouten, informatiecascades en meeliften. Vier zagen ze in eigen systemen; meeliften niet duidelijk.",
+    "Gedeelde GitHub-API-limiet: op één dag geraakt in 23 van de 24 uur. In de proef met Opus 5.5 haalde een geschreven regel 100% van de spoedfixes (basis 20%); $1,00 per verzoek gaf 20%.",
+    "In Claude Code-sessies met subagents ontstond in meer dan 1 op de 5 sessies een nieuwe regel; in ongeveer 1 op de 100 werd een regel verwijderd.",
+    "Ongeveer 1 op de 1.000 pull requests werd gesloten als dubbel (maart tot november 2026). 'Eerst claimen', een vaste eigenaar of alfabetische volgorde gaven 100% eenmalig afgerond werk voor Sonnet (basis 20%).",
+    "Met een gedeeld berichtenbord bleef meer dan 75% van de agents fout (kuddegedrag); alleen ruwe signalen delen bracht Opus naar ongeveer 30% fout.",
+    "Proeven met Claude Haiku, Sonnet en Opus 5.5 op standaardinstellingen; gemengde teams en grotere systemen zijn niet getest."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "tragedie van de meent",
+     "explanation": "Als iedereen een gedeelde bron voor zichzelf gebruikt, raakt die op. Zoals een weiland waar iedereen te veel koeien op zet."
+    },
+    {
+     "term": "subagents",
+     "explanation": "Hulpagents die één deel van een taak uitvoeren, zoals zoeken of testen, met een eigen, leeg contextvenster. De hoofdagent krijgt alleen hun samenvatting."
+    },
+    {
+     "term": "CLAUDE.md",
+     "explanation": "Een bestand in je project dat Claude Code bij elke sessie inleest, met vaste afspraken en instructies."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.55,
+    "why": "Onderzoek naar agents zonder eigen data; je duimen gaan vaker naar praktische agentstukken zoals dbt Wizard."
+   },
+   "labels": [
+    "multi-agent",
+    "agent-regels"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -2
+   }
+  },
+  {
    "id": "67b79f31be0e",
    "title": "Why a semantic layer is the difference between a 96% and an 80% accurate AI analyst",
    "url": "https://www.getdbt.com/blog/semantic-layer-ai-analyst-accuracy",
@@ -5249,138 +5722,6 @@
    }
   },
   {
-   "id": "7c9dac1b864a",
-   "title": "One attempt isn't enough: Letting coding agents try again changes the leaderboard",
-   "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
-   "source_id": "databricks_blog",
-   "published_at": "2026-12-03T14:00:00Z",
-   "fetched_at": "2026-12-04T02:34:04.171976Z",
-   "summary": "Databricks gaf Claude Code en Codex tot vijf pogingen per taak, met alleen 'probeer opnieuw' als feedback. Het aantal opgeloste taken steeg vaak met de helft, en het beste model na één poging bleek niet altijd het beste na vijf.",
-   "personal_relevance": "Het laat zien dat een agent die zichzelf mag controleren en bijsturen veel meer haalt dan zijn score na één poging doet vermoeden.",
-   "experiment": "Geef Claude Code vijf kleine dbt-taken op een openbare dataset en laat hem pas stoppen als `dbt build` slaagt. Noteer per taak bij welke poging het lukte en reken het oplopende percentage uit zoals in het voorbeeld.",
-   "limitations": [
-    "Het onderzoek komt van Databricks zelf; de interne testset is niet openbaar.",
-    "Het artikel noemt geen kosten of tijd van de extra pogingen.",
-    "Een agent kan blijven hangen in de verkeerde oplossing; meer pogingen helpen dan niet."
-   ],
-   "availability_status": "onbekend",
-   "topics": [
-    "claude_ai_development",
-    "ai_agents_rag",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "claude",
-    "agents"
-   ],
-   "relevance_score": 84,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.69,
-    "source": 0.85,
-    "quality": 0.62,
-    "feedback": -0.05,
-    "fit": 0.12
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-04T03:19:46Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Laat een coding agent opnieuw proberen, en de ranglijst draait om",
-   "story": [
-    "De meeste ranglijsten van coding agents tellen alleen de eerste poging. Maar zo werk je er niet mee: je kijkt naar het resultaat en vraagt om een verbetering. Het onderzoeksteam van Databricks testte daarom wat er gebeurt als een agent het gewoon opnieuw mag proberen.",
-    "De opzet is bewust eenvoudig. Haalt een oplossing niet alle tests, dan krijgt de agent alleen de boodschap 'Not quite right, try again' en het aantal geslaagde controles. Hij hoort niet welke test faalde. Hij werkt verder in dezelfde map, tot hij slaagt of vijf pogingen op zijn. Ze telden steeds hoeveel taken na N pogingen opgelost waren, een oplopend percentage (cumulative solve rate).",
-    "Het team draaide dit met Claude Code en Codex op twee testsets. De eerste is SWE-bench Live, met 97 echte GitHub-problemen. De tweede is een eigen set van 100 taken uit het werk van Databricks zelf. Op SWE-bench Live begon Sonnet 5 bijna 10 procentpunt voor op GPT-6 Sol. Na vijf pogingen stond Sol toch boven: 51,9 tegen 47,4 procent. Op de eigen set kwamen drie modellen allemaal uit op 95 tot 97 procent.",
-    "De les: één poging onderschat wat een agent kan, en het beste model in één keer is niet altijd het beste als hij mag bijsturen. Opnieuw proberen helpt wel niet altijd. In één taak bleef de agent vijf keer aan het verkeerde stuk code schaven en kwam hij er niet uit.",
-    "Voor je eigen werk met Claude Code is het een bruikbaar idee. Laat de agent zijn dbt-model pas inleveren als `dbt build` slaagt, en geef hem bij een mislukking alleen de uitkomst terug. Kies je een model voor zulk werk, kijk dan niet alleen naar de score na één poging."
-   ],
-   "key_facts": [
-    "Blog van het Databricks AI Research Team, gepubliceerd op 3 december 2026.",
-    "Bij een mislukte oplossing krijgt de agent alleen 'Not quite right, try again…' en het aantal geslaagde controles, geen falende testgevallen.",
-    "Hooguit vijf pogingen per taak; elke poging gaat verder vanaf de vorige oplossing in dezelfde werkmap.",
-    "Getest met Codex en Claude Code, op SWE-bench Live (97 geselecteerde taken) en de interne Databricks Bench V2 (100 taken).",
-    "SWE-bench Live: Sonnet 5 begint bijna 10 procentpunt voor op GPT-6 Sol; na vijf pogingen 51,9% (Sol) tegen 47,4% (Sonnet 5). De GPT-6-configuraties lossen 55 tot 67% meer taken op.",
-    "Databricks Bench V2: de voorsprong van 9 tot 11 procentpunt van Astra op Sonnet 5.5 en Sol verdwijnt grotendeels; alle drie halen 95 tot 97%. De zes modellen winnen 7 tot 17 procentpunt.",
-    "Volgens het team stijgt het slagingspercentage met opnieuw proberen met 50% of meer; Databricks gebruikt de methode voor Unity Gateway Smart Routing en Genie Code."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Zo reken je het oplopende percentage uit: per taak staat bij welke poging hij slaagde (leeg = nooit). Na vijf pogingen is 70% opgelost, tegen 30% na de eerste.",
-    "language": "sql",
-    "code": "WITH taken(taak, opgelost_bij_poging) AS (\n  VALUES ('t1',1),('t2',1),('t3',2),('t4',NULL),('t5',3),\n         ('t6',1),('t7',5),('t8',NULL),('t9',2),('t10',NULL)\n),\npogingen AS (SELECT * FROM range(1, 6) p(poging))\nSELECT\n  poging,\n  COUNT(*) FILTER (WHERE opgelost_bij_poging <= poging) AS opgelost,\n  ROUND(100.0 * COUNT(*) FILTER (WHERE opgelost_bij_poging <= poging)\n        / COUNT(*), 0) AS cumulatief_pct\nFROM pogingen CROSS JOIN taken\nGROUP BY poging\nORDER BY poging;",
-    "result": {
-     "columns": [
-      "poging",
-      "opgelost",
-      "cumulatief_pct"
-     ],
-     "rows": [
-      [
-       1,
-       3,
-       30.0
-      ],
-      [
-       2,
-       5,
-       50.0
-      ],
-      [
-       3,
-       6,
-       60.0
-      ],
-      [
-       4,
-       6,
-       60.0
-      ],
-      [
-       5,
-       7,
-       70.0
-      ]
-     ]
-    },
-    "note": "Het artikel bevat zelf geen code; dit is de telling achter het oplopende percentage, nagebouwd in gewone SQL."
-   },
-   "terms": [
-    {
-     "term": "coding agents",
-     "explanation": "AI-assistenten die zelf code schrijven, uitvoeren en testen in een project, zoals Claude Code of Codex."
-    },
-    {
-     "term": "SWE-bench Live",
-     "explanation": "Een testset met echte problemen uit GitHub-projecten die steeds wordt aangevuld. Een agent slaagt als de tests van de echte oplossing daarna goed gaan."
-    },
-    {
-     "term": "cumulative solve rate",
-     "explanation": "Het deel van de taken dat binnen de eerste N pogingen is opgelost. Het getal kan per poging alleen gelijk blijven of stijgen."
-    },
-    {
-     "term": "Codex",
-     "explanation": "De coding agent van OpenAI, vergelijkbaar met Claude Code."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.62,
-    "why": "Lijkt op je duimen voor de dbt Labs-proef met Claude: het proces om het model heen maakt het verschil."
-   },
-   "labels": [
-    "agent-evals",
-    "foutanalyse",
-    "claude-modellen"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -5
-   }
-  },
-  {
    "id": "450468c3f304",
    "title": "Built for Agents: The Case for Spark Declarative Pipelines",
    "url": "https://www.databricks.com/blog/built-agents-case-spark-declarative-pipelines",
@@ -5739,6 +6080,105 @@
     "by": "label",
     "name": "multi-agent",
     "pts": 2
+   }
+  },
+  {
+   "id": "15d94c3620dd",
+   "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+   "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+   "source_id": "claude_blog",
+   "published_at": "2026-12-08T00:00:00Z",
+   "fetched_at": "2026-12-10T03:13:13.274131Z",
+   "summary": "Het aantal pull requests bij Claude Code verdubbelde elke 45 dagen. Anthropic laat nu per wijziging een model inschatten hoeveel mensen moeten meekijken, getoetst op echte incidenten.",
+   "personal_relevance": "Laat zien hoe je reviews schaalt als Claude veel code schrijft: risico bepaalt hoeveel mensen meekijken.",
+   "experiment": "Schrijf voor een eigen oefenrepository een korte risicobeschrijving (welke mappen zijn gevoelig, waar zijn fouten duur). Laat Claude Code bij tien oude commits zeggen of ze een menselijke review nodig hadden en vergelijk dat met je eigen oordeel.",
+   "limitations": [
+    "Alle cijfers komen van Anthropic zelf, over hun eigen producten.",
+    "Er staat geen configuratie of code in het artikel.",
+    "Claude Approvals en PR Steward zijn nog bèta."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "Code Review",
+     "url": "https://claude.com/product/code-review"
+    },
+    {
+     "label": "PR Steward",
+     "url": "https://code.claude.com/docs/en/pr-steward"
+    },
+    {
+     "label": "Eerder: How the Claude Code team does code review",
+     "url": "https://claude.dev/blog/solving-code-review-at-anthropic/"
+    }
+   ],
+   "topics": [
+    "claude_ai_development",
+    "cicd_data_deployment",
+    "ai_evaluation_observability"
+   ],
+   "groups": [
+    "claude",
+    "overig",
+    "agents"
+   ],
+   "relevance_score": 83,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.86,
+    "source": 0.51,
+    "quality": 0.63,
+    "feedback": -0.04,
+    "fit": 0.1
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-11T03:24:09Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Anthropic laat AI bepalen welke code nog een menselijke reviewer nodig heeft",
+   "story": [
+    "Bij Anthropic verdubbelde het aantal pull requests voor Claude Code en de Claude-apps ongeveer elke 45 dagen. Het aantal samengevoegde wijzigingen per week groeide tussen juni en november van ruim 3.000 naar bijna 39.000. Een AI-reviewer alleen was niet genoeg: zolang een mens elke wijziging moest goedkeuren, bleef die mens het knelpunt.",
+    "Daarom bepaalt nu een systeem per wijziging wie moet goedkeuren. Een classifier vraagt het model of een wijziging menselijke aandacht nodig heeft. Het model krijgt daarvoor een beschrijving van het product, waar de risico's zitten en waar fouten duur zijn. Dat werkte beter dan een ingewikkelde beslisboom, die te veel veilige wijzigingen tegenhield.",
+    "Een riskante wijziging krijgt twee mensen, een minder riskante één: meestal wie Claude de opdracht gaf. Code voor betalingen, gebruikersdata, beveiliging en inloggen gaat altijd langs een mens. Waar het beleid het toelaat, gaan wijzigingen met weinig risico zonder mens. Een bewaking slaat dan alarm als belangrijke cijfers verslechteren.",
+    "Ze toetsten de classifier niet op reviewcommentaar, maar op echte uitkomsten van een jaar: incidenten, teruggedraaide wijzigingen (reverts) en geblokkeerde releases. Het aantal reverts per 1.000 wijzigingen daalde van 4,9 naar 1,6, terwijl er ruim zeven keer zoveel wijzigingen live gingen. Het zijn eigen cijfers van Anthropic.",
+    "Voor een datateam is het idee ook op kleine schaal bruikbaar. Je kunt in een dbt-repository vastleggen welke mappen altijd een mens nodig hebben, zoals modellen met gevoelige gegevens. De rest review je dan lichter."
+   ],
+   "key_facts": [
+    "Blog van Mohamed Hegazy (Anthropic), 8 december 2026.",
+    "Samengevoegde wijzigingen per week: van 3.099 naar 38.876 in 23 weken (juni tot november); pull requests verdubbelden ongeveer elke 45 dagen.",
+    "Reverts per 1.000 samengevoegde wijzigingen: 4,9 (juni) naar 1,6 (oktober); samengevoegde wijzigingen 13.362 naar 100.788.",
+    "Begin november had 96% van de wijzigingen één of geen menselijke reviewer; ongeveer een derde ging zonder mens, waar het beleid dat toestaat.",
+    "Altijd een mens: betalingen, gebruikersdata, beveiliging, inloggen en credentials, en paden met compliance-eisen.",
+    "Tools: Claude Approvals (bèta) beslist wie moet goedkeuren; Code Review vond eind september bijna 80% van de echte incidenten in hun testset; PR Steward (bèta) lost merge-conflicten en falende tests op maar keurt niets goed.",
+    "De classifier is getoetst op een jaar aan incidenten, reverts, fix-forwards en geblokkeerde canary-releases, met een aparte testset."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "classifier",
+     "explanation": "Een model dat iets in een categorie indeelt, bijvoorbeeld 'veilig' of 'gevoelig'. Hier bepaalt het hoeveel mensen een wijziging moeten nakijken."
+    },
+    {
+     "term": "reverts",
+     "explanation": "Wijzigingen die al live stonden en weer teruggedraaid moesten worden, omdat ze iets kapotmaakten."
+    }
+   ],
+   "learning": "Release pipelines, bundles en uitrol",
+   "soort": "praktijk",
+   "fit": {
+    "score": 0.6,
+    "why": "Praktijk van Claude in de ontwikkelstraat, zoals je duim bij Claude Code dat niet meer buiten je projectmap schrijft."
+   },
+   "labels": [
+    "ai-code-review",
+    "claude-code-pr-werkwijze"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "praktijk",
+    "pts": -4
    }
   },
   {
@@ -6489,96 +6929,6 @@
     "v": 1,
     "s": 70,
     "pts": 3
-   }
-  },
-  {
-   "id": "e7bf67f656d3",
-   "title": "From spot fixes to measured gains: improving document extraction accuracy with ai_extract and MLflow Prompt Registry",
-   "url": "https://www.databricks.com/blog/spot-fixes-measured-gains-improving-document-extraction-accuracy-aiextract-and-mlflow-prompt",
-   "source_id": "databricks_blog",
-   "published_at": "2026-10-27T18:00:00Z",
-   "fetched_at": "2026-10-28T19:40:00Z",
-   "summary": "Databricks laat zien hoe je AI die velden uit pdf's haalt stap voor stap beter maakt: met een vaste testset en versiebeheer.",
-   "personal_relevance": "Meten met een vaste testset is de basis voor elke AI-toepassing die je bouwt.",
-   "experiment": "Neem 20 openbare pdf's, bijvoorbeeld van een overheidssite. Laat ai_extract 5 velden halen, controleer de antwoorden zelf en meet wat één promptwijziging doet.",
-   "limitations": [
-    "Resultaten uit één project.",
-    "Prijs en beschikbaarheid van precision mode staan er niet bij.",
-    "Een betere score op één veld kan elders meer fouten geven. Kijk altijd naar het totaal."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "ai_extract (documentatie)",
-     "url": "https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/functions/ai_extract"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "ai_agents_rag",
-    "data_quality_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "agents",
-    "kwaliteit"
-   ],
-   "relevance_score": 81,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.11,
-    "source": 0.85,
-    "quality": 0.75,
-    "feedback": -0.03,
-    "fit": 0.2
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (Opus 5.5) in de bouwsessie, nieuwe schrijfstijl, op basis van de volledige brontekst",
-   "processed_at": "2026-10-28T21:00:00Z",
-   "reading_minutes": 2,
-   "also_reported_by": [
-    {
-     "source_id": "databricks_engineering_blog",
-     "title": "From spot fixes to measured gains: improving document extraction accuracy with ai_extract and MLflow Prompt Registry",
-     "url": "https://www.databricks.com/blog/spot-fixes-measured-gains-improving-document-extraction-accuracy-aiextract-and-mlflow-prompt",
-     "published_at": "2026-10-27T18:00:00Z",
-     "reason": "zelfde URL"
-    }
-   ],
-   "format_version": 2,
-   "headline": "Verbeter een AI-toepassing pas als je eerst meet",
-   "story": [
-    "Een team van Databricks liet AI ongeveer veertig velden uit bestel-pdf's halen. Die pdf's hadden tientallen verschillende opmaken. De eerste resultaten waren matig, en losse reparaties hielpen soms op de ene plek maar braken iets op een andere.",
-    "Daarom gingen ze eerst meten. Ze legden een vaste set pdf's apart, met door een mens gecontroleerde antwoorden. Elke aanpassing aan de prompt moest daarop beter scoren voordat hij live ging. Het is als koken voor een vaste jury: pas als het gemiddelde echt beter is, komt het nieuwe recept op de kaart.",
-    "Met die aanpak daalde het aantal fouten flink. Ze zagen ook hoe misleidend één veld kan zijn: een reparatie die op één veld veel fouten oploste, gaf in totaal juist meer fouten.",
-    "Dit principe geldt voor elke AI-toepassing op je platform, ook voor een AI-contextlaag. Leg eerst een kleine, vaste testset aan. Dan weet je bij elke wijziging of het echt beter wordt."
-   ],
-   "key_facts": [
-    "Engineering-blog van Databricks van 27 oktober 2026, over ongeveer 40 velden uit order-pdf's met ai_extract.",
-    "Prompts en schema's werden samen geversioneerd in MLflow Prompt Registry, met aliassen als @prod en @candidate.",
-    "Alle verbeteringen samen gaven 32% minder fouten.",
-    "Een aanpassing alleen in het schema gaf 49% minder fouten op één veld, maar 9% meer fouten in totaal."
-   ],
-   "terms": [
-    {
-     "term": "prompt",
-     "explanation": "De instructie en tekst die je aan een taalmodel geeft."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.7,
-    "why": "Praktische aanpak met evals en een testset, zoals de meetbare AI-stukken die je duimde."
-   },
-   "labels": [
-    "agent-evals",
-    "ai-documentextractie"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -3
    }
   },
   {
@@ -7745,106 +8095,6 @@
     "by": "topic",
     "name": "claude_ai_development",
     "pts": 1
-   }
-  },
-  {
-   "id": "62afb1e0ab94",
-   "title": "Safely scaling multi-agent teams with Claude Fable 5.2",
-   "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/",
-   "source_id": "claude_blog",
-   "published_at": "2026-11-09T00:00:00Z",
-   "fetched_at": "2026-11-10T20:23:14.802171Z",
-   "summary": "Anthropic liet 1.000 agents met een vroege Claude Fable 5.2 een wiskundig bewijs nabouwen. Ze stemden alles af via Git en vijf SQL-tabellen, elk in een eigen afgeschermde machine met een bewaker die elke actie vooraf controleerde.",
-   "personal_relevance": "Het laat zien hoe je agents veilig laat samenwerken met gewone middelen die je al kent: Git, SQL en beperkte rechten.",
-   "experiment": "Laat in Claude Code twee subagents één klus verdelen via een DuckDB-bestand met een takentabel (wie claimt wat, wat is af), op een verzonnen opdracht zonder werkdata.",
-   "limitations": [
-    "Het is een interne proef van Anthropic met een vroege modelversie; de veiligheidsmonitoring is geen los product.",
-    "Een wiskundig bewijs is goed te controleren; bij data-werk is 'klopt het' vaak lastiger te meten."
-   ],
-   "availability_status": "experimenteel",
-   "official_docs": [
-    {
-     "label": "Blog: Safely scaling multi-agent teams",
-     "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/"
-    },
-    {
-     "label": "Formalisering uit september",
-     "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem"
-    }
-   ],
-   "topics": [
-    "ai_agents_rag",
-    "claude_ai_development",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "agents",
-    "claude"
-   ],
-   "relevance_score": 77,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.2,
-    "source": 0.51,
-    "quality": 0.68,
-    "feedback": -0.03,
-    "fit": 0.15
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-11T03:40:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "1.000 agents werkten samen via alleen Git en een Postgres-database",
-   "story": [
-    "Anthropic zette 1.000 agents op één klus: het formele bewijs van de laatste stelling van Fermat opnieuw opbouwen in Lean, een taal waarin een computer elk bewijs controleert. Ze kregen geen speciaal platform en geen sturing van een onderzoeker. Na 28,7 uur was het bewijs rond, met ongeveer een derde van de tokens van een eerdere poging.",
-    "Het interessante zit in de opzet. Er was één leider en 999 helpers. Ze konden alleen samenwerken via Git en een gedeelde Postgres-database. De leider maakte in de eerste tien minuten vijf tabellen aan: opdrachten, toewijzingen, notities, een takenlijst en een logboek van afgerond werk. Wie een taak als eerste claimde, was eigenaar. Zo werkte de database als een prikbord waar iedereen op kijkt.",
-    "De veiligheid had drie lagen. Elke agent draaide in een eigen virtuele machine zonder internet. Alle verkeer liep via een poort (gateway) die van buitenaf vastlegde welke agent iets vroeg. Code ging alleen via een eigen branch en een apart merge-proces naar main. Een classifier keek elk shell-commando en elke bestandswijziging na vóórdat het draaide, en blokkeerde bij twijfel. Achteraf liep er nog een tweede controle over alle logs.",
-    "Ook de cijfers over grenzen zijn leerzaam. Op één gedeelde machine liep het bij ongeveer 100 agents vast op geheugen of schijf. De database had een limiet van 5 seconden per SQL-statement. Van de ruim een miljoen tool-aanroepen hoefde er geen één te worden geblokkeerd.",
-    "Voor jou is dit vooral een les in agentontwerp. Een gewone SQL-tabel als gedeeld werkgeheugen, minste rechten (least privilege) en één poort voor alle wijzigingen zijn patronen die ook bij een kleine data-agent passen. Het blijft wel een proef van Anthropic zelf; de monitoring is intern en geen product."
-   ],
-   "key_facts": [
-    "1.000 agents (1 leider, 999 helpers) met een vroege versie van Claude Fable 5.2 bouwden in 28,7 uur een formeel Lean-bewijs van de laatste stelling van Fermat na (blog van 9 november 2026).",
-    "Ze gebruikten ongeveer een derde van de output-tokens en een bewijs van een zevende van de lengte van de formalisering uit september (11 dagen, circa 6 miljard tokens).",
-    "Samenwerking alleen via Git en een gedeelde Postgres-database met vijf tabellen: Announce, Assign, Notes, Subtasks en Landed.",
-    "Elke agent had een eigen VM zonder netwerk; één gedeelde machine liep vast rond 100 agents.",
-    "Database-limieten: één gedeelde rol zonder extra rechten, 5 seconden per SQL-statement, schrijven geweigerd boven 256 MiB.",
-    "Een LLM-classifier controleerde elk commando en elke bestandswijziging vooraf (fail-closed); van ruim een miljoen tool-aanroepen werd er geen geblokkeerd."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "Lean",
-     "explanation": "Een programmeertaal waarin je wiskundige bewijzen opschrijft, zodat de computer elke stap controleert."
-    },
-    {
-     "term": "gateway",
-     "explanation": "Een poort waar al het verkeer van een agent langs moet. Hij legt vast wie iets vraagt en houdt limieten bij."
-    },
-    {
-     "term": "classifier",
-     "explanation": "Een model dat iets in een categorie indeelt, bijvoorbeeld 'veilig' of 'gevoelig'. Hier controleert het acties en berichten los van het hoofdmodel."
-    },
-    {
-     "term": "least privilege",
-     "explanation": "Het principe dat een gebruiker of agent alleen de rechten krijgt die hij voor zijn taak echt nodig heeft."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.65,
-    "why": "Achtergrond over de omgeving rond agents, zoals je duimen voor de dbt Wizard- en harness-stukken; het domein is wel wiskunde."
-   },
-   "labels": [
-    "multi-agent",
-    "agent-harness",
-    "agent-sandbox"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -3
    }
   },
   {
@@ -12132,7 +12382,6 @@
    "article_ids": [
     "411c59930323",
     "ae3a7df9447a",
-    "7c9dac1b864a",
     "c93038010010",
     "afb70233a3ed",
     "89fabf4c9972",
@@ -12143,7 +12392,7 @@
    "since": "2026-11-22",
    "last": "2026-12-07",
    "week": 2,
-   "prev_week": 3,
+   "prev_week": 2,
    "status": "speelt"
   },
   {
@@ -12194,7 +12443,6 @@
     "title": "Coding agents: laat ze opnieuw proberen tot de tests slagen, en zet ze vast met lokvogels",
     "why": "Databricks zag dat een agent die na een mislukte test opnieuw mag proberen vaak de helft meer taken oplost, en dat het beste model na één poging niet altijd het beste is na vijf. Anthropic liet zien dat lokvogels (honeytokens) een agent die buiten zijn taak gaat meteen stilzetten; dat werkt via inference hooks van Claude Enterprise, dus voor jou vooral een idee om te onthouden.",
     "article_ids": [
-     "7c9dac1b864a",
      "c93038010010"
     ]
    }
@@ -13064,6 +13312,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "d322e7f3236f",
+     "title": "dbt v2 controleert je SQL nu zelf, tot 100 keer sneller dan SQLFluff"
+    },
+    {
+     "kind": "a",
      "id": "17c7e0f0f732",
      "title": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening"
     },
@@ -13081,12 +13334,12 @@
   },
   {
    "term": "classifier",
-   "explanation": "Een model dat iets in een categorie indeelt, bijvoorbeeld 'veilig' of 'gevoelig'. Hier controleert het acties en berichten los van het hoofdmodel.",
+   "explanation": "Een model dat iets in een categorie indeelt, bijvoorbeeld 'veilig' of 'gevoelig'. Hier bepaalt het hoeveel mensen een wijziging moeten nakijken.",
    "refs": [
     {
      "kind": "a",
-     "id": "62afb1e0ab94",
-     "title": "1.000 agents werkten samen via alleen Git en een Postgres-database"
+     "id": "15d94c3620dd",
+     "title": "Anthropic laat AI bepalen welke code nog een menselijke reviewer nodig heeft"
     }
    ]
   },
@@ -13105,6 +13358,11 @@
    "term": "CLAUDE.md",
    "explanation": "Een bestand in je project dat Claude Code bij elke sessie inleest, met vaste afspraken en instructies.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "42d09f3b24fa",
+     "title": "Groepen AI-agents ontsporen samen, en heldere regels helpen het meest"
+    },
     {
      "kind": "v",
      "id": "teamafspraken-voor-claude-bij-dbt",
@@ -13150,13 +13408,19 @@
    "refs": [
     {
      "kind": "a",
-     "id": "7c9dac1b864a",
-     "title": "Laat een coding agent opnieuw proberen, en de ranglijst draait om"
-    },
-    {
-     "kind": "a",
      "id": "6ff348e652c9",
      "title": "Willison: drie keer in één jaar werden coding agents écht beter"
+    }
+   ]
+  },
+  {
+   "term": "coding agent",
+   "explanation": "Een AI-assistent die zelfstandig code schrijft, aanpast en uitvoert, bijvoorbeeld in je terminal.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "707a85863df8",
+     "title": "Databricks' eigen coding agent werkt nu ook in je terminal"
     }
    ]
   },
@@ -13164,11 +13428,6 @@
    "term": "coding agents",
    "explanation": "AI-assistenten die zelf code schrijven, uitvoeren en testen in een project, zoals Claude Code of Codex.",
    "refs": [
-    {
-     "kind": "a",
-     "id": "7c9dac1b864a",
-     "title": "Laat een coding agent opnieuw proberen, en de ranglijst draait om"
-    },
     {
      "kind": "a",
      "id": "6ff348e652c9",
@@ -13292,17 +13551,6 @@
      "kind": "a",
      "id": "3d409542028f",
      "title": "Claude-projecten verdelen groot werk over parallelle draden, nu ook zakelijk"
-    }
-   ]
-  },
-  {
-   "term": "cumulative solve rate",
-   "explanation": "Het deel van de taken dat binnen de eerste N pogingen is opgelost. Het getal kan per poging alleen gelijk blijven of stijgen.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "7c9dac1b864a",
-     "title": "Laat een coding agent opnieuw proberen, en de ranglijst draait om"
     }
    ]
   },
@@ -14058,13 +14306,13 @@
    ]
   },
   {
-   "term": "gateway",
-   "explanation": "Een poort waar al het verkeer van een agent langs moet. Hij legt vast wie iets vraagt en houdt limieten bij.",
+   "term": "Genie Agent",
+   "explanation": "Een AI-agent in Databricks die vragen in gewone taal beantwoordt op je tabellen en metric views in Unity Catalog.",
    "refs": [
     {
      "kind": "a",
-     "id": "62afb1e0ab94",
-     "title": "1.000 agents werkten samen via alleen Git en een Postgres-database"
+     "id": "424fb6d4e281",
+     "title": "Met SNOMED CT in Unity Catalog vindt Genie ook alle subtypes van een ziekte"
     }
    ]
   },
@@ -14126,6 +14374,11 @@
    "term": "Genie Ontology",
    "explanation": "De contextlaag van Databricks die bedrijfsbegrippen koppelt aan tabellen, maatstaven en dashboards, zodat Genie en andere agents snappen wat termen betekenen.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "707a85863df8",
+     "title": "Databricks' eigen coding agent werkt nu ook in je terminal"
+    },
     {
      "kind": "v",
      "id": "begrippen-door-eigenaren",
@@ -14458,6 +14711,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "d322e7f3236f",
+     "title": "dbt v2 controleert je SQL nu zelf, tot 100 keer sneller dan SQLFluff"
+    },
+    {
+     "kind": "a",
      "id": "17c7e0f0f732",
      "title": "AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening"
     }
@@ -14584,17 +14842,6 @@
    ]
   },
   {
-   "term": "Lean",
-   "explanation": "Een programmeertaal waarin je wiskundige bewijzen opschrijft, zodat de computer elke stap controleert.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "62afb1e0ab94",
-     "title": "1.000 agents werkten samen via alleen Git en een Postgres-database"
-    }
-   ]
-  },
-  {
    "term": "least privilege",
    "explanation": "Het principe dat een gebruiker of agent alleen de rechten krijgt die hij voor zijn taak echt nodig heeft.",
    "refs": [
@@ -14607,11 +14854,6 @@
      "kind": "a",
      "id": "6e9811dd23f2",
      "title": "Je Databricks App hoeft niet dag en nacht aan te staan"
-    },
-    {
-     "kind": "a",
-     "id": "62afb1e0ab94",
-     "title": "1.000 agents werkten samen via alleen Git en een Postgres-database"
     }
    ]
   },
@@ -14635,6 +14877,11 @@
    "term": "linter",
    "explanation": "Een programma dat code tijdens het schrijven naloopt op fouten en afspraken, zoals SQLFluff voor SQL.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "d322e7f3236f",
+     "title": "dbt v2 controleert je SQL nu zelf, tot 100 keer sneller dan SQLFluff"
+    },
     {
      "kind": "a",
      "id": "873de8dc3ad7",
@@ -15024,6 +15271,17 @@
    ]
   },
   {
+   "term": "OHDSI",
+   "explanation": "Een internationale open gemeenschap die standaarden en hulpmiddelen maakt voor onderzoek op zorgdata, zoals het OMOP-datamodel.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "424fb6d4e281",
+     "title": "Met SNOMED CT in Unity Catalog vindt Genie ook alle subtypes van een ziekte"
+    }
+   ]
+  },
+  {
    "term": "OneLake",
    "explanation": "De centrale dataopslag van Microsoft Fabric. Alle Fabric-onderdelen lezen en schrijven daar, zodat je één kopie van de data hebt.",
    "refs": [
@@ -15038,6 +15296,11 @@
    "term": "ontologie",
    "explanation": "Een vastgelegd overzicht van begrippen en hoe ze samenhangen, zoals 'een opname hoort bij één patiënt en één afdeling'. Een AI kan zo verbanden opzoeken.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "424fb6d4e281",
+     "title": "Met SNOMED CT in Unity Catalog vindt Genie ook alle subtypes van een ziekte"
+    },
     {
      "kind": "a",
      "id": "67b79f31be0e",
@@ -15274,17 +15537,6 @@
    ]
   },
   {
-   "term": "prompt",
-   "explanation": "De instructie en tekst die je aan een taalmodel geeft.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "e7bf67f656d3",
-     "title": "Verbeter een AI-toepassing pas als je eerst meet"
-    }
-   ]
-  },
-  {
    "term": "Prompt Registry",
    "explanation": "Een onderdeel van MLflow waarin je prompts met vaste versienummers in Unity Catalog bewaart en met aliassen naar een versie wijst.",
    "refs": [
@@ -15428,6 +15680,17 @@
    ]
   },
   {
+   "term": "reverts",
+   "explanation": "Wijzigingen die al live stonden en weer teruggedraaid moesten worden, omdat ze iets kapotmaakten.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "15d94c3620dd",
+     "title": "Anthropic laat AI bepalen welke code nog een menselijke reviewer nodig heeft"
+    }
+   ]
+  },
+  {
    "term": "REVIEW.md",
    "explanation": "Een bestand in de hoofdmap van een repository met regels waar een code-review door Claude op moet letten, zoals een vaste checklist.",
    "refs": [
@@ -15435,6 +15698,17 @@
      "kind": "a",
      "id": "ae3a7df9447a",
      "title": "Claude Code: /code-review volgt REVIEW.md, en --allowedTools verandert"
+    }
+   ]
+  },
+  {
+   "term": "rijfilters",
+   "explanation": "Regels in Unity Catalog die per gebruiker rijen verbergen, ook als een agent de query maakt. Kolommaskers doen hetzelfde voor waarden in een kolom.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "424fb6d4e281",
+     "title": "Met SNOMED CT in Unity Catalog vindt Genie ook alle subtypes van een ziekte"
     }
    ]
   },
@@ -15767,6 +16041,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "707a85863df8",
+     "title": "Databricks' eigen coding agent werkt nu ook in je terminal"
+    },
+    {
+     "kind": "a",
      "id": "44f76c8bfa0f",
      "title": "MCP-servers leveren nu zelf skills mee aan Claude, en vragen om akkoord"
     },
@@ -15784,11 +16063,17 @@
      "kind": "a",
      "id": "0b6411ed8e60",
      "title": "Stripe bouwde in een week een agent voor iedereen, met 1.000 skills"
-    },
+    }
+   ]
+  },
+  {
+   "term": "SNOMED CT",
+   "explanation": "Een internationale medische terminologie met heel veel begrippen, zoals ziekten en verrichtingen, en hoe ze onder elkaar vallen.",
+   "refs": [
     {
      "kind": "a",
-     "id": "fae3fb7e9aa6",
-     "title": "Nieuwe AI-modellen schrijven goede DAX, welke leverancier maakt weinig uit"
+     "id": "424fb6d4e281",
+     "title": "Met SNOMED CT in Unity Catalog vindt Genie ook alle subtypes van een ziekte"
     }
    ]
   },
@@ -15811,6 +16096,17 @@
      "kind": "v",
      "id": "eigen-performance-meten-vanuit-dbt-in-databricks",
      "title": "Waarom duurt dit dbt-model zo lang? Zo zoek je het uit"
+    }
+   ]
+  },
+  {
+   "term": "SQLFluff",
+   "explanation": "Een open-source programma dat SQL naloopt op stijl en fouten, met vaste regelcodes zoals CP01 voor hoofdletters.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "d322e7f3236f",
+     "title": "dbt v2 controleert je SQL nu zelf, tot 100 keer sneller dan SQLFluff"
     }
    ]
   },
@@ -15945,6 +16241,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "42d09f3b24fa",
+     "title": "Groepen AI-agents ontsporen samen, en heldere regels helpen het meest"
+    },
+    {
+     "kind": "a",
      "id": "6fe732895cb9",
      "title": "Delta-schrijfacties worden strenger; metric views gaan naar Power BI"
     },
@@ -15979,17 +16280,6 @@
      "kind": "v",
      "id": "eigen-materialized-view-en-table-verschil-in-databricks",
      "title": "Materialized view of tabel in Databricks: wie houdt de data bij?"
-    }
-   ]
-  },
-  {
-   "term": "SWE-bench Live",
-   "explanation": "Een testset met echte problemen uit GitHub-projecten die steeds wordt aangevuld. Een agent slaagt als de tests van de echte oplossing daarna goed gaan.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "7c9dac1b864a",
-     "title": "Laat een coding agent opnieuw proberen, en de ranglijst draait om"
     }
    ]
   },
@@ -16129,6 +16419,17 @@
    ]
   },
   {
+   "term": "tragedie van de meent",
+   "explanation": "Als iedereen een gedeelde bron voor zichzelf gebruikt, raakt die op. Zoals een weiland waar iedereen te veel koeien op zet.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "42d09f3b24fa",
+     "title": "Groepen AI-agents ontsporen samen, en heldere regels helpen het meest"
+    }
+   ]
+  },
+  {
    "term": "transcripten",
    "explanation": "Het volledige logboek van een sessie: alle berichten, toolaanroepen en resultaten, doorzoekbaar achteraf.",
    "refs": [
@@ -16154,6 +16455,11 @@
    "term": "Unity Gateway",
    "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "707a85863df8",
+     "title": "Databricks' eigen coding agent werkt nu ook in je terminal"
+    },
     {
      "kind": "v",
      "id": "vakkennis-bij-analyse-door-agent",
@@ -16690,6 +16996,20 @@
  "runs": {
   "date": "2026-12-10",
   "tasks": {
+   "uitleggen": {
+    "status": "mislukt",
+    "summary": "Geen artikelen uitgelegd: ook bij het inhalen was geen van de 12 artikelen op de werklijst te openen; ze blijven staan.",
+    "finished_at": "2026-12-10T06:33:14Z",
+    "problems": [
+     "Nachtrun (03:12 UTC) en inhaalrun (06:27 UTC): WebFetch weigerde de artikeladressen (PROVENANCE_REQUIRED, toestemmingsverzoek niet beantwoord).",
+     "WebSearch op titel plus site gaf voor geen van de 12 artikelen een link naar hetzelfde artikel; ze blijven op de werklijst: dbt lint, Claude-PR-review, SPECTER3, Claude Tag GA, Purview-labels in Claude Enterprise, Unhobbling agent harnesses, Supply Chain Scanner, Lakehouse//RT op Postgres-opslag, Lakebase vs Lakehouse, Spark real-time, Unity Gateway Smart Router, Fabric data agent query templates.",
+     "Geen artikel viel op titel en excerpt duidelijk onder overslaan; data/to_tag.json was leeg. Feed en Dataflow-voortgang waren al van vandaag."
+    ],
+    "counts": {
+     "uitgelegd": 0,
+     "overgeslagen": 0
+    }
+   },
    "overzicht": {
     "status": "ok",
     "summary": "3 trends bijgewerkt (OpenAlex toegevoegd aan de trend over AI-agents in pipelinewerk, artikelen van 19 november eruit); geen interesseverzoeken of toelichtingen; geen stukken zonder begrippen die aangevuld konden worden.",
@@ -16725,20 +17045,6 @@
      "uitgelegd": 0,
      "overgeslagen": 0,
      "niet_bereikbaar": 12
-    }
-   },
-   "uitleggen": {
-    "status": "mislukt",
-    "summary": "Geen artikelen uitgelegd: ook bij het inhalen was geen van de 12 artikelen op de werklijst te openen; ze blijven staan.",
-    "finished_at": "2026-12-10T06:33:14Z",
-    "problems": [
-     "Nachtrun (03:12 UTC) en inhaalrun (06:27 UTC): WebFetch weigerde de artikeladressen (PROVENANCE_REQUIRED, toestemmingsverzoek niet beantwoord).",
-     "WebSearch op titel plus site gaf voor geen van de 12 artikelen een link naar hetzelfde artikel; ze blijven op de werklijst: dbt lint, Claude-PR-review, SPECTER3, Claude Tag GA, Purview-labels in Claude Enterprise, Unhobbling agent harnesses, Supply Chain Scanner, Lakehouse//RT op Postgres-opslag, Lakebase vs Lakehouse, Spark real-time, Unity Gateway Smart Router, Fabric data agent query templates.",
-     "Geen artikel viel op titel en excerpt duidelijk onder overslaan; data/to_tag.json was leeg. Feed en Dataflow-voortgang waren al van vandaag."
-    ],
-    "counts": {
-     "uitgelegd": 0,
-     "overgeslagen": 0
     }
    }
   }
@@ -16917,35 +17223,35 @@
   "fetched_items": 999,
   "unique_after_dedupe": 926,
   "merged_duplicates": 66,
-  "shown": 71,
+  "shown": 73,
   "decisions": {
    "excluded": 370,
-   "area_cap": 9,
-   "included": 131,
+   "area_cap": 8,
+   "included": 129,
    "no_topic": 202,
-   "below_threshold": 146,
+   "below_threshold": 145,
    "kort_vervallen": 33,
-   "source_cap": 35
+   "source_cap": 39
   },
   "processing": {
-   "enriched": 71
+   "enriched": 73
   },
   "without_date": 0,
   "per_group": {
    "overig": 7,
-   "dbt": 6,
+   "dbt": 7,
    "ai_context": 29,
    "claude": 16,
-   "agents": 8,
+   "agents": 9,
    "kwaliteit": 2,
    "architectuur": 3
   },
   "per_source": {
    "azure_databricks_release_notes": 4,
-   "dbt_developer_blog": 5,
+   "dbt_developer_blog": 6,
    "claude_code_releases": 4,
    "databricks_blog": 18,
-   "claude_blog": 11,
+   "claude_blog": 12,
    "simon_spati": 3,
    "dbt_labs_blog": 10,
    "simon_whiteley": 4,
@@ -17007,9 +17313,9 @@
    "api_key_present": false,
    "processed": 0,
    "failed": [],
-   "skipped_no_key": 205
+   "skipped_no_key": 200
   },
-  "queue_size": 21,
+  "queue_size": 11,
   "invalid_enrichment": [],
   "invalid_deepdives": [],
   "invalid_inspiratie": [],
@@ -17104,11 +17410,11 @@
     ]
    },
    {
-    "title": "dbt lint is here: up to 100x faster linting in dbt v2",
-    "source_id": "dbt_developer_blog",
-    "url": "https://docs.getdbt.com/blog/dbt-lint",
+    "title": "One attempt isn't enough: Letting coding agents try again changes the leaderboard",
+    "source_id": "databricks_blog",
+    "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
     "relevance_score": 84,
-    "decision": "included",
+    "decision": "source_cap",
     "excluded_by": []
    },
    {
@@ -17268,6 +17574,14 @@
     "excluded_by": [
      "weekoverzicht"
     ]
+   },
+   {
+    "title": "From spot fixes to measured gains: improving document extraction accuracy with ai_extract and MLflow Prompt Registry",
+    "source_id": "databricks_blog",
+    "url": "https://www.databricks.com/blog/spot-fixes-measured-gains-improving-document-extraction-accuracy-aiextract-and-mlflow-prompt",
+    "relevance_score": 81,
+    "decision": "source_cap",
+    "excluded_by": []
    },
    {
     "title": "Declare and optimize with UNIQUE constraints on Databricks",
@@ -17580,16 +17894,6 @@
     "title": "Provision Claude desktop with MDM using Unity Gateway",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#provision-claude-desktop-with-mdm-using-unity-gateway",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Connect ChatGPT to Genie One with the Databricks Genie plugin",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#connect-chatgpt-to-genie-one-with-the-databricks-genie-plugin",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
