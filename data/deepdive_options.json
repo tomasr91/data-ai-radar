@@ -1,7 +1,68 @@
 {
  "format_version": 1,
- "generated_at": "2026-12-11T04:20:00Z",
+ "generated_at": "2026-12-12T04:25:00Z",
  "options": [
+  {
+   "id": "querysjablonen-voor-data-agents",
+   "title": "Voorbeeldquery's en querysjablonen: vaste antwoorden voor een data-agent",
+   "question": "Wanneer geef je een data-agent een voorbeeldquery of een sjabloon met parameters, en hoe zorg je dat hij de goedgekeurde query kiest in plaats van zelf SQL te verzinnen?",
+   "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Microsoft bracht op 9 december querysjablonen met invulbare parameters uit voor Fabric data agents, naast de voorbeeldquery's die Genie al kent.",
+   "topics": [
+    "ai_on_data_platform",
+    "ai_context_engineering",
+    "powerbi_semantic_models"
+   ],
+   "area": "ai_op_data"
+  },
+  {
+   "id": "datamodelleren-naast-lakebase",
+   "title": "Blijft datamodelleren nodig als je app-data vanzelf in Delta staat?",
+   "question": "Wat verandert er aan bronze, silver, gold en dbt-modellen als een app in Lakebase schrijft en de data direct als Delta-tabel beschikbaar is, en wat blijft mensenwerk?",
+   "why": "Ashley Warren (Advancing Analytics) schreef op 7 december dat datamodelleren ook met LTAP en Lakebase mensenwerk blijft, omdat het lastige deel in afspraken en definities zit.",
+   "topics": [
+    "data_architecture_modeling",
+    "dbt_analytics_engineering",
+    "databricks_data_engineering"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "datakwaliteit-monitoren",
+   "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
+   "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, en wat biedt Databricks daar zelf voor?",
+   "why": "Je dbt-tests vangen alleen wat je vooraf bedacht; monitoring en afwijkingsdetectie vullen dat aan en passen bij de trend dat agents storingen helpen uitzoeken.",
+   "topics": [
+    "data_quality_observability",
+    "databricks_data_engineering"
+   ],
+   "area": "data_engineering"
+  },
+  {
+   "id": "klein-zoekmodel-naast-grote-agent",
+   "title": "Een klein zoekmodel als hulpje van een grote agent",
+   "question": "Waarom laat je het zoeken in tabellen, documenten en apps over aan een apart, klein zoekmodel, en wat betekent dat voor hoe je je eigen context vindbaar maakt?",
+   "why": "Databricks bracht op 11 december Instructed-Retriever-2 uit, een klein model dat voor Genie zelf zoekvragen schrijft en de resultaten herrangschikt over tabellen, volumes en apps via MCP.",
+   "topics": [
+    "ai_agents_rag",
+    "ai_context_engineering",
+    "ai_on_data_platform"
+   ],
+   "area": "context_agents"
+  },
+  {
+   "id": "review-naar-risico-bij-agentcode",
+   "title": "Welke wijziging van een coding agent moet een mens nog zien?",
+   "question": "Hoe bepaal je per pull request of een menselijke review nodig is, en hoe zou zo'n risicoregel eruitzien voor een dbt- en Databricks-project?",
+   "why": "Trend 'Agents krijgen vaste controles': Anthropic beschreef op 8 december hoe een classifier per wijziging bepaalt of er een mens moet reviewen, omdat het aantal pull requests elke 45 dagen verdubbelde.",
+   "topics": [
+    "claude_ai_development",
+    "cicd_data_deployment",
+    "veilige_agents"
+   ],
+   "area": "claude"
+  }
+ ],
+ "history": [
   {
    "id": "ontologie-als-context-voor-genie",
    "title": "Een ontologie als context voor je agent: SNOMED CT in Unity Catalog",
@@ -60,9 +121,7 @@
     "databricks_data_engineering"
    ],
    "area": "claude"
-  }
- ],
- "history": [
+  },
   {
    "id": "metric-views-combineren-voor-agent",
    "title": "Kleine metric views combineren zonder dubbel tellen, voor mens en agent",
@@ -697,65 +756,6 @@
     "data_governance_privacy"
    ],
    "area": "claude"
-  },
-  {
-   "id": "datakwaliteit-monitoren",
-   "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
-   "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, zoals een tabel die te laat of te leeg is, en wat biedt Databricks daar zelf voor?",
-   "why": "De trend 'Genie gaat zelf uitzoeken waarom een pipeline of alert misgaat' laat zien dat bewaking verschuift van vaste tests naar het opsporen van stille problemen.",
-   "topics": [
-    "data_quality_observability",
-    "databricks_data_engineering",
-    "dbt_analytics_engineering"
-   ],
-   "area": "data_engineering"
-  },
-  {
-   "id": "gold-als-invoer-voor-ai-beslissingen",
-   "title": "Gold-tabellen ontwerpen als invoer voor een AI-agent",
-   "question": "Wat moet een Gold-tabel hebben (één vaste id, versheid, uitleg per kolom) als niet een mens maar een agent er per geval een beslissing op neemt?",
-   "why": "Databricks beschreef op 24 november hoe je Gold op één vaste klant-id bouwt zodat een agent per persoon kan beslissen; een gat in de data wordt dan meteen een foute beslissing.",
-   "topics": [
-    "ai_on_data_platform",
-    "data_architecture_modeling",
-    "dbt_analytics_engineering"
-   ],
-   "area": "ai_op_data"
-  },
-  {
-   "id": "mcp-voor-data",
-   "title": "MCP: hoe AI-tools veilig bij je data komen",
-   "question": "Wat is het Model Context Protocol, hoe werkt een MCP-server voor data, en hoe regel je rechten en risico's als een agent er tabellen mee bevraagt?",
-   "why": "MCP-tools in Genie Agents zijn sinds week 47 algemeen beschikbaar, en ook Claude Code haalt nu skills uit MCP-servers: tijd om de basis goed te snappen.",
-   "topics": [
-    "ai_agents_rag",
-    "data_governance_privacy",
-    "ai_context_engineering"
-   ],
-   "area": "context_agents"
-  },
-  {
-   "id": "agent-meerdere-pogingen-meten",
-   "title": "Eén keer goed of na vijf keer goed? Coding agents eerlijk vergelijken",
-   "question": "Wat zegt een score na één poging wel en niet over een coding agent, en hoe meet je hoe goed hij wordt als hij het opnieuw mag proberen?",
-   "why": "Databricks liet op 3 december zien dat Claude Code en Codex met vijf pogingen vaak de helft meer taken oplossen, en dat de ranglijst dan kan omdraaien.",
-   "topics": [
-    "claude_ai_development",
-    "ai_evaluation_observability"
-   ],
-   "area": "claude"
-  },
-  {
-   "id": "synthetische-data-voor-experimenten",
-   "title": "Synthetische data om veilig te experimenteren",
-   "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en wanneer is die nepdata goed genoeg voor een proef?",
-   "why": "Je experimenten en inspiratie-ideeën mogen nooit echte zorgdata gebruiken, dus een goede manier om nepdata te maken maakt elke proef sneller en veiliger.",
-   "topics": [
-    "ai_research_data",
-    "data_governance_privacy",
-    "ai_in_healthcare"
-   ],
-   "area": "new_tech"
   }
  ]
 }
