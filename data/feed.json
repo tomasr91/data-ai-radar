@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-12T04:15:02.412316Z",
+ "generated_at": "2026-12-12T05:13:22.159862Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-12T03:40:00Z",
@@ -2001,7 +2001,7 @@
    "relevance_score": 92,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.58,
+    "recency": 0.57,
     "source": 0.68,
     "quality": 0.62,
     "feedback": 0.02,
@@ -2126,7 +2126,7 @@
    "relevance_score": 92,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.6,
+    "recency": 0.59,
     "source": 0.85,
     "quality": 0.58,
     "feedback": -0.02,
@@ -3229,7 +3229,7 @@
    "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.63,
+    "recency": 0.62,
     "source": 0.85,
     "quality": 0.6,
     "feedback": -0.06,
@@ -3765,127 +3765,6 @@
    }
   },
   {
-   "id": "93417fd8c24b",
-   "title": "Accelerating Vector Search in the Lakehouse with Vector Optimization",
-   "url": "https://www.databricks.com/blog/accelerating-vector-search-lakehouse-vector-optimization",
-   "source_id": "databricks_blog",
-   "published_at": "2026-12-07T19:00:00Z",
-   "fetched_at": "2026-12-08T03:13:11.583375Z",
-   "summary": "Databricks zet met één ALTER TABLE een vectorindex op een kolom met embeddings. Een NEAREST BY-join in SQL gebruikt die index dan vanzelf. De functie is in bèta.",
-   "personal_relevance": "Zo kun je zoeken op betekenis bouwen op tabellen die al in je lakehouse staan, met dezelfde Unity Catalog-rechten, zonder apart vectorsysteem.",
-   "experiment": "Maak in een testschema een kleine tabel met openbare teksten (bijvoorbeeld KNMI-stationsbeschrijvingen), laat embeddings berekenen en vergelijk een EXACT NEAREST BY-join met APPROX, als je workspace de bèta en Runtime 19 heeft.",
-   "limitations": [
-    "Het is een bèta; quantisatie en automatisch hertrainen van de index zijn volgens Databricks nog in ontwikkeling.",
-    "Met row filters of column masks werkt de index niet: dan geen snelheidswinst.",
-    "De blog en documentatie zeggen niets over beschikbaarheid in Azure Databricks of Free Edition."
-   ],
-   "availability_status": "preview",
-   "official_docs": [
-    {
-     "label": "Vector optimization (documentatie)",
-     "url": "https://docs.databricks.com/aws/en/optimizations/vector-optimization"
-    },
-    {
-     "label": "NEAREST BY-syntax",
-     "url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-nearest-by"
-    },
-    {
-     "label": "Predictive Optimization",
-     "url": "https://docs.databricks.com/aws/en/optimizations/predictive-optimization"
-    },
-    {
-     "label": "Engineeringblog over NEAREST BY",
-     "url": "https://www.databricks.com/blog/nearest-join-scaling-vector-search-databricks-runtime"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "ai_agents_rag",
-    "sql_spark_sql",
-    "databricks_data_engineering"
-   ],
-   "groups": [
-    "ai_context",
-    "agents",
-    "databricks"
-   ],
-   "relevance_score": 88,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.8,
-    "source": 0.85,
-    "quality": 0.67,
-    "feedback": -0.03,
-    "fit": 0.1
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-08T03:30:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Zoeken op betekenis gaat nu met een index, gewoon op je Delta-tabel",
-   "story": [
-    "Databricks heeft Vector Optimization in bèta uitgebracht. Je zet het met één SQL-opdracht aan op een kolom met embeddings in een gewone tabel. Daarna gebruikt een zoekopdracht op betekenis een index, in plaats van elke rij langs te gaan. Bij batchzoekopdrachten over miljarden vectoren noemt Databricks een versnelling van meer dan 20 keer.",
-    "Het werkt samen met NEAREST BY, een join die al algemeen beschikbaar is. Zo'n join zoekt bij elke rij links de rijen rechts die er qua betekenis het meest op lijken. Met EXACT vergelijkt hij elke vector met elke andere, net als een bibliothecaris die elk boek uit de kast pakt. Met APPROX gebruikt hij de vectorindex, zoals de catalogus van die bibliotheek: veel sneller, maar bij benadering.",
-    "De index bouwt zichzelf op de achtergrond, via Predictive Optimization. Nieuwe rijen zijn al te vinden voordat ze in de index staan. De tabel moet wel aan voorwaarden voldoen: een managed tabel in Unity Catalog, row tracking aan, en een kolom van het type ARRAY<FLOAT>. Volgens de documentatie is Databricks Runtime 19 nodig.",
-    "Dit is interessant voor AI op je eigen data. Je embeddings blijven in een tabel in Silver of Gold staan, met dezelfde rechten en herkomst als de rest. Het voorbeeld in de blog laat het nut zien: dubbele supporttickets vinden voordat ze in een trainingsset komen. Je zoekt per ticket de tien meest gelijkende en noemt alles met een score van 0,95 of hoger een dubbele.",
-    "Let wel op bij gevoelige data. Staan er row filters, column masks of ABAC-regels op de tabel, dan valt de zoekopdracht terug op elke rij langsgaan. Dat blijft correct, maar je verliest de snelheidswinst."
-   ],
-   "key_facts": [
-    "Vector Optimization is op 7 december 2026 in bèta aangekondigd; NEAREST BY zelf is algemeen beschikbaar (GA).",
-    "Aanzetten: een workspacebeheerder zet 'SQL: Vector Index Optimization' aan in de Previews-portal.",
-    "APPROX NEAREST BY gebruikt de index; EXACT NEAREST BY vergelijkt met elke vector (brute force).",
-    "Databricks noemt meer dan 20 keer snellere batchzoekopdrachten op datasets met miljarden vectoren.",
-    "Vereisten volgens de documentatie: Databricks Runtime 19 of hoger, managed Delta- of Iceberg-tabel in Unity Catalog, row tracking en Predictive Optimization aan, kolom ARRAY<FLOAT>; hooguit 1 miljard rijen en 4.096 elementen per vector.",
-    "Met time travel, row filters, column masks, ABAC-regels of OpenSharing valt de zoekopdracht terug op brute force."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Eerst zet je de index aan op de kolom met embeddings. Daarna zoekt een join per vraag de tien documenten die er qua betekenis het meest op lijken.",
-    "language": "sql",
-    "code": "ALTER TABLE main.analytics.documents\nALTER COLUMN embedding\nENABLE VECTOR OPTIMIZATION USING vector_cosine_similarity;\n\nSELECT\n  q.query_id,\n  d.document_id\nFROM main.analytics.query_vectors AS q\nINNER JOIN main.analytics.documents AS d\n  APPROX NEAREST 10 BY SIMILARITY\n    vector_cosine_similarity(q.embedding, d.embedding);",
-    "note": "Deze notatie komt uit de Databricks-documentatie. Row tracking moet op beide tabellen aanstaan, en de vergelijkingsfunctie in de join moet dezelfde zijn als bij het aanzetten."
-   },
-   "terms": [
-    {
-     "term": "embeddings",
-     "explanation": "Rijen getallen die de betekenis van een tekst vastleggen, zodat je teksten op betekenis kunt vergelijken en zoeken."
-    },
-    {
-     "term": "vectorindex",
-     "explanation": "Een zoekindex op embeddings, waarmee je stukken tekst vindt die qua betekenis op een vraag lijken."
-    },
-    {
-     "term": "NEAREST BY",
-     "explanation": "Een SQL-join in Databricks die bij elke rij de rijen uit een andere tabel zoekt waarvan de vector er het meest op lijkt."
-    },
-    {
-     "term": "Predictive Optimization",
-     "explanation": "Een Databricks-functie die onderhoud van tabellen, zoals opschonen en indexen bijwerken, zelf op de achtergrond uitvoert."
-    },
-    {
-     "term": "row tracking",
-     "explanation": "Een functie van Delta-tabellen die per rij bijhoudt wanneer hij is toegevoegd of gewijzigd. Databricks gebruikt dat om alleen de wijzigingen te verwerken."
-    }
-   ],
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.6,
-    "why": "AI op tabellen in je eigen lakehouse, zoals je duim bij Genie Agents die documenten uit volumes lezen."
-   },
-   "labels": [
-    "vector-search",
-    "rag-op-delta",
-    "nearest-by"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -3
-   }
-  },
-  {
    "id": "75254ffbb50b",
    "title": "Instructed-Retriever-2: frontier-quality search across enterprise data",
    "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data",
@@ -3931,7 +3810,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.98,
+    "recency": 0.97,
     "source": 0.85,
     "quality": 0.53,
     "feedback": -0.03,
@@ -4617,6 +4496,127 @@
    }
   },
   {
+   "id": "93417fd8c24b",
+   "title": "Accelerating Vector Search in the Lakehouse with Vector Optimization",
+   "url": "https://www.databricks.com/blog/accelerating-vector-search-lakehouse-vector-optimization",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-07T19:00:00Z",
+   "fetched_at": "2026-12-08T03:13:11.583375Z",
+   "summary": "Databricks zet met één ALTER TABLE een vectorindex op een kolom met embeddings. Een NEAREST BY-join in SQL gebruikt die index dan vanzelf. De functie is in bèta.",
+   "personal_relevance": "Zo kun je zoeken op betekenis bouwen op tabellen die al in je lakehouse staan, met dezelfde Unity Catalog-rechten, zonder apart vectorsysteem.",
+   "experiment": "Maak in een testschema een kleine tabel met openbare teksten (bijvoorbeeld KNMI-stationsbeschrijvingen), laat embeddings berekenen en vergelijk een EXACT NEAREST BY-join met APPROX, als je workspace de bèta en Runtime 19 heeft.",
+   "limitations": [
+    "Het is een bèta; quantisatie en automatisch hertrainen van de index zijn volgens Databricks nog in ontwikkeling.",
+    "Met row filters of column masks werkt de index niet: dan geen snelheidswinst.",
+    "De blog en documentatie zeggen niets over beschikbaarheid in Azure Databricks of Free Edition."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "Vector optimization (documentatie)",
+     "url": "https://docs.databricks.com/aws/en/optimizations/vector-optimization"
+    },
+    {
+     "label": "NEAREST BY-syntax",
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-nearest-by"
+    },
+    {
+     "label": "Predictive Optimization",
+     "url": "https://docs.databricks.com/aws/en/optimizations/predictive-optimization"
+    },
+    {
+     "label": "Engineeringblog over NEAREST BY",
+     "url": "https://www.databricks.com/blog/nearest-join-scaling-vector-search-databricks-runtime"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "ai_agents_rag",
+    "sql_spark_sql",
+    "databricks_data_engineering"
+   ],
+   "groups": [
+    "ai_context",
+    "agents",
+    "databricks"
+   ],
+   "relevance_score": 87,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.8,
+    "source": 0.85,
+    "quality": 0.67,
+    "feedback": -0.03,
+    "fit": 0.1
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-08T03:30:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Zoeken op betekenis gaat nu met een index, gewoon op je Delta-tabel",
+   "story": [
+    "Databricks heeft Vector Optimization in bèta uitgebracht. Je zet het met één SQL-opdracht aan op een kolom met embeddings in een gewone tabel. Daarna gebruikt een zoekopdracht op betekenis een index, in plaats van elke rij langs te gaan. Bij batchzoekopdrachten over miljarden vectoren noemt Databricks een versnelling van meer dan 20 keer.",
+    "Het werkt samen met NEAREST BY, een join die al algemeen beschikbaar is. Zo'n join zoekt bij elke rij links de rijen rechts die er qua betekenis het meest op lijken. Met EXACT vergelijkt hij elke vector met elke andere, net als een bibliothecaris die elk boek uit de kast pakt. Met APPROX gebruikt hij de vectorindex, zoals de catalogus van die bibliotheek: veel sneller, maar bij benadering.",
+    "De index bouwt zichzelf op de achtergrond, via Predictive Optimization. Nieuwe rijen zijn al te vinden voordat ze in de index staan. De tabel moet wel aan voorwaarden voldoen: een managed tabel in Unity Catalog, row tracking aan, en een kolom van het type ARRAY<FLOAT>. Volgens de documentatie is Databricks Runtime 19 nodig.",
+    "Dit is interessant voor AI op je eigen data. Je embeddings blijven in een tabel in Silver of Gold staan, met dezelfde rechten en herkomst als de rest. Het voorbeeld in de blog laat het nut zien: dubbele supporttickets vinden voordat ze in een trainingsset komen. Je zoekt per ticket de tien meest gelijkende en noemt alles met een score van 0,95 of hoger een dubbele.",
+    "Let wel op bij gevoelige data. Staan er row filters, column masks of ABAC-regels op de tabel, dan valt de zoekopdracht terug op elke rij langsgaan. Dat blijft correct, maar je verliest de snelheidswinst."
+   ],
+   "key_facts": [
+    "Vector Optimization is op 7 december 2026 in bèta aangekondigd; NEAREST BY zelf is algemeen beschikbaar (GA).",
+    "Aanzetten: een workspacebeheerder zet 'SQL: Vector Index Optimization' aan in de Previews-portal.",
+    "APPROX NEAREST BY gebruikt de index; EXACT NEAREST BY vergelijkt met elke vector (brute force).",
+    "Databricks noemt meer dan 20 keer snellere batchzoekopdrachten op datasets met miljarden vectoren.",
+    "Vereisten volgens de documentatie: Databricks Runtime 19 of hoger, managed Delta- of Iceberg-tabel in Unity Catalog, row tracking en Predictive Optimization aan, kolom ARRAY<FLOAT>; hooguit 1 miljard rijen en 4.096 elementen per vector.",
+    "Met time travel, row filters, column masks, ABAC-regels of OpenSharing valt de zoekopdracht terug op brute force."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Eerst zet je de index aan op de kolom met embeddings. Daarna zoekt een join per vraag de tien documenten die er qua betekenis het meest op lijken.",
+    "language": "sql",
+    "code": "ALTER TABLE main.analytics.documents\nALTER COLUMN embedding\nENABLE VECTOR OPTIMIZATION USING vector_cosine_similarity;\n\nSELECT\n  q.query_id,\n  d.document_id\nFROM main.analytics.query_vectors AS q\nINNER JOIN main.analytics.documents AS d\n  APPROX NEAREST 10 BY SIMILARITY\n    vector_cosine_similarity(q.embedding, d.embedding);",
+    "note": "Deze notatie komt uit de Databricks-documentatie. Row tracking moet op beide tabellen aanstaan, en de vergelijkingsfunctie in de join moet dezelfde zijn als bij het aanzetten."
+   },
+   "terms": [
+    {
+     "term": "embeddings",
+     "explanation": "Rijen getallen die de betekenis van een tekst vastleggen, zodat je teksten op betekenis kunt vergelijken en zoeken."
+    },
+    {
+     "term": "vectorindex",
+     "explanation": "Een zoekindex op embeddings, waarmee je stukken tekst vindt die qua betekenis op een vraag lijken."
+    },
+    {
+     "term": "NEAREST BY",
+     "explanation": "Een SQL-join in Databricks die bij elke rij de rijen uit een andere tabel zoekt waarvan de vector er het meest op lijkt."
+    },
+    {
+     "term": "Predictive Optimization",
+     "explanation": "Een Databricks-functie die onderhoud van tabellen, zoals opschonen en indexen bijwerken, zelf op de achtergrond uitvoert."
+    },
+    {
+     "term": "row tracking",
+     "explanation": "Een functie van Delta-tabellen die per rij bijhoudt wanneer hij is toegevoegd of gewijzigd. Databricks gebruikt dat om alleen de wijzigingen te verwerken."
+    }
+   ],
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.6,
+    "why": "AI op tabellen in je eigen lakehouse, zoals je duim bij Genie Agents die documenten uit volumes lezen."
+   },
+   "labels": [
+    "vector-search",
+    "rag-op-delta",
+    "nearest-by"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "databricks_blog",
+    "pts": -3
+   }
+  },
+  {
    "id": "3d0c0b8b0000",
    "title": "How Traackr built AI-native creator marketing on Databricks",
    "url": "https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks",
@@ -4644,7 +4644,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.99,
+    "recency": 0.98,
     "source": 0.85,
     "quality": 0.53,
     "feedback": -0.06,
@@ -8374,97 +8374,6 @@
    }
   },
   {
-   "id": "ad991551648f",
-   "title": "The new Genie: autonomous AI for complex enterprise work",
-   "url": "https://www.databricks.com/blog/new-genie-autonomous-ai-complex-enterprise-work",
-   "source_id": "databricks_blog",
-   "published_at": "2026-11-11T16:00:00Z",
-   "fetched_at": "2026-11-12T03:13:30.271950Z",
-   "summary": "Databricks presenteert de nieuwe Genie: een agent die taken op een schema of na een signaal uitvoert, voortgang bijhoudt en om goedkeuring vraagt. Erbij komen Genie Search en uitbreidingen van Genie Agents.",
-   "personal_relevance": "Een agent die op je eigen Gold-data en definities handelt, met goedkeuring en rechten via Unity Catalog.",
-   "experiment": "Bedenk één terugkerende controle op openbare data (bijvoorbeeld 'meld als het aantal KNMI-metingen per dag zakt') en schrijf uit welke data, welke goedkeuring en welke controle een agent daarvoor nodig heeft.",
-   "limitations": [
-    "Lanceringsstuk zonder status, prijs of technische details over de werking.",
-    "De benchmarkclaim is door Databricks zelf gemeten en niet onderbouwd."
-   ],
-   "availability_status": "aangekondigd",
-   "topics": [
-    "ai_on_data_platform",
-    "ai_agents_rag",
-    "databricks_data_engineering"
-   ],
-   "groups": [
-    "ai_context",
-    "agents",
-    "databricks"
-   ],
-   "relevance_score": 77,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.22,
-    "source": 0.85,
-    "quality": 0.52,
-    "feedback": -0.02,
-    "fit": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-17T03:47:31Z",
-   "reading_minutes": 3,
-   "also_reported_by": [
-    {
-     "source_id": "databricks_engineering_blog",
-     "title": "The new Genie: autonomous AI for complex enterprise work",
-     "url": "https://www.databricks.com/blog/new-genie-autonomous-ai-complex-enterprise-work",
-     "published_at": "2026-11-11T16:00:00Z",
-     "reason": "zelfde URL"
-    }
-   ],
-   "format_version": 2,
-   "headline": "Genie wordt een agent die zelf lange taken uitvoert, met jouw goedkeuring",
-   "story": [
-    "Tot nu toe beantwoordde Genie vooral vragen over data. Databricks introduceert nu een Genie die zelf langere taken uitvoert. Je geeft hem een opdracht en toegang tot tools. Hij houdt de voortgang bij, vraagt om ontbrekende informatie en handelt als er iets nieuws binnenkomt.",
-    "Zo'n taak kan op een schema draaien of starten op een signaal, bijvoorbeeld als een maatstaf zakt. Een voorbeeld uit het artikel: claims bewaken op fraudepatronen, een dossier samenstellen en het naar de juiste afdeling sturen als een segment buiten de grenzen valt. Voor de context leunt Genie op Genie Ontology (definities en verbanden) en een persoonlijk geheugen.",
-    "De data komt uit tabellen in het lakehouse, dashboards, notebooks, bestanden in Unity Catalog-volumes en externe apps via MCP. Genie werkt met de identiteit van de gebruiker, dus met diens rechten in Unity Catalog. Beheerders bepalen welke tools en koppelingen mogen en welke acties eerst goedgekeurd moeten worden. Elke actie wordt vastgelegd, en er zijn budgetten per gebruiker.",
-    "Het is vooral een lanceringsstuk. Databricks claimt dat Genie 91 procent van de taken goed deed, 1,6 keer zo vaak als een niet-genoemde andere agent, maar geeft geen methode. Een status (GA of preview) en prijs staan er niet bij. Voor jou telt vooral de richting: de agent werkt op je eigen tabellen en definities, dus hoe goed je Gold en metric views zijn, bepaalt hoe goed hij werkt."
-   ],
-   "key_facts": [
-    "Blog van Databricks, 11 november 2026.",
-    "Nieuw: een autonome Genie die lange taken op een schema of na een trigger uitvoert, voortgang bijhoudt en om goedkeuring vraagt; plus Genie Search.",
-    "Context komt uit Genie Ontology (met OntoRank) en een persoonlijk geheugen; data uit lakehouse-tabellen, dashboards, notebooks, Unity Catalog-volumes, geïndexeerde apps en MCP-bronnen.",
-    "Genie werkt met de identiteit en rechten van de gebruiker; skills staan in Unity Catalog en draaien met de rechten van wie ze aanroept.",
-    "Beheer via Unity Gateway: toegang, tools, goedkeuringen, budgetten en tracing.",
-    "Claim van Databricks: 91% van de taakruns goed, 1,6 keer een frontier-agent, met minder dan de helft van de tokens; zonder methodebeschrijving. Geen status of prijs genoemd."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "Genie Ontology",
-     "explanation": "De contextlaag van Databricks die bedrijfsbegrippen koppelt aan tabellen, maatstaven en dashboards, zodat Genie en andere agents snappen wat termen betekenen."
-    },
-    {
-     "term": "MCP",
-     "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
-    }
-   ],
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.55,
-    "why": "Agents op eigen data spreken je aan, maar dit is een aankondiging zonder details; je gaf 'te vaag' bij vergelijkbare stukken."
-   },
-   "labels": [
-    "genie-one",
-    "data-agent",
-    "human-in-the-loop"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -2
-   }
-  },
-  {
    "id": "1ebe4563dc44",
    "title": "Install DAX libraries into Power BI Desktop by asking your AI assistant",
    "url": "https://www.sqlbi.com/blog/marco/2026/10/22/install-dax-libraries-into-power-bi-desktop-by-asking-your-ai-assistant/",
@@ -8560,6 +8469,97 @@
     "by": "topic",
     "name": "claude_ai_development",
     "pts": 1
+   }
+  },
+  {
+   "id": "ad991551648f",
+   "title": "The new Genie: autonomous AI for complex enterprise work",
+   "url": "https://www.databricks.com/blog/new-genie-autonomous-ai-complex-enterprise-work",
+   "source_id": "databricks_blog",
+   "published_at": "2026-11-11T16:00:00Z",
+   "fetched_at": "2026-11-12T03:13:30.271950Z",
+   "summary": "Databricks presenteert de nieuwe Genie: een agent die taken op een schema of na een signaal uitvoert, voortgang bijhoudt en om goedkeuring vraagt. Erbij komen Genie Search en uitbreidingen van Genie Agents.",
+   "personal_relevance": "Een agent die op je eigen Gold-data en definities handelt, met goedkeuring en rechten via Unity Catalog.",
+   "experiment": "Bedenk één terugkerende controle op openbare data (bijvoorbeeld 'meld als het aantal KNMI-metingen per dag zakt') en schrijf uit welke data, welke goedkeuring en welke controle een agent daarvoor nodig heeft.",
+   "limitations": [
+    "Lanceringsstuk zonder status, prijs of technische details over de werking.",
+    "De benchmarkclaim is door Databricks zelf gemeten en niet onderbouwd."
+   ],
+   "availability_status": "aangekondigd",
+   "topics": [
+    "ai_on_data_platform",
+    "ai_agents_rag",
+    "databricks_data_engineering"
+   ],
+   "groups": [
+    "ai_context",
+    "agents",
+    "databricks"
+   ],
+   "relevance_score": 76,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.22,
+    "source": 0.85,
+    "quality": 0.52,
+    "feedback": -0.02,
+    "fit": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-17T03:47:31Z",
+   "reading_minutes": 3,
+   "also_reported_by": [
+    {
+     "source_id": "databricks_engineering_blog",
+     "title": "The new Genie: autonomous AI for complex enterprise work",
+     "url": "https://www.databricks.com/blog/new-genie-autonomous-ai-complex-enterprise-work",
+     "published_at": "2026-11-11T16:00:00Z",
+     "reason": "zelfde URL"
+    }
+   ],
+   "format_version": 2,
+   "headline": "Genie wordt een agent die zelf lange taken uitvoert, met jouw goedkeuring",
+   "story": [
+    "Tot nu toe beantwoordde Genie vooral vragen over data. Databricks introduceert nu een Genie die zelf langere taken uitvoert. Je geeft hem een opdracht en toegang tot tools. Hij houdt de voortgang bij, vraagt om ontbrekende informatie en handelt als er iets nieuws binnenkomt.",
+    "Zo'n taak kan op een schema draaien of starten op een signaal, bijvoorbeeld als een maatstaf zakt. Een voorbeeld uit het artikel: claims bewaken op fraudepatronen, een dossier samenstellen en het naar de juiste afdeling sturen als een segment buiten de grenzen valt. Voor de context leunt Genie op Genie Ontology (definities en verbanden) en een persoonlijk geheugen.",
+    "De data komt uit tabellen in het lakehouse, dashboards, notebooks, bestanden in Unity Catalog-volumes en externe apps via MCP. Genie werkt met de identiteit van de gebruiker, dus met diens rechten in Unity Catalog. Beheerders bepalen welke tools en koppelingen mogen en welke acties eerst goedgekeurd moeten worden. Elke actie wordt vastgelegd, en er zijn budgetten per gebruiker.",
+    "Het is vooral een lanceringsstuk. Databricks claimt dat Genie 91 procent van de taken goed deed, 1,6 keer zo vaak als een niet-genoemde andere agent, maar geeft geen methode. Een status (GA of preview) en prijs staan er niet bij. Voor jou telt vooral de richting: de agent werkt op je eigen tabellen en definities, dus hoe goed je Gold en metric views zijn, bepaalt hoe goed hij werkt."
+   ],
+   "key_facts": [
+    "Blog van Databricks, 11 november 2026.",
+    "Nieuw: een autonome Genie die lange taken op een schema of na een trigger uitvoert, voortgang bijhoudt en om goedkeuring vraagt; plus Genie Search.",
+    "Context komt uit Genie Ontology (met OntoRank) en een persoonlijk geheugen; data uit lakehouse-tabellen, dashboards, notebooks, Unity Catalog-volumes, geïndexeerde apps en MCP-bronnen.",
+    "Genie werkt met de identiteit en rechten van de gebruiker; skills staan in Unity Catalog en draaien met de rechten van wie ze aanroept.",
+    "Beheer via Unity Gateway: toegang, tools, goedkeuringen, budgetten en tracing.",
+    "Claim van Databricks: 91% van de taakruns goed, 1,6 keer een frontier-agent, met minder dan de helft van de tokens; zonder methodebeschrijving. Geen status of prijs genoemd."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "Genie Ontology",
+     "explanation": "De contextlaag van Databricks die bedrijfsbegrippen koppelt aan tabellen, maatstaven en dashboards, zodat Genie en andere agents snappen wat termen betekenen."
+    },
+    {
+     "term": "MCP",
+     "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
+    }
+   ],
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.55,
+    "why": "Agents op eigen data spreken je aan, maar dit is een aankondiging zonder details; je gaf 'te vaag' bij vergelijkbare stukken."
+   },
+   "labels": [
+    "genie-one",
+    "data-agent",
+    "human-in-the-loop"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "databricks_blog",
+    "pts": -2
    }
   },
   {
@@ -8709,7 +8709,7 @@
    "relevance_score": 74,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.17,
+    "recency": 0.16,
     "source": 0.6,
     "quality": 0.57,
     "feedback": -0.03,
@@ -12622,7 +12622,7 @@
   {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
-   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities en metrics in Unity Catalog, werkwijzen als skill en tags die via Iceberg meereizen naar andere tools. Een metric view kun je in bèta publiceren als semantisch model in Power BI, en Verana Health bouwde agents op klinische registerdata met de kennis in Unity Catalog. Nieuw deze week: Databricks zet de medische ontologie SNOMED CT als tabellen in Unity Catalog, waarna een Genie Agent ook alle subtypes van een ziekte vindt, en de nieuwe Genie Code CLI haalt zijn context uit Genie Ontology.",
+   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities en metrics in Unity Catalog, werkwijzen als skill en een medische ontologie als tabellen, zodat een Genie Agent ook alle subtypes van een ziekte vindt. Nieuw deze week: Microsoft geeft Fabric-data-agents query templates (preview), geteste query's met parameters die de agent alleen hoeft in te vullen, en Traackr bouwde op Databricks één beheerde laag met vaste definities voor zijn app, API, MCP-server en agents.",
    "topics": [
     "ai_context_engineering",
     "ai_on_data_platform",
@@ -12630,8 +12630,10 @@
     "powerbi_semantic_models"
    ],
    "article_ids": [
+    "3d0c0b8b0000",
     "424fb6d4e281",
     "707a85863df8",
+    "fc0437947a9c",
     "0c3423d88ec9",
     "eb5623fa2d99",
     "6fe732895cb9",
@@ -12642,10 +12644,10 @@
     "216eab677a97",
     "9cdcaec08381"
    ],
-   "generated_at": "2026-12-11T05:25:00Z",
+   "generated_at": "2026-12-12T05:20:00Z",
    "since": "2026-11-21",
-   "last": "2026-12-10",
-   "week": 5,
+   "last": "2026-12-11",
+   "week": 7,
    "prev_week": 3,
    "status": "groeit"
   },
@@ -12669,7 +12671,7 @@
     "e277391e1ad3",
     "e7332a78bea8"
    ],
-   "generated_at": "2026-12-11T05:25:00Z",
+   "generated_at": "2026-12-12T05:20:00Z",
    "since": "2026-11-22",
    "last": "2026-12-09",
    "week": 4,
@@ -12691,7 +12693,7 @@
     "99c9ff9d2194",
     "f4ce43f9b4bd"
    ],
-   "generated_at": "2026-12-11T05:25:00Z",
+   "generated_at": "2026-12-12T05:20:00Z",
    "since": "2026-11-29",
    "last": "2026-12-10",
    "week": 2,
