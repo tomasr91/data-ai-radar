@@ -1,0 +1,94 @@
+{
+ "format_version": 2,
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-12T03:40:00Z",
+ "prompt_version": "taak-v2",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "article_id": "75254ffbb50b",
+ "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data",
+ "headline": "Klein zoekmodel zoekt voor Genie in tabellen, volumes en Slack",
+ "summary": "Databricks heeft Instructed-Retriever-2 gemaakt: een klein zoekmodel dat voor een agent zoekvragen schrijft en de beste stukken bewijs teruggeeft. Het zit al in Genie Agents en Genie One.",
+ "story": [
+  "Databricks heeft een nieuw zoekmodel gemaakt: Instructed-Retriever-2. Het is een klein model dat maar één ding doet: zoeken in de data van een bedrijf. Een grote agent roept het aan als hulpje en krijgt alleen de best passende stukken terug. Het model werkt volgens Databricks al achter de zoekfunctie van Genie Agents en Genie One.",
+  "Het zoekt op drie plekken. In de werkruimte zoekt het naar tabellen, dashboards en Genie Agents. Het zoekt ook in documenten, zoals bestanden in volumes van Unity Catalog. En via MCP zoekt het in apps als Slack, Jira, Confluence en Google Drive. Het model schrijft zelf de zoekvragen en zet de resultaten daarna op volgorde (reranking).",
+  "Hoe grondig het zoekt, kun je instellen met 'wide' en 'deep'. Wide is breed zoeken: meerdere zoekvragen tegelijk, wat ongeveer een halve seconde extra kost. Deep is doorvragen: het model bedenkt nieuwe zoekvragen op basis van wat het al vond, en elke extra ronde kost zo'n 4 seconden. Vergelijk het met een bibliothecaris die eerst in vijf kasten tegelijk kijkt en daarna gericht verder zoekt.",
+  "Databricks meldt dat het model in de zwaarste stand op de eigen zoekindex het best scoort van alle geteste modellen. Het zou dan sneller zijn dan Claude Opus 5.5 en GPT-6.2 Sol, tegen een fractie van de kosten. Bij zoeken in de inhoud van documenten loopt het wel net achter. Het gaat om eigen metingen van Databricks, deels op interne benchmarks.",
+  "Voor jou is dit vooral achtergrond bij Genie: hoe beter het zoekdeel, hoe vaker een agent de juiste tabel of het juiste document vindt. Goede beschrijvingen bij je tabellen en documenten in Unity Catalog blijven daarbij de basis. Een status (preview of GA) of een losse API noemt het artikel niet."
+ ],
+ "key_facts": [
+  "Blog van het Databricks AI Research Team, 11 december 2026.",
+  "Instructed-Retriever-2 zoekt in werkruimte-onderdelen (tabellen, dashboards, Genie Agents), documenten (zoals bestanden in Unity Catalog-volumes) en apps via MCP (Slack, Jira, Confluence, Google Drive).",
+  "Het model zit volgens het artikel in de zoekfunctie van Genie Agents en Genie One en verwerkt sinds de lancering miljarden tokens per dag.",
+  "Wide-zoeken kost ongeveer 0,5 seconde extra; elke extra deep-ronde ongeveer 4 seconden. Getest in de standen 10×1 en 5×2.",
+  "In stand 5×2 heeft het de hoogste score op Databricks' IR Search Index van alle geteste modellen; bij zoeken in inhoud scoort het 58,8, 1,1 punt achter Gemini 4 Neon.",
+  "Elke aanroep is 1,5 keer sneller dan bij Instructed-Retriever-1. Het artikel noemt geen status en geen code of API."
+ ],
+ "personal_relevance": "Laat zien wat er achter het zoeken van Genie zit, en waarom goede metadata en documenten in Unity Catalog bepalen of een agent het juiste vindt.",
+ "experiment": "Zet in een testwerkruimte een paar openbare pdf's (bijvoorbeeld KNMI-rapporten) in een volume en stel Genie One vragen die alleen met die documenten te beantwoorden zijn. Noteer welke bron het noemt en of die klopt.",
+ "limitations": [
+  "Alle cijfers zijn eigen metingen van Databricks, deels op interne benchmarks.",
+  "Status, prijs en beschikbaarheid in Free Edition staan niet in het artikel.",
+  "Je kunt het model niet los aanroepen; het werkt binnen Genie."
+ ],
+ "availability_status": "onbekend",
+ "official_docs": [
+  {
+   "label": "Genie Agents: concepten",
+   "url": "https://docs.databricks.com/aws/en/genie-agents/concepts"
+  },
+  {
+   "label": "Genie One: externe bronnen",
+   "url": "https://docs.databricks.com/aws/en/genie-one/external-sources"
+  },
+  {
+   "label": "Genie Agents: zoeken in volumes",
+   "url": "https://docs.databricks.com/aws/en/genie-agents/volumes"
+  },
+  {
+   "label": "ai_prep_search",
+   "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_prep_search"
+  }
+ ],
+ "topics": [
+  "ai_on_data_platform",
+  "ai_agents_rag",
+  "ai_context_engineering"
+ ],
+ "quality": {
+  "depth": 0.6,
+  "practicality": 0.4,
+  "novelty": 0.6
+ },
+ "development_key": "instructed-retriever-2-dec-2026",
+ "soort": "aankondiging",
+ "fit": {
+  "score": 0.65,
+  "why": "Genie dat zoekt in documenten en tabellen, zoals je duim bij Genie Agents die pdf's uit volumes lezen."
+ },
+ "labels": [
+  "genie-agents",
+  "rag-op-delta",
+  "agentisch-zoeken"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "Genie Agents",
+   "explanation": "AI-agents in Databricks die vragen in gewone taal beantwoorden op je tabellen en metric views in Unity Catalog."
+  },
+  {
+   "term": "Genie One",
+   "explanation": "De algemene Genie-assistent van Databricks die over al je data heen werkt, in plaats van over één afgebakende verzameling tabellen."
+  },
+  {
+   "term": "MCP",
+   "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
+  },
+  {
+   "term": "reranking",
+   "explanation": "Gevonden zoekresultaten opnieuw op volgorde zetten, zodat de best passende bovenaan komen voordat een agent ze leest."
+  }
+ ]
+}

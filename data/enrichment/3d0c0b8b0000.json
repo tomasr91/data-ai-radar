@@ -1,0 +1,126 @@
+{
+ "format_version": 2,
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-12T03:40:00Z",
+ "prompt_version": "taak-v2",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "article_id": "3d0c0b8b0000",
+ "url": "https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks",
+ "headline": "Eén laag met vaste definities voor app, API, MCP-server en agents",
+ "summary": "Traackr bouwde in zeven maanden één beheerde datalaag op Databricks. Hun AI-strateeg, API, MCP-server en Genie Agents lezen allemaal dezelfde definities.",
+ "story": [
+  "Traackr maakt software voor marketing met influencers. Het bedrijf bouwde in zeven maanden zijn data- en AI-basis opnieuw op Databricks. Het doel: één beheerde laag, zodat de app, de API, een MCP-server en AI-agents allemaal hetzelfde antwoord geven. Eerder rekende elk onderdeel zijn eigen cijfers uit.",
+  "De data volgt een medaillonopzet. Ruwe data uit hun product, sociale media en externe leveranciers wordt opgeschoond. Daarna wordt het één model van makers, berichten, merken en campagnes. Daarbovenop verrijkt AI de data: een snel, goedkoop tekstmodel vat berichten samen en herkent merken en sentiment, een beeldmodel bekijkt foto's en video, en een model met een groot contextvenster vat hele campagnes samen.",
+  "Alle AI-aanroepen lopen via Unity Gateway. Die stuurt elke aanroep naar een vast model, labelt hem per functie en houdt kwaliteit, snelheid en kosten bij. Valt een aanbieder uit, dan neemt een tweede het over. Aparte AI-beoordelaars (LLM-as-judge) geven de uitkomsten elke dag een score. Zo zie je, net als bij dbt-tests, wanneer een onderdeel achteruitgaat.",
+  "De toepassingen komen op drie manieren bij gebruikers. Klanten krijgen dagelijkse aanbevelingen van de AI-strateeg Abigail. Ze halen inzichten op via een API op Lakebase, die het vroegere reverse ETL naar andere databases vervangt. En via de MCP-server kan hun eigen AI-assistent met hun data werken. Intern stellen medewerkers vragen aan Genie Agents, één per datadomein, elk getest met een golden dataset.",
+  "Voor Dataflow is dit een goed voorbeeld voor fase 7: een MCP-server die op dezelfde beheerde Gold-data en definities draait als je rapporten. Let wel op: dit is een klantverhaal van Databricks. Alle cijfers komen van Traackr zelf, en code of modelnamen staan er niet in."
+ ],
+ "key_facts": [
+  "Blog op de Databricks-site, 11 december 2026, door Bryan Warner en Ramzi Saba.",
+  "Traackr bouwde ongeveer zeven maanden (sinds april 2026); AI-strateeg Abigail ging in september 2026 live.",
+  "Gebruikte onderdelen: medaillonopzet, Unity Gateway (routering, labels per functie, terugval naar tweede aanbieder), Unity Catalog (toegang tot AI-aanroepen), Genie Agents per datadomein, Lakebase voor de klant-API. Lakehouse RT wordt nog onderzocht.",
+  "Meer dan 50 pipelines en 140 geautomatiseerde workflows; ongeveer 80.000 workflowruns per maand.",
+  "Bijna 10 miljoen AI-aanroepen in 90 dagen; meer dan 100.000 AI-interacties getraced sinds juli 2026.",
+  "40 medewerkers stelden in 90 dagen meer dan 5.000 vragen aan Genie Agents; Traackr wil Genie Agents in 2027 openstellen voor klanten."
+ ],
+ "personal_relevance": "Laat concreet zien hoe je één set definities op Gold-data deelt met een API, een MCP-server en agents, met dagelijkse kwaliteitscontrole op de AI-uitkomsten.",
+ "experiment": "Maak op een kleine openbare dataset (bijvoorbeeld KNMI) een tabel met AI-samenvattingen en laat een tweede model elke samenvatting een score geven. Bouw er een query naast die per dag de gemiddelde score toont, zoals hieronder.",
+ "limitations": [
+  "Klantverhaal van Databricks; alle cijfers zijn eigen opgaven van Traackr.",
+  "Geen code, schema's, modelnamen of kosten in het artikel.",
+  "Hoe de golden dataset en de beoordelaars precies werken, staat er niet in."
+ ],
+ "availability_status": "onbekend",
+ "official_docs": [],
+ "topics": [
+  "ai_on_data_platform",
+  "ai_evaluation_observability",
+  "ai_agents_rag"
+ ],
+ "quality": {
+  "depth": 0.55,
+  "practicality": 0.55,
+  "novelty": 0.5
+ },
+ "development_key": "traackr-databricks-dec-2026",
+ "soort": "praktijk",
+ "fit": {
+  "score": 0.45,
+  "why": "Praktijkverhaal over agents zonder code, zoals de marketingagent en LangChain-stukken waar je een duim omlaag gaf."
+ },
+ "labels": [
+  "interne-ai-agents",
+  "unity-ai-gateway",
+  "llm-als-rechter",
+  "genie-agents"
+ ],
+ "project_ref": {
+  "fase": 7,
+  "quote": "Voor Dataflow is dit een goed voorbeeld voor fase 7: een MCP-server die op dezelfde beheerde Gold-data en definities draait",
+  "why": "Fase 7 draait om een eigen agent met een MCP-server op je platformdata."
+ },
+ "terms": [
+  {
+   "term": "MCP-server",
+   "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+  },
+  {
+   "term": "Unity Gateway",
+   "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd."
+  },
+  {
+   "term": "LLM-as-judge",
+   "explanation": "Een taalmodel dat de antwoorden van een ander model beoordeelt. Handig bij veel antwoorden, maar het kan dezelfde fouten maken."
+  },
+  {
+   "term": "Lakebase",
+   "explanation": "Een beheerde Postgres-database binnen Databricks voor apps en transacties, waarvan de data ook als Delta-tabel voor analyse beschikbaar komt."
+  },
+  {
+   "term": "golden dataset",
+   "explanation": "Een vaste verzameling echte voorbeelden met het juiste antwoord, waarmee je meet of een AI-toepassing goed werkt."
+  }
+ ],
+ "showcase": {
+  "caption": "Zo houd je dagelijks de scores van een AI-beoordelaar bij per AI-functie, en zie je welke functie achteruitgaat.",
+  "language": "sql",
+  "code": "WITH oordelen(dag, functie, score) AS (VALUES\n  ('2026-12-10','samenvatting_post',0.92),('2026-12-10','samenvatting_post',0.88),\n  ('2026-12-10','merk_herkennen',0.81),('2026-12-10','merk_herkennen',0.79),\n  ('2026-12-11','samenvatting_post',0.90),('2026-12-11','samenvatting_post',0.94),\n  ('2026-12-11','merk_herkennen',0.62),('2026-12-11','merk_herkennen',0.58))\nSELECT dag, functie,\n       round(avg(score), 2) AS gem_score,\n       CASE WHEN avg(score) < 0.75 THEN 'controleren' ELSE 'ok' END AS status\nFROM oordelen\nGROUP BY dag, functie\nORDER BY dag, functie",
+  "result": {
+   "columns": [
+    "dag",
+    "functie",
+    "gem_score",
+    "status"
+   ],
+   "rows": [
+    [
+     "2026-12-10",
+     "merk_herkennen",
+     0.8,
+     "ok"
+    ],
+    [
+     "2026-12-10",
+     "samenvatting_post",
+     0.9,
+     "ok"
+    ],
+    [
+     "2026-12-11",
+     "merk_herkennen",
+     0.6,
+     "controleren"
+    ],
+    [
+     "2026-12-11",
+     "samenvatting_post",
+     0.92,
+     "ok"
+    ]
+   ]
+  },
+  "note": "Zo werkt het idee in gewone SQL; hoe Traackr de beoordelaars en scores precies opslaat, staat niet in het artikel."
+ }
+}
