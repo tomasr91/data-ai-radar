@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-12T05:14:12.671735Z",
+ "generated_at": "2026-12-12T06:28:06.419169Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-12T03:40:00Z",
@@ -464,8 +464,8 @@
  "daily_top": [
   "fae2b7666b01",
   "6fe732895cb9",
-  "216eab677a97",
   "cdd3a17ed9ed",
+  "216eab677a97",
   "99c9ff9d2194"
  ],
  "articles": [
@@ -701,118 +701,6 @@
    }
   },
   {
-   "id": "216eab677a97",
-   "title": "Azure Databricks: wat is er nieuw in week 47",
-   "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W47",
-   "source_id": "azure_databricks_release_notes",
-   "published_at": "2026-11-22T23:59:59Z",
-   "date_note": "De release notes in de werklijst noemen geen datum per melding; alle meldingen vallen in week 47 (16–22 november 2026).",
-   "fetched_at": "2026-12-01T03:13:30.229128Z",
-   "summary": "In week 47 worden MCP-tools in Genie Agents en de Genie Code CLI algemeen beschikbaar. Skills uit Unity Catalog kun je in bèta delen, en service policies beoordelen antwoorden nu standaard al tijdens het streamen.",
-   "personal_relevance": "MCP-tools in Genie Agents en deelbare skills maken het makkelijker om een agent op je eigen Gold-data aan andere systemen en teams te koppelen.",
-   "experiment": "Kijk in een proefwerkruimte welke externe MCP-servers in Unity Gateway staan en koppel er één aan een Genie Agent op een kleine openbare dataset. Stel daarna een vraag die zowel de tabel als de MCP-tool nodig heeft, zonder werkdata.",
-   "limitations": [
-    "Skills delen, tag-propagatie op klassieke compute en policies op embeddings zijn nog bèta.",
-    "Dit overzicht is gemaakt uit de korte teksten van de release notes; details per functie staan in de documentatie.",
-    "Of deze functies in Databricks Free Edition werken, staat niet in de release notes."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "Azure Databricks release notes (week 47)",
-     "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W47"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "ai_agents_rag",
-    "data_governance_privacy",
-    "databricks_data_engineering"
-   ],
-   "groups": [
-    "ai_context",
-    "agents",
-    "kwaliteit",
-    "databricks"
-   ],
-   "relevance_score": 98,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.39,
-    "source": 1.0,
-    "quality": 0.62,
-    "feedback": 0.01,
-    "fit": 0.25,
-    "project": 0.08
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-23T03:23:10Z",
-   "reading_minutes": 4,
-   "format_version": 2,
-   "headline": "MCP-tools in Genie Agents zijn GA, en skills kun je nu delen",
-   "story": [
-    "Eerst twee dingen waar je zelf op moet letten. Gebruik je service policies (regels die modeluitvoer controleren), dan beoordelen die nu standaard tijdens het streamen, ook bestaande policies. Tekst die al naar de gebruiker is gegaan, kan dan niet meer worden teruggehaald. Wil je dat het hele antwoord eerst wordt gecontroleerd, kies dan Full response evaluation. Daarnaast vraagt de GitHub-app van Azure Databricks binnenkort schrijfrechten op pull requests, zodat Genie Code en Genie ZeroOps pull requests voor je kunnen maken.",
-    "Voor AI op je eigen data is het grootste nieuws dat MCP-tools in Genie Agents algemeen beschikbaar (GA) zijn. Een maker van een agent kan nu externe MCP-servers koppelen die in Unity Gateway zijn geregistreerd, naast de connectoren van Databricks zelf. Het werkt als een stekkerdoos: de agent beantwoordt vragen uit je tabellen en metric views, en kan via zo'n stekker ook een ander systeem raadplegen. Ook de Genie Code CLI, de codeeragent in de terminal, is nu GA. Beheerders houden één budget bij voor de CLI en de werkruimte samen.",
-    "Skills worden deelbaar. Een aanbieder kan skills uit Unity Catalog in bèta toevoegen aan een share in OpenSharing of aan een vermelding in de Azure Databricks Marketplace. Een ontvanger op Databricks krijgt dan alleen-lezen toegang tot elke gedeelde skill. Zo kan een team een vaste werkwijze voor een agent één keer vastleggen en aan anderen geven, net als een tabel.",
-    "Ook governance gaat een stap verder. Governed tags op een brontabel gaan in bèta nu ook mee naar afgeleide tabellen en views op klassieke compute met Runtime 19 of hoger, niet alleen op serverless. En service policies kunnen in bèta ook de invoer voor embeddings controleren: gevoelige data maskeren of het verzoek weigeren voordat het model draait.",
-    "Tot slot een paar dingen voor het platform zelf. Een maximale looptijd voor queries per SQL-warehouse (statement timeout) is GA en stel je in via het veld statement_timeout, onder meer in een bundel. Voor Dataflow kun je in fase 5 zo in je bundel vastleggen hoe lang een query op een warehouse mag duren. Verder kun je de bewaartermijn van systeemtabellen nu zelf kiezen (GA), en zijn de Lakebase streaming sink en versie 2 van ai_forecast algemeen beschikbaar."
-   ],
-   "key_facts": [
-    "Week 47 (16–22 november 2026), gedrag gewijzigd: modeluitvoer-policies in service policies evalueren standaard tijdens het streamen, ook bestaande policies; vrijgegeven tekst kan niet worden teruggeroepen. Full response evaluation buffert het antwoord (streaming responses: Beta).",
-    "Week 47, aangekondigd: de Azure Databricks GitHub-app gaat Read and write access to pull requests vragen, zodat Genie Code en Genie ZeroOps pull requests kunnen maken en beheren.",
-    "Week 47 (GA): MCP tools in Genie Agents; makers kunnen externe MCP-servers koppelen die in Unity Gateway zijn geregistreerd, naast connectoren van Databricks.",
-    "Week 47 (GA): Genie Code CLI, beheerd zoals Genie Code in de werkruimte, met één Genie Code-budget voor CLI en werkruimte (bèta sinds 6 oktober 2026).",
-    "Week 47 (Beta): Unity Catalog agent skills delen via OpenSharing-shares en Azure Databricks Marketplace; Databricks-naar-Databricks-ontvangers krijgen alleen-lezen toegang. Governed tag propagation werkt nu ook op klassieke compute met Databricks Runtime 19 of hoger (Beta). Service policies op embedding-invoer (Beta).",
-    "Week 47 (GA): warehouse-level statement timeouts via statement_timeout in de SQL warehouses API, SDK's, Terraform of bundels; bewaartermijn systeemtabellen instelbaar van 30 tot 3.650 dagen (eerste 395 dagen gratis); Lakebase streaming sink met Trigger.AvailableNow() op serverless; ai_forecast versie 2."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "service policies",
-     "explanation": "Regels in Databricks die verzoeken aan en antwoorden van een model controleren, bijvoorbeeld gevoelige data maskeren of onveilige inhoud weigeren."
-    },
-    {
-     "term": "MCP-servers",
-     "explanation": "Programmaatjes die tools aanbieden via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
-    },
-    {
-     "term": "OpenSharing",
-     "explanation": "Het open deelprotocol van Databricks waarmee je tabellen en nu ook skills aan een ander deelt zonder kopie te maken."
-    },
-    {
-     "term": "Governed tags",
-     "explanation": "Tags in Unity Catalog met vaste regels over welke waarden mogen en wie ze mag zetten. Domeinen en certificering draaien erop."
-    },
-    {
-     "term": "embeddings",
-     "explanation": "Rijen getallen die de betekenis van een tekst vastleggen, zodat je teksten op betekenis kunt vergelijken en zoeken."
-    }
-   ],
-   "soort": "release",
-   "fit": {
-    "score": 0.75,
-    "why": "Weekoverzicht met nieuwe Genie- en agentfuncties, zoals je duimen bij de Genie Agents- en weekoverzichtartikelen."
-   },
-   "labels": [
-    "databricks-weekoverzicht",
-    "genie-mcp",
-    "agent-skills",
-    "service-policies"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "release",
-    "pts": 1
-   },
-   "project_ref": {
-    "fase": 5,
-    "quote": "Voor Dataflow kun je in fase 5 zo in je bundel vastleggen hoe lang een query op een warehouse mag duren.",
-    "why": "Statement timeouts zijn in te stellen in een bundel, het onderwerp van fase 5."
-   }
-  },
-  {
    "id": "cdd3a17ed9ed",
    "title": "A checklist for getting the most out of dbt State",
    "url": "https://docs.getdbt.com/blog/checklist-get-the-most-from-dbt-state",
@@ -967,6 +855,118 @@
     "fase": 5,
     "quote": "Voor Dataflow past dit bij fase 5, waar je nu je eerste DAB-job bouwt",
     "why": "Het artikel gaat over hoe je dbt-runs orkestreert en jobs samenvoegt, en dat is waar je in fase 5 mee bezig bent."
+   }
+  },
+  {
+   "id": "216eab677a97",
+   "title": "Azure Databricks: wat is er nieuw in week 47",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W47",
+   "source_id": "azure_databricks_release_notes",
+   "published_at": "2026-11-22T23:59:59Z",
+   "date_note": "De release notes in de werklijst noemen geen datum per melding; alle meldingen vallen in week 47 (16–22 november 2026).",
+   "fetched_at": "2026-12-01T03:13:30.229128Z",
+   "summary": "In week 47 worden MCP-tools in Genie Agents en de Genie Code CLI algemeen beschikbaar. Skills uit Unity Catalog kun je in bèta delen, en service policies beoordelen antwoorden nu standaard al tijdens het streamen.",
+   "personal_relevance": "MCP-tools in Genie Agents en deelbare skills maken het makkelijker om een agent op je eigen Gold-data aan andere systemen en teams te koppelen.",
+   "experiment": "Kijk in een proefwerkruimte welke externe MCP-servers in Unity Gateway staan en koppel er één aan een Genie Agent op een kleine openbare dataset. Stel daarna een vraag die zowel de tabel als de MCP-tool nodig heeft, zonder werkdata.",
+   "limitations": [
+    "Skills delen, tag-propagatie op klassieke compute en policies op embeddings zijn nog bèta.",
+    "Dit overzicht is gemaakt uit de korte teksten van de release notes; details per functie staan in de documentatie.",
+    "Of deze functies in Databricks Free Edition werken, staat niet in de release notes."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Azure Databricks release notes (week 47)",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W47"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "ai_agents_rag",
+    "data_governance_privacy",
+    "databricks_data_engineering"
+   ],
+   "groups": [
+    "ai_context",
+    "agents",
+    "kwaliteit",
+    "databricks"
+   ],
+   "relevance_score": 97,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.39,
+    "source": 1.0,
+    "quality": 0.62,
+    "feedback": 0.01,
+    "fit": 0.25,
+    "project": 0.08
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-23T03:23:10Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "MCP-tools in Genie Agents zijn GA, en skills kun je nu delen",
+   "story": [
+    "Eerst twee dingen waar je zelf op moet letten. Gebruik je service policies (regels die modeluitvoer controleren), dan beoordelen die nu standaard tijdens het streamen, ook bestaande policies. Tekst die al naar de gebruiker is gegaan, kan dan niet meer worden teruggehaald. Wil je dat het hele antwoord eerst wordt gecontroleerd, kies dan Full response evaluation. Daarnaast vraagt de GitHub-app van Azure Databricks binnenkort schrijfrechten op pull requests, zodat Genie Code en Genie ZeroOps pull requests voor je kunnen maken.",
+    "Voor AI op je eigen data is het grootste nieuws dat MCP-tools in Genie Agents algemeen beschikbaar (GA) zijn. Een maker van een agent kan nu externe MCP-servers koppelen die in Unity Gateway zijn geregistreerd, naast de connectoren van Databricks zelf. Het werkt als een stekkerdoos: de agent beantwoordt vragen uit je tabellen en metric views, en kan via zo'n stekker ook een ander systeem raadplegen. Ook de Genie Code CLI, de codeeragent in de terminal, is nu GA. Beheerders houden één budget bij voor de CLI en de werkruimte samen.",
+    "Skills worden deelbaar. Een aanbieder kan skills uit Unity Catalog in bèta toevoegen aan een share in OpenSharing of aan een vermelding in de Azure Databricks Marketplace. Een ontvanger op Databricks krijgt dan alleen-lezen toegang tot elke gedeelde skill. Zo kan een team een vaste werkwijze voor een agent één keer vastleggen en aan anderen geven, net als een tabel.",
+    "Ook governance gaat een stap verder. Governed tags op een brontabel gaan in bèta nu ook mee naar afgeleide tabellen en views op klassieke compute met Runtime 19 of hoger, niet alleen op serverless. En service policies kunnen in bèta ook de invoer voor embeddings controleren: gevoelige data maskeren of het verzoek weigeren voordat het model draait.",
+    "Tot slot een paar dingen voor het platform zelf. Een maximale looptijd voor queries per SQL-warehouse (statement timeout) is GA en stel je in via het veld statement_timeout, onder meer in een bundel. Voor Dataflow kun je in fase 5 zo in je bundel vastleggen hoe lang een query op een warehouse mag duren. Verder kun je de bewaartermijn van systeemtabellen nu zelf kiezen (GA), en zijn de Lakebase streaming sink en versie 2 van ai_forecast algemeen beschikbaar."
+   ],
+   "key_facts": [
+    "Week 47 (16–22 november 2026), gedrag gewijzigd: modeluitvoer-policies in service policies evalueren standaard tijdens het streamen, ook bestaande policies; vrijgegeven tekst kan niet worden teruggeroepen. Full response evaluation buffert het antwoord (streaming responses: Beta).",
+    "Week 47, aangekondigd: de Azure Databricks GitHub-app gaat Read and write access to pull requests vragen, zodat Genie Code en Genie ZeroOps pull requests kunnen maken en beheren.",
+    "Week 47 (GA): MCP tools in Genie Agents; makers kunnen externe MCP-servers koppelen die in Unity Gateway zijn geregistreerd, naast connectoren van Databricks.",
+    "Week 47 (GA): Genie Code CLI, beheerd zoals Genie Code in de werkruimte, met één Genie Code-budget voor CLI en werkruimte (bèta sinds 6 oktober 2026).",
+    "Week 47 (Beta): Unity Catalog agent skills delen via OpenSharing-shares en Azure Databricks Marketplace; Databricks-naar-Databricks-ontvangers krijgen alleen-lezen toegang. Governed tag propagation werkt nu ook op klassieke compute met Databricks Runtime 19 of hoger (Beta). Service policies op embedding-invoer (Beta).",
+    "Week 47 (GA): warehouse-level statement timeouts via statement_timeout in de SQL warehouses API, SDK's, Terraform of bundels; bewaartermijn systeemtabellen instelbaar van 30 tot 3.650 dagen (eerste 395 dagen gratis); Lakebase streaming sink met Trigger.AvailableNow() op serverless; ai_forecast versie 2."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "service policies",
+     "explanation": "Regels in Databricks die verzoeken aan en antwoorden van een model controleren, bijvoorbeeld gevoelige data maskeren of onveilige inhoud weigeren."
+    },
+    {
+     "term": "MCP-servers",
+     "explanation": "Programmaatjes die tools aanbieden via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    },
+    {
+     "term": "OpenSharing",
+     "explanation": "Het open deelprotocol van Databricks waarmee je tabellen en nu ook skills aan een ander deelt zonder kopie te maken."
+    },
+    {
+     "term": "Governed tags",
+     "explanation": "Tags in Unity Catalog met vaste regels over welke waarden mogen en wie ze mag zetten. Domeinen en certificering draaien erop."
+    },
+    {
+     "term": "embeddings",
+     "explanation": "Rijen getallen die de betekenis van een tekst vastleggen, zodat je teksten op betekenis kunt vergelijken en zoeken."
+    }
+   ],
+   "soort": "release",
+   "fit": {
+    "score": 0.75,
+    "why": "Weekoverzicht met nieuwe Genie- en agentfuncties, zoals je duimen bij de Genie Agents- en weekoverzichtartikelen."
+   },
+   "labels": [
+    "databricks-weekoverzicht",
+    "genie-mcp",
+    "agent-skills",
+    "service-policies"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "release",
+    "pts": 1
+   },
+   "project_ref": {
+    "fase": 5,
+    "quote": "Voor Dataflow kun je in fase 5 zo in je bundel vastleggen hoe lang een query op een warehouse mag duren.",
+    "why": "Statement timeouts zijn in te stellen in een bundel, het onderwerp van fase 5."
    }
   },
   {
@@ -1640,7 +1640,7 @@
    "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.67,
+    "recency": 0.66,
     "source": 0.68,
     "quality": 0.75,
     "feedback": 0.01,
@@ -1881,7 +1881,7 @@
    "relevance_score": 92,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.41,
+    "recency": 0.4,
     "source": 0.51,
     "quality": 0.63,
     "feedback": 0.03,
@@ -2206,137 +2206,6 @@
    }
   },
   {
-   "id": "bc63ef1a0f4b",
-   "title": "SQL: The Supply Chain Scanner Gets a Sequel",
-   "url": "https://www.databricks.com/blog/sql-supply-chain-scanner-gets-sequel",
-   "source_id": "databricks_blog",
-   "published_at": "2026-12-08T20:34:10Z",
-   "fetched_at": "2026-12-09T03:13:05.789840Z",
-   "summary": "Het beveiligingsteam van Databricks bewaart elk npm-pakket in Delta-tabellen, vervangt wachtrijen door tabellogica en laat agents alleen lezen. Een bruikbaar patroon voor elke agent op je dataplatform.",
-   "personal_relevance": "Concreet voorbeeld van een agent die zelf in je lakehouse werkt maar alleen mag lezen, met de grenzen in Unity Catalog en jobs.",
-   "experiment": "Bouw in een testschema een tabel met een paar verzonnen 'te verwerken' rijen en twee stapkolommen. Schrijf één job die rijen oppakt waar stap 1 klaar is en stap 2 leeg, en schrijf terug met MERGE. Draai hem twee keer en controleer dat er niets dubbel gebeurt.",
-   "limitations": [
-    "Het artikel bevat geen code; de patronen moet je zelf uitwerken.",
-    "Het gaat over beveiligingsonderzoek; de domeinkennis (npm, malware) is niet nodig om de patronen te gebruiken."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Blog: SQL: The Supply Chain Scanner Gets a Sequel",
-     "url": "https://www.databricks.com/blog/sql-supply-chain-scanner-gets-sequel"
-    }
-   ],
-   "topics": [
-    "data_architecture_modeling",
-    "ai_agents_rag",
-    "databricks_data_engineering",
-    "veilige_agents"
-   ],
-   "groups": [
-    "architectuur",
-    "agents",
-    "databricks"
-   ],
-   "relevance_score": 92,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.85,
-    "source": 0.85,
-    "quality": 0.73,
-    "feedback": -0.06,
-    "fit": 0.1,
-    "project": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-11T03:26:18Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Databricks jaagt op malware met Delta-tabellen en streng begrensde agents",
-   "story": [
-    "Het beveiligingsteam van Databricks speurt naar kwaadaardige pakketten in npm. Hun eerste scanner op AWS gooide de meeste data na één controle weg. De nieuwe versie, Malware Aquarium, bewaart alles in Delta-tabellen in Unity Catalog. Zo kunnen ze later nieuwe vragen stellen aan alle oude data.",
-    "Opvallend is hoe ze wachtrijen vervangen door tabellen. Elke stap pakt de rijen op waar de vorige stap klaar is en de eigen kolom nog leeg. Dubbel werk is geen probleem, omdat elke stap idempotent schrijft met MERGE op een vaste sleutel. Mislukt iets, dan maak je de kolom leeg en pakt de volgende ronde de rij weer op.",
-    "Jagen gebeurt met SQL-query's met een versienummer, op een vaste Delta-versie, zodat je revisies eerlijk kunt vergelijken. Na een melding over een aanval via GitHub Actions vond de eerste query 236 commits. Een bredere revisie vond er 11.072, omdat de aanvallers hun commitbericht hadden veranderd.",
-    "Bovenop draait een 'onderzoeksfabriek' van agents in Lakeflow Jobs. Eerst rekent gewone SQL controles uit; het model komt pas in actie als een controle faalt. De agent draait onder een eigen service principal, mag alleen lezen via een read-only SQL-tool en kan GitHub en Slack niet zelf bereiken. Hij zet berichten in een uitgaande tabel, die een apart proces doorstuurt.",
-    "Voor Dataflow is dit een goed voorbeeld voor fase 7: zo begrens je een eigen agent met een service principal en read-only SQL. Het patroon 'eerst SQL, dan pas het model' houdt bovendien de kosten laag."
-   ],
-   "key_facts": [
-    "Blog van Ariel Ropek en Databricks Threat Research, 8 december 2026; vervolg op een npm-malwarescanner op AWS die ongeveer 20.000 pakketten per dag ophaalde.",
-    "Malware Aquarium bewaart alles in Delta-tabellen in Unity Catalog, met schema's per domein (npm, github, corpus, detections, operations, factory).",
-    "Wachtrijen zijn vervangen door tabellogica: rijen oppakken waar de vorige kolom gevuld is en de eigen kolom leeg; idempotente MERGE op identiteit; foutafhandeling door een kolom leeg te maken.",
-    "GhostAction-zaak: revisie 1 vond 236 commits, revisie 2 18.421 en revisie 3 11.072; revisie 3 vond 8.310 repositories met een 'Add security audit workflow'-commit, revisie 1 geen.",
-    "Agentrollen draaien in Lakeflow Jobs; een conditietaak roept het model alleen aan als minstens één controle faalt.",
-    "Grenzen: eigen service principal die alleen naar het factory-schema mag schrijven, read-only SQL-tool met syntactische controle, geen directe toegang tot GitHub of Slack (outbox-tabel, elke 15 minuten doorgestuurd), geen pull requests of deploys.",
-    "Het artikel bevat geen code; alleen tabellen en beschrijvingen."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Een tabel als wachtrij: de YARA-stap pakt alleen de rijen op waar de vorige stap klaar is en de eigen stap nog leeg.",
-    "language": "sql",
-    "code": "CREATE TABLE releases (pakket TEXT, versie TEXT,\n                       metadata_klaar BOOLEAN, yara_klaar BOOLEAN);\nINSERT INTO releases VALUES\n  ('kleurtjes', '1.0.2', TRUE,  TRUE),\n  ('kleurtjes', '1.0.3', TRUE,  NULL),\n  ('datumhulp', '4.1.0', NULL,  NULL),\n  ('tekstknip', '0.9.0', TRUE,  NULL);\n\n-- Werk voor de YARA-stap: vorige stap klaar, eigen stap nog leeg\nSELECT pakket, versie\nFROM releases\nWHERE metadata_klaar IS NOT NULL\n  AND yara_klaar IS NULL\nORDER BY pakket;",
-    "result": {
-     "columns": [
-      "pakket",
-      "versie"
-     ],
-     "rows": [
-      [
-       "kleurtjes",
-       "1.0.3"
-      ],
-      [
-       "tekstknip",
-       "0.9.0"
-      ]
-     ]
-    },
-    "note": "De blog bevat zelf geen code; dit is het beschreven patroon in gewone SQL."
-   },
-   "terms": [
-    {
-     "term": "npm",
-     "explanation": "De grote openbare bibliotheek met JavaScript-pakketten die ontwikkelaars in hun software laden."
-    },
-    {
-     "term": "idempotent",
-     "explanation": "Twee keer uitvoeren geeft hetzelfde resultaat als één keer. Belangrijk bij opnieuw laden of opnieuw proberen."
-    },
-    {
-     "term": "MERGE",
-     "explanation": "Een SQL-opdracht die een rij bijwerkt als de sleutel al bestaat en anders toevoegt, in één stap."
-    },
-    {
-     "term": "Lakeflow Jobs",
-     "explanation": "De dienst in Databricks waarmee je taken zoals notebooks, SQL en pipelines op een schema of na elkaar laat draaien."
-    },
-    {
-     "term": "service principal",
-     "explanation": "Een technisch account voor een pipeline of app in plaats van een persoon, met eigen rechten. Zo hoeft er geen persoonlijk wachtwoord in een pipeline."
-    }
-   ],
-   "soort": "praktijk",
-   "fit": {
-    "score": 0.6,
-    "why": "Praktijk met concrete architectuur en agentgrenzen; je duimen gaan naar 'welke tools en hoe het werkt'."
-   },
-   "labels": [
-    "agent-sandbox",
-    "lakeflow-jobs",
-    "idempotente-verwerking"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "praktijk",
-    "pts": -6
-   },
-   "project_ref": {
-    "fase": 7,
-    "quote": "zo begrens je een eigen agent met een service principal en read-only SQL",
-    "why": "Fase 7 is een eigen agent met read-only SQL op Databricks."
-   }
-  },
-  {
    "id": "9fa51654bab7",
    "title": "Business Knowledge Is Still King: Agentic Data Analysis Without a Data Team",
    "url": "https://www.ssp.sh/blog/business-knowledge-still-king/",
@@ -2518,7 +2387,7 @@
    "relevance_score": 91,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.55,
+    "recency": 0.54,
     "source": 1.0,
     "quality": 0.62,
     "feedback": 0.01,
@@ -2873,6 +2742,137 @@
     "fase": 7,
     "quote": "Voor Dataflow is stap 07 direct bruikbaar in fase 7",
     "why": "Een kleine evalset hoort bij het bouwen van je eigen agent."
+   }
+  },
+  {
+   "id": "bc63ef1a0f4b",
+   "title": "SQL: The Supply Chain Scanner Gets a Sequel",
+   "url": "https://www.databricks.com/blog/sql-supply-chain-scanner-gets-sequel",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-08T20:34:10Z",
+   "fetched_at": "2026-12-09T03:13:05.789840Z",
+   "summary": "Het beveiligingsteam van Databricks bewaart elk npm-pakket in Delta-tabellen, vervangt wachtrijen door tabellogica en laat agents alleen lezen. Een bruikbaar patroon voor elke agent op je dataplatform.",
+   "personal_relevance": "Concreet voorbeeld van een agent die zelf in je lakehouse werkt maar alleen mag lezen, met de grenzen in Unity Catalog en jobs.",
+   "experiment": "Bouw in een testschema een tabel met een paar verzonnen 'te verwerken' rijen en twee stapkolommen. Schrijf één job die rijen oppakt waar stap 1 klaar is en stap 2 leeg, en schrijf terug met MERGE. Draai hem twee keer en controleer dat er niets dubbel gebeurt.",
+   "limitations": [
+    "Het artikel bevat geen code; de patronen moet je zelf uitwerken.",
+    "Het gaat over beveiligingsonderzoek; de domeinkennis (npm, malware) is niet nodig om de patronen te gebruiken."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Blog: SQL: The Supply Chain Scanner Gets a Sequel",
+     "url": "https://www.databricks.com/blog/sql-supply-chain-scanner-gets-sequel"
+    }
+   ],
+   "topics": [
+    "data_architecture_modeling",
+    "ai_agents_rag",
+    "databricks_data_engineering",
+    "veilige_agents"
+   ],
+   "groups": [
+    "architectuur",
+    "agents",
+    "databricks"
+   ],
+   "relevance_score": 91,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.84,
+    "source": 0.85,
+    "quality": 0.73,
+    "feedback": -0.06,
+    "fit": 0.1,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-11T03:26:18Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Databricks jaagt op malware met Delta-tabellen en streng begrensde agents",
+   "story": [
+    "Het beveiligingsteam van Databricks speurt naar kwaadaardige pakketten in npm. Hun eerste scanner op AWS gooide de meeste data na één controle weg. De nieuwe versie, Malware Aquarium, bewaart alles in Delta-tabellen in Unity Catalog. Zo kunnen ze later nieuwe vragen stellen aan alle oude data.",
+    "Opvallend is hoe ze wachtrijen vervangen door tabellen. Elke stap pakt de rijen op waar de vorige stap klaar is en de eigen kolom nog leeg. Dubbel werk is geen probleem, omdat elke stap idempotent schrijft met MERGE op een vaste sleutel. Mislukt iets, dan maak je de kolom leeg en pakt de volgende ronde de rij weer op.",
+    "Jagen gebeurt met SQL-query's met een versienummer, op een vaste Delta-versie, zodat je revisies eerlijk kunt vergelijken. Na een melding over een aanval via GitHub Actions vond de eerste query 236 commits. Een bredere revisie vond er 11.072, omdat de aanvallers hun commitbericht hadden veranderd.",
+    "Bovenop draait een 'onderzoeksfabriek' van agents in Lakeflow Jobs. Eerst rekent gewone SQL controles uit; het model komt pas in actie als een controle faalt. De agent draait onder een eigen service principal, mag alleen lezen via een read-only SQL-tool en kan GitHub en Slack niet zelf bereiken. Hij zet berichten in een uitgaande tabel, die een apart proces doorstuurt.",
+    "Voor Dataflow is dit een goed voorbeeld voor fase 7: zo begrens je een eigen agent met een service principal en read-only SQL. Het patroon 'eerst SQL, dan pas het model' houdt bovendien de kosten laag."
+   ],
+   "key_facts": [
+    "Blog van Ariel Ropek en Databricks Threat Research, 8 december 2026; vervolg op een npm-malwarescanner op AWS die ongeveer 20.000 pakketten per dag ophaalde.",
+    "Malware Aquarium bewaart alles in Delta-tabellen in Unity Catalog, met schema's per domein (npm, github, corpus, detections, operations, factory).",
+    "Wachtrijen zijn vervangen door tabellogica: rijen oppakken waar de vorige kolom gevuld is en de eigen kolom leeg; idempotente MERGE op identiteit; foutafhandeling door een kolom leeg te maken.",
+    "GhostAction-zaak: revisie 1 vond 236 commits, revisie 2 18.421 en revisie 3 11.072; revisie 3 vond 8.310 repositories met een 'Add security audit workflow'-commit, revisie 1 geen.",
+    "Agentrollen draaien in Lakeflow Jobs; een conditietaak roept het model alleen aan als minstens één controle faalt.",
+    "Grenzen: eigen service principal die alleen naar het factory-schema mag schrijven, read-only SQL-tool met syntactische controle, geen directe toegang tot GitHub of Slack (outbox-tabel, elke 15 minuten doorgestuurd), geen pull requests of deploys.",
+    "Het artikel bevat geen code; alleen tabellen en beschrijvingen."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Een tabel als wachtrij: de YARA-stap pakt alleen de rijen op waar de vorige stap klaar is en de eigen stap nog leeg.",
+    "language": "sql",
+    "code": "CREATE TABLE releases (pakket TEXT, versie TEXT,\n                       metadata_klaar BOOLEAN, yara_klaar BOOLEAN);\nINSERT INTO releases VALUES\n  ('kleurtjes', '1.0.2', TRUE,  TRUE),\n  ('kleurtjes', '1.0.3', TRUE,  NULL),\n  ('datumhulp', '4.1.0', NULL,  NULL),\n  ('tekstknip', '0.9.0', TRUE,  NULL);\n\n-- Werk voor de YARA-stap: vorige stap klaar, eigen stap nog leeg\nSELECT pakket, versie\nFROM releases\nWHERE metadata_klaar IS NOT NULL\n  AND yara_klaar IS NULL\nORDER BY pakket;",
+    "result": {
+     "columns": [
+      "pakket",
+      "versie"
+     ],
+     "rows": [
+      [
+       "kleurtjes",
+       "1.0.3"
+      ],
+      [
+       "tekstknip",
+       "0.9.0"
+      ]
+     ]
+    },
+    "note": "De blog bevat zelf geen code; dit is het beschreven patroon in gewone SQL."
+   },
+   "terms": [
+    {
+     "term": "npm",
+     "explanation": "De grote openbare bibliotheek met JavaScript-pakketten die ontwikkelaars in hun software laden."
+    },
+    {
+     "term": "idempotent",
+     "explanation": "Twee keer uitvoeren geeft hetzelfde resultaat als één keer. Belangrijk bij opnieuw laden of opnieuw proberen."
+    },
+    {
+     "term": "MERGE",
+     "explanation": "Een SQL-opdracht die een rij bijwerkt als de sleutel al bestaat en anders toevoegt, in één stap."
+    },
+    {
+     "term": "Lakeflow Jobs",
+     "explanation": "De dienst in Databricks waarmee je taken zoals notebooks, SQL en pipelines op een schema of na elkaar laat draaien."
+    },
+    {
+     "term": "service principal",
+     "explanation": "Een technisch account voor een pipeline of app in plaats van een persoon, met eigen rechten. Zo hoeft er geen persoonlijk wachtwoord in een pipeline."
+    }
+   ],
+   "soort": "praktijk",
+   "fit": {
+    "score": 0.6,
+    "why": "Praktijk met concrete architectuur en agentgrenzen; je duimen gaan naar 'welke tools en hoe het werkt'."
+   },
+   "labels": [
+    "agent-sandbox",
+    "lakeflow-jobs",
+    "idempotente-verwerking"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "praktijk",
+    "pts": -6
+   },
+   "project_ref": {
+    "fase": 7,
+    "quote": "zo begrens je een eigen agent met een service principal en read-only SQL",
+    "why": "Fase 7 is een eigen agent met read-only SQL op Databricks."
    }
   },
   {
@@ -3604,7 +3604,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.55,
+    "recency": 0.54,
     "source": 0.8,
     "quality": 0.57,
     "feedback": 0.03,
@@ -5002,134 +5002,6 @@
    }
   },
   {
-   "id": "d380e24c1978",
-   "title": "Combining Fabric Semantic Views",
-   "url": "https://blog.crossjoin.co.uk/2026/11/22/combining-fabric-semantic-views/",
-   "source_id": "chris_webb",
-   "published_at": "2026-11-22T17:09:43Z",
-   "fetched_at": "2026-11-23T03:13:13.044105Z",
-   "summary": "Chris Webb laat zien hoe je in Fabric twee semantic views combineert tot één Power BI-model, met een nieuwe maatstaf die over beide heen rekent.",
-   "personal_relevance": "Herbruikbare maatstaven over modellen heen raken direct aan je Power BI-werk en aan de vraag waar je definities vastlegt: in Fabric of in Unity Catalog.",
-   "experiment": "Volg Webbs voorbeeld in een Fabric-proefomgeving met twee kleine verzonnen tabellen (verkoop en targets) en kijk of de gecombineerde maatstaf in een rapport hetzelfde getal geeft als een handmatige berekening.",
-   "limitations": [
-    "De functie is net aangekondigd; de status (preview of GA) staat niet in de post.",
-    "Webb werkt bij Microsoft; de post is wel een eigen proef met concrete stappen.",
-    "Of semantic views ook met data uit Databricks of Unity Catalog werken, zegt de post niet."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Fabric semantic views (overzicht)",
-     "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/semantic-views-overview"
-    },
-    {
-     "label": "Een view hergebruiken in een ander lakehouse",
-     "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/semantic-views-consume#reuse-a-view-in-another-lakehouse"
-    }
-   ],
-   "topics": [
-    "powerbi_semantic_models",
-    "data_architecture_modeling"
-   ],
-   "groups": [
-    "overig",
-    "architectuur"
-   ],
-   "relevance_score": 86,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.38,
-    "source": 0.68,
-    "quality": 0.7,
-    "fit": 0.2
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-24T03:26:39Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Webb: Fabric semantic views stapel je op elkaar zonder iets te kopiëren",
-   "story": [
-    "Microsoft kondigde op Ignite de Fabric semantic views aan. Chris Webb, die bij Microsoft in het Fabric CAT-team werkt, liet een week later zien wat hij er het mooiste aan vindt: je kunt ze combineren. Zo hergebruik je tabellen, relaties en maatstaven uit een bestaand model, zonder data of definities te kopiëren.",
-    "Een semantic view beschrijf je in YAML: welke tabellen erin zitten, hoe ze samenhangen en welke maatstaven er zijn, in DAX. Fabric maakt daar een Direct Lake-model van. In Webbs voorbeeld beschrijft de ene view de verkoop, met de maatstaf SalesAmount. Een tweede view beschrijft de targets, met SalesTarget. Beide staan in een eigen lakehouse.",
-    "Dan komt de truc. In een derde lakehouse maakt hij snelkoppelingen (shortcuts) naar de tabellen en naar de twee views. De nieuwe view voegt alleen één relatie toe, van targets naar medewerker, en één maatstaf: SalesPctTarget, met DIVIDE([SalesAmount],[SalesTarget]). Het resultaat is één model met alles uit beide views erin. Een rapport erop rekent over beide lakehouses heen.",
-    "Webb vindt dit een oplossing voor een oud probleem. Samengestelde modellen (composite models) moesten maatstaven al herbruikbaar maken, maar dat lukte volgens hem nooit echt. Voor jou lijkt het op metric views in Unity Catalog: één keer definiëren, overal hergebruiken. Het verschil is dat dit binnen Fabric leeft. Webb noemt het zelf nog 'heel vroeg', en een lezer kreeg het combineren niet meteen werkend."
-   ],
-   "key_facts": [
-    "Fabric semantic views zijn aangekondigd op Microsoft Ignite in november 2026; de post is van 22 november 2026.",
-    "Een semantic view wordt in YAML beschreven met datasets, relationships en metrics; de metrics in het voorbeeld zijn in DAX.",
-    "Elke semantic view levert een Direct Lake semantisch model op.",
-    "Je combineert views door in een nieuw lakehouse shortcuts naar de tabellen en naar bestaande semantic views te maken; de nieuwe view voegt alleen extra relaties en metrics toe.",
-    "Voorbeeldmaatstaf: SalesPctTarget = DIVIDE([SalesAmount],[SalesTarget]), die maatstaven uit beide onderliggende views gebruikt.",
-    "Webb: 'It's still very early days for semantic views'; een lezer meldde problemen, waarop Webb zei dat hij soms het model moest verwijderen en opnieuw publiceren."
-   ],
-   "article_type": "opinie",
-   "author": "Chris Webb, Fabric CAT-team bij Microsoft, bekende Power BI-blogger",
-   "showcase": {
-    "caption": "Wat de gecombineerde view uitrekent: verkoop en targets komen uit twee verschillende tabellen, en via de medewerker reken je het percentage van het target uit.",
-    "language": "sql",
-    "code": "SELECT e.Name,\n  s.SalesAmount,\n  t.SalesTarget,\n  ROUND(s.SalesAmount / t.SalesTarget, 2) AS SalesPctTarget\nFROM employee e\nJOIN (SELECT EmployeeID, SUM(SalesAmount) AS SalesAmount\n      FROM sales GROUP BY EmployeeID) s USING (EmployeeID)\nJOIN (SELECT EmployeeID, SUM(SalesTarget) AS SalesTarget\n      FROM targets GROUP BY EmployeeID) t USING (EmployeeID)\nORDER BY e.Name;",
-    "result": {
-     "columns": [
-      "Name",
-      "SalesAmount",
-      "SalesTarget",
-      "SalesPctTarget"
-     ],
-     "rows": [
-      [
-       "Anna",
-       2000,
-       2500,
-       0.8
-      ],
-      [
-       "Bram",
-       1500,
-       1200,
-       1.25
-      ],
-      [
-       "Chris",
-       1100,
-       1000,
-       1.1
-      ]
-     ]
-    },
-    "note": "Zo werkt het idee in gewone SQL. In een semantic view schrijf je dit als YAML met DAX-maatstaven, zoals DIVIDE([SalesAmount],[SalesTarget]); die notatie staat in de Fabric-documentatie."
-   },
-   "terms": [
-    {
-     "term": "semantic views",
-     "explanation": "Een nieuw object in Microsoft Fabric waarin je in YAML tabellen, relaties en maatstaven vastlegt. Fabric maakt er een Power BI-model van."
-    },
-    {
-     "term": "Direct Lake",
-     "explanation": "Een verbindingsmodus in Power BI die de Delta-bestanden in OneLake direct leest, zonder de data eerst te importeren en zonder bij elke klik een query naar de bron."
-    },
-    {
-     "term": "shortcuts",
-     "explanation": "Snelkoppelingen in OneLake: een verwijzing naar data of een object op een andere plek, zodat je het kunt gebruiken zonder te kopiëren."
-    },
-    {
-     "term": "composite models",
-     "explanation": "Power BI-modellen die meerdere bronnen of bestaande modellen samenvoegen. Bedoeld om hergebruik mogelijk te maken."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.7,
-    "why": "Praktisch stuk over herbruikbare maatstaven richting Power BI, zoals je duim omhoog bij metric views als Power BI-model."
-   },
-   "labels": [
-    "fabric-semantic-views",
-    "vaste-metric-definities",
-    "semantische-laag"
-   ]
-  },
-  {
    "id": "67b79f31be0e",
    "title": "Why a semantic layer is the difference between a 96% and an 80% accurate AI analyst",
    "url": "https://www.getdbt.com/blog/semantic-layer-ai-analyst-accuracy",
@@ -5158,7 +5030,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.11,
+    "recency": 0.1,
     "source": 0.85,
     "quality": 0.5,
     "feedback": 0.03,
@@ -5654,6 +5526,134 @@
    ]
   },
   {
+   "id": "d380e24c1978",
+   "title": "Combining Fabric Semantic Views",
+   "url": "https://blog.crossjoin.co.uk/2026/11/22/combining-fabric-semantic-views/",
+   "source_id": "chris_webb",
+   "published_at": "2026-11-22T17:09:43Z",
+   "fetched_at": "2026-11-23T03:13:13.044105Z",
+   "summary": "Chris Webb laat zien hoe je in Fabric twee semantic views combineert tot één Power BI-model, met een nieuwe maatstaf die over beide heen rekent.",
+   "personal_relevance": "Herbruikbare maatstaven over modellen heen raken direct aan je Power BI-werk en aan de vraag waar je definities vastlegt: in Fabric of in Unity Catalog.",
+   "experiment": "Volg Webbs voorbeeld in een Fabric-proefomgeving met twee kleine verzonnen tabellen (verkoop en targets) en kijk of de gecombineerde maatstaf in een rapport hetzelfde getal geeft als een handmatige berekening.",
+   "limitations": [
+    "De functie is net aangekondigd; de status (preview of GA) staat niet in de post.",
+    "Webb werkt bij Microsoft; de post is wel een eigen proef met concrete stappen.",
+    "Of semantic views ook met data uit Databricks of Unity Catalog werken, zegt de post niet."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Fabric semantic views (overzicht)",
+     "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/semantic-views-overview"
+    },
+    {
+     "label": "Een view hergebruiken in een ander lakehouse",
+     "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/semantic-views-consume#reuse-a-view-in-another-lakehouse"
+    }
+   ],
+   "topics": [
+    "powerbi_semantic_models",
+    "data_architecture_modeling"
+   ],
+   "groups": [
+    "overig",
+    "architectuur"
+   ],
+   "relevance_score": 85,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.38,
+    "source": 0.68,
+    "quality": 0.7,
+    "fit": 0.2
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-24T03:26:39Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Webb: Fabric semantic views stapel je op elkaar zonder iets te kopiëren",
+   "story": [
+    "Microsoft kondigde op Ignite de Fabric semantic views aan. Chris Webb, die bij Microsoft in het Fabric CAT-team werkt, liet een week later zien wat hij er het mooiste aan vindt: je kunt ze combineren. Zo hergebruik je tabellen, relaties en maatstaven uit een bestaand model, zonder data of definities te kopiëren.",
+    "Een semantic view beschrijf je in YAML: welke tabellen erin zitten, hoe ze samenhangen en welke maatstaven er zijn, in DAX. Fabric maakt daar een Direct Lake-model van. In Webbs voorbeeld beschrijft de ene view de verkoop, met de maatstaf SalesAmount. Een tweede view beschrijft de targets, met SalesTarget. Beide staan in een eigen lakehouse.",
+    "Dan komt de truc. In een derde lakehouse maakt hij snelkoppelingen (shortcuts) naar de tabellen en naar de twee views. De nieuwe view voegt alleen één relatie toe, van targets naar medewerker, en één maatstaf: SalesPctTarget, met DIVIDE([SalesAmount],[SalesTarget]). Het resultaat is één model met alles uit beide views erin. Een rapport erop rekent over beide lakehouses heen.",
+    "Webb vindt dit een oplossing voor een oud probleem. Samengestelde modellen (composite models) moesten maatstaven al herbruikbaar maken, maar dat lukte volgens hem nooit echt. Voor jou lijkt het op metric views in Unity Catalog: één keer definiëren, overal hergebruiken. Het verschil is dat dit binnen Fabric leeft. Webb noemt het zelf nog 'heel vroeg', en een lezer kreeg het combineren niet meteen werkend."
+   ],
+   "key_facts": [
+    "Fabric semantic views zijn aangekondigd op Microsoft Ignite in november 2026; de post is van 22 november 2026.",
+    "Een semantic view wordt in YAML beschreven met datasets, relationships en metrics; de metrics in het voorbeeld zijn in DAX.",
+    "Elke semantic view levert een Direct Lake semantisch model op.",
+    "Je combineert views door in een nieuw lakehouse shortcuts naar de tabellen en naar bestaande semantic views te maken; de nieuwe view voegt alleen extra relaties en metrics toe.",
+    "Voorbeeldmaatstaf: SalesPctTarget = DIVIDE([SalesAmount],[SalesTarget]), die maatstaven uit beide onderliggende views gebruikt.",
+    "Webb: 'It's still very early days for semantic views'; een lezer meldde problemen, waarop Webb zei dat hij soms het model moest verwijderen en opnieuw publiceren."
+   ],
+   "article_type": "opinie",
+   "author": "Chris Webb, Fabric CAT-team bij Microsoft, bekende Power BI-blogger",
+   "showcase": {
+    "caption": "Wat de gecombineerde view uitrekent: verkoop en targets komen uit twee verschillende tabellen, en via de medewerker reken je het percentage van het target uit.",
+    "language": "sql",
+    "code": "SELECT e.Name,\n  s.SalesAmount,\n  t.SalesTarget,\n  ROUND(s.SalesAmount / t.SalesTarget, 2) AS SalesPctTarget\nFROM employee e\nJOIN (SELECT EmployeeID, SUM(SalesAmount) AS SalesAmount\n      FROM sales GROUP BY EmployeeID) s USING (EmployeeID)\nJOIN (SELECT EmployeeID, SUM(SalesTarget) AS SalesTarget\n      FROM targets GROUP BY EmployeeID) t USING (EmployeeID)\nORDER BY e.Name;",
+    "result": {
+     "columns": [
+      "Name",
+      "SalesAmount",
+      "SalesTarget",
+      "SalesPctTarget"
+     ],
+     "rows": [
+      [
+       "Anna",
+       2000,
+       2500,
+       0.8
+      ],
+      [
+       "Bram",
+       1500,
+       1200,
+       1.25
+      ],
+      [
+       "Chris",
+       1100,
+       1000,
+       1.1
+      ]
+     ]
+    },
+    "note": "Zo werkt het idee in gewone SQL. In een semantic view schrijf je dit als YAML met DAX-maatstaven, zoals DIVIDE([SalesAmount],[SalesTarget]); die notatie staat in de Fabric-documentatie."
+   },
+   "terms": [
+    {
+     "term": "semantic views",
+     "explanation": "Een nieuw object in Microsoft Fabric waarin je in YAML tabellen, relaties en maatstaven vastlegt. Fabric maakt er een Power BI-model van."
+    },
+    {
+     "term": "Direct Lake",
+     "explanation": "Een verbindingsmodus in Power BI die de Delta-bestanden in OneLake direct leest, zonder de data eerst te importeren en zonder bij elke klik een query naar de bron."
+    },
+    {
+     "term": "shortcuts",
+     "explanation": "Snelkoppelingen in OneLake: een verwijzing naar data of een object op een andere plek, zodat je het kunt gebruiken zonder te kopiëren."
+    },
+    {
+     "term": "composite models",
+     "explanation": "Power BI-modellen die meerdere bronnen of bestaande modellen samenvoegen. Bedoeld om hergebruik mogelijk te maken."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.7,
+    "why": "Praktisch stuk over herbruikbare maatstaven richting Power BI, zoals je duim omhoog bij metric views als Power BI-model."
+   },
+   "labels": [
+    "fabric-semantic-views",
+    "vaste-metric-definities",
+    "semantische-laag"
+   ]
+  },
+  {
    "id": "89fabf4c9972",
    "title": "The enterprise guide to securing coding agents",
    "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
@@ -5908,7 +5908,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.89,
+    "recency": 0.88,
     "source": 0.6,
     "quality": 0.57,
     "feedback": -0.02,
@@ -6299,7 +6299,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.55,
+    "recency": 0.54,
     "source": 0.51,
     "quality": 0.55,
     "feedback": 0.02,
@@ -7309,7 +7309,7 @@
    "relevance_score": 81,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.21,
+    "recency": 0.2,
     "source": 0.68,
     "quality": 0.62,
     "feedback": 0.01,
@@ -7540,7 +7540,7 @@
    "relevance_score": 81,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.43,
+    "recency": 0.42,
     "source": 0.68,
     "quality": 0.47,
     "feedback": 0.01,
@@ -17341,6 +17341,15 @@
  "runs": {
   "date": "2026-12-12",
   "tasks": {
+   "inhalen": {
+    "status": "ok",
+    "summary": "niets in te halen",
+    "finished_at": "2026-12-12T06:27:50Z",
+    "problems": [],
+    "counts": {
+     "ingehaald": 0
+    }
+   },
    "uitleggen": {
     "status": "ok",
     "summary": "2 artikelen uitgelegd (1 met voorbeeld), 4 overgeslagen; vers opgehaald, werklijst nu leeg.",
@@ -17477,7 +17486,7 @@
   "kinds": {
    "praktijk": 0.51,
    "praktisch": 0.83,
-   "achtergrond": 0.56,
+   "achtergrond": 0.55,
    "aankondiging": 0.93,
    "mening": 0.32,
    "release": 0.56
@@ -17570,11 +17579,11 @@
   "per_group": {
    "claude": 16,
    "overig": 7,
-   "ai_context": 31,
    "dbt": 7,
+   "ai_context": 31,
    "agents": 9,
-   "architectuur": 4,
-   "kwaliteit": 1
+   "kwaliteit": 1,
+   "architectuur": 4
   },
   "per_source": {
    "claude_blog": 13,
@@ -17585,8 +17594,8 @@
    "simon_spati": 3,
    "dbt_labs_blog": 10,
    "simon_whiteley": 4,
-   "chris_webb": 2,
    "anthropic_engineering": 1,
+   "chris_webb": 2,
    "fabric_blog": 2,
    "dbt_core_releases": 1,
    "simon_willison": 1,
