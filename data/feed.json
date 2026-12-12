@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-12T03:13:13.782727Z",
+ "generated_at": "2026-12-12T03:21:32.415554Z",
  "mode": "live",
- "mode_note": "Alle feeds zijn opgehaald.",
- "last_article_added_at": "2026-12-11T06:34:52Z",
+ "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
+ "last_article_added_at": "2026-12-12T03:40:00Z",
  "last_successful_update": "2026-12-12T03:13:13.782727Z",
  "groups": [
   {
@@ -3886,6 +3886,115 @@
    }
   },
   {
+   "id": "75254ffbb50b",
+   "title": "Instructed-Retriever-2: frontier-quality search across enterprise data",
+   "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-11T16:00:00Z",
+   "fetched_at": "2026-12-11T17:10:46.162383Z",
+   "summary": "Databricks heeft Instructed-Retriever-2 gemaakt: een klein zoekmodel dat voor een agent zoekvragen schrijft en de beste stukken bewijs teruggeeft. Het zit al in Genie Agents en Genie One.",
+   "personal_relevance": "Laat zien wat er achter het zoeken van Genie zit, en waarom goede metadata en documenten in Unity Catalog bepalen of een agent het juiste vindt.",
+   "experiment": "Zet in een testwerkruimte een paar openbare pdf's (bijvoorbeeld KNMI-rapporten) in een volume en stel Genie One vragen die alleen met die documenten te beantwoorden zijn. Noteer welke bron het noemt en of die klopt.",
+   "limitations": [
+    "Alle cijfers zijn eigen metingen van Databricks, deels op interne benchmarks.",
+    "Status, prijs en beschikbaarheid in Free Edition staan niet in het artikel.",
+    "Je kunt het model niet los aanroepen; het werkt binnen Genie."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Genie Agents: concepten",
+     "url": "https://docs.databricks.com/aws/en/genie-agents/concepts"
+    },
+    {
+     "label": "Genie One: externe bronnen",
+     "url": "https://docs.databricks.com/aws/en/genie-one/external-sources"
+    },
+    {
+     "label": "Genie Agents: zoeken in volumes",
+     "url": "https://docs.databricks.com/aws/en/genie-agents/volumes"
+    },
+    {
+     "label": "ai_prep_search",
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_prep_search"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "ai_agents_rag",
+    "ai_context_engineering"
+   ],
+   "groups": [
+    "ai_context",
+    "agents"
+   ],
+   "relevance_score": 88,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.98,
+    "source": 0.85,
+    "quality": 0.53,
+    "feedback": -0.03,
+    "fit": 0.15
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-12T03:40:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Klein zoekmodel zoekt voor Genie in tabellen, volumes en Slack",
+   "story": [
+    "Databricks heeft een nieuw zoekmodel gemaakt: Instructed-Retriever-2. Het is een klein model dat maar één ding doet: zoeken in de data van een bedrijf. Een grote agent roept het aan als hulpje en krijgt alleen de best passende stukken terug. Het model werkt volgens Databricks al achter de zoekfunctie van Genie Agents en Genie One.",
+    "Het zoekt op drie plekken. In de werkruimte zoekt het naar tabellen, dashboards en Genie Agents. Het zoekt ook in documenten, zoals bestanden in volumes van Unity Catalog. En via MCP zoekt het in apps als Slack, Jira, Confluence en Google Drive. Het model schrijft zelf de zoekvragen en zet de resultaten daarna op volgorde (reranking).",
+    "Hoe grondig het zoekt, kun je instellen met 'wide' en 'deep'. Wide is breed zoeken: meerdere zoekvragen tegelijk, wat ongeveer een halve seconde extra kost. Deep is doorvragen: het model bedenkt nieuwe zoekvragen op basis van wat het al vond, en elke extra ronde kost zo'n 4 seconden. Vergelijk het met een bibliothecaris die eerst in vijf kasten tegelijk kijkt en daarna gericht verder zoekt.",
+    "Databricks meldt dat het model in de zwaarste stand op de eigen zoekindex het best scoort van alle geteste modellen. Het zou dan sneller zijn dan Claude Opus 5.5 en GPT-6.2 Sol, tegen een fractie van de kosten. Bij zoeken in de inhoud van documenten loopt het wel net achter. Het gaat om eigen metingen van Databricks, deels op interne benchmarks.",
+    "Voor jou is dit vooral achtergrond bij Genie: hoe beter het zoekdeel, hoe vaker een agent de juiste tabel of het juiste document vindt. Goede beschrijvingen bij je tabellen en documenten in Unity Catalog blijven daarbij de basis. Een status (preview of GA) of een losse API noemt het artikel niet."
+   ],
+   "key_facts": [
+    "Blog van het Databricks AI Research Team, 11 december 2026.",
+    "Instructed-Retriever-2 zoekt in werkruimte-onderdelen (tabellen, dashboards, Genie Agents), documenten (zoals bestanden in Unity Catalog-volumes) en apps via MCP (Slack, Jira, Confluence, Google Drive).",
+    "Het model zit volgens het artikel in de zoekfunctie van Genie Agents en Genie One en verwerkt sinds de lancering miljarden tokens per dag.",
+    "Wide-zoeken kost ongeveer 0,5 seconde extra; elke extra deep-ronde ongeveer 4 seconden. Getest in de standen 10×1 en 5×2.",
+    "In stand 5×2 heeft het de hoogste score op Databricks' IR Search Index van alle geteste modellen; bij zoeken in inhoud scoort het 58,8, 1,1 punt achter Gemini 4 Neon.",
+    "Elke aanroep is 1,5 keer sneller dan bij Instructed-Retriever-1. Het artikel noemt geen status en geen code of API."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "Genie Agents",
+     "explanation": "AI-agents in Databricks die vragen in gewone taal beantwoorden op je tabellen en metric views in Unity Catalog."
+    },
+    {
+     "term": "Genie One",
+     "explanation": "De algemene Genie-assistent van Databricks die over al je data heen werkt, in plaats van over één afgebakende verzameling tabellen."
+    },
+    {
+     "term": "MCP",
+     "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
+    },
+    {
+     "term": "reranking",
+     "explanation": "Gevonden zoekresultaten opnieuw op volgorde zetten, zodat de best passende bovenaan komen voordat een agent ze leest."
+    }
+   ],
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.65,
+    "why": "Genie dat zoekt in documenten en tabellen, zoals je duim bij Genie Agents die pdf's uit volumes lezen."
+   },
+   "labels": [
+    "genie-agents",
+    "rag-op-delta",
+    "agentisch-zoeken"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "databricks_blog",
+    "pts": -3
+   }
+  },
+  {
    "id": "ceb4b784fbab",
    "title": "How KOHO built a Claude-powered self-serve analytics tool on years of dbt governance",
    "url": "https://www.getdbt.com/blog/claude-self-serve-analytics-dbt-governance",
@@ -4508,6 +4617,148 @@
    }
   },
   {
+   "id": "3d0c0b8b0000",
+   "title": "How Traackr built AI-native creator marketing on Databricks",
+   "url": "https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-11T21:00:00Z",
+   "fetched_at": "2026-12-12T03:13:15.588013Z",
+   "summary": "Traackr bouwde in zeven maanden één beheerde datalaag op Databricks. Hun AI-strateeg, API, MCP-server en Genie Agents lezen allemaal dezelfde definities.",
+   "personal_relevance": "Laat concreet zien hoe je één set definities op Gold-data deelt met een API, een MCP-server en agents, met dagelijkse kwaliteitscontrole op de AI-uitkomsten.",
+   "experiment": "Maak op een kleine openbare dataset (bijvoorbeeld KNMI) een tabel met AI-samenvattingen en laat een tweede model elke samenvatting een score geven. Bouw er een query naast die per dag de gemiddelde score toont, zoals hieronder.",
+   "limitations": [
+    "Klantverhaal van Databricks; alle cijfers zijn eigen opgaven van Traackr.",
+    "Geen code, schema's, modelnamen of kosten in het artikel.",
+    "Hoe de golden dataset en de beoordelaars precies werken, staat er niet in."
+   ],
+   "availability_status": "onbekend",
+   "topics": [
+    "ai_on_data_platform",
+    "ai_agents_rag",
+    "ai_evaluation_observability"
+   ],
+   "groups": [
+    "ai_context",
+    "agents"
+   ],
+   "relevance_score": 87,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.99,
+    "source": 0.85,
+    "quality": 0.53,
+    "feedback": -0.06,
+    "fit": -0.05,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-12T03:40:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Eén laag met vaste definities voor app, API, MCP-server en agents",
+   "story": [
+    "Traackr maakt software voor marketing met influencers. Het bedrijf bouwde in zeven maanden zijn data- en AI-basis opnieuw op Databricks. Het doel: één beheerde laag, zodat de app, de API, een MCP-server en AI-agents allemaal hetzelfde antwoord geven. Eerder rekende elk onderdeel zijn eigen cijfers uit.",
+    "De data volgt een medaillonopzet. Ruwe data uit hun product, sociale media en externe leveranciers wordt opgeschoond. Daarna wordt het één model van makers, berichten, merken en campagnes. Daarbovenop verrijkt AI de data: een snel, goedkoop tekstmodel vat berichten samen en herkent merken en sentiment, een beeldmodel bekijkt foto's en video, en een model met een groot contextvenster vat hele campagnes samen.",
+    "Alle AI-aanroepen lopen via Unity Gateway. Die stuurt elke aanroep naar een vast model, labelt hem per functie en houdt kwaliteit, snelheid en kosten bij. Valt een aanbieder uit, dan neemt een tweede het over. Aparte AI-beoordelaars (LLM-as-judge) geven de uitkomsten elke dag een score. Zo zie je, net als bij dbt-tests, wanneer een onderdeel achteruitgaat.",
+    "De toepassingen komen op drie manieren bij gebruikers. Klanten krijgen dagelijkse aanbevelingen van de AI-strateeg Abigail. Ze halen inzichten op via een API op Lakebase, die het vroegere reverse ETL naar andere databases vervangt. En via de MCP-server kan hun eigen AI-assistent met hun data werken. Intern stellen medewerkers vragen aan Genie Agents, één per datadomein, elk getest met een golden dataset.",
+    "Voor Dataflow is dit een goed voorbeeld voor fase 7: een MCP-server die op dezelfde beheerde Gold-data en definities draait als je rapporten. Let wel op: dit is een klantverhaal van Databricks. Alle cijfers komen van Traackr zelf, en code of modelnamen staan er niet in."
+   ],
+   "key_facts": [
+    "Blog op de Databricks-site, 11 december 2026, door Bryan Warner en Ramzi Saba.",
+    "Traackr bouwde ongeveer zeven maanden (sinds april 2026); AI-strateeg Abigail ging in september 2026 live.",
+    "Gebruikte onderdelen: medaillonopzet, Unity Gateway (routering, labels per functie, terugval naar tweede aanbieder), Unity Catalog (toegang tot AI-aanroepen), Genie Agents per datadomein, Lakebase voor de klant-API. Lakehouse RT wordt nog onderzocht.",
+    "Meer dan 50 pipelines en 140 geautomatiseerde workflows; ongeveer 80.000 workflowruns per maand.",
+    "Bijna 10 miljoen AI-aanroepen in 90 dagen; meer dan 100.000 AI-interacties getraced sinds juli 2026.",
+    "40 medewerkers stelden in 90 dagen meer dan 5.000 vragen aan Genie Agents; Traackr wil Genie Agents in 2027 openstellen voor klanten."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Zo houd je dagelijks de scores van een AI-beoordelaar bij per AI-functie, en zie je welke functie achteruitgaat.",
+    "language": "sql",
+    "code": "WITH oordelen(dag, functie, score) AS (VALUES\n  ('2026-12-10','samenvatting_post',0.92),('2026-12-10','samenvatting_post',0.88),\n  ('2026-12-10','merk_herkennen',0.81),('2026-12-10','merk_herkennen',0.79),\n  ('2026-12-11','samenvatting_post',0.90),('2026-12-11','samenvatting_post',0.94),\n  ('2026-12-11','merk_herkennen',0.62),('2026-12-11','merk_herkennen',0.58))\nSELECT dag, functie,\n       round(avg(score), 2) AS gem_score,\n       CASE WHEN avg(score) < 0.75 THEN 'controleren' ELSE 'ok' END AS status\nFROM oordelen\nGROUP BY dag, functie\nORDER BY dag, functie",
+    "result": {
+     "columns": [
+      "dag",
+      "functie",
+      "gem_score",
+      "status"
+     ],
+     "rows": [
+      [
+       "2026-12-10",
+       "merk_herkennen",
+       0.8,
+       "ok"
+      ],
+      [
+       "2026-12-10",
+       "samenvatting_post",
+       0.9,
+       "ok"
+      ],
+      [
+       "2026-12-11",
+       "merk_herkennen",
+       0.6,
+       "controleren"
+      ],
+      [
+       "2026-12-11",
+       "samenvatting_post",
+       0.92,
+       "ok"
+      ]
+     ]
+    },
+    "note": "Zo werkt het idee in gewone SQL; hoe Traackr de beoordelaars en scores precies opslaat, staat niet in het artikel."
+   },
+   "terms": [
+    {
+     "term": "MCP-server",
+     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    },
+    {
+     "term": "Unity Gateway",
+     "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd."
+    },
+    {
+     "term": "LLM-as-judge",
+     "explanation": "Een taalmodel dat de antwoorden van een ander model beoordeelt. Handig bij veel antwoorden, maar het kan dezelfde fouten maken."
+    },
+    {
+     "term": "Lakebase",
+     "explanation": "Een beheerde Postgres-database binnen Databricks voor apps en transacties, waarvan de data ook als Delta-tabel voor analyse beschikbaar komt."
+    },
+    {
+     "term": "golden dataset",
+     "explanation": "Een vaste verzameling echte voorbeelden met het juiste antwoord, waarmee je meet of een AI-toepassing goed werkt."
+    }
+   ],
+   "soort": "praktijk",
+   "fit": {
+    "score": 0.45,
+    "why": "Praktijkverhaal over agents zonder code, zoals de marketingagent en LangChain-stukken waar je een duim omlaag gaf."
+   },
+   "labels": [
+    "interne-ai-agents",
+    "unity-ai-gateway",
+    "llm-als-rechter",
+    "genie-agents"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "praktijk",
+    "pts": -6
+   },
+   "project_ref": {
+    "fase": 7,
+    "quote": "Voor Dataflow is dit een goed voorbeeld voor fase 7: een MCP-server die op dezelfde beheerde Gold-data en definities draait",
+    "why": "Fase 7 draait om een eigen agent met een MCP-server op je platformdata."
+   }
+  },
+  {
    "id": "81204e04abb9",
    "title": "How LangChain grew self-serve analytics questions 40x by giving its AI agent layered context",
    "url": "https://www.getdbt.com/blog/langchain-self-serve-analytics-ai-agent-context",
@@ -4877,107 +5128,6 @@
     "vaste-metric-definities",
     "semantische-laag"
    ]
-  },
-  {
-   "id": "a53e25c34fef",
-   "title": "Sharing catalog metadata across data platforms, engines, and agents",
-   "url": "https://www.databricks.com/blog/sharing-catalog-metadata-across-data-platforms-engines-and-agents",
-   "source_id": "databricks_blog",
-   "published_at": "2026-11-24T01:30:00Z",
-   "fetched_at": "2026-11-24T03:13:09.971931Z",
-   "summary": "Databricks voegt 'catalog labels' toe aan de Iceberg REST-API, zodat tags uit Unity Catalog ook in andere catalogi, engines en agents te lezen zijn. In Unity Catalog heet dat Tag Exchange (bèta).",
-   "personal_relevance": "Tags en certificering die je in Unity Catalog zet, worden zo bruikbare context voor agents en tools buiten Databricks.",
-   "experiment": "Zet in je Free Edition-catalogus twee tags op een tabel en een kolom en kijk of de Previews-portal Tag Exchange aanbiedt. Zo ja: lees de tabel daarna met PyIceberg (vanaf 0.13) en bekijk de labels.",
-   "limitations": [
-    "Tag Exchange is in bèta; of het in Azure Databricks of Free Edition beschikbaar is, zegt het artikel niet.",
-    "De codevoorbeelden in het artikel waren niet leesbaar; de precieze API-vorm staat in de documentatie.",
-    "Hoe ontvangende tools labels interpreteren, regelt de standaard niet."
-   ],
-   "availability_status": "preview",
-   "topics": [
-    "metadata_lineage_catalogs",
-    "ai_context_engineering",
-    "data_governance_privacy"
-   ],
-   "groups": [
-    "kwaliteit",
-    "ai_context"
-   ],
-   "relevance_score": 86,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.41,
-    "source": 0.85,
-    "quality": 0.63,
-    "feedback": -0.03,
-    "fit": 0.15,
-    "project": 0.03
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-24T03:27:44Z",
-   "reading_minutes": 3,
-   "also_reported_by": [
-    {
-     "source_id": "databricks_engineering_blog",
-     "title": "Sharing catalog metadata across data platforms, engines, and agents",
-     "url": "https://www.databricks.com/blog/sharing-catalog-metadata-across-data-platforms-engines-and-agents",
-     "published_at": "2026-11-24T01:30:00Z",
-     "reason": "zelfde URL"
-    }
-   ],
-   "format_version": 2,
-   "headline": "Tags uit Unity Catalog reizen mee naar andere tools via Iceberg",
-   "story": [
-    "Databricks werkte met de Apache Iceberg-gemeenschap aan een kleine maar slimme uitbreiding: catalog labels. Daarmee kan een catalogus zijn tags meegeven aan andere tools, via de Iceberg REST Catalog-API. Unity Catalog doet dat onder de naam Tag Exchange, nu in bèta.",
-    "Een catalog label is een simpel paar van sleutel en waarde, zoals domain=customer_support. Het staat op een tabel of kolom. Als een andere tool een tabel opvraagt via de REST-API, krijgt hij die labels mee in het antwoord. De standaard legt alleen het formaat vast, niet welke woorden je gebruikt. Elke ontvangende tool bepaalt zelf wat hij ermee doet.",
-    "Het voorbeeld laat zien waarom dat handig is. Een databeheerder zet op de tabel support_cases het domein en de tag 'gecertificeerd', en op een kolom het label 'samenvatting van een supportzaak'. Een agent in een andere tool kiest dan de juiste tabel op domein en certificering, en vindt via het kolomlabel de samenvattingen. Een governance-tool kan een label voor gevoelige data koppelen aan een eigen maskeerregel.",
-    "Voor jouw werk is dit interessant omdat tags in Unity Catalog nu niet meer achterblijven als data een andere engine in gaat. Wie metadata als context voor AI gebruikt, krijgt die context zo ook buiten Databricks. Voor Dataflow is het hooguit handig om je fase 2 nog eens langs te lopen: tags die je daar zette, kunnen zo later meereizen."
-   ],
-   "key_facts": [
-    "Aangekondigd op 24 november 2026 door Databricks.",
-    "Catalog labels zijn sleutel-waardeparen op tabel- en kolomniveau in een optioneel veld 'labels' in het LoadTable-antwoord van de Iceberg REST Catalog-API.",
-    "Unity Catalog stelt zijn tabel- en kolomtags beschikbaar als catalog labels via Tag Exchange, nu in bèta; aanzetten via 'Tag Exchange via Iceberg REST Catalog' in de Previews-portal.",
-    "PyIceberg krijgt ondersteuning voor catalog labels in de volgende release, 0.13.",
-    "Genoemd als partijen achter het idee: onder meer Google Cloud, Salesforce, ClickHouse, Atlan, Collibra, DataHub en Immuta.",
-    "Of de wijziging al in een uitgebrachte versie van de Iceberg-specificatie zit, staat niet in het artikel."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "catalog labels",
-     "explanation": "Sleutel-waardeparen op een tabel of kolom die een catalogus via de Iceberg REST-API meegeeft aan andere tools, zodat tags niet achterblijven."
-    },
-    {
-     "term": "Iceberg REST Catalog-API",
-     "explanation": "Een open standaard waarmee engines een catalogus vragen welke tabellen er zijn en waar hun bestanden staan, los van de leverancier."
-    },
-    {
-     "term": "Tag Exchange",
-     "explanation": "De functie in Unity Catalog die tabel- en kolomtags als catalog labels doorgeeft via de Iceberg REST-API."
-    }
-   ],
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.65,
-    "why": "Unity Catalog-metadata als context voor agents, zoals je duimen bij Genie Ontology en synoniemen per veld."
-   },
-   "labels": [
-    "catalog-labels",
-    "iceberg-rest-catalog",
-    "agent-context-laag"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -3
-   },
-   "project_ref": {
-    "fase": 2,
-    "quote": "handig om je fase 2 nog eens langs te lopen",
-    "why": "Fase 2 gaat over tags en beschrijvingen in Unity Catalog; die kunnen via catalog labels meereizen."
-   }
   },
   {
    "id": "67b79f31be0e",
@@ -5502,113 +5652,6 @@
     "ai-functies-in-sql",
     "agent-evals"
    ]
-  },
-  {
-   "id": "408df9c189db",
-   "title": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
-   "url": "https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer",
-   "source_id": "databricks_blog",
-   "published_at": "2026-11-19T21:30:00Z",
-   "fetched_at": "2026-11-20T03:13:44.690161Z",
-   "summary": "De agent van Databricks die pipelines bewaakt en reparaties voorstelt, is publieke bèta. Nieuw: een gedeelde inbox, eigen instructies en een pull request met één klik.",
-   "personal_relevance": "Het laat zien welke informatie een agent nodig heeft om pipelinefouten te diagnosticeren: precies de bouwstenen voor je eigen platformagent later.",
-   "experiment": "Kijk in de Previews-pagina van je Free Edition-workspace of Genie ZeroOps erbij staat. Zo ja: laat je KNMI-job bewust falen (bijvoorbeeld een verkeerde kolomnaam) en bekijk welke oorzaak en welk voorstel ZeroOps geeft.",
-   "limitations": [
-    "De cijfers en de werkwijze komen van Databricks zelf; onafhankelijke metingen ontbreken.",
-    "Beschikbaarheid op Azure en in Free Edition is niet bevestigd.",
-    "De les over 80.000 problemen wordt niet verder onderbouwd met een verdeling of voorbeelden."
-   ],
-   "availability_status": "preview",
-   "official_docs": [
-    {
-     "label": "Genie ZeroOps: aan de slag",
-     "url": "https://docs.databricks.com/aws/en/zeroops/get-started"
-    },
-    {
-     "label": "Gegevensverwerking door ZeroOps",
-     "url": "https://docs.databricks.com/aws/en/zeroops/#data-processing"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "databricks_data_engineering",
-    "data_quality_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "databricks",
-    "kwaliteit"
-   ],
-   "relevance_score": 85,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.33,
-    "source": 0.85,
-    "quality": 0.6,
-    "feedback": -0.04,
-    "fit": 0.15,
-    "project": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-24T03:28:34Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta",
-   "story": [
-    "Databricks zette Genie ZeroOps open als publieke bèta. Het is een agent die jobs, pipelines en tabellen bewaakt en bij een probleem zelf de oorzaak zoekt. Volgens Databricks is hij verbeterd op basis van meer dan 80.000 problemen bij klanten in de besloten testfase. De belangrijkste les: meer dan de helft van die problemen vroeg kennis die alleen het eigen bedrijf heeft.",
-    "De agent werkt in vijf stappen. Hij ziet harde fouten in jobs en stille problemen, zoals een tabel die te laat of te leeg is. Dan onderzoekt hij logs, code, metadata van tabellen en herkomst (lineage), en draait SQL-query's om de oorzaak te vinden. Een voorgestelde oplossing test hij eerst in een sandbox met unittests en een proefrun (dry run). Daarna stuurt hij een melding naar Slack, Teams of PagerDuty.",
-    "Nieuw in deze bèta is dat een team samenwerkt in één gedeelde inbox. Je geeft de agent eigen instructies mee, zoals 'deze bron valt vaak even uit' of 'gebruik deze naamgeving'. Bij jobs die in Git staan maakt hij met één klik een pull request. ZeroOps wijzigt nooit zelf code of data zonder jouw goedkeuring, en houdt zich aan de rechten in Unity Catalog.",
-    "Voor Dataflow past dit bij fase 8, waar je monitoring en foutdiagnose van je jobs regelt. Nu je in fase 5 je eerste DAB-job bouwt, is het goed om te weten dat zo'n agent bestaat. Of ZeroOps in Free Edition of op Azure werkt, staat niet in het artikel. De documentatie die het noemt is die voor AWS."
-   ],
-   "key_facts": [
-    "Genie ZeroOps is sinds 19 november 2026 publieke bèta; een workspacebeheerder zet het aan via de Previews-pagina.",
-    "Gebaseerd op meer dan 80.000 echte problemen bij honderden klanten in de besloten testfase; meer dan de helft vroeg organisatie-specifieke kennis.",
-    "Vijf stappen: detecteren, onderzoeken (logs, code, tabelmetadata, lineage, SQL), verifiëren (unittests en dry runs in een sandbox), melden (Slack, Teams, PagerDuty) en herstellen (voorstel, of automatisch een pull request bij Git-jobs).",
-    "Nieuw in de bèta: gedeelde inbox, meldingen met filters, eigen agentinstructies en pull requests met één klik.",
-    "Volgens Databricks wijzigt ZeroOps nooit code of data zonder directe goedkeuring, volgt het de rechten in Unity Catalog en worden persoonsgegevens (PII) uit meldingen gehaald.",
-    "Het artikel noemt geen prijs en zegt niets over Azure of Free Edition; de gelinkte documentatie is die voor AWS."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "Genie ZeroOps",
-     "explanation": "Een Genie-functie in Beta die jobs, pipelines en tabellen bewaakt, bij fouten of kwaliteitsproblemen de oorzaak zoekt en een oplossing voorstelt."
-    },
-    {
-     "term": "dry run",
-     "explanation": "Een proefrun: je laat iets draaien zonder het echt toe te passen, om te zien of het zou werken."
-    },
-    {
-     "term": "sandbox",
-     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
-    },
-    {
-     "term": "lineage",
-     "explanation": "De herkomst van data: uit welke tabellen en stappen een tabel of kolom is ontstaan, en waar hij weer naartoe gaat."
-    }
-   ],
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.65,
-    "why": "Een Genie-agent die zelf werk doet met goedkeuring, zoals je duim omhoog bij Genie als agent voor lange taken."
-   },
-   "labels": [
-    "genie-zeroops",
-    "foutanalyse",
-    "human-in-the-loop"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -4
-   },
-   "project_ref": {
-    "fase": 8,
-    "quote": "Voor Dataflow past dit bij fase 8, waar je monitoring en foutdiagnose van je jobs regelt",
-    "why": "Fase 8 gaat over monitoring en foutdiagnose met een agent."
-   }
   },
   {
    "id": "89fabf4c9972",
@@ -12595,7 +12638,6 @@
     "ce627ddeb03d",
     "32dcf119bfc3",
     "afb70233a3ed",
-    "a53e25c34fef",
     "44f76c8bfa0f",
     "216eab677a97",
     "9cdcaec08381"
@@ -13454,17 +13496,6 @@
    ]
   },
   {
-   "term": "catalog labels",
-   "explanation": "Sleutel-waardeparen op een tabel of kolom die een catalogus via de Iceberg REST-API meegeeft aan andere tools, zodat tags niet achterblijven.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "a53e25c34fef",
-     "title": "Tags uit Unity Catalog reizen mee naar andere tools via Iceberg"
-    }
-   ]
-  },
-  {
    "term": "CDC",
    "explanation": "Change data capture: alleen de wijzigingen uit een bronsysteem overnemen (nieuw, gewijzigd, verwijderd), in plaats van steeds de hele tabel.",
    "refs": [
@@ -14172,17 +14203,6 @@
    ]
   },
   {
-   "term": "dry run",
-   "explanation": "Een proefrun: je laat iets draaien zonder het echt toe te passen, om te zien of het zou werken.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "408df9c189db",
-     "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
-    }
-   ]
-  },
-  {
    "term": "DuckDB",
    "explanation": "Een kleine database die als bestand op je laptop draait, handig om SQL en dbt lokaal te proberen zonder server.",
    "refs": [
@@ -14567,6 +14587,17 @@
    ]
   },
   {
+   "term": "Genie Agents",
+   "explanation": "AI-agents in Databricks die vragen in gewone taal beantwoorden op je tabellen en metric views in Unity Catalog.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "75254ffbb50b",
+     "title": "Klein zoekmodel zoekt voor Genie in tabellen, volumes en Slack"
+    }
+   ]
+  },
+  {
    "term": "Genie Code",
    "explanation": "De AI-assistent in Databricks die in notebooks, dashboards en de editor code en objecten voor je maakt en aanpast.",
    "refs": [
@@ -14609,6 +14640,11 @@
    "explanation": "De algemene Genie-assistent van Databricks die over al je data heen werkt, in plaats van over één afgebakende verzameling tabellen.",
    "refs": [
     {
+     "kind": "a",
+     "id": "75254ffbb50b",
+     "title": "Klein zoekmodel zoekt voor Genie in tabellen, volumes en Slack"
+    },
+    {
      "kind": "v",
      "id": "vakkennis-bij-analyse-door-agent",
      "title": "Een agent schrijft de SQL, vakkennis in je gold-laag vangt de fouten"
@@ -14647,11 +14683,6 @@
    "refs": [
     {
      "kind": "a",
-     "id": "408df9c189db",
-     "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
-    },
-    {
-     "kind": "a",
      "id": "905562b7af62",
      "title": "Nieuwe jobs draaien standaard in Auto-modus, en Genie wordt breder"
     }
@@ -14672,6 +14703,11 @@
    "term": "golden dataset",
    "explanation": "Een vaste verzameling echte voorbeelden met het juiste antwoord, waarmee je meet of een AI-toepassing goed werkt.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "3d0c0b8b0000",
+     "title": "Eén laag met vaste definities voor app, API, MCP-server en agents"
+    },
     {
      "kind": "a",
      "id": "411c59930323",
@@ -14832,17 +14868,6 @@
      "kind": "a",
      "id": "ceb4b784fbab",
      "title": "Self-service met Claude werkt alleen op goedgekeurde dbt-modellen"
-    }
-   ]
-  },
-  {
-   "term": "Iceberg REST Catalog-API",
-   "explanation": "Een open standaard waarmee engines een catalogus vragen welke tabellen er zijn en waar hun bestanden staan, los van de leverancier.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "a53e25c34fef",
-     "title": "Tags uit Unity Catalog reizen mee naar andere tools via Iceberg"
     }
    ]
   },
@@ -15047,6 +15072,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "3d0c0b8b0000",
+     "title": "Eén laag met vaste definities voor app, API, MCP-server en agents"
+    },
+    {
+     "kind": "a",
      "id": "eb5623fa2d99",
      "title": "Warren: ook met LTAP blijft datamodelleren mensenwerk"
     }
@@ -15124,13 +15154,8 @@
   },
   {
    "term": "lineage",
-   "explanation": "De herkomst van data: uit welke tabellen en stappen een tabel of kolom is ontstaan, en waar hij weer naartoe gaat.",
+   "explanation": "Het overzicht van waar data vandaan komt en wat ervan afhangt, van bron tot dashboard of agent.",
    "refs": [
-    {
-     "kind": "a",
-     "id": "408df9c189db",
-     "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
-    },
     {
      "kind": "v",
      "id": "agents-uitrollen-als-code",
@@ -15158,6 +15183,11 @@
    "term": "LLM-as-judge",
    "explanation": "Een taalmodel dat de antwoorden van een ander model beoordeelt. Handig bij veel antwoorden, maar het kan dezelfde fouten maken.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "3d0c0b8b0000",
+     "title": "Eén laag met vaste definities voor app, API, MCP-server en agents"
+    },
     {
      "kind": "a",
      "id": "67b79f31be0e",
@@ -15253,6 +15283,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "75254ffbb50b",
+     "title": "Klein zoekmodel zoekt voor Genie in tabellen, volumes en Slack"
+    },
+    {
+     "kind": "a",
      "id": "32dcf119bfc3",
      "title": "Skills van leveranciers installeer je nu als object in je eigen catalogus"
     },
@@ -15270,11 +15305,6 @@
      "kind": "a",
      "id": "0b6411ed8e60",
      "title": "Stripe bouwde in een week een agent voor iedereen, met 1.000 skills"
-    },
-    {
-     "kind": "a",
-     "id": "6ded4aa1cdcf",
-     "title": "Zet context voor agents in je warehouse: de helft minder tokens"
     }
    ]
   },
@@ -15282,6 +15312,11 @@
    "term": "MCP-server",
    "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "3d0c0b8b0000",
+     "title": "Eén laag met vaste definities voor app, API, MCP-server en agents"
+    },
     {
      "kind": "v",
      "id": "vakkennis-bij-analyse-door-agent",
@@ -15967,6 +16002,17 @@
    ]
   },
   {
+   "term": "reranking",
+   "explanation": "Gevonden zoekresultaten opnieuw op volgorde zetten, zodat de best passende bovenaan komen voordat een agent ze leest.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "75254ffbb50b",
+     "title": "Klein zoekmodel zoekt voor Genie in tabellen, volumes en Slack"
+    }
+   ]
+  },
+  {
    "term": "REST-API",
    "explanation": "Een manier waarop programma's via internetverzoeken met een dienst praten, bijvoorbeeld om een opdracht te starten of een status op te vragen.",
    "refs": [
@@ -16075,11 +16121,6 @@
     },
     {
      "kind": "a",
-     "id": "408df9c189db",
-     "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
-    },
-    {
-     "kind": "a",
      "id": "89fabf4c9972",
      "title": "Anthropic: beveilig een coding agent met harde grenzen, niet met vertrouwen"
     },
@@ -16092,6 +16133,11 @@
      "kind": "v",
      "id": "claude-agents-in-eigen-netwerk",
      "title": "Agent in eigen huis: wat blijft binnen en wat gaat toch naar buiten"
+    },
+    {
+     "kind": "a",
+     "id": "0b6411ed8e60",
+     "title": "Stripe bouwde in een week een agent voor iedereen, met 1.000 skills"
     }
    ]
   },
@@ -16609,17 +16655,6 @@
    ]
   },
   {
-   "term": "Tag Exchange",
-   "explanation": "De functie in Unity Catalog die tabel- en kolomtags als catalog labels doorgeeft via de Iceberg REST-API.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "a53e25c34fef",
-     "title": "Tags uit Unity Catalog reizen mee naar andere tools via Iceberg"
-    }
-   ]
-  },
-  {
    "term": "targets",
    "explanation": "De omgevingen in een bundel, zoals dev en prod. Elke target mag instellingen van de standaard overschrijven, zoals de werkruimte of een variabele.",
    "refs": [
@@ -16758,6 +16793,11 @@
    "term": "Unity Gateway",
    "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "3d0c0b8b0000",
+     "title": "Eén laag met vaste definities voor app, API, MCP-server en agents"
+    },
     {
      "kind": "a",
      "id": "707a85863df8",
@@ -17528,7 +17568,7 @@
  },
  "repo": "tomasr91/data-ai-radar",
  "quality_report": {
-  "fetched_items": 480,
+  "fetched_items": 1010,
   "unique_after_dedupe": 938,
   "merged_duplicates": 65,
   "shown": 75,
@@ -17536,9 +17576,9 @@
    "excluded": 377,
    "included": 129,
    "no_topic": 203,
-   "below_threshold": 147,
+   "below_threshold": 145,
    "kort_vervallen": 33,
-   "source_cap": 43,
+   "source_cap": 45,
    "area_cap": 6
   },
   "processing": {
@@ -17548,11 +17588,11 @@
   "per_group": {
    "claude": 16,
    "overig": 7,
-   "ai_context": 30,
+   "ai_context": 31,
    "dbt": 7,
    "agents": 9,
    "architectuur": 4,
-   "kwaliteit": 2
+   "kwaliteit": 1
   },
   "per_source": {
    "claude_blog": 13,
@@ -17621,9 +17661,9 @@
    "api_key_present": false,
    "processed": 0,
    "failed": [],
-   "skipped_no_key": 200
+   "skipped_no_key": 198
   },
-  "queue_size": 6,
+  "queue_size": 0,
   "invalid_enrichment": [],
   "invalid_deepdives": [],
   "invalid_inspiratie": [],
@@ -17657,6 +17697,14 @@
     ]
    },
    {
+    "title": "Sharing catalog metadata across data platforms, engines, and agents",
+    "source_id": "databricks_blog",
+    "url": "https://www.databricks.com/blog/sharing-catalog-metadata-across-data-platforms-engines-and-agents",
+    "relevance_score": 86,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
     "title": "Publishing metric views to Power BI is generally available",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#publishing-metric-views-to-power-bi-is-generally-available",
@@ -17676,6 +17724,14 @@
      "minor_builds",
      "weekoverzicht"
     ]
+   },
+   {
+    "title": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
+    "source_id": "databricks_blog",
+    "url": "https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer",
+    "relevance_score": 85,
+    "decision": "source_cap",
+    "excluded_by": []
    },
    {
     "title": "How OpenAlex went from week-long batches to daily releases on Databricks",
@@ -18182,26 +18238,6 @@
     "title": "Genie Search is now generally available",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-search-is-now-generally-available",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Provision Claude desktop with MDM using Unity Gateway",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#provision-claude-desktop-with-mdm-using-unity-gateway",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Anthropic Claude Fable 5.2 is now available on Unity Gateway",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#anthropic-claude-fable-52-is-now-available-on-unity-gateway",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
