@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-13T03:14:12.541630Z",
+ "generated_at": "2026-12-13T04:13:56.027944Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-12T03:40:00Z",
@@ -511,7 +511,7 @@
    "relevance_score": 99,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.78,
+    "recency": 0.77,
     "source": 0.51,
     "quality": 0.78,
     "feedback": 0.02,
@@ -1237,7 +1237,7 @@
    "relevance_score": 96,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.89,
+    "recency": 0.88,
     "source": 0.85,
     "quality": 0.65,
     "feedback": -0.02,
@@ -1371,7 +1371,7 @@
    "relevance_score": 96,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.9,
+    "recency": 0.89,
     "source": 0.85,
     "quality": 0.75,
     "feedback": -0.02,
@@ -1640,7 +1640,7 @@
    "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.64,
+    "recency": 0.63,
     "source": 0.68,
     "quality": 0.75,
     "feedback": 0.02,
@@ -3704,7 +3704,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.76,
+    "recency": 0.75,
     "source": 0.85,
     "quality": 0.47,
     "feedback": 0.02,
@@ -4268,7 +4268,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.61,
+    "recency": 0.6,
     "source": 0.51,
     "quality": 0.67,
     "feedback": -0.03,
@@ -4770,7 +4770,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.32,
+    "recency": 0.31,
     "source": 0.85,
     "quality": 0.8,
     "feedback": -0.05,
@@ -5787,7 +5787,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.85,
+    "recency": 0.84,
     "source": 0.6,
     "quality": 0.57,
     "feedback": -0.02,
@@ -6983,7 +6983,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.78,
+    "recency": 0.77,
     "source": 0.51,
     "quality": 0.63,
     "feedback": -0.04,
@@ -12531,8 +12531,20 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-12T04:25:00Z",
+  "generated_at": "2026-12-13T04:25:00Z",
   "options": [
+   {
+    "id": "een-definitielaag-voor-app-en-agents",
+    "title": "Eén laag met vaste definities voor dashboards, API en AI-agents",
+    "question": "Hoe zorg je dat een dashboard, een API, een MCP-server en een AI-agent hetzelfde getal geven, en welke onderdelen in Gold en de semantische laag heb je daarvoor nodig?",
+    "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Traackr bouwde op Databricks één beheerde laag waar app, API, MCP-server en agents hun cijfers uit halen (blog van 11 december).",
+    "topics": [
+     "ai_on_data_platform",
+     "ai_context_engineering",
+     "dbt_analytics_engineering"
+    ],
+    "area": "ai_op_data"
+   },
    {
     "id": "querysjablonen-voor-data-agents",
     "title": "Voorbeeldquery's en querysjablonen: vaste antwoorden voor een data-agent",
@@ -12546,48 +12558,35 @@
     "area": "ai_op_data"
    },
    {
-    "id": "datamodelleren-naast-lakebase",
-    "title": "Blijft datamodelleren nodig als je app-data vanzelf in Delta staat?",
-    "question": "Wat verandert er aan bronze, silver, gold en dbt-modellen als een app in Lakebase schrijft en de data direct als Delta-tabel beschikbaar is, en wat blijft mensenwerk?",
-    "why": "Ashley Warren (Advancing Analytics) schreef op 7 december dat datamodelleren ook met LTAP en Lakebase mensenwerk blijft, omdat het lastige deel in afspraken en definities zit.",
-    "topics": [
-     "data_architecture_modeling",
-     "dbt_analytics_engineering",
-     "databricks_data_engineering"
-    ],
-    "area": "data_engineering"
-   },
-   {
-    "id": "datakwaliteit-monitoren",
-    "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
-    "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, en wat biedt Databricks daar zelf voor?",
-    "why": "Je dbt-tests vangen alleen wat je vooraf bedacht; monitoring en afwijkingsdetectie vullen dat aan en passen bij de trend dat agents storingen helpen uitzoeken.",
-    "topics": [
-     "data_quality_observability",
-     "databricks_data_engineering"
-    ],
-    "area": "data_engineering"
-   },
-   {
-    "id": "klein-zoekmodel-naast-grote-agent",
-    "title": "Een klein zoekmodel als hulpje van een grote agent",
-    "question": "Waarom laat je het zoeken in tabellen, documenten en apps over aan een apart, klein zoekmodel, en wat betekent dat voor hoe je je eigen context vindbaar maakt?",
-    "why": "Databricks bracht op 11 december Instructed-Retriever-2 uit, een klein model dat voor Genie zelf zoekvragen schrijft en de resultaten herrangschikt over tabellen, volumes en apps via MCP.",
+    "id": "mcp-voor-data",
+    "title": "MCP: hoe AI-tools veilig bij je data komen",
+    "question": "Wat is het Model Context Protocol, hoe werkt een MCP-server voor data, en waar zitten de risico's voor rechten en gevoelige gegevens?",
+    "why": "MCP duikt overal op: Traackr zet een MCP-server op zijn data en het zoekmodel van Genie zoekt via MCP in Slack en Jira (11 december), maar de basis staat nog open op je ideeënlijst.",
     "topics": [
      "ai_agents_rag",
-     "ai_context_engineering",
-     "ai_on_data_platform"
+     "data_governance_privacy"
     ],
     "area": "context_agents"
    },
    {
-    "id": "review-naar-risico-bij-agentcode",
-    "title": "Welke wijziging van een coding agent moet een mens nog zien?",
-    "question": "Hoe bepaal je per pull request of een menselijke review nodig is, en hoe zou zo'n risicoregel eruitzien voor een dbt- en Databricks-project?",
-    "why": "Trend 'Agents krijgen vaste controles': Anthropic beschreef op 8 december hoe een classifier per wijziging bepaalt of er een mens moet reviewen, omdat het aantal pull requests elke 45 dagen verdubbelde.",
+    "id": "open-tabelformaten",
+    "title": "Delta, Iceberg en het open lakehouse: waarom de catalogus telt",
+    "question": "Wat is het verschil tussen Delta en Iceberg, en waarom maakt de catalogus steeds meer uit dan het tabelformaat?",
+    "why": "Een vergelijking van aanpakken van je ideeënlijst, die nog nooit als keuze langskwam en raakt aan hoe Unity Catalog met andere tools zoals Fabric samenwerkt.",
+    "topics": [
+     "data_architecture_modeling",
+     "databricks_data_engineering",
+     "metadata_lineage_catalogs"
+    ],
+    "area": "data_engineering"
+   },
+   {
+    "id": "lokvogels-voor-coding-agents",
+    "title": "Lokvogels (honeytokens): een coding agent stoppen die buiten zijn taak gaat",
+    "question": "Hoe werkt een lokvogel die een agent al stopt zodra hij hem leest, hoe verhoudt dat zich tot Deny-regels, hooks en een sandbox, en wat kun je er zelf mee bij Claude Code?",
+    "why": "Trend 'Agents krijgen vaste controles': Anthropic testte lokvogels als weigertekst via inference hooks (3 december), een extra vangnet naast de grenzen die je al instelt.",
     "topics": [
      "claude_ai_development",
-     "cicd_data_deployment",
      "veilige_agents"
     ],
     "area": "claude"
