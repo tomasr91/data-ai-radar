@@ -1,32 +1,32 @@
 {
-  "week": "2026-W49",
-  "generated_at": "2026-12-06T05:30:00Z",
-  "intro": "Een week met veel praktijkvoorbeelden: pipelines die als bundel draaien, AI-functies in dbt zonder hoge rekening, en meer vaste controles rond coding agents.",
+  "week": "2026-W50",
+  "generated_at": "2026-12-13T05:30:00Z",
+  "intro": "Een week waarin agents op eigen data volwassener worden: met vaste kennis in Unity Catalog, met eigen reviewregels, en met metric views die nu ook naar Power BI gaan.",
   "highlights": [
     {
-      "title": "Unity Catalog legt meer vast voor agents: relaties tussen metric views en skills",
-      "why": "Metric views mag je nu in SQL joinen zonder dubbel tellen, en in Unity Catalog leg je relaties ertussen vast die een agent of BI-tool zelf leest (beide bèta); skills van leveranciers installeer je als object in je eigen catalogus, met dezelfde rechten als een tabel. Voor jou betekent het: kleine metric views per feit op je Gold-laag zijn genoeg om een assistent vragen over meerdere domeinen te laten beantwoorden.",
+      "title": "Agents op eigen data werken beter met vaste kennis en bron bij elk antwoord",
+      "why": "Een Genie Agent vond met de medische terminologie SNOMED CT als tabellen in Unity Catalog veel vaker de juiste patiënten, Verana laat bij elk antwoord de SQL en bronnen zien, en Traackr legde één laag met vaste definities onder app, API, MCP-server en agents. Voor jou betekent het: de kwaliteit zit in wat je naast je Gold-tabellen vastlegt (definities, voorbeeld-SQL, rechten), niet in de agent zelf.",
       "article_ids": [
-        "ce627ddeb03d",
-        "32dcf119bfc3"
+        "424fb6d4e281",
+        "0c3423d88ec9",
+        "3d0c0b8b0000"
       ]
     },
     {
-      "title": "Pipelines als bundel in de praktijk: van ML-model tot nachtelijke herbouw met controles",
-      "why": "Genie Code schreef een bundel met drie taken na elkaar, een dev- en prod-omgeving en een vast schema; OpenAlex zet zijn hele nachtpipeline in één bundel en publiceert niets als één van zo'n twaalf controles faalt. Het zijn goede voorbeelden bij wat je over bundels en jobs leert, en beide zeggen: controleer wat de AI maakt.",
+      "title": "Code laten reviewen door Claude, met je eigen regels en een mens waar het telt",
+      "why": "/code-review in Claude Code volgt nu een REVIEW.md met je eigen reviewregels, en Anthropic laat een classifier per wijziging bepalen of er nog een mens moet kijken; gevoelige code gaat altijd langs een mens. Ook nieuw: losse waarden bij --allowedTools kunnen scripts breken, dus kijk je CI-aanroepen na vóór je bijwerkt.",
       "article_ids": [
-        "99c9ff9d2194",
-        "e5da10cba9ec"
+        "ae3a7df9447a",
+        "15d94c3620dd"
       ]
     },
     {
-      "title": "Coding agents: laat ze opnieuw proberen tot de tests slagen, en zet ze vast met lokvogels",
-      "why": "Databricks zag dat een agent die na een mislukte test opnieuw mag proberen vaak de helft meer taken oplost, en dat het beste model na één poging niet altijd het beste is na vijf. Anthropic liet zien dat lokvogels (honeytokens) een agent die buiten zijn taak gaat meteen stilzetten; dat werkt via inference hooks van Claude Enterprise, dus voor jou vooral een idee om te onthouden.",
+      "title": "Metric views als Power BI-model (bèta), en strengere Delta-schrijfacties",
+      "why": "Een metric view kun je in bèta publiceren als semantisch model in Power BI: dimensies worden kolommen en maatstaven DAX-measures, met de rechten uit Unity Catalog bij DirectQuery. Daarnaast koppelen MERGE en UPDATE geneste velden (structs) vanaf 10 december op naam, op Runtime 19 en hoger en serverless; test dat als je geneste JSON in Bronze of Silver wegschrijft.",
       "article_ids": [
-        "7c9dac1b864a",
-        "c93038010010"
+        "6fe732895cb9"
       ]
     }
   ],
-  "focus": "Probeer in je oefenproject met openbare data de eerste vangrail uit 'AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening': laat een dbt-model met een AI-functie buiten productie alleen een steekproef van 50 rijen verwerken (in dbt Core via target.name). De verdieping 'AI-functies op duizenden documenten: in je query of op de achtergrond?' helpt je kiezen hoe je zo'n functie aanroept."
+  "focus": "Zet in je oefenproject een REVIEW.md met je dbt-afspraken (naamgeving, tests per model) en laat /code-review er een pull request mee nalopen; zie 'Claude Code: /code-review volgt REVIEW.md, en --allowedTools verandert'."
 }
