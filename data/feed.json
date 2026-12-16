@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-16T05:14:45.758998Z",
+ "generated_at": "2026-12-16T06:35:10.653375Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
- "last_article_added_at": "2026-12-16T04:10:00Z",
+ "last_article_added_at": "2026-12-16T06:50:00Z",
  "last_successful_update": "2026-12-16T03:13:12.763601Z",
  "groups": [
   {
@@ -511,7 +511,7 @@
    "relevance_score": 98,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.67,
+    "recency": 0.66,
     "source": 0.51,
     "quality": 0.78,
     "feedback": 0.02,
@@ -631,7 +631,7 @@
    "relevance_score": 98,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.9,
+    "recency": 0.89,
     "source": 1.0,
     "quality": 0.63,
     "feedback": 0.01,
@@ -1351,7 +1351,7 @@
    "relevance_score": 95,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.9,
+    "recency": 0.89,
     "source": 0.8,
     "quality": 0.62,
     "feedback": 0.03,
@@ -1817,6 +1817,129 @@
    }
   },
   {
+   "id": "eefc79c854c3",
+   "title": "Blank rows and missing keys in Direct Lake",
+   "url": "https://www.sqlbi.com/articles/blank-rows-and-missing-keys-in-direct-lake/",
+   "source_id": "sqlbi",
+   "published_at": "2026-12-14T20:00:43Z",
+   "fetched_at": "2026-12-16T03:13:17.034203Z",
+   "summary": "SQLBI laat zien waarom een Direct Lake-model een lege rij in slicers toont, ook bij schone data, en waarom dubbele of lege sleutels pas bij de eerste query fout gaan. De oplossing: controleer de sleutels na elke load in het lakehouse.",
+   "personal_relevance": "Als je Gold-tabellen via Direct Lake in Power BI gebruikt, moeten de sleutelcontroles in je pipeline zitten, want het model doet ze niet meer.",
+   "experiment": "Maak in DuckDB of een Databricks-notebook een kleine verzonnen fact- en dimensietabel met één wees, één lege sleutel en één dubbele dimensiesleutel. Draai de drie controles en zet daarna de wezen op een Unknown-lid -1.",
+   "limitations": [
+    "Het artikel meet geen snelheid; 'Assume referential integrity' heet alleen een keuze voor snelheid en consistent gedrag.",
+    "De testen zijn gedaan met Direct Lake op OneLake; andere varianten worden niet apart besproken.",
+    "De Microsoft-documentatie over de optie wordt genoemd maar niet gelinkt."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "SQLBI: Blank rows and missing keys in Direct Lake",
+     "url": "https://www.sqlbi.com/articles/blank-rows-and-missing-keys-in-direct-lake/"
+    }
+   ],
+   "topics": [
+    "powerbi_semantic_models",
+    "data_architecture_modeling",
+    "data_quality_observability"
+   ],
+   "groups": [
+    "overig",
+    "architectuur",
+    "kwaliteit"
+   ],
+   "relevance_score": 94,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.93,
+    "source": 0.8,
+    "quality": 0.72,
+    "feedback": 0.01,
+    "fit": 0.1
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-16T06:50:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Direct Lake controleert je sleutels niet: doe dat zelf in het lakehouse",
+   "story": [
+    "Marco Russo en Alberto Ferrari (SQLBI) leggen uit waarom een kolom aan de één-kant van een relatie in Direct Lake een lege waarde laat zien in slicers en in VALUES, ook als de data klopt. En wat er gebeurt als de sleutels in de lake echt niet kloppen.",
+    "Het verschil zit in het verversen. In Import-modus controleert Power BI de sleutels tijdens de refresh. Direct Lake doet alleen framing: het neemt de metadata van de Delta-tabellen over en kijkt niet naar de sleutels. OneLake dwingt zelf ook geen referentiële integriteit af. Een dubbele of lege sleutel aan de één-kant komt dus gewoon door. Pas de eerste query die de relatie gebruikt, geeft een fout; andere query's blijven werken. Met de optie om het model vanzelf bij te werken na wijzigingen in de lake kan een rapport zo ineens kapotgaan, zonder dat iemand op verversen drukte.",
+    "Sleutels in de fact-tabel die geen klant hebben, of die leeg zijn, geven geen fout. Ze komen samen in één lege groep. Met 'Assume referential integrity' verdwijnt de lege rij uit VALUES en de slicers, maar de feitenrijen blijven meetellen: de totalen veranderen niet. De bekende truc om VALUES met DISTINCT te vergelijken om foute data te vinden, werkt in Direct Lake daarom niet: VALUES geeft de lege rij ook bij schone data, zolang die optie uit staat.",
+    "Het advies van SQLBI: los het op in de lake, niet in het model. Draai na elke load en vóór de framing drie controles: fact-sleutels zonder match, lege fact-sleutels, en dubbele of lege sleutels in de dimensie. Geef wezen een Unknown-lid (bijvoorbeeld sleutel -1); dan blijven de totalen gelijk en verschijnt er geen lege groep. Wie Silver en Gold met dbt bouwt, kan zulke controles als tests vlak vóór de semantische laag zetten, zodat Direct Lake alleen gecontroleerde tabellen leest."
+   ],
+   "key_facts": [
+    "Artikel van Marco Russo en Alberto Ferrari (SQLBI), 14 december 2026.",
+    "Import-modus controleert sleutels bij de refresh; Direct Lake doet alleen framing (metadata kopiëren) en controleert geen sleutels. OneLake dwingt geen referentiële integriteit af.",
+    "Dubbele of lege sleutels aan de één-kant geven pas een fout bij de eerste query die de relatie gebruikt, ook met 'Assume referential integrity' aan.",
+    "Met schone data gaf VALUES(Customer[CustomerKey]) 104.991 rijen tegen 104.990 voor DISTINCT (Contoso V2, 100k).",
+    "'Assume referential integrity' (relyOnReferentialIntegrity) haalt de lege rij uit VALUES en slicers, maar laat de totalen gelijk.",
+    "Advies: sleutels na elke load en vóór de framing controleren in de lake, en wezen en lege sleutels naar een Unknown-lid (-1) zetten."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "De drie sleutelcontroles die SQLBI aanraadt, op een kleine fact-tabel verkoop en dimensie klant. Elke rij boven nul is iets om vóór de framing op te lossen.",
+    "language": "sql",
+    "code": "SELECT 'fact-sleutel zonder klant' AS controle, COUNT(*) AS rijen\nFROM verkoop v LEFT JOIN klant k ON v.klant_key = k.klant_key\nWHERE v.klant_key IS NOT NULL AND k.klant_key IS NULL\nUNION ALL\nSELECT 'lege fact-sleutel', COUNT(*) FROM verkoop WHERE klant_key IS NULL\nUNION ALL\nSELECT 'dubbele of lege klant-sleutel', COUNT(*) FROM (\n  SELECT klant_key FROM klant GROUP BY klant_key\n  HAVING COUNT(*) > 1 OR klant_key IS NULL) d",
+    "result": {
+     "columns": [
+      "controle",
+      "rijen"
+     ],
+     "rows": [
+      [
+       "fact-sleutel zonder klant",
+       1
+      ],
+      [
+       "lege fact-sleutel",
+       1
+      ],
+      [
+       "dubbele of lege klant-sleutel",
+       0
+      ]
+     ]
+    },
+    "note": "Nagebouwd naar de drie controles in het artikel; de exacte SQL van SQLBI staat in het artikel."
+   },
+   "terms": [
+    {
+     "term": "Direct Lake",
+     "explanation": "Een verbindingsmodus in Power BI die de Delta-bestanden in OneLake direct leest, zonder de data eerst te importeren en zonder bij elke klik een query naar de bron."
+    },
+    {
+     "term": "framing",
+     "explanation": "De stap waarin een Direct Lake-model vastlegt welke versie van de Delta-tabellen het leest. Er wordt alleen metadata overgenomen, de data zelf wordt niet gecontroleerd."
+    },
+    {
+     "term": "referentiële integriteit",
+     "explanation": "De regel dat elke sleutel in een fact-tabel ook echt bestaat in de bijbehorende dimensie, en dat sleutels in de dimensie uniek en niet leeg zijn."
+    },
+    {
+     "term": "Unknown-lid",
+     "explanation": "Een vaste rij in een dimensie, vaak met sleutel -1, waar je feiten zonder geldige sleutel aan koppelt. Zo tellen ze mee zonder lege groep."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.6,
+    "why": "Praktisch stuk met code over Direct Lake, zoals je duimen voor praktische artikelen; Power BI krijgt minder duimen dan dbt."
+   },
+   "labels": [
+    "direct-lake",
+    "referentiele-integriteit",
+    "table-constraints"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "powerbi_semantic_models",
+    "pts": 1
+   }
+  },
+  {
    "id": "17c7e0f0f732",
    "title": "How to cost-effectively use warehouse AI functions in your dbt project",
    "url": "https://docs.getdbt.com/blog/ai-function-guardrails",
@@ -1863,7 +1986,7 @@
    "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.55,
+    "recency": 0.54,
     "source": 0.68,
     "quality": 0.75,
     "feedback": 0.02,
@@ -2421,7 +2544,7 @@
    "relevance_score": 90,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.28,
+    "recency": 0.27,
     "source": 0.68,
     "quality": 0.63,
     "feedback": 0.03,
@@ -3558,6 +3681,101 @@
    }
   },
   {
+   "id": "e8dc18945610",
+   "title": "The Impact Of Value Filter Behavior On Performance In Power BI DirectQuery Semantic Models",
+   "url": "https://blog.crossjoin.co.uk/2026/12/13/the-impact-of-value-filter-behavior-on-performance-in-power-bi-directquery-semantic-models/",
+   "source_id": "chris_webb",
+   "published_at": "2026-12-13T17:43:07Z",
+   "fetched_at": "2026-12-14T03:13:09.341068Z",
+   "summary": "Chris Webb laat zien dat de modelinstelling Value Filter Behavior invloed heeft op DirectQuery: op Independent stuurde Power BI in zijn test 4 in plaats van 5 SQL-query's naar de bron en was het rapport 5,5 in plaats van 7 seconden bezig.",
+   "personal_relevance": "Bij Power BI-modellen in DirectQuery op Databricks is dit een kleine instelling die query's en verbindingen kan schelen.",
+   "experiment": "Neem een DirectQuery-testmodel op openbare voorbeelddata, meet met Performance Analyzer of een trace het aantal query's en de duur bij Coalesced, zet de instelling op Independent en meet opnieuw.",
+   "limitations": [
+    "Eén test met SQL Server als bron; geen cijfers voor andere bronnen zoals Databricks.",
+    "Het artikel laat de gegenereerde SQL niet zien en legt niet uit hoe je de instelling zet; dat staat in de documentatie.",
+    "De uitkomst van berekeningen kan veranderen als je van Coalesced naar Independent gaat."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Microsoft Learn: Value filter behavior",
+     "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/value-filter-behavior"
+    },
+    {
+     "label": "SQLBI: Understanding value filter behavior in SUMMARIZECOLUMNS",
+     "url": "https://www.sqlbi.com/articles/understanding-value-filter-behavior-in-summarizecolumns/"
+    }
+   ],
+   "topics": [
+    "powerbi_semantic_models",
+    "sql_spark_sql"
+   ],
+   "groups": [
+    "overig",
+    "databricks"
+   ],
+   "relevance_score": 88,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.88,
+    "source": 0.68,
+    "quality": 0.6,
+    "feedback": 0.01,
+    "fit": 0.0
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-16T06:50:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Webb: Value Filter Behavior op Independent maakt DirectQuery sneller",
+   "story": [
+    "Chris Webb, die bij Microsoft aan Power BI werkt en een bekend BI-blog schrijft, kijkt naar een weinig bekende instelling van een semantisch model: Value Filter Behavior. Die heeft twee waarden. Oudere modellen gebruiken Coalesced, nieuwere modellen standaard Independent. Webb raadt Independent aan, omdat die intuïtievere uitkomsten geeft.",
+    "Zijn punt is dat de instelling ook de snelheid raakt bij DirectQuery, waar elke klik query's naar de bron stuurt. Hij testte een DirectQuery-model op de Contoso-voorbeelddatabase in SQL Server. Een matrix toont de omzet en de omzet over het hele jaar (met REMOVEFILTERS op het halfjaar), per jaar, halfjaar en beroep, met een slicer op H1. Met Coalesced stuurde Power BI 5 SQL-query's en duurde het ongeveer 7 seconden. Met Independent waren het 4 query's en 5,5 seconden, met dezelfde uitkomst.",
+    "Volgens Webb komt dat doordat Independent meer kansen geeft op fusion: de engine voegt dan meer berekeningen samen in één query. Minder query's betekent ook minder verbindingen naar de bron, en het aantal verbindingen is bij DirectQuery vaak een knelpunt als veel mensen tegelijk werken.",
+    "Wat kun je ermee? Heb je een ouder DirectQuery-model, bijvoorbeeld op een SQL warehouse in Databricks, test dan of Independent het sneller maakt. Controleer wel of de getallen nog zijn wat gebruikers verwachten, want de uitkomst kan veranderen. Webb noemt alleen zijn eigen test met SQL Server; hoeveel het bij andere bronnen scheelt, zegt hij niet."
+   ],
+   "key_facts": [
+    "Blog van Chris Webb, 13 december 2026; hij bedankt Ethan Wang voor de informatie.",
+    "Value Filter Behavior heeft twee waarden: Coalesced (oudere modellen) en Independent (standaard voor nieuwere modellen).",
+    "Test: DirectQuery-model op Contoso in SQL Server, matrix met twee maatstaven en drie rijniveaus, slicer op H1.",
+    "Coalesced: 5 SQL-query's, ongeveer 7 seconden. Independent: 4 SQL-query's, 5,5 seconden, zelfde uitkomst.",
+    "Webb wijt het verschil aan meer kansen op fusion met Independent.",
+    "Advies: test Independent op DirectQuery-modellen en controleer of de uitkomsten nog kloppen voor gebruikers."
+   ],
+   "article_type": "opinie",
+   "author": "Chris Webb, werkt bij Microsoft aan Power BI en schrijft al jaren een bekend BI-blog",
+   "terms": [
+    {
+     "term": "DirectQuery",
+     "explanation": "Een verbindingsmodus in Power BI waarbij het rapport bij elke klik de bron opvraagt, in plaats van de data eerst in te laden."
+    },
+    {
+     "term": "Value Filter Behavior",
+     "explanation": "Een instelling van een semantisch model die bepaalt hoe filters op verschillende kolommen van dezelfde tabel samen werken in berekeningen: Coalesced of Independent."
+    },
+    {
+     "term": "fusion",
+     "explanation": "Een optimalisatie in de Power BI-engine die meerdere berekeningen samenvoegt in één query naar de bron, zodat er minder query's nodig zijn."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.5,
+    "why": "Praktische Power BI-tip met meetcijfers; je duimen gaan vaker over dbt en Databricks dan over DAX-gedrag."
+   },
+   "labels": [
+    "directquery-prestaties",
+    "query-optimalisatie"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "powerbi_semantic_models",
+    "pts": 1
+   }
+  },
+  {
    "id": "ceb4b784fbab",
    "title": "How KOHO built a Claude-powered self-serve analytics tool on years of dbt governance",
    "url": "https://www.getdbt.com/blog/claude-self-serve-analytics-dbt-governance",
@@ -4147,7 +4365,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.66,
+    "recency": 0.65,
     "source": 0.85,
     "quality": 0.5,
     "feedback": -0.06,
@@ -5003,7 +5221,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.9,
+    "recency": 0.89,
     "source": 0.51,
     "quality": 0.55,
     "feedback": 0.01,
@@ -6339,7 +6557,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.73,
+    "recency": 0.72,
     "source": 0.6,
     "quality": 0.57,
     "feedback": -0.02,
@@ -7701,94 +7919,6 @@
    }
   },
   {
-   "id": "215f0a50b9ea",
-   "title": "Microsoft 365 Copilot And Power BI: The Easiest Way To Chat With Your Data",
-   "url": "https://blog.crossjoin.co.uk/2026/11/01/microsoft-365-copilot-and-power-bi-the-easiest-way-to-chat-with-your-data/",
-   "source_id": "chris_webb",
-   "published_at": "2026-11-01T09:30:00Z",
-   "fetched_at": "2026-11-01T09:33:59.422669Z",
-   "summary": "Chris Webb vindt de koppeling van M365 Copilot met Power BI-modellen de makkelijkste en goedkoopste start voor vragen in gewone taal.",
-   "personal_relevance": "Je semantische modellen worden de bron voor vragen in gewone taal; dat maakt goede definities nog belangrijker.",
-   "experiment": "Zet synoniemen en AI-instructies in een oefenmodel met verzonnen data en kijk welke vragen Copilot daardoor beter beantwoordt.",
-   "limitations": [
-    "Webb werkt bij Microsoft; het stuk is geschreven vanuit dat perspectief.",
-    "Welke licentie precies nodig is, staat niet helemaal eenduidig in het stuk.",
-    "Copilot is een externe AI-dienst: alleen met data waarvoor dat binnen de interne regels is toegestaan."
-   ],
-   "availability_status": "beschikbaar",
-   "topics": [
-    "powerbi_semantic_models",
-    "ai_context_engineering"
-   ],
-   "groups": [
-    "overig",
-    "ai_context"
-   ],
-   "relevance_score": 78,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.11,
-    "source": 0.68,
-    "quality": 0.55,
-    "feedback": 0.03,
-    "fit": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak, inhaalrun)",
-   "processed_at": "2026-11-04T06:43:29Z",
-   "reading_minutes": 2,
-   "format_version": 2,
-   "headline": "Webb: begin met M365 Copilot als je met Power BI-data wilt chatten",
-   "story": [
-    "Chris Webb werkt bij Microsoft en schrijft al jaren over Power BI. Hij vindt dat organisaties die veel met Power BI werken hun 'chat met je data' moeten beginnen bij M365 Copilot. De koppeling van M365 Copilot en Cowork met semantische modellen is nu algemeen beschikbaar.",
-    "Zijn belangrijkste argument: er verandert alleen de voorkant. Gebruikers stellen hun vraag in Copilot, bijvoorbeeld in Excel of de browser, in plaats van in Power BI zelf. Het semantisch model met de bedrijfslogica blijft hetzelfde. Wat je eerder deed om het model klaar te maken voor AI, zoals synoniemen en AI-instructies, blijft dus nuttig.",
-    "Webb noemt ook de kosten. Volgens hem betaal je bij een Pro- of PPU-werkruimte niets extra voor de vragen, naast de licentie. Daarnaast kan Copilot cijfers combineren met mails en vergaderverslagen uit Work IQ, om uit te leggen waarom iets gebeurde.",
-    "Voor jou is de kern bekend: een goed semantisch model is de context voor AI. Let wel op zijn belang, want hij werkt bij Microsoft. En in de zorg mag Copilot alleen bij data waarvoor dat binnen de interne regels is toegestaan; Work IQ leest bovendien mails en verslagen mee. Databricks noemt hij niet."
-   ],
-   "key_facts": [
-    "Webb: organisaties die veel Power BI gebruiken, moeten 'chat met je data' beginnen met de M365 Copilot- en Cowork-koppeling met Power BI-semantische modellen.",
-    "Webb: de koppeling is aangekondigd in juli 2026 en nu algemeen beschikbaar.",
-    "Webb: eerdere AI-voorbereiding van het model, zoals synoniemen en AI-instructies, blijft relevant.",
-    "Webb: bij Pro- of PPU-werkruimten zijn er geen extra kosten voor de vragen naast de licentie; op capaciteit tellen alleen de CU's van de DAX-queries.",
-    "Webb noemt Fabric Data Agents en Ontologies krachtig, maar raadt ze niet aan als startpunt.",
-    "Gepubliceerd 1 november 2026."
-   ],
-   "article_type": "opinie",
-   "author": "Chris Webb, Microsoft-medewerker en al jaren een bekende Power BI-auteur en blogger",
-   "terms": [
-    {
-     "term": "M365 Copilot",
-     "explanation": "De AI-assistent van Microsoft in Office-programma's zoals Excel, Outlook en Teams."
-    },
-    {
-     "term": "Work IQ",
-     "explanation": "De laag in Microsoft 365 die werkcontext zoals mails en vergaderverslagen aan Copilot geeft."
-    },
-    {
-     "term": "PPU",
-     "explanation": "Premium Per User: een Power BI-licentie per persoon met Premium-functies, zonder dat je een hele capaciteit koopt."
-    }
-   ],
-   "soort": "mening",
-   "fit": {
-    "score": 0.55,
-    "why": "Onderbouwde mening over semantische modellen als AI-context, een beetje zoals het Noonan-stuk dat je een duim gaf."
-   },
-   "labels": [
-    "copilot-power-bi",
-    "semantische-laag-ai"
-   ],
-   "fb_why": {
-    "by": "similar",
-    "title": "Webb: begin met M365 Copilot als je met Power BI-data wilt chatten",
-    "id": "215f0a50b9ea",
-    "v": 0,
-    "s": 75,
-    "pts": 3
-   }
-  },
-  {
    "id": "0b6411ed8e60",
    "title": "How Stripe Built Kai on Deep Agents in 1 Week",
    "url": "https://www.langchain.com/blog/how-stripe-built-their-knowledge-ai-platform-on-deep-agents",
@@ -8206,104 +8336,6 @@
    }
   },
   {
-   "id": "1ebe4563dc44",
-   "title": "Install DAX libraries into Power BI Desktop by asking your AI assistant",
-   "url": "https://www.sqlbi.com/blog/marco/2026/10/22/install-dax-libraries-into-power-bi-desktop-by-asking-your-ai-assistant/",
-   "source_id": "sqlbi",
-   "published_at": "2026-10-22T07:30:36Z",
-   "fetched_at": "2026-11-01T11:05:57.559020Z",
-   "summary": "SQLBI heeft een MCP-server gemaakt waarmee een AI-assistent als Claude pakketten met DAX-functies zoekt en in een open Power BI Desktop-model installeert. Versie 0.1.0, open source, alleen voor Windows.",
-   "personal_relevance": "Een klein, concreet voorbeeld van hoe je Claude via MCP veilig iets laat wijzigen in een tool die je dagelijks gebruikt.",
-   "experiment": "Open op een Windows-machine een leeg Power BI Desktop-bestand met verzonnen data, koppel de DAX Lib MCP-server aan Claude, en laat hem één pakket zoeken, de README tonen en installeren. Let op welke stap om goedkeuring vraagt.",
-   "limitations": [
-    "Versie 0.1.0: vroeg stadium, alleen Windows x64.",
-    "Zonder versie krijg je de nieuwste release, en dat kan ook een prerelease zijn.",
-    "Werkt alleen met modellen die open staan in Power BI Desktop op dezelfde computer."
-   ],
-   "availability_status": "experimenteel",
-   "official_docs": [
-    {
-     "label": "Origineel artikel",
-     "url": "https://www.sqlbi.com/blog/marco/2026/10/22/install-dax-libraries-into-power-bi-desktop-by-asking-your-ai-assistant/"
-    }
-   ],
-   "topics": [
-    "powerbi_semantic_models",
-    "claude_ai_development",
-    "open_source_tools"
-   ],
-   "groups": [
-    "overig",
-    "claude"
-   ],
-   "relevance_score": 76,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.07,
-    "source": 0.8,
-    "quality": 0.57,
-    "feedback": 0.01,
-    "fit": 0.0
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-04T04:05:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Vraag je AI-assistent om DAX-functies in je Power BI-model te zetten",
-   "story": [
-    "Eind 2025 begon SQLBI met DAX Lib, een openbare verzameling herbruikbare DAX-functies (user-defined functions). Tot nu toe moest je zo'n pakket met de hand in je model zetten. Marco Russo laat nu zien dat je dat aan je AI-assistent kunt vragen.",
-    "Dat kan via een nieuwe MCP-server. Zie die als een stekker tussen de assistent en twee dingen: de catalogus van DAX Lib en de Power BI Desktop-modellen die op je computer openstaan. De assistent kan pakketten zoeken, de uitleg (README) tonen, je open modellen opnoemen en een pakket installeren. De functies komen dan met hun eigen code, opmaak en commentaar in het model.",
-    "In de praktijk typ je gewone zinnen, zoals 'zoek pakketten die SVG-afbeeldingen maken' en daarna 'installeer DaxLib.SVG in het model Sales Report'. De installatie staat gemarkeerd als een stap die gegevens wijzigt. De meeste MCP-clients vragen daarom eerst om je goedkeuring. De assistent kiest ook niet zelf een pakket.",
-    "Er zijn grenzen. Het werkt alleen op Windows x64 en alleen met modellen die open staan in Power BI Desktop. Het model moet compatibiliteitsniveau 1702 of hoger hebben. De server slaat je bestand niet op en past bestaande functies niet aan; een functie met dezelfde naam wordt wel vervangen.",
-    "Interessant is vooral het patroon: een smalle MCP-server met een paar duidelijke tools, waarbij de stap die iets wijzigt om toestemming vraagt. Dat is een goed voorbeeld als je zelf tools voor een AI-assistent op je dataplatform ontwerpt."
-   ],
-   "key_facts": [
-    "Gepubliceerd op 22 oktober 2026 door Marco Russo (SQLBI).",
-    "DAX Lib is een openbare repository met DAX user-defined functions, gelanceerd eind 2025.",
-    "De DAX Lib MCP-server versie 0.1.0 is beschikbaar, open source onder de MIT-licentie, zonder telemetrie.",
-    "Alleen Windows x64, met Node.js 18 of nieuwer; er zijn geen plannen voor macOS.",
-    "Werkt met MCP-clients die lokale (stdio) servers ondersteunen, zoals Claude, Codex, GitHub Copilot in VS Code en Cursor.",
-    "Vereist compatibiliteitsniveau 1702 of hoger; het installatiegereedschap is gemarkeerd als gegevenswijzigend, en de server slaat het bestand niet op."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Zo praat je met de assistent: drie gewone zinnen, van zoeken tot installeren. De laatste stap vraagt in de meeste clients eerst om je goedkeuring.",
-    "language": "text",
-    "code": "Search DAX Lib for packages that generate SVG images\nShow the README of DaxLib.SVG\nInstall DaxLib.SVG into the Sales Report model",
-    "note": "De drie voorbeeldprompts komen letterlijk uit het artikel. De installatie-instructies staan op docs.daxlib.org."
-   },
-   "terms": [
-    {
-     "term": "MCP-server",
-     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
-    },
-    {
-     "term": "user-defined functions",
-     "explanation": "Functies die je zelf schrijft en een naam geeft, zodat je dezelfde berekening op veel plekken kunt hergebruiken."
-    },
-    {
-     "term": "compatibiliteitsniveau",
-     "explanation": "Een versienummer van een Power BI-model dat bepaalt welke functies het model ondersteunt."
-    }
-   ],
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.5,
-    "why": "Praktische MCP-toepassing in Power BI; je duimen gaan vaker over dbt en Databricks dan over Power BI."
-   },
-   "labels": [
-    "dax-mcp",
-    "power-bi-ai"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "claude_ai_development",
-    "pts": 1
-   }
-  },
-  {
    "id": "ad991551648f",
    "title": "The new Genie: autonomous AI for complex enterprise work",
    "url": "https://www.databricks.com/blog/new-genie-autonomous-ai-complex-enterprise-work",
@@ -8436,7 +8468,7 @@
    "relevance_score": 74,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.14,
+    "recency": 0.13,
     "source": 0.6,
     "quality": 0.57,
     "feedback": -0.03,
@@ -13863,17 +13895,6 @@
    ]
   },
   {
-   "term": "compatibiliteitsniveau",
-   "explanation": "Een versienummer van een Power BI-model dat bepaalt welke functies het model ondersteunt.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "1ebe4563dc44",
-     "title": "Vraag je AI-assistent om DAX-functies in je Power BI-model te zetten"
-    }
-   ]
-  },
-  {
    "term": "compliance security profile",
    "explanation": "Een instelling voor een Databricks-werkruimte met extra beveiliging en controles voor strenge regels, zoals HIPAA voor zorgdata.",
    "refs": [
@@ -14284,6 +14305,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "eefc79c854c3",
+     "title": "Direct Lake controleert je sleutels niet: doe dat zelf in het lakehouse"
+    },
+    {
+     "kind": "a",
      "id": "d380e24c1978",
      "title": "Webb: Fabric semantic views stapel je op elkaar zonder iets te kopiëren"
     }
@@ -14293,6 +14319,11 @@
    "term": "DirectQuery",
    "explanation": "Een verbindingsmodus in Power BI waarbij het rapport bij elke klik de bron opvraagt, in plaats van de data eerst in te laden.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "e8dc18945610",
+     "title": "Webb: Value Filter Behavior op Independent maakt DirectQuery sneller"
+    },
     {
      "kind": "v",
      "id": "eigen-apache-ossie-en-samenwerking-dbt-databricks-en-pow",
@@ -14646,6 +14677,17 @@
    ]
   },
   {
+   "term": "framing",
+   "explanation": "De stap waarin een Direct Lake-model vastlegt welke versie van de Delta-tabellen het leest. Er wordt alleen metadata overgenomen, de data zelf wordt niet gecontroleerd.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "eefc79c854c3",
+     "title": "Direct Lake controleert je sleutels niet: doe dat zelf in het lakehouse"
+    }
+   ]
+  },
+  {
    "term": "freshness",
    "explanation": "Een controle in dbt of een bron recent genoeg is bijgewerkt, bijvoorbeeld niet ouder dan 24 uur.",
    "refs": [
@@ -14707,6 +14749,17 @@
      "kind": "a",
      "id": "412d4b1345c3",
      "title": "AI in je dbt-model: stuur alleen nieuwe rijen naar het taalmodel"
+    }
+   ]
+  },
+  {
+   "term": "fusion",
+   "explanation": "Een optimalisatie in de Power BI-engine die meerdere berekeningen samenvoegt in één query naar de bron, zodat er minder query's nodig zijn.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "e8dc18945610",
+     "title": "Webb: Value Filter Behavior op Independent maakt DirectQuery sneller"
     }
    ]
   },
@@ -15360,17 +15413,6 @@
    ]
   },
   {
-   "term": "M365 Copilot",
-   "explanation": "De AI-assistent van Microsoft in Office-programma's zoals Excel, Outlook en Teams.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "215f0a50b9ea",
-     "title": "Webb: begin met M365 Copilot als je met Power BI-data wilt chatten"
-    }
-   ]
-  },
-  {
    "term": "managed settings",
    "explanation": "Instellingen voor Claude Code die een beheerder centraal uitrolt. Ze gaan voor op wat een gebruiker of project zelf instelt.",
    "refs": [
@@ -15967,17 +16009,6 @@
    ]
   },
   {
-   "term": "PPU",
-   "explanation": "Premium Per User: een Power BI-licentie per persoon met Premium-functies, zonder dat je een hele capaciteit koopt.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "215f0a50b9ea",
-     "title": "Webb: begin met M365 Copilot als je met Power BI-data wilt chatten"
-    }
-   ]
-  },
-  {
    "term": "precision mode",
    "explanation": "Een stand van ai_extract voor lange documenten, herhaalde regels en grote of diep geneste schema's.",
    "refs": [
@@ -16171,6 +16202,17 @@
      "kind": "v",
      "id": "eigen-project-evaluator",
      "title": "dbt-project-evaluator: een bouwinspecteur voor je dbt-project"
+    }
+   ]
+  },
+  {
+   "term": "referentiële integriteit",
+   "explanation": "De regel dat elke sleutel in een fact-tabel ook echt bestaat in de bijbehorende dimensie, en dat sleutels in de dimensie uniek en niet leeg zijn.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "eefc79c854c3",
+     "title": "Direct Lake controleert je sleutels niet: doe dat zelf in het lakehouse"
     }
    ]
   },
@@ -17056,13 +17098,24 @@
    ]
   },
   {
-   "term": "user-defined functions",
-   "explanation": "Functies die je zelf schrijft en een naam geeft, zodat je dezelfde berekening op veel plekken kunt hergebruiken.",
+   "term": "Unknown-lid",
+   "explanation": "Een vaste rij in een dimensie, vaak met sleutel -1, waar je feiten zonder geldige sleutel aan koppelt. Zo tellen ze mee zonder lege groep.",
    "refs": [
     {
      "kind": "a",
-     "id": "1ebe4563dc44",
-     "title": "Vraag je AI-assistent om DAX-functies in je Power BI-model te zetten"
+     "id": "eefc79c854c3",
+     "title": "Direct Lake controleert je sleutels niet: doe dat zelf in het lakehouse"
+    }
+   ]
+  },
+  {
+   "term": "Value Filter Behavior",
+   "explanation": "Een instelling van een semantisch model die bepaalt hoe filters op verschillende kolommen van dezelfde tabel samen werken in berekeningen: Coalesced of Independent.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "e8dc18945610",
+     "title": "Webb: Value Filter Behavior op Independent maakt DirectQuery sneller"
     }
    ]
   },
@@ -17167,17 +17220,6 @@
      "kind": "a",
      "id": "81204e04abb9",
      "title": "LangChain geeft zijn data-agent vier lagen context, vanuit dbt"
-    }
-   ]
-  },
-  {
-   "term": "Work IQ",
-   "explanation": "De laag in Microsoft 365 die werkcontext zoals mails en vergaderverslagen aan Copilot geeft.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "215f0a50b9ea",
-     "title": "Webb: begin met M365 Copilot als je met Power BI-data wilt chatten"
     }
    ]
   },
@@ -17781,9 +17823,9 @@
   "shown": 74,
   "decisions": {
    "excluded": 401,
-   "included": 132,
+   "included": 130,
    "no_topic": 206,
-   "area_cap": 6,
+   "area_cap": 8,
    "below_threshold": 150,
    "kort_vervallen": 33,
    "source_cap": 44
@@ -17807,6 +17849,7 @@
    "dbt_developer_blog": 5,
    "claude_code_releases": 4,
    "databricks_blog": 18,
+   "sqlbi": 1,
    "langchain_blog": 3,
    "dbt_labs_blog": 10,
    "simon_spati": 3,
@@ -17816,7 +17859,6 @@
    "fabric_blog": 2,
    "simon_willison": 1,
    "huggingface_blog": 1,
-   "sqlbi": 1,
    "powerbi_blog": 1,
    "dbt_core_releases": 1
   },
@@ -17861,9 +17903,9 @@
    "api_key_present": false,
    "processed": 0,
    "failed": [],
-   "skipped_no_key": 207
+   "skipped_no_key": 205
   },
-  "queue_size": 5,
+  "queue_size": 2,
   "invalid_enrichment": [],
   "invalid_deepdives": [],
   "invalid_inspiratie": [],
@@ -17889,7 +17931,7 @@
     "title": "v2.1.347",
     "source_id": "claude_code_releases",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
-    "relevance_score": 87,
+    "relevance_score": 86,
     "decision": "excluded",
     "excluded_by": [
      "minor_builds",
@@ -18004,26 +18046,6 @@
     ]
    },
    {
-    "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
-    "relevance_score": 82,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
-    "relevance_score": 82,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "v2.1.339",
     "source_id": "claude_code_releases",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
@@ -18056,6 +18078,26 @@
     "title": "Analyze files in volumes with Genie Agents is generally available",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#analyze-files-in-volumes-with-genie-agents-is-generally-available",
+    "relevance_score": 81,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
+    "relevance_score": 81,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
     "relevance_score": 81,
     "decision": "excluded",
     "excluded_by": [
@@ -18106,14 +18148,6 @@
     "excluded_by": []
    },
    {
-    "title": "A web app for running live transcription through Cohere Transcribe 2",
-    "source_id": "simon_willison",
-    "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-    "relevance_score": 81,
-    "decision": "included",
-    "excluded_by": []
-   },
-   {
     "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
     "source_id": "claude_blog",
     "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
@@ -18145,37 +18179,6 @@
     "title": "Genie Migrate can validate migrated data (Beta)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-migrate-can-validate-migrated-data-beta",
-    "relevance_score": 80,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "TeamDesk connector is available in Beta",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#teamdesk-connector-is-available-in-beta",
-    "relevance_score": 80,
-    "decision": "excluded",
-    "excluded_by": [
-     "connector_releases",
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "ABAC on views is generally available",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#abac-on-views-is-generally-available",
-    "relevance_score": 80,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "ABAC on views will soon be enabled by default for workspaces with the compliance security profile enabled",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#abac-on-views-will-soon-be-enabled-by-default-for-workspaces-with-the-compliance-security-profile-enabled",
     "relevance_score": 80,
     "decision": "excluded",
     "excluded_by": [
@@ -18249,6 +18252,14 @@
     "excluded_by": []
    },
    {
+    "title": "A web app for running live transcription through Cohere Transcribe 2",
+    "source_id": "simon_willison",
+    "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+    "relevance_score": 80,
+    "decision": "included",
+    "excluded_by": []
+   },
+   {
     "title": "Understanding the business value of Claude Code",
     "source_id": "claude_blog",
     "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
@@ -18268,6 +18279,37 @@
     "title": "Power BI and Tableau Cloud connectors for BI imports (Public Preview)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#power-bi-and-tableau-cloud-connectors-for-bi-imports-public-preview",
+    "relevance_score": 79,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "TeamDesk connector is available in Beta",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#teamdesk-connector-is-available-in-beta",
+    "relevance_score": 79,
+    "decision": "excluded",
+    "excluded_by": [
+     "connector_releases",
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "ABAC on views is generally available",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#abac-on-views-is-generally-available",
+    "relevance_score": 79,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "ABAC on views will soon be enabled by default for workspaces with the compliance security profile enabled",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#abac-on-views-will-soon-be-enabled-by-default-for-workspaces-with-the-compliance-security-profile-enabled",
     "relevance_score": 79,
     "decision": "excluded",
     "excluded_by": [
@@ -18371,6 +18413,14 @@
     "excluded_by": []
    },
    {
+    "title": "Microsoft 365 Copilot And Power BI: The Easiest Way To Chat With Your Data",
+    "source_id": "chris_webb",
+    "url": "https://blog.crossjoin.co.uk/2026/11/01/microsoft-365-copilot-and-power-bi-the-easiest-way-to-chat-with-your-data/",
+    "relevance_score": 78,
+    "decision": "area_cap",
+    "excluded_by": []
+   },
+   {
     "title": "Manage costs and demonstrate ROI for Claude Code on Google Cloud",
     "source_id": "claude_blog",
     "url": "https://claude.com/resources/articles/how-to-manage-costs-and-demonstrate-roi-for-claude-code-on-google-cloud",
@@ -18402,16 +18452,6 @@
     "title": "Run Claude Code and Codex in the SSH tunnel",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#run-claude-code-and-codex-in-the-ssh-tunnel",
-    "relevance_score": 77,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Connect ChatGPT to Genie One with the Databricks Genie plugin",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#connect-chatgpt-to-genie-one-with-the-databricks-genie-plugin",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
