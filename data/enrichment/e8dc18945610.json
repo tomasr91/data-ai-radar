@@ -1,0 +1,80 @@
+{
+ "format_version": 2,
+ "article_id": "e8dc18945610",
+ "url": "https://blog.crossjoin.co.uk/2026/12/13/the-impact-of-value-filter-behavior-on-performance-in-power-bi-directquery-semantic-models/",
+ "headline": "Webb: Value Filter Behavior op Independent maakt DirectQuery sneller",
+ "summary": "Chris Webb laat zien dat de modelinstelling Value Filter Behavior invloed heeft op DirectQuery: op Independent stuurde Power BI in zijn test 4 in plaats van 5 SQL-query's naar de bron en was het rapport 5,5 in plaats van 7 seconden bezig.",
+ "story": [
+  "Chris Webb, die bij Microsoft aan Power BI werkt en een bekend BI-blog schrijft, kijkt naar een weinig bekende instelling van een semantisch model: Value Filter Behavior. Die heeft twee waarden. Oudere modellen gebruiken Coalesced, nieuwere modellen standaard Independent. Webb raadt Independent aan, omdat die intuïtievere uitkomsten geeft.",
+  "Zijn punt is dat de instelling ook de snelheid raakt bij DirectQuery, waar elke klik query's naar de bron stuurt. Hij testte een DirectQuery-model op de Contoso-voorbeelddatabase in SQL Server. Een matrix toont de omzet en de omzet over het hele jaar (met REMOVEFILTERS op het halfjaar), per jaar, halfjaar en beroep, met een slicer op H1. Met Coalesced stuurde Power BI 5 SQL-query's en duurde het ongeveer 7 seconden. Met Independent waren het 4 query's en 5,5 seconden, met dezelfde uitkomst.",
+  "Volgens Webb komt dat doordat Independent meer kansen geeft op fusion: de engine voegt dan meer berekeningen samen in één query. Minder query's betekent ook minder verbindingen naar de bron, en het aantal verbindingen is bij DirectQuery vaak een knelpunt als veel mensen tegelijk werken.",
+  "Wat kun je ermee? Heb je een ouder DirectQuery-model, bijvoorbeeld op een SQL warehouse in Databricks, test dan of Independent het sneller maakt. Controleer wel of de getallen nog zijn wat gebruikers verwachten, want de uitkomst kan veranderen. Webb noemt alleen zijn eigen test met SQL Server; hoeveel het bij andere bronnen scheelt, zegt hij niet."
+ ],
+ "key_facts": [
+  "Blog van Chris Webb, 13 december 2026; hij bedankt Ethan Wang voor de informatie.",
+  "Value Filter Behavior heeft twee waarden: Coalesced (oudere modellen) en Independent (standaard voor nieuwere modellen).",
+  "Test: DirectQuery-model op Contoso in SQL Server, matrix met twee maatstaven en drie rijniveaus, slicer op H1.",
+  "Coalesced: 5 SQL-query's, ongeveer 7 seconden. Independent: 4 SQL-query's, 5,5 seconden, zelfde uitkomst.",
+  "Webb wijt het verschil aan meer kansen op fusion met Independent.",
+  "Advies: test Independent op DirectQuery-modellen en controleer of de uitkomsten nog kloppen voor gebruikers."
+ ],
+ "personal_relevance": "Bij Power BI-modellen in DirectQuery op Databricks is dit een kleine instelling die query's en verbindingen kan schelen.",
+ "experiment": "Neem een DirectQuery-testmodel op openbare voorbeelddata, meet met Performance Analyzer of een trace het aantal query's en de duur bij Coalesced, zet de instelling op Independent en meet opnieuw.",
+ "limitations": [
+  "Eén test met SQL Server als bron; geen cijfers voor andere bronnen zoals Databricks.",
+  "Het artikel laat de gegenereerde SQL niet zien en legt niet uit hoe je de instelling zet; dat staat in de documentatie.",
+  "De uitkomst van berekeningen kan veranderen als je van Coalesced naar Independent gaat."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Microsoft Learn: Value filter behavior",
+   "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/value-filter-behavior"
+  },
+  {
+   "label": "SQLBI: Understanding value filter behavior in SUMMARIZECOLUMNS",
+   "url": "https://www.sqlbi.com/articles/understanding-value-filter-behavior-in-summarizecolumns/"
+  }
+ ],
+ "topics": [
+  "powerbi_semantic_models",
+  "sql_spark_sql"
+ ],
+ "quality": {
+  "depth": 0.6,
+  "practicality": 0.65,
+  "novelty": 0.55
+ },
+ "development_key": "powerbi-value-filter-behavior-directquery-dec-2026",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "opinie",
+ "author": "Chris Webb, werkt bij Microsoft aan Power BI en schrijft al jaren een bekend BI-blog",
+ "soort": "praktisch",
+ "fit": {
+  "score": 0.5,
+  "why": "Praktische Power BI-tip met meetcijfers; je duimen gaan vaker over dbt en Databricks dan over DAX-gedrag."
+ },
+ "labels": [
+  "directquery-prestaties",
+  "query-optimalisatie"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "DirectQuery",
+   "explanation": "Een verbindingsmodus in Power BI waarbij het rapport bij elke klik de bron opvraagt, in plaats van de data eerst in te laden."
+  },
+  {
+   "term": "Value Filter Behavior",
+   "explanation": "Een instelling van een semantisch model die bepaalt hoe filters op verschillende kolommen van dezelfde tabel samen werken in berekeningen: Coalesced of Independent."
+  },
+  {
+   "term": "fusion",
+   "explanation": "Een optimalisatie in de Power BI-engine die meerdere berekeningen samenvoegt in één query naar de bron, zodat er minder query's nodig zijn."
+  }
+ ],
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-16T06:50:00Z",
+ "prompt_version": "taak-v2"
+}

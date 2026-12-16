@@ -1,0 +1,107 @@
+{
+ "format_version": 2,
+ "article_id": "eefc79c854c3",
+ "url": "https://www.sqlbi.com/articles/blank-rows-and-missing-keys-in-direct-lake/",
+ "headline": "Direct Lake controleert je sleutels niet: doe dat zelf in het lakehouse",
+ "summary": "SQLBI laat zien waarom een Direct Lake-model een lege rij in slicers toont, ook bij schone data, en waarom dubbele of lege sleutels pas bij de eerste query fout gaan. De oplossing: controleer de sleutels na elke load in het lakehouse.",
+ "story": [
+  "Marco Russo en Alberto Ferrari (SQLBI) leggen uit waarom een kolom aan de één-kant van een relatie in Direct Lake een lege waarde laat zien in slicers en in VALUES, ook als de data klopt. En wat er gebeurt als de sleutels in de lake echt niet kloppen.",
+  "Het verschil zit in het verversen. In Import-modus controleert Power BI de sleutels tijdens de refresh. Direct Lake doet alleen framing: het neemt de metadata van de Delta-tabellen over en kijkt niet naar de sleutels. OneLake dwingt zelf ook geen referentiële integriteit af. Een dubbele of lege sleutel aan de één-kant komt dus gewoon door. Pas de eerste query die de relatie gebruikt, geeft een fout; andere query's blijven werken. Met de optie om het model vanzelf bij te werken na wijzigingen in de lake kan een rapport zo ineens kapotgaan, zonder dat iemand op verversen drukte.",
+  "Sleutels in de fact-tabel die geen klant hebben, of die leeg zijn, geven geen fout. Ze komen samen in één lege groep. Met 'Assume referential integrity' verdwijnt de lege rij uit VALUES en de slicers, maar de feitenrijen blijven meetellen: de totalen veranderen niet. De bekende truc om VALUES met DISTINCT te vergelijken om foute data te vinden, werkt in Direct Lake daarom niet: VALUES geeft de lege rij ook bij schone data, zolang die optie uit staat.",
+  "Het advies van SQLBI: los het op in de lake, niet in het model. Draai na elke load en vóór de framing drie controles: fact-sleutels zonder match, lege fact-sleutels, en dubbele of lege sleutels in de dimensie. Geef wezen een Unknown-lid (bijvoorbeeld sleutel -1); dan blijven de totalen gelijk en verschijnt er geen lege groep. Wie Silver en Gold met dbt bouwt, kan zulke controles als tests vlak vóór de semantische laag zetten, zodat Direct Lake alleen gecontroleerde tabellen leest."
+ ],
+ "key_facts": [
+  "Artikel van Marco Russo en Alberto Ferrari (SQLBI), 14 december 2026.",
+  "Import-modus controleert sleutels bij de refresh; Direct Lake doet alleen framing (metadata kopiëren) en controleert geen sleutels. OneLake dwingt geen referentiële integriteit af.",
+  "Dubbele of lege sleutels aan de één-kant geven pas een fout bij de eerste query die de relatie gebruikt, ook met 'Assume referential integrity' aan.",
+  "Met schone data gaf VALUES(Customer[CustomerKey]) 104.991 rijen tegen 104.990 voor DISTINCT (Contoso V2, 100k).",
+  "'Assume referential integrity' (relyOnReferentialIntegrity) haalt de lege rij uit VALUES en slicers, maar laat de totalen gelijk.",
+  "Advies: sleutels na elke load en vóór de framing controleren in de lake, en wezen en lege sleutels naar een Unknown-lid (-1) zetten."
+ ],
+ "personal_relevance": "Als je Gold-tabellen via Direct Lake in Power BI gebruikt, moeten de sleutelcontroles in je pipeline zitten, want het model doet ze niet meer.",
+ "experiment": "Maak in DuckDB of een Databricks-notebook een kleine verzonnen fact- en dimensietabel met één wees, één lege sleutel en één dubbele dimensiesleutel. Draai de drie controles en zet daarna de wezen op een Unknown-lid -1.",
+ "limitations": [
+  "Het artikel meet geen snelheid; 'Assume referential integrity' heet alleen een keuze voor snelheid en consistent gedrag.",
+  "De testen zijn gedaan met Direct Lake op OneLake; andere varianten worden niet apart besproken.",
+  "De Microsoft-documentatie over de optie wordt genoemd maar niet gelinkt."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "SQLBI: Blank rows and missing keys in Direct Lake",
+   "url": "https://www.sqlbi.com/articles/blank-rows-and-missing-keys-in-direct-lake/"
+  }
+ ],
+ "topics": [
+  "powerbi_semantic_models",
+  "data_quality_observability",
+  "data_architecture_modeling"
+ ],
+ "quality": {
+  "depth": 0.8,
+  "practicality": 0.75,
+  "novelty": 0.6
+ },
+ "development_key": "direct-lake-blank-row-sleutels-dec-2026",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "praktisch",
+ "fit": {
+  "score": 0.6,
+  "why": "Praktisch stuk met code over Direct Lake, zoals je duimen voor praktische artikelen; Power BI krijgt minder duimen dan dbt."
+ },
+ "labels": [
+  "direct-lake",
+  "referentiele-integriteit",
+  "table-constraints"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "Direct Lake",
+   "explanation": "Een verbindingsmodus in Power BI die de Delta-bestanden in OneLake direct leest, zonder de data eerst te importeren en zonder bij elke klik een query naar de bron."
+  },
+  {
+   "term": "framing",
+   "explanation": "De stap waarin een Direct Lake-model vastlegt welke versie van de Delta-tabellen het leest. Er wordt alleen metadata overgenomen, de data zelf wordt niet gecontroleerd."
+  },
+  {
+   "term": "referentiële integriteit",
+   "explanation": "De regel dat elke sleutel in een fact-tabel ook echt bestaat in de bijbehorende dimensie, en dat sleutels in de dimensie uniek en niet leeg zijn."
+  },
+  {
+   "term": "Unknown-lid",
+   "explanation": "Een vaste rij in een dimensie, vaak met sleutel -1, waar je feiten zonder geldige sleutel aan koppelt. Zo tellen ze mee zonder lege groep."
+  }
+ ],
+ "showcase": {
+  "caption": "De drie sleutelcontroles die SQLBI aanraadt, op een kleine fact-tabel verkoop en dimensie klant. Elke rij boven nul is iets om vóór de framing op te lossen.",
+  "language": "sql",
+  "code": "SELECT 'fact-sleutel zonder klant' AS controle, COUNT(*) AS rijen\nFROM verkoop v LEFT JOIN klant k ON v.klant_key = k.klant_key\nWHERE v.klant_key IS NOT NULL AND k.klant_key IS NULL\nUNION ALL\nSELECT 'lege fact-sleutel', COUNT(*) FROM verkoop WHERE klant_key IS NULL\nUNION ALL\nSELECT 'dubbele of lege klant-sleutel', COUNT(*) FROM (\n  SELECT klant_key FROM klant GROUP BY klant_key\n  HAVING COUNT(*) > 1 OR klant_key IS NULL) d",
+  "result": {
+   "columns": [
+    "controle",
+    "rijen"
+   ],
+   "rows": [
+    [
+     "fact-sleutel zonder klant",
+     1
+    ],
+    [
+     "lege fact-sleutel",
+     1
+    ],
+    [
+     "dubbele of lege klant-sleutel",
+     0
+    ]
+   ]
+  },
+  "note": "Nagebouwd naar de drie controles in het artikel; de exacte SQL van SQLBI staat in het artikel."
+ },
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-16T06:50:00Z",
+ "prompt_version": "taak-v2"
+}
