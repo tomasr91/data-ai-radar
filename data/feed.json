@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-16T03:34:12.461549Z",
+ "generated_at": "2026-12-16T04:22:01.116112Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-16T04:10:00Z",
@@ -1011,7 +1011,7 @@
    "relevance_score": 97,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.64,
+    "recency": 0.63,
     "source": 1.0,
     "quality": 0.7,
     "feedback": 0.01,
@@ -1126,7 +1126,7 @@
    "relevance_score": 95,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.64,
+    "recency": 0.63,
     "source": 0.8,
     "quality": 0.62,
     "feedback": 0.06,
@@ -2682,7 +2682,7 @@
    "relevance_score": 90,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.64,
+    "recency": 0.63,
     "source": 0.51,
     "quality": 0.6,
     "feedback": 0.02,
@@ -3351,7 +3351,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.4,
+    "recency": 0.39,
     "source": 0.85,
     "quality": 0.7,
     "feedback": -0.02,
@@ -5528,7 +5528,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.34,
+    "recency": 0.33,
     "source": 0.85,
     "quality": 0.63,
     "feedback": -0.03,
@@ -7319,7 +7319,7 @@
    "relevance_score": 80,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.12,
+    "recency": 0.11,
     "source": 0.85,
     "quality": 0.58,
     "fit": 0.15
@@ -8655,6 +8655,369 @@
   }
  ],
  "deepdives": [
+  {
+   "id": "eigen-building-the-agentic-data-stack-a-practical-dbt-gu",
+   "plan_id": "eigen-building-the-agentic-data-stack-a-practical-dbt-gu",
+   "headline": "dbt's bouwplan voor agents: eerst vertrouwen, dan automatiseren",
+   "summary": "In juni 2026 beschreef dbt Labs hoe een dataplatform klaar raakt voor AI-agents. De kern is een volgorde: eerst model contracts en tests, dan een semantische laag, en pas daarna een agent zoals dbt Wizard en kostenbeheersing met dbt State. Wat staat er precies, wat kun je ermee in je eigen stack, en waar moet je kritisch zijn?",
+   "sections": [
+    {
+     "heading": "Waar het stuk over gaat",
+     "paragraphs": [
+      "Daniel Poppy van dbt Labs schreef de gids 'Building the agentic data stack'. Hij begint bij een kloof. Agents bouwen steeds meer zelf, maar de data eronder is vaak niet klaar. Hij noemt een onderzoek van Cloudera en Harvard Business Review: maar 7 procent van de bedrijven zegt dat hun data helemaal klaar is voor AI.",
+      "Zijn punt is eenvoudig. Snelheid zonder goede basis levert onbetrouwbare agents op. Volgens hem zien agents er in een proef sterk uit, maar zakken ze weg zodra echte gebruikers en randgevallen komen.",
+      "Lees het stuk wel als wat het is: een blog van een leverancier. Het verscheen na de lancering van 1 juni, toen Fivetran en dbt Labs één bedrijf werden. De gids wijst dus steeds naar eigen producten. De volgorde die hij voorstelt is los daarvan wel bruikbaar."
+     ]
+    },
+    {
+     "heading": "Pijler 1: vertrouwen met contracts en tests",
+     "paragraphs": [
+      "De eerste pijler ken je al. Model contracts leggen vast welke kolommen en types een model heeft. Datatests controleren of de inhoud klopt. Volgens Poppy vangen ze 'wat de agent nooit had bedacht om te controleren'.",
+      "Voor agents krijgt dat een nieuwe rol. Een agent die een model aanpast, weet niet wat er verderop van afhangt. Een contract werkt dan als een hek langs de weg: de agent mag rijden, maar komt niet in de sloot. Breekt een wijziging het contract, dan faalt de build in CI.",
+      "Zijn controlevragen hier: zijn contracts afgedwongen op je belangrijkste modellen, en laten brekende wijzigingen de CI mislukken? Dat kun je in je eigen project vandaag al nalopen."
+     ]
+    },
+    {
+     "heading": "Pijler 2: betrouwbare antwoorden via de semantische laag",
+     "paragraphs": [
+      "De tweede pijler is de dbt Semantic Layer, gebouwd op MetricFlow. Daarin leg je metrics en hun definities vast. Een agent rekent dan niet zelf uit wat 'omzet' is, maar vraagt de vaste definitie op.",
+      "Poppy noemt een vroeg experiment van dbt. Taalmodellen beantwoordden vragen in gewone taal in ongeveer 83 procent van de gevallen goed als ze op MetricFlow-definities steunden. Dat was volgens hem veel beter dan vrije tekst-naar-SQL op echte schema's.",
+      "Hij geeft ook een voorbeeld van wat misgaat zonder die laag. Een tabel orders maakt geen onderscheid tussen geplaatste, geleverde en geannuleerde bestellingen. Een agent die daar vrij op zoekt, telt dan alles bij elkaar. De semantische laag is bereikbaar voor andere systemen via de dbt MCP-server."
+     ]
+    },
+    {
+     "heading": "Pijler 3 en 4: de agent en de rekening",
+     "paragraphs": [
+      "Pas daarna komt de agent zelf. dbt Labs heeft daarvoor dbt Wizard. Volgens de documentatie leest die je project via het dbt Information Schema: lineage, tests, contracts, runresultaten en semantische definities. Hij controleert wat boven- en benedenstrooms geraakt wordt, en bouwt een wijziging voordat jij hem beoordeelt.",
+      "dbt Wizard is nog niet overal klaar. In het dbt-platform is hij Beta, als CLI en desktop-app Public Preview. Hij werkt met modellen van onder meer OpenAI en Anthropic, en sinds september 2026 betaal je per token. De agent leunt op dbt Agent Skills, open-source werkinstructies van dbt Labs die ook in Claude Code werken.",
+      "De vierde pijler is efficiëntie met dbt State. Dat kijkt bij elke run wat er in code of brondata veranderd is, en bouwt alleen dat opnieuw. Poppy noemt gemiddeld 30 procent minder rekenkracht in het warehouse. Het werkt met dbt Core en met andere orchestrators, maar je hebt wel een dbt-platformaccount nodig en het is op basis van verbruik."
+     ]
+    },
+    {
+     "heading": "Valkuilen die het stuk noemt",
+     "paragraphs": [
+      "Poppy sluit af met vijf bekende fouten. Door AI gemaakte modellen zonder tests. Vragen in gewone taal op ruwe tabellen. Agents met directe toegang tot het warehouse. Bij elke run alles opnieuw bouwen. En door AI geschreven documentatie zonder menselijke controle als definitief zien.",
+      "De derde fout is de belangrijkste voor jou. Volgens de gids horen agents via een beheerde en controleerbare koppeling te werken, niet met eigen warehouse-inloggegevens. Dat sluit aan bij hoe Databricks en dbt MCP-servers aanbieden.",
+      "Het stuk zegt weinig over hoe je dit meet. Of je agent echt betere antwoorden geeft na betere contracts of metrics, toets je pas met een eigen testset."
+     ]
+    },
+    {
+     "heading": "Wat je ermee kunt in je eigen stack",
+     "paragraphs": [
+      "De volgorde past goed bij je AI-contextlaag op dbt en Databricks. Contracts en tests heb je grotendeels al in handen. Je eigen generatorscripts kunnen contracts en tests op Silver en Gold standaard meegeven.",
+      "De semantische laag is de logische volgende stap. Of je die in dbt of in Unity Catalog metric views vastlegt, is een aparte keuze. Het principe blijft gelijk: geef een agent definities, geen ruwe tabellen.",
+      "Voor dbt Wizard en dbt State geldt een kanttekening. Beide draaien via het dbt-platform en kosten geld per gebruik. Wizard stuurt je projectinformatie bovendien naar een extern taalmodel. Met werk- of zorgdata kan dat pas na afstemming over waar de verwerking plaatsvindt."
+     ]
+    }
+   ],
+   "experiment": "Neem het openbare jaffle shop-project van dbt Labs en loop de controlevragen van Poppy na: welke modellen hebben een afgedwongen contract, welke hebben tests, en zijn er metrics in MetricFlow? Zet op twee Gold-modellen een contract en laat een AI-assistent daarna een kolom hernoemen. Kijk of dbt build de fout vangt. Gebruik geen werkdata.",
+   "limitations": [
+    "Het stuk is geschreven door dbt Labs en wijst steeds naar eigen, betaalde producten.",
+    "De cijfers (83 procent goed, 30 procent minder rekenkracht) komen van dbt zelf en zijn niet onafhankelijk getoetst.",
+    "dbt Wizard is Beta of Public Preview en kost per token; dbt State is op basis van verbruik.",
+    "dbt Wizard gebruikt externe taalmodellen: niet zomaar gebruiken op een project met zorgdata."
+   ],
+   "further_reading": [
+    {
+     "label": "Building the agentic data stack: A practical dbt guide for the AI era (Daniel Poppy, dbt Labs, juni 2026)",
+     "url": "https://www.getdbt.com/blog/building-the-agentic-data-stack-a-practical-dbt-guide-for-the-ai-era",
+     "note": "Het oorspronkelijke stuk, met de vier pijlers en de controlevragen per pijler."
+    },
+    {
+     "label": "About dbt Wizard (dbt Labs)",
+     "url": "https://docs.getdbt.com/docs/platform/wizard-overview",
+     "note": "Wat Wizard doet, waar hij draait, de status per plek en hoe betalen werkt."
+    },
+    {
+     "label": "About dbt State (dbt Labs)",
+     "url": "https://docs.getdbt.com/docs/deploy/dbt-state-about",
+     "note": "Hoe dbt State bepaalt wat opnieuw gebouwd wordt, en wat je met dbt Core kunt."
+    },
+    {
+     "label": "Make your AI better at data work with dbt's agent skills (Joel Labes en Jason Ganz, februari 2026)",
+     "url": "https://docs.getdbt.com/blog/dbt-agent-skills",
+     "note": "Welke open-source skills er zijn en hoe je ze in Claude Code installeert."
+    },
+    {
+     "label": "About dbt Model Context Protocol (MCP) server (dbt Labs)",
+     "url": "https://docs.getdbt.com/docs/dbt-ai/about-mcp",
+     "note": "Hoe de semantische laag en metadata via MCP bij een agent komen."
+    }
+   ],
+   "currency_check": "Gecontroleerd op 16 december 2026. Het stuk zelf is van juni 2026 (laatst bewerkt 16 juni). De status en voorwaarden van dbt Wizard en dbt State komen uit de actuele dbt-documentatie (december 2026); dbt State is de opvolger van state-aware orchestration, die naam is daarom niet gebruikt. De cijfers van Ghodsi en het 83 procent-experiment staan alleen in het blog en zijn niet in een eigen bron nagelezen; het eerste is daarom weggelaten.",
+   "topics": [
+    "dbt_analytics_engineering",
+    "ai_on_data_platform",
+    "ai_context_engineering"
+   ],
+   "written_at": "2026-12-16T04:21:03Z",
+   "processed_by": "Claude (geplande taak)",
+   "quiz": [
+    {
+     "question": "Welke volgorde raadt de gids aan om een dataplatform klaar te maken voor agents?",
+     "options": [
+      "Eerst de agent, dan contracts en tests als er fouten komen",
+      "Eerst contracts en tests, dan de semantische laag, dan de agent en kostenbeheersing",
+      "Eerst kosten verlagen met dbt State, dan de rest",
+      "Eerst de semantische laag, contracts zijn optioneel"
+     ],
+     "answer": 1,
+     "explanation": "Poppy noemt het 'vertrouwen vóór automatisering': een agent is pas betrouwbaar als contracts, tests en vaste definities er al staan."
+    },
+    {
+     "question": "Waarom geeft een agent volgens de gids betere antwoorden via de semantische laag dan via ruwe tabellen?",
+     "options": [
+      "Omdat ruwe tabellen te groot zijn voor het contextvenster",
+      "Omdat de agent dan vaste definities gebruikt, in plaats van zelf te raden wat bijvoorbeeld een bestelling of omzet is",
+      "Omdat de semantische laag sneller rekent"
+     ],
+     "answer": 1,
+     "explanation": "Een tabel orders zonder onderscheid tussen geplaatst, geleverd en geannuleerd laat een agent verkeerd tellen. Een metric met vaste definitie voorkomt dat."
+    },
+    {
+     "question": "Welke van deze noemt de gids als valkuil?",
+     "options": [
+      "Agents laten werken via een beheerde koppeling zoals een MCP-server",
+      "Agents met directe toegang tot het warehouse",
+      "Contracts afdwingen in CI"
+     ],
+     "answer": 1,
+     "explanation": "Volgens de gids horen agents via een beheerde en controleerbare koppeling te werken, niet met eigen warehouse-inloggegevens."
+    }
+   ],
+   "showcase": {
+    "caption": "Pijler 1 in de praktijk: een afgedwongen contract op een Gold-model, met een datatest erbij. Wijzigt een agent een kolomtype, dan faalt de build.",
+    "language": "yaml",
+    "code": "models:\n  - name: dim_afdeling\n    config:\n      contract:\n        enforced: true\n    columns:\n      - name: afdeling_id\n        data_type: bigint\n        constraints:\n          - type: not_null\n        data_tests:\n          - unique\n      - name: afdeling_naam\n        data_type: string\n      - name: locatie\n        data_type: string",
+    "note": "De notatie komt uit de dbt-documentatie over model contracts. data_tests heette vóór dbt 1.8 nog tests."
+   },
+   "terms": [
+    {
+     "term": "Model contracts",
+     "explanation": "Een afspraak in dbt over de kolommen en types van een model. dbt laat het bouwen mislukken als het model zich er niet aan houdt."
+    },
+    {
+     "term": "MetricFlow",
+     "explanation": "Het open-source onderdeel van dbt dat semantische modellen en metrics in YAML leest en daar zelf de SQL voor schrijft."
+    },
+    {
+     "term": "dbt Wizard",
+     "explanation": "De AI-agent van dbt Labs die je dbt-project leest (lineage, tests, contracts, metrics) en wijzigingen voorstelt, bouwt en controleert."
+    },
+    {
+     "term": "dbt State",
+     "explanation": "Een functie van dbt die bijhoudt wat er veranderd is, in code of brondata, zodat alleen die modellen opnieuw worden gebouwd."
+    },
+    {
+     "term": "dbt Agent Skills",
+     "explanation": "Open-source werkinstructies van dbt Labs die een AI-assistent pas inleest als een taak erom vraagt, zoals tests schrijven of metrics maken."
+    },
+    {
+     "term": "dbt Information Schema",
+     "explanation": "De bron waaruit dbt Wizard je project leest: lineage, modelgezondheid, tests, contracts, runresultaten en semantische definities."
+    },
+    {
+     "term": "MCP-server",
+     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    }
+   ],
+   "reading_minutes": 5
+  },
+  {
+   "id": "mcp-voor-data",
+   "plan_id": "mcp-voor-data",
+   "headline": "MCP: één stekker voor AI-tools, maar wie heeft de sleutel?",
+   "summary": "Het Model Context Protocol (MCP) is een open standaard waarmee een AI-assistent tools en databronnen aanroept. Dat maakt koppelen makkelijk, maar ook riskant: wie mag wat, en wat als een tool slechte instructies binnenhaalt? Zo werkt een MCP-server voor data, en zo ziet het eruit met Databricks en dbt.",
+   "sections": [
+    {
+     "heading": "Waarom MCP bestaat",
+     "paragraphs": [
+      "Een taalmodel weet alleen wat in zijn context staat. Wil je dat het een tabel bevraagt of een dbt-model opzoekt, dan heeft het een tool nodig. Vroeger bouwde elk AI-programma die koppelingen zelf, voor elke bron opnieuw.",
+      "MCP lost dat op met één afspraak. Vergelijk het met een stopcontact: elk apparaat met de juiste stekker werkt, in elk huis. Een bron die MCP spreekt, werkt dus met Claude, met Genie en met andere assistenten.",
+      "Dat verklaart waarom MCP nu overal opduikt. Databricks biedt eigen MCP-servers aan, dbt heeft er een, en ook diensten als Slack en Jira zijn via MCP bereikbaar. Het gemak is groot. Juist daarom loont het om te snappen wat er onder de motorkap gebeurt."
+     ]
+    },
+    {
+     "heading": "Hoe het werkt: host, client en server",
+     "paragraphs": [
+      "MCP kent drie rollen. De host is het AI-programma dat je gebruikt, zoals Claude Code. Die maakt per bron een client aan, en elke client praat met precies één MCP-server. De server is het programmaatje dat de bron ontsluit.",
+      "Een server biedt drie soorten dingen aan. Tools zijn acties die het model kan aanroepen, zoals een query draaien. Resources zijn gegevens om te lezen, zoals een bestand of een schema. Prompts zijn kant-en-klare werkinstructies.",
+      "De specificatie bevat een belangrijk ontwerpprincipe. Een server mag niet het hele gesprek lezen en niet 'in andere servers kijken'. De host houdt de volledige geschiedenis en bewaakt de grenzen. In de nieuwste versie (2026-07-28) is het protocol bovendien stateloos: elk verzoek draagt zijn eigen versie en mogelijkheden mee.",
+      "Een server draait lokaal op je laptop of op afstand als webdienst. Lokaal praat hij meestal via stdio, de gewone invoer en uitvoer van een programma. Op afstand gaat het via HTTP, met inloggen via OAuth-tokens."
+     ]
+    },
+    {
+     "heading": "MCP voor data in je eigen stack",
+     "paragraphs": [
+      "Databricks heeft beheerde MCP-servers (managed MCP). Een deel valt onder Unity Gateway, zoals system.ai.genie_one_mcp (algemeen beschikbaar) en system.ai.dbsql (Beta). Daarnaast zijn er werkruimte-endpoints in Public Preview, onder andere voor Genie Agents, AI Search en Unity Catalog-functies.",
+      "Dat verschil telt. Bij de system.ai-servers regel je met rechten wie een server mag aanroepen, en worden aanroepen vastgelegd. De werkruimte-endpoints gaan niet via Unity Gateway. Volgens de documentatie missen ze daardoor tracing, rechten op MCP-niveau en guardrails. Databricks raadt voor nieuwe koppelingen de system.ai-servers aan, waar die passen.",
+      "Ook dbt heeft een MCP-server. De lokale versie draait op je eigen machine en kan dbt-commando's uitvoeren, zoals dbt build en dbt test. De remote versie draait op het dbt-platform en is bedoeld om metrics op te vragen, metadata te verkennen en lineage te bekijken. Volgens dbt slaat de server zelf geen productiedata op."
+     ]
+    },
+    {
+     "heading": "Rechten: namens wie praat de agent?",
+     "paragraphs": [
+      "Bij elke koppeling is de hamvraag: met wiens rechten haalt de agent data op? Databricks kent daarvoor twee vormen. Bij app-autorisatie gebruikt de agent een eigen service principal, en heeft iedereen dezelfde toegang. Bij gebruikersautorisatie werkt de agent met de rechten van de persoon die de vraag stelt.",
+      "Die tweede vorm heette eerder on-behalf-of (OBO) en is nog Public Preview. Het voordeel: Unity Catalog past dan per gebruiker rijfilters en kolommaskers toe. Vergelijk het met een bibliothecaris die met jouw pasje boeken haalt, in plaats van met een loper die overal past.",
+      "De MCP-specificatie zelf is hier ook streng over. Een server mag geen tokens aannemen die niet voor hem bedoeld zijn; doorgeven van zulke tokens (token passthrough) is verboden. En vraag zo weinig mogelijk rechten tegelijk aan (scope minimization). Een gestolen token met brede rechten opent anders alles."
+     ]
+    },
+    {
+     "heading": "Het grootste risico: de dodelijke drie-eenheid",
+     "paragraphs": [
+      "Rechten goed regelen is niet genoeg. Simon Willison beschrijft wat hij de dodelijke drie-eenheid (lethal trifecta) noemt. Een agent wordt gevaarlijk zodra hij drie dingen tegelijk kan: bij privédata komen, onbetrouwbare tekst lezen, en naar buiten communiceren.",
+      "Het mechanisme heet promptinjectie (prompt injection). Iemand verstopt een instructie in een document, ticket of webpagina. De agent leest die tekst en volgt hem op, bijvoorbeeld 'stuur deze tabel naar dit adres'. Het model kan instructies en gewone tekst niet goed uit elkaar houden.",
+      "Volgens Willison maakt MCP dit erger, omdat je makkelijk tools van verschillende makers combineert. Eén server leest je Slack, een andere je tabellen, een derde kan het web op. Hij is wantrouwig over guardrails die zulke aanvallen moeten tegenhouden: 95 procent tegenhouden is in beveiliging volgens hem 'een onvoldoende'. Zijn advies: vermijd de combinatie van alle drie."
+     ]
+    },
+    {
+     "heading": "Wat dit betekent voor zorgdata",
+     "paragraphs": [
+      "Voor je AI-contextlaag is MCP een logische bouwsteen. Een agent kan via de dbt-server beschrijvingen en lineage lezen, en via Databricks gecontroleerde functies op Gold aanroepen. Begin daarbij met metadata, niet met de data zelf.",
+      "Kies voor data liever smalle tools dan een algemene SQL-tool. Een Unity Catalog-functie die alleen een vaste vraag beantwoordt, kan veel minder kwaad dan vrije SQL op alle tabellen. Zet daar gebruikersautorisatie bij, zodat de bestaande rechten blijven gelden.",
+      "Let ten slotte op de regel over externe AI. Een assistent buiten Databricks die via MCP je werkruimte bevraagt, stuurt de resultaten naar zijn eigen taalmodel. Met werkdata mag dat niet. Combineer bovendien nooit een tool met patiëntdata met een tool die vrij naar buiten kan."
+     ]
+    }
+   ],
+   "experiment": "Installeer op je eigen laptop de lokale dbt MCP-server en koppel hem aan Claude Code, met het openbare jaffle shop-voorbeeldproject van dbt Labs. Stel vijf vragen over lineage en modellen, en kijk welke tools de agent aanroept. Schrijf daarna op welke van die tools iets kunnen wijzigen (zoals dbt build) en welke alleen lezen. Gebruik geen werkdata of werkruimte.",
+   "limitations": [
+    "Promptinjectie is niet betrouwbaar te voorkomen met guardrails; beperk vooral welke tools je samen aanbiedt.",
+    "De werkruimte-endpoints van Databricks zijn Public Preview en gaan niet via Unity Gateway, dus zonder MCP-rechten en tracing.",
+    "Gebruikersautorisatie is nog Public Preview en moet door een beheerder worden aangezet.",
+    "Externe AI-assistenten sturen MCP-resultaten naar hun eigen model: niet gebruiken met zorg- of werkdata."
+   ],
+   "further_reading": [
+    {
+     "label": "Architecture (Model Context Protocol, specificatie 2026-07-28)",
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28/architecture",
+     "note": "De officiële uitleg van host, client en server, en waarom servers niet het hele gesprek zien."
+    },
+    {
+     "label": "Security Best Practices (Model Context Protocol)",
+     "url": "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices",
+     "note": "De bekende aanvallen op MCP, zoals token passthrough en te brede rechten, met de verplichte maatregelen."
+    },
+    {
+     "label": "Managed MCP servers (Azure Databricks, bijgewerkt december 2026)",
+     "url": "https://learn.microsoft.com/azure/databricks/generative-ai/mcp/managed-mcp",
+     "note": "Welke MCP-servers Databricks aanbiedt, hun status en het verschil tussen Unity Gateway en werkruimte-endpoints."
+    },
+    {
+     "label": "Authentication for AI agents (Azure Databricks, oktober 2026)",
+     "url": "https://learn.microsoft.com/azure/databricks/agents/custom-agents/agent-authentication",
+     "note": "App-autorisatie en gebruikersautorisatie naast elkaar, met de rechten die MCP-servers nodig hebben."
+    },
+    {
+     "label": "About dbt Model Context Protocol (MCP) server (dbt Labs)",
+     "url": "https://docs.getdbt.com/docs/dbt-ai/about-mcp",
+     "note": "Lokaal versus remote, welke tools er zijn en wat de server wel en niet bewaart."
+    },
+    {
+     "label": "The lethal trifecta for AI agents (Simon Willison, juni 2025)",
+     "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+     "note": "Een heldere uitleg van waarom privédata, onbetrouwbare tekst en communicatie naar buiten samen gevaarlijk zijn."
+    }
+   ],
+   "currency_check": "Gecontroleerd op 16 december 2026. De MCP-uitleg komt uit de huidige specificatie (versie 2026-07-28) en de bijbehorende beveiligingspagina. De Databricks-namen en statussen komen uit de managed MCP-pagina (bijgewerkt 14 december 2026) en de authenticatiepagina (oktober 2026); daar heten de oude termen Service Principal-authenticatie en OBO nu app- en gebruikersautorisatie. De oudere bron van Willison (juni 2025) is alleen gebruikt voor het basisidee van de drie-eenheid. Niet opgenomen: sessie-ID's en dynamische clientregistratie, want die zijn in de nieuwste MCP-versie vervangen of afgeschaft.",
+   "topics": [
+    "ai_agents_rag",
+    "data_governance_privacy",
+    "veilige_agents",
+    "ai_on_data_platform"
+   ],
+   "written_at": "2026-12-16T04:20:04Z",
+   "processed_by": "Claude (geplande taak)",
+   "quiz": [
+    {
+     "question": "Waarom is de combinatie van MCP-servers van verschillende makers volgens Simon Willison riskant?",
+     "options": [
+      "Omdat MCP-servers elkaars gesprekken kunnen lezen",
+      "Omdat je zo makkelijk privédata, onbetrouwbare tekst en communicatie naar buiten in één agent samenbrengt",
+      "Omdat MCP geen inloggen via OAuth ondersteunt",
+      "Omdat elke server een eigen taalmodel nodig heeft"
+     ],
+     "answer": 1,
+     "explanation": "Elk van die drie is op zich nuttig. Samen kan een verstopte instructie (promptinjectie) de agent privédata naar buiten laten sturen."
+    },
+    {
+     "question": "Je wilt dat een agent per collega alleen de rijen en kolommen ziet die die collega zelf mag zien. Welke vorm kies je in Databricks?",
+     "options": [
+      "App-autorisatie met één service principal voor iedereen",
+      "Gebruikersautorisatie, zodat de agent met de rechten van de vraagsteller werkt",
+      "Geen autorisatie, want de agent ziet alleen metadata"
+     ],
+     "answer": 1,
+     "explanation": "Bij gebruikersautorisatie past Unity Catalog per persoon rijfilters en kolommaskers toe. Bij app-autorisatie heeft iedereen dezelfde rechten als de service principal."
+    },
+    {
+     "question": "Waarom is een smalle tool (een functie voor één vaste vraag) veiliger dan een algemene SQL-tool?",
+     "options": [
+      "Omdat de agent er minder mee kan, dus ook minder kwaad kan als hij misleid wordt",
+      "Omdat smalle tools niet via MCP lopen",
+      "Omdat een functie altijd sneller is dan een query"
+     ],
+     "answer": 0,
+     "explanation": "Een functie beperkt wat de agent kan opvragen. Wordt de agent misleid, dan blijft de schade binnen die ene vraag in plaats van alle tabellen."
+    }
+   ],
+   "showcase": {
+    "caption": "Een smalle tool in plaats van vrije SQL: een functie die alleen één vaste vraag op een Gold-tabel beantwoordt. De agent kiest alleen de regio.",
+    "language": "sql",
+    "code": "-- Gold-tabel met maandcijfers (verzonnen)\nCREATE MACRO bezoeken_per_regio(p_regio) AS TABLE\n  SELECT maand, aantal\n  FROM gold_bezoeken_per_maand\n  WHERE regio = p_regio\n  ORDER BY maand;\n\n-- Zo roept de tool hem aan:\nSELECT * FROM bezoeken_per_regio('Zuid');",
+    "result": {
+     "columns": [
+      "maand",
+      "aantal"
+     ],
+     "rows": [
+      [
+       "2026-10",
+       275
+      ],
+      [
+       "2026-11",
+       301
+      ]
+     ]
+    },
+    "note": "Dit is het idee in DuckDB-SQL (een tabelmacro). In Databricks maak je er een Unity Catalog-functie van; die is volgens de documentatie als MCP-tool bereikbaar via /api/2.0/mcp/functions/{catalog}/{schema}/{function_name}."
+   },
+   "terms": [
+    {
+     "term": "Model Context Protocol",
+     "explanation": "Een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
+    },
+    {
+     "term": "MCP-server",
+     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    },
+    {
+     "term": "Unity Gateway",
+     "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd."
+    },
+    {
+     "term": "service principal",
+     "explanation": "Een technisch account voor een pipeline of app in plaats van een persoon, met eigen rechten. Zo hoeft er geen persoonlijk wachtwoord in een pipeline."
+    },
+    {
+     "term": "OAuth-tokens",
+     "explanation": "Tijdelijke digitale toegangspasjes waarmee een programma namens jou iets mag doen, zonder dat het je wachtwoord kent."
+    },
+    {
+     "term": "token passthrough",
+     "explanation": "Een verboden patroon waarbij een MCP-server een toegangstoken van de client ongecontroleerd doorgeeft aan een andere dienst. Dan weet niemand meer wie wat deed."
+    },
+    {
+     "term": "promptinjectie",
+     "explanation": "Een aanval waarbij iemand een instructie verstopt in tekst die de AI leest, zoals een document of ticket, zodat de AI die instructie opvolgt."
+    },
+    {
+     "term": "stdio",
+     "explanation": "De gewone invoer en uitvoer van een programma. Een lokale MCP-server praat zo met het AI-programma, zonder netwerkverbinding."
+    }
+   ],
+   "reading_minutes": 5
+  },
   {
    "id": "vakkennis-bij-analyse-door-agent",
    "plan_id": "vakkennis-bij-analyse-door-agent",
@@ -12383,63 +12746,63 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-13T04:25:00Z",
+  "generated_at": "2026-12-16T04:21:41Z",
   "options": [
    {
-    "id": "een-definitielaag-voor-app-en-agents",
-    "title": "Eén laag met vaste definities voor dashboards, API en AI-agents",
-    "question": "Hoe zorg je dat een dashboard, een API, een MCP-server en een AI-agent hetzelfde getal geven, en welke onderdelen in Gold en de semantische laag heb je daarvoor nodig?",
-    "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Traackr bouwde op Databricks één beheerde laag waar app, API, MCP-server en agents hun cijfers uit halen (blog van 11 december).",
+    "id": "medische-ontologie-als-context",
+    "title": "Een medische ontologie als tabellen: zo snapt een agent ziektebegrippen",
+    "question": "Hoe werkt een ontologie zoals SNOMED CT als tabellen in Unity Catalog, en hoe helpt die hiërarchie een agent om bijvoorbeeld alle subtypes van een ziekte mee te nemen?",
+    "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': op 10 december liet Databricks zien hoe Genie met SNOMED CT in Unity Catalog ook subtypes van een ziekte vindt.",
     "topics": [
      "ai_on_data_platform",
-     "ai_context_engineering",
-     "dbt_analytics_engineering"
+     "ai_in_healthcare",
+     "ai_context_engineering"
     ],
     "area": "ai_op_data"
    },
    {
-    "id": "querysjablonen-voor-data-agents",
-    "title": "Voorbeeldquery's en querysjablonen: vaste antwoorden voor een data-agent",
-    "question": "Wanneer geef je een data-agent een voorbeeldquery of een sjabloon met parameters, en hoe zorg je dat hij de goedgekeurde query kiest in plaats van zelf SQL te verzinnen?",
-    "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Microsoft bracht op 9 december querysjablonen met invulbare parameters uit voor Fabric data agents, naast de voorbeeldquery's die Genie al kent.",
-    "topics": [
-     "ai_on_data_platform",
-     "ai_context_engineering",
-     "powerbi_semantic_models"
-    ],
-    "area": "ai_op_data"
-   },
-   {
-    "id": "mcp-voor-data",
-    "title": "MCP: hoe AI-tools veilig bij je data komen",
-    "question": "Wat is het Model Context Protocol, hoe werkt een MCP-server voor data, en waar zitten de risico's voor rechten en gevoelige gegevens?",
-    "why": "MCP duikt overal op: Traackr zet een MCP-server op zijn data en het zoekmodel van Genie zoekt via MCP in Slack en Jira (11 december), maar de basis staat nog open op je ideeënlijst.",
+    "id": "zoeken-op-betekenis-op-delta",
+    "title": "Zoeken op betekenis met een index op je Delta-tabel",
+    "question": "Hoe werkt een zoekindex op betekenis (embeddings) direct op een Delta-tabel, en wanneer kies je dat voor een agent in plaats van gewone SQL-filters?",
+    "why": "Op 7 december verscheen dat zoeken op betekenis nu met een index gewoon op je Delta-tabel kan; dat is een bouwsteen om Silver- en Gold-tekstvelden voor AI te ontsluiten.",
     "topics": [
      "ai_agents_rag",
-     "data_governance_privacy"
+     "ai_on_data_platform"
     ],
     "area": "context_agents"
    },
    {
-    "id": "open-tabelformaten",
-    "title": "Delta, Iceberg en het open lakehouse: waarom de catalogus telt",
-    "question": "Wat is het verschil tussen Delta en Iceberg, en waarom maakt de catalogus steeds meer uit dan het tabelformaat?",
-    "why": "Een vergelijking van aanpakken van je ideeënlijst, die nog nooit als keuze langskwam en raakt aan hoe Unity Catalog met andere tools zoals Fabric samenwerkt.",
+    "id": "datacontracten",
+    "title": "Datacontracten tussen bron en model: meer dan een dbt-contract",
+    "question": "Wat zijn datacontracten, welk probleem lossen ze op, en hoe verschillen ze van dbt model contracts en tests?",
+    "why": "In de verdieping over dbt's bouwplan voor agents zijn contracts de eerste pijler; de vraag is hoe je die afspraken al bij de bronsystemen begint.",
     "topics": [
-     "data_architecture_modeling",
-     "databricks_data_engineering",
-     "metadata_lineage_catalogs"
+     "data_quality_observability",
+     "dbt_analytics_engineering",
+     "data_architecture_modeling"
     ],
     "area": "data_engineering"
    },
    {
-    "id": "lokvogels-voor-coding-agents",
-    "title": "Lokvogels (honeytokens): een coding agent stoppen die buiten zijn taak gaat",
-    "question": "Hoe werkt een lokvogel die een agent al stopt zodra hij hem leest, hoe verhoudt dat zich tot Deny-regels, hooks en een sandbox, en wat kun je er zelf mee bij Claude Code?",
-    "why": "Trend 'Agents krijgen vaste controles': Anthropic testte lokvogels als weigertekst via inference hooks (3 december), een extra vangnet naast de grenzen die je al instelt.",
+    "id": "kolom-lineage-impactanalyse",
+    "title": "Kolom-lineage gebruiken om te zien wat breekt",
+    "question": "Hoe zie je vooraf wat er breekt als je een kolom wijzigt, wat zien dbt en Unity Catalog wel en niet, en hoe gebruik je lineage als context voor een agent?",
+    "why": "Trend 'AI-agents nemen pipelinewerk over': Unity Catalog laat sinds eind november in bèta zien wat verderop breekt als je een tabel wijzigt.",
+    "topics": [
+     "metadata_lineage_catalogs",
+     "ai_context_engineering"
+    ],
+    "area": "data_engineering"
+   },
+   {
+    "id": "van-idee-naar-agent-in-productie",
+    "title": "Van idee naar agent in productie: de stappen van Anthropic",
+    "question": "Welke stappen zet Anthropic om een agent van idee naar productie te brengen, en hoe zou dat eruitzien voor een kleine data-assistent op Databricks?",
+    "why": "Op 7 december deelde Anthropic zijn 13 stappen van idee naar agent in productie; handig als kader voor je AI-contextlaag.",
     "topics": [
      "claude_ai_development",
-     "veilige_agents"
+     "ai_agents_rag",
+     "ai_evaluation_observability"
     ],
     "area": "claude"
    }
@@ -13651,9 +14014,25 @@
    ]
   },
   {
-   "term": "dbt Information Schema",
-   "explanation": "Een set views over de bestanden die dbt na elke run maakt (zoals de manifest). Een agent kan daarin snel opzoeken welke modellen, kolommen en tests er zijn.",
+   "term": "dbt Agent Skills",
+   "explanation": "Open-source werkinstructies van dbt Labs die een AI-assistent pas inleest als een taak erom vraagt, zoals tests schrijven of metrics maken.",
    "refs": [
+    {
+     "kind": "v",
+     "id": "eigen-building-the-agentic-data-stack-a-practical-dbt-gu",
+     "title": "dbt's bouwplan voor agents: eerst vertrouwen, dan automatiseren"
+    }
+   ]
+  },
+  {
+   "term": "dbt Information Schema",
+   "explanation": "De bron waaruit dbt Wizard je project leest: lineage, modelgezondheid, tests, contracts, runresultaten en semantische definities.",
+   "refs": [
+    {
+     "kind": "v",
+     "id": "eigen-building-the-agentic-data-stack-a-practical-dbt-gu",
+     "title": "dbt's bouwplan voor agents: eerst vertrouwen, dan automatiseren"
+    },
     {
      "kind": "a",
      "id": "517a14ff2c76",
@@ -13682,6 +14061,11 @@
    "explanation": "Een functie van dbt die bijhoudt wat er veranderd is, in code of brondata, zodat alleen die modellen opnieuw worden gebouwd.",
    "refs": [
     {
+     "kind": "v",
+     "id": "eigen-building-the-agentic-data-stack-a-practical-dbt-gu",
+     "title": "dbt's bouwplan voor agents: eerst vertrouwen, dan automatiseren"
+    },
+    {
      "kind": "a",
      "id": "cdd3a17ed9ed",
      "title": "dbt State invoeren in acht stappen: eerst meten, dan pas besparen"
@@ -13701,6 +14085,17 @@
      "kind": "a",
      "id": "059023edac5d",
      "title": "dbt hoeft niet elke nacht alles opnieuw te bouwen"
+    }
+   ]
+  },
+  {
+   "term": "dbt Wizard",
+   "explanation": "De AI-agent van dbt Labs die je dbt-project leest (lineage, tests, contracts, metrics) en wijzigingen voorstelt, bouwt en controleert.",
+   "refs": [
+    {
+     "kind": "v",
+     "id": "eigen-building-the-agentic-data-stack-a-practical-dbt-gu",
+     "title": "dbt's bouwplan voor agents: eerst vertrouwen, dan automatiseren"
     }
    ]
   },
@@ -14999,6 +15394,16 @@
    "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken.",
    "refs": [
     {
+     "kind": "v",
+     "id": "eigen-building-the-agentic-data-stack-a-practical-dbt-gu",
+     "title": "dbt's bouwplan voor agents: eerst vertrouwen, dan automatiseren"
+    },
+    {
+     "kind": "v",
+     "id": "mcp-voor-data",
+     "title": "MCP: één stekker voor AI-tools, maar wie heeft de sleutel?"
+    },
+    {
      "kind": "a",
      "id": "df7c71f16e22",
      "title": "Een agent die altijd handelt als de vrager, en zwijgt als het niet hoeft"
@@ -15012,16 +15417,6 @@
      "kind": "a",
      "id": "44f76c8bfa0f",
      "title": "MCP-servers leveren nu zelf skills mee aan Claude, en vragen om akkoord"
-    },
-    {
-     "kind": "a",
-     "id": "9fa51654bab7",
-     "title": "Späti: een agent doet de SQL, maar jouw vakkennis bepaalt of het klopt"
-    },
-    {
-     "kind": "a",
-     "id": "1ebe4563dc44",
-     "title": "Vraag je AI-assistent om DAX-functies in je Power BI-model te zetten"
     }
    ]
   },
@@ -15152,6 +15547,11 @@
    "refs": [
     {
      "kind": "v",
+     "id": "eigen-building-the-agentic-data-stack-a-practical-dbt-gu",
+     "title": "dbt's bouwplan voor agents: eerst vertrouwen, dan automatiseren"
+    },
+    {
+     "kind": "v",
      "id": "eigen-apache-ossie-en-samenwerking-dbt-databricks-en-pow",
      "title": "Ossie, dbt, metric views en Power BI: wie praat met wie?"
     },
@@ -15196,9 +15596,25 @@
    ]
   },
   {
-   "term": "model contracts",
+   "term": "Model Context Protocol",
+   "explanation": "Een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past.",
+   "refs": [
+    {
+     "kind": "v",
+     "id": "mcp-voor-data",
+     "title": "MCP: één stekker voor AI-tools, maar wie heeft de sleutel?"
+    }
+   ]
+  },
+  {
+   "term": "Model contracts",
    "explanation": "Een afspraak in dbt over de kolommen en types van een model. dbt laat het bouwen mislukken als het model zich er niet aan houdt.",
    "refs": [
+    {
+     "kind": "v",
+     "id": "eigen-building-the-agentic-data-stack-a-practical-dbt-gu",
+     "title": "dbt's bouwplan voor agents: eerst vertrouwen, dan automatiseren"
+    },
     {
      "kind": "a",
      "id": "873de8dc3ad7",
@@ -15287,6 +15703,11 @@
    "term": "OAuth-tokens",
    "explanation": "Tijdelijke digitale toegangspasjes waarmee een programma namens jou iets mag doen, zonder dat het je wachtwoord kent.",
    "refs": [
+    {
+     "kind": "v",
+     "id": "mcp-voor-data",
+     "title": "MCP: één stekker voor AI-tools, maar wie heeft de sleutel?"
+    },
     {
      "kind": "a",
      "id": "df7c71f16e22",
@@ -15595,6 +16016,17 @@
      "kind": "v",
      "id": "ai-extract-meten-en-verbeteren",
      "title": "Eerst meten, dan repareren: betere velden uit documenten met ai_extract"
+    }
+   ]
+  },
+  {
+   "term": "promptinjectie",
+   "explanation": "Een aanval waarbij iemand een instructie verstopt in tekst die de AI leest, zoals een document of ticket, zodat de AI die instructie opvolgt.",
+   "refs": [
+    {
+     "kind": "v",
+     "id": "mcp-voor-data",
+     "title": "MCP: één stekker voor AI-tools, maar wie heeft de sleutel?"
     }
    ]
   },
@@ -16005,6 +16437,11 @@
    "explanation": "Een technisch account voor een pipeline of app in plaats van een persoon, met eigen rechten. Zo hoeft er geen persoonlijk wachtwoord in een pipeline.",
    "refs": [
     {
+     "kind": "v",
+     "id": "mcp-voor-data",
+     "title": "MCP: één stekker voor AI-tools, maar wie heeft de sleutel?"
+    },
+    {
      "kind": "a",
      "id": "bc63ef1a0f4b",
      "title": "Databricks jaagt op malware met Delta-tabellen en streng begrensde agents"
@@ -16202,6 +16639,17 @@
      "kind": "a",
      "id": "e7332a78bea8",
      "title": "Claude Code laat /code-review alleen nog echte bugs melden"
+    }
+   ]
+  },
+  {
+   "term": "stdio",
+   "explanation": "De gewone invoer en uitvoer van een programma. Een lokale MCP-server praat zo met het AI-programma, zonder netwerkverbinding.",
+   "refs": [
+    {
+     "kind": "v",
+     "id": "mcp-voor-data",
+     "title": "MCP: één stekker voor AI-tools, maar wie heeft de sleutel?"
     }
    ]
   },
@@ -16407,6 +16855,17 @@
    ]
   },
   {
+   "term": "token passthrough",
+   "explanation": "Een verboden patroon waarbij een MCP-server een toegangstoken van de client ongecontroleerd doorgeeft aan een andere dienst. Dan weet niemand meer wie wat deed.",
+   "refs": [
+    {
+     "kind": "v",
+     "id": "mcp-voor-data",
+     "title": "MCP: één stekker voor AI-tools, maar wie heeft de sleutel?"
+    }
+   ]
+  },
+  {
    "term": "tokens",
    "explanation": "De stukjes tekst waarin een taalmodel rekent. Meer tokens betekent meer kosten en vaak een tragere agent.",
    "refs": [
@@ -16512,6 +16971,11 @@
    "term": "Unity Gateway",
    "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd.",
    "refs": [
+    {
+     "kind": "v",
+     "id": "mcp-voor-data",
+     "title": "MCP: één stekker voor AI-tools, maar wie heeft de sleutel?"
+    },
     {
      "kind": "a",
      "id": "707a85863df8",
@@ -17392,17 +17856,6 @@
     ]
    },
    {
-    "title": "v2.1.346",
-    "source_id": "claude_code_releases",
-    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
-    "relevance_score": 84,
-    "decision": "excluded",
-    "excluded_by": [
-     "minor_builds",
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
     "source_id": "databricks_blog",
     "url": "https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer",
@@ -17442,6 +17895,17 @@
     "title": "v2.1.340",
     "source_id": "claude_code_releases",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+    "relevance_score": 83,
+    "decision": "excluded",
+    "excluded_by": [
+     "minor_builds",
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "v2.1.346",
+    "source_id": "claude_code_releases",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
     "relevance_score": 83,
     "decision": "excluded",
     "excluded_by": [
@@ -17835,14 +18299,6 @@
     "excluded_by": []
    },
    {
-    "title": "dbt without the warehouse (or the bill): DuckDB end to end",
-    "source_id": "dbt_labs_blog",
-    "url": "https://www.getdbt.com/blog/dbt-duckdb-warehouse-free-data-transformation",
-    "relevance_score": 78,
-    "decision": "source_cap",
-    "excluded_by": []
-   },
-   {
     "title": "Manage costs and demonstrate ROI for Claude Code on Google Cloud",
     "source_id": "claude_blog",
     "url": "https://claude.com/resources/articles/how-to-manage-costs-and-demonstrate-roi-for-claude-code-on-google-cloud",
@@ -17894,6 +18350,16 @@
     "title": "Connect Claude to Genie One with the Databricks Genie connector",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#connect-claude-to-genie-one-with-the-databricks-genie-connector",
+    "relevance_score": 77,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Connect Grok Bot/Cursor to Genie One with the Databricks Genie plugin",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#connect-grok-botcursor-to-genie-one-with-the-databricks-genie-plugin",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
