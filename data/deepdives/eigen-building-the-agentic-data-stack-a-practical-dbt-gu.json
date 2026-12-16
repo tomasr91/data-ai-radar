@@ -1,0 +1,170 @@
+{
+  "format_version": 1,
+  "id": "eigen-building-the-agentic-data-stack-a-practical-dbt-gu",
+  "plan_id": "eigen-building-the-agentic-data-stack-a-practical-dbt-gu",
+  "request_issue": 46,
+  "headline": "dbt's bouwplan voor agents: eerst vertrouwen, dan automatiseren",
+  "summary": "In juni 2026 beschreef dbt Labs hoe een dataplatform klaar raakt voor AI-agents. De kern is een volgorde: eerst model contracts en tests, dan een semantische laag, en pas daarna een agent zoals dbt Wizard en kostenbeheersing met dbt State. Wat staat er precies, wat kun je ermee in je eigen stack, en waar moet je kritisch zijn?",
+  "sections": [
+    {
+      "heading": "Waar het stuk over gaat",
+      "paragraphs": [
+        "Daniel Poppy van dbt Labs schreef de gids 'Building the agentic data stack'. Hij begint bij een kloof. Agents bouwen steeds meer zelf, maar de data eronder is vaak niet klaar. Hij noemt een onderzoek van Cloudera en Harvard Business Review: maar 7 procent van de bedrijven zegt dat hun data helemaal klaar is voor AI.",
+        "Zijn punt is eenvoudig. Snelheid zonder goede basis levert onbetrouwbare agents op. Volgens hem zien agents er in een proef sterk uit, maar zakken ze weg zodra echte gebruikers en randgevallen komen.",
+        "Lees het stuk wel als wat het is: een blog van een leverancier. Het verscheen na de lancering van 1 juni, toen Fivetran en dbt Labs één bedrijf werden. De gids wijst dus steeds naar eigen producten. De volgorde die hij voorstelt is los daarvan wel bruikbaar."
+      ]
+    },
+    {
+      "heading": "Pijler 1: vertrouwen met contracts en tests",
+      "paragraphs": [
+        "De eerste pijler ken je al. Model contracts leggen vast welke kolommen en types een model heeft. Datatests controleren of de inhoud klopt. Volgens Poppy vangen ze 'wat de agent nooit had bedacht om te controleren'.",
+        "Voor agents krijgt dat een nieuwe rol. Een agent die een model aanpast, weet niet wat er verderop van afhangt. Een contract werkt dan als een hek langs de weg: de agent mag rijden, maar komt niet in de sloot. Breekt een wijziging het contract, dan faalt de build in CI.",
+        "Zijn controlevragen hier: zijn contracts afgedwongen op je belangrijkste modellen, en laten brekende wijzigingen de CI mislukken? Dat kun je in je eigen project vandaag al nalopen."
+      ]
+    },
+    {
+      "heading": "Pijler 2: betrouwbare antwoorden via de semantische laag",
+      "paragraphs": [
+        "De tweede pijler is de dbt Semantic Layer, gebouwd op MetricFlow. Daarin leg je metrics en hun definities vast. Een agent rekent dan niet zelf uit wat 'omzet' is, maar vraagt de vaste definitie op.",
+        "Poppy noemt een vroeg experiment van dbt. Taalmodellen beantwoordden vragen in gewone taal in ongeveer 83 procent van de gevallen goed als ze op MetricFlow-definities steunden. Dat was volgens hem veel beter dan vrije tekst-naar-SQL op echte schema's.",
+        "Hij geeft ook een voorbeeld van wat misgaat zonder die laag. Een tabel orders maakt geen onderscheid tussen geplaatste, geleverde en geannuleerde bestellingen. Een agent die daar vrij op zoekt, telt dan alles bij elkaar. De semantische laag is bereikbaar voor andere systemen via de dbt MCP-server."
+      ]
+    },
+    {
+      "heading": "Pijler 3 en 4: de agent en de rekening",
+      "paragraphs": [
+        "Pas daarna komt de agent zelf. dbt Labs heeft daarvoor dbt Wizard. Volgens de documentatie leest die je project via het dbt Information Schema: lineage, tests, contracts, runresultaten en semantische definities. Hij controleert wat boven- en benedenstrooms geraakt wordt, en bouwt een wijziging voordat jij hem beoordeelt.",
+        "dbt Wizard is nog niet overal klaar. In het dbt-platform is hij Beta, als CLI en desktop-app Public Preview. Hij werkt met modellen van onder meer OpenAI en Anthropic, en sinds september 2026 betaal je per token. De agent leunt op dbt Agent Skills, open-source werkinstructies van dbt Labs die ook in Claude Code werken.",
+        "De vierde pijler is efficiëntie met dbt State. Dat kijkt bij elke run wat er in code of brondata veranderd is, en bouwt alleen dat opnieuw. Poppy noemt gemiddeld 30 procent minder rekenkracht in het warehouse. Het werkt met dbt Core en met andere orchestrators, maar je hebt wel een dbt-platformaccount nodig en het is op basis van verbruik."
+      ]
+    },
+    {
+      "heading": "Valkuilen die het stuk noemt",
+      "paragraphs": [
+        "Poppy sluit af met vijf bekende fouten. Door AI gemaakte modellen zonder tests. Vragen in gewone taal op ruwe tabellen. Agents met directe toegang tot het warehouse. Bij elke run alles opnieuw bouwen. En door AI geschreven documentatie zonder menselijke controle als definitief zien.",
+        "De derde fout is de belangrijkste voor jou. Volgens de gids horen agents via een beheerde en controleerbare koppeling te werken, niet met eigen warehouse-inloggegevens. Dat sluit aan bij hoe Databricks en dbt MCP-servers aanbieden.",
+        "Het stuk zegt weinig over hoe je dit meet. Of je agent echt betere antwoorden geeft na betere contracts of metrics, toets je pas met een eigen testset."
+      ]
+    },
+    {
+      "heading": "Wat je ermee kunt in je eigen stack",
+      "paragraphs": [
+        "De volgorde past goed bij je AI-contextlaag op dbt en Databricks. Contracts en tests heb je grotendeels al in handen. Je eigen generatorscripts kunnen contracts en tests op Silver en Gold standaard meegeven.",
+        "De semantische laag is de logische volgende stap. Of je die in dbt of in Unity Catalog metric views vastlegt, is een aparte keuze. Het principe blijft gelijk: geef een agent definities, geen ruwe tabellen.",
+        "Voor dbt Wizard en dbt State geldt een kanttekening. Beide draaien via het dbt-platform en kosten geld per gebruik. Wizard stuurt je projectinformatie bovendien naar een extern taalmodel. Met werk- of zorgdata kan dat pas na afstemming over waar de verwerking plaatsvindt."
+      ]
+    }
+  ],
+  "showcase": {
+    "caption": "Pijler 1 in de praktijk: een afgedwongen contract op een Gold-model, met een datatest erbij. Wijzigt een agent een kolomtype, dan faalt de build.",
+    "language": "yaml",
+    "code": "models:\n  - name: dim_afdeling\n    config:\n      contract:\n        enforced: true\n    columns:\n      - name: afdeling_id\n        data_type: bigint\n        constraints:\n          - type: not_null\n        data_tests:\n          - unique\n      - name: afdeling_naam\n        data_type: string\n      - name: locatie\n        data_type: string",
+    "note": "De notatie komt uit de dbt-documentatie over model contracts. data_tests heette vóór dbt 1.8 nog tests."
+  },
+  "experiment": "Neem het openbare jaffle shop-project van dbt Labs en loop de controlevragen van Poppy na: welke modellen hebben een afgedwongen contract, welke hebben tests, en zijn er metrics in MetricFlow? Zet op twee Gold-modellen een contract en laat een AI-assistent daarna een kolom hernoemen. Kijk of dbt build de fout vangt. Gebruik geen werkdata.",
+  "limitations": [
+    "Het stuk is geschreven door dbt Labs en wijst steeds naar eigen, betaalde producten.",
+    "De cijfers (83 procent goed, 30 procent minder rekenkracht) komen van dbt zelf en zijn niet onafhankelijk getoetst.",
+    "dbt Wizard is Beta of Public Preview en kost per token; dbt State is op basis van verbruik.",
+    "dbt Wizard gebruikt externe taalmodellen: niet zomaar gebruiken op een project met zorgdata."
+  ],
+  "further_reading": [
+    {
+      "label": "Building the agentic data stack: A practical dbt guide for the AI era (Daniel Poppy, dbt Labs, juni 2026)",
+      "url": "https://www.getdbt.com/blog/building-the-agentic-data-stack-a-practical-dbt-guide-for-the-ai-era",
+      "note": "Het oorspronkelijke stuk, met de vier pijlers en de controlevragen per pijler."
+    },
+    {
+      "label": "About dbt Wizard (dbt Labs)",
+      "url": "https://docs.getdbt.com/docs/platform/wizard-overview",
+      "note": "Wat Wizard doet, waar hij draait, de status per plek en hoe betalen werkt."
+    },
+    {
+      "label": "About dbt State (dbt Labs)",
+      "url": "https://docs.getdbt.com/docs/deploy/dbt-state-about",
+      "note": "Hoe dbt State bepaalt wat opnieuw gebouwd wordt, en wat je met dbt Core kunt."
+    },
+    {
+      "label": "Make your AI better at data work with dbt's agent skills (Joel Labes en Jason Ganz, februari 2026)",
+      "url": "https://docs.getdbt.com/blog/dbt-agent-skills",
+      "note": "Welke open-source skills er zijn en hoe je ze in Claude Code installeert."
+    },
+    {
+      "label": "About dbt Model Context Protocol (MCP) server (dbt Labs)",
+      "url": "https://docs.getdbt.com/docs/dbt-ai/about-mcp",
+      "note": "Hoe de semantische laag en metadata via MCP bij een agent komen."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Welke volgorde raadt de gids aan om een dataplatform klaar te maken voor agents?",
+      "options": [
+        "Eerst de agent, dan contracts en tests als er fouten komen",
+        "Eerst contracts en tests, dan de semantische laag, dan de agent en kostenbeheersing",
+        "Eerst kosten verlagen met dbt State, dan de rest",
+        "Eerst de semantische laag, contracts zijn optioneel"
+      ],
+      "answer": 1,
+      "explanation": "Poppy noemt het 'vertrouwen vóór automatisering': een agent is pas betrouwbaar als contracts, tests en vaste definities er al staan."
+    },
+    {
+      "question": "Waarom geeft een agent volgens de gids betere antwoorden via de semantische laag dan via ruwe tabellen?",
+      "options": [
+        "Omdat ruwe tabellen te groot zijn voor het contextvenster",
+        "Omdat de agent dan vaste definities gebruikt, in plaats van zelf te raden wat bijvoorbeeld een bestelling of omzet is",
+        "Omdat de semantische laag sneller rekent"
+      ],
+      "answer": 1,
+      "explanation": "Een tabel orders zonder onderscheid tussen geplaatst, geleverd en geannuleerd laat een agent verkeerd tellen. Een metric met vaste definitie voorkomt dat."
+    },
+    {
+      "question": "Welke van deze noemt de gids als valkuil?",
+      "options": [
+        "Agents laten werken via een beheerde koppeling zoals een MCP-server",
+        "Agents met directe toegang tot het warehouse",
+        "Contracts afdwingen in CI"
+      ],
+      "answer": 1,
+      "explanation": "Volgens de gids horen agents via een beheerde en controleerbare koppeling te werken, niet met eigen warehouse-inloggegevens."
+    }
+  ],
+  "terms": [
+    {
+      "term": "Model contracts",
+      "explanation": "Een afspraak in dbt over de kolommen en types van een model. dbt laat het bouwen mislukken als het model zich er niet aan houdt."
+    },
+    {
+      "term": "MetricFlow",
+      "explanation": "Het open-source onderdeel van dbt dat semantische modellen en metrics in YAML leest en daar zelf de SQL voor schrijft."
+    },
+    {
+      "term": "dbt Wizard",
+      "explanation": "De AI-agent van dbt Labs die je dbt-project leest (lineage, tests, contracts, metrics) en wijzigingen voorstelt, bouwt en controleert."
+    },
+    {
+      "term": "dbt State",
+      "explanation": "Een functie van dbt die bijhoudt wat er veranderd is, in code of brondata, zodat alleen die modellen opnieuw worden gebouwd."
+    },
+    {
+      "term": "dbt Agent Skills",
+      "explanation": "Open-source werkinstructies van dbt Labs die een AI-assistent pas inleest als een taak erom vraagt, zoals tests schrijven of metrics maken."
+    },
+    {
+      "term": "dbt Information Schema",
+      "explanation": "De bron waaruit dbt Wizard je project leest: lineage, modelgezondheid, tests, contracts, runresultaten en semantische definities."
+    },
+    {
+      "term": "MCP-server",
+      "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    }
+  ],
+  "currency_check": "Gecontroleerd op 16 december 2026. Het stuk zelf is van juni 2026 (laatst bewerkt 16 juni). De status en voorwaarden van dbt Wizard en dbt State komen uit de actuele dbt-documentatie (december 2026); dbt State is de opvolger van state-aware orchestration, die naam is daarom niet gebruikt. De cijfers van Ghodsi en het 83 procent-experiment staan alleen in het blog en zijn niet in een eigen bron nagelezen; het eerste is daarom weggelaten.",
+  "topics": [
+    "dbt_analytics_engineering",
+    "ai_on_data_platform",
+    "ai_context_engineering"
+  ],
+  "written_at": "2026-12-16T04:21:03Z",
+  "processed_by": "Claude (geplande taak)",
+  "prompt_version": "verdieping-v2"
+}
