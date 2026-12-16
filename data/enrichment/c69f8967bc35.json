@@ -1,0 +1,99 @@
+{
+ "format_version": 2,
+ "article_id": "c69f8967bc35",
+ "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W50",
+ "headline": "Vanaf half december mag elke gebruiker de MCP's van Databricks aanroepen",
+ "summary": "Databricks geeft alle accountgebruikers via een beheerd ABAC-beleid toegang tot zijn eigen MCP-servers. Verder deze week: metric views naar Power BI is GA, ABAC werkt nu ook op views, en Key Vault-geheimen en UDF-lineage zitten in Unity Catalog.",
+ "story": [
+  "Eerst iets waar een beheerder iets mee moet. Vanaf half december maakt Databricks zelf een ABAC-beleid aan met de naam default_mcp_access. Dat geeft alle accountgebruikers het recht EXECUTE op alle MCP-servers die Databricks levert in de system-catalogus. Wil je een MCP-dienst daarvan uitsluiten, dan zet je er de systeemtag system.block_default_access met de waarde mcp op. Wie eerder de oude tag block_default_mcp_access gebruikte, moet de nieuwe tag erbij zetten.",
+  "Het belangrijkste nieuws voor rapportages: het publiceren van metric views naar Power BI is sinds 8 december algemeen beschikbaar (GA). Je maakt van een metric view een semantisch model in Power BI. Dat model vraagt de metric view direct op, en geschikte maatstaven worden omgezet naar DAX. Zo leg je een definitie één keer vast in Unity Catalog in plaats van twee keer.",
+  "Ook de rechten op views zijn strakker te regelen. ABAC met rijfilters en kolommaskers werkt nu ook op views, en dat is GA. Het vraagt Databricks Runtime 19 of hoger. Databricks raadt aan ook de preview aan te zetten waarmee CREATE OR REPLACE VIEW de tags en het beleid op een view bewaart. Anders raak je die kwijt bij elke nieuwe versie van de view.",
+  "Voor geheimen en impactanalyse kwamen er twee nuttige dingen bij. Unity Catalog kan nu geheimen uit Azure Key Vault gebruiken in connecties, notebooks en jobs (GA). De catalogus bewaart alleen de naam en leest de waarde pas bij het draaien. Daarnaast laat lineage nu ook zien waar een gebruikersfunctie (UDF) in SQL, Python of Scala wordt gebruikt. Zo zie je vooraf welke jobs en tabellen raken als je een gedeelde functie aanpast."
+ ],
+ "key_facts": [
+  "Vanaf half december 2026 maakt Azure Databricks het beheerde ABAC-beleid default_mcp_access aan: account users krijgen EXECUTE op alle door Databricks geleverde MCP's in de system-catalogus.",
+  "Uitsluiten van een MCP-dienst: systeemtag system.block_default_access met waarde mcp; de oude tag block_default_mcp_access alleen is niet genoeg.",
+  "Nieuwe MCP-connectoren voor externe apps komen in system.connectors; de bestaande in system.ai worden later verplaatst.",
+  "Metric views publiceren naar Power BI is GA sinds 8 december 2026; geschikte maatstaven worden omgezet naar DAX.",
+  "ABAC-rijfilters en kolommaskers op views zijn GA sinds 8 december 2026 en vragen Databricks Runtime 19 of hoger.",
+  "Azure Key Vault-geheimen in Unity Catalog (GA, 7 december 2026) en lineage voor SQL-, Python- en Scala-UDF's (GA, 7 december 2026)."
+ ],
+ "personal_relevance": "Metric views naar Power BI en ABAC op views raken direct de koppeling tussen je Gold-laag en je rapporten, en het MCP-beleid bepaalt wie AI-tools op je data mag loslaten.",
+ "experiment": "Publiceer een metric view op een openbare dataset naar Power BI en kijk welke maatstaven als DAX overkomen en welke niet.",
+ "limitations": [
+  "Wat het MCP-beleid precies opent hangt af van welke Databricks-MCP's in jullie account actief zijn; dat staat niet in de release note.",
+  "ABAC op views werkt pas vanaf Runtime 19; op oudere clusters niet.",
+  "Welke maatstaven niet naar DAX kunnen, noemt de release note niet."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Release notes december 2026",
+   "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december"
+  },
+  {
+   "label": "Managed ABAC policy voor Databricks-MCP's (What's coming)",
+   "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#a-managed-abac-policy-will-grant-default-access-to-azure-databricks-provided-mcps"
+  },
+  {
+   "label": "Publishing metric views to Power BI is GA",
+   "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#publishing-metric-views-to-power-bi-is-generally-available"
+  },
+  {
+   "label": "ABAC on views is GA",
+   "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#abac-on-views-is-generally-available"
+  }
+ ],
+ "topics": [
+  "databricks_data_engineering",
+  "data_governance_privacy",
+  "powerbi_semantic_models",
+  "metadata_lineage_catalogs"
+ ],
+ "quality": {
+  "depth": 0.55,
+  "practicality": 0.75,
+  "novelty": 0.6
+ },
+ "development_key": "databricks-weekoverzicht-2026-w50",
+ "date_note": "Weekoverzicht van 7 tot en met 13 december 2026.",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "release",
+ "fit": {
+  "score": 0.75,
+  "why": "Lijkt op je duim bij het vorige Databricks-weekoverzicht en bij metric views naar Power BI."
+ },
+ "labels": [
+  "databricks-weekoverzicht",
+  "metric-views",
+  "unity-catalog-abac",
+  "genie-mcp"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "ABAC",
+   "explanation": "Toegang op basis van kenmerken (attribute-based access control): rechten volgen uit tags op data of gebruikers, in plaats van per object te worden toegekend."
+  },
+  {
+   "term": "MCP",
+   "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
+  },
+  {
+   "term": "metric view",
+   "explanation": "Een object in Unity Catalog waarin je maatstaven en dimensies één keer definieert, zodat elk rapport en elke AI hetzelfde getal krijgt."
+  },
+  {
+   "term": "Azure Key Vault",
+   "explanation": "De kluis van Microsoft Azure voor wachtwoorden, sleutels en andere geheimen. Programma's halen het geheim op als ze het nodig hebben, zodat het nergens in code staat."
+  },
+  {
+   "term": "UDF",
+   "explanation": "Een gebruikersfunctie (user-defined function): een eigen functie in SQL, Python of Scala die je in query's gebruikt zoals een ingebouwde functie."
+  }
+ ],
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-16T03:45:00Z",
+ "prompt_version": "taak-v2"
+}

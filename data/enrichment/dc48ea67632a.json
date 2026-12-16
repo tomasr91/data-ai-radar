@@ -1,0 +1,91 @@
+{
+ "format_version": 2,
+ "article_id": "dc48ea67632a",
+ "url": "https://github.com/anthropics/claude-code/releases?week=2026-W50",
+ "headline": "Claude Code kiest nu zelf wanneer het plant, en hervat mislukte workflows",
+ "summary": "In week 50 veranderde plan mode, kun je een gestopte workflow hervatten, krijgen hooks het model en de contextgrootte mee, en lezen sandbox-commando's je opgeslagen logins niet meer.",
+ "story": [
+  "Plan mode werkt sinds versie 2.1.345 anders. Claude beslist nu zelf of het de Explore- en Plan-agents inzet. Het stelt plan mode alleen nog voor als de goede aanpak onduidelijk is. Ook verandert wat er gebeurt na een vraag van Claude: acties die het in hetzelfde antwoord had gepland, draaien dan niet meer. Claude beslist opnieuw, met jouw antwoord erbij.",
+  "In dezelfde versie kun je een workflow hervatten die mislukte of die je stopte. Je drukt op p in /workflows. Agents die al klaar waren, draaien niet opnieuw. Dat lijkt op een mislukte dbt-run waarbij je alleen de modellen vanaf de fout opnieuw bouwt in plaats van alles.",
+  "Voor wie hooks schrijft komt er informatie bij. Tool-, permissie- en Stop-hooks krijgen nu het model en de grootte van het contextvenster mee. Via OpenTelemetry zie je vanaf 2.1.345 ook de kosten en de contextgrootte per verzoek. Sinds 2.1.346 krijgen mislukte beurten de status error, dus tel je dashboards en alerts misschien opeens meer fouten.",
+  "De sandbox is strenger geworden. Sinds 2.1.341 lezen commando's in de sandbox standaard geen opgeslagen SSH-, cloud- en vergelijkbare logins meer. Heeft een commando zo'n login nodig, dan sta je hem toe met sandbox.filesystem.allowRead. Verder slaat Claude Code sinds 2.1.346 resultaten van MCP-tools op de achtergrond boven 50.000 tekens op in een bestand, zodat ze je context niet vullen."
+ ],
+ "key_facts": [
+  "v2.1.345: plan mode laat Claude zelf kiezen of het Explore- en Plan-agents gebruikt, en stelt plan mode alleen voor als de aanpak onduidelijk is.",
+  "v2.1.345: na een vraag van Claude draaien geplande acties uit hetzelfde antwoord niet meer; Claude beslist opnieuw met je antwoord.",
+  "v2.1.345: mislukte of gestopte workflows hervat je met p in /workflows; afgeronde agents draaien niet opnieuw.",
+  "v2.1.345: tool-, permissie- en Stop-hooks krijgen model en context_window.context_window_size mee; OpenTelemetry krijgt canonical_model en kosten en contextgrootte per verzoek.",
+  "v2.1.346: mislukte beurten krijgen in OpenTelemetry de status error; resultaten van achtergrond-MCP-tools boven 50.000 tekens gaan naar een bestand.",
+  "v2.1.341: sandbox-commando's lezen standaard geen opgeslagen SSH-, cloud- en vergelijkbare logins meer; toestaan via sandbox.filesystem.allowRead of sandbox.credentials.preset op \"none\"."
+ ],
+ "personal_relevance": "Als je Claude Code gebruikt voor dbt- of Databricks-werk, veranderen plan mode, de sandbox en je hooks allemaal een beetje deze week.",
+ "experiment": "Schrijf een kleine Stop-hook die het model en de contextgrootte uit zijn invoer naar een logbestand schrijft, en kijk na een sessie hoe vol je context liep.",
+ "limitations": [
+  "De release notes noemen niet precies welke 'vergelijkbare logins' de sandbox nu afschermt; test het met je eigen CLI's.",
+  "Hoe Claude kiest of het plant, beschrijven de release notes niet."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Release v2.1.345",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"
+  },
+  {
+   "label": "Release v2.1.346",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+  },
+  {
+   "label": "Release v2.1.341",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341"
+  }
+ ],
+ "topics": [
+  "claude_ai_development",
+  "ai_context_engineering"
+ ],
+ "quality": {
+  "depth": 0.55,
+  "practicality": 0.7,
+  "novelty": 0.6
+ },
+ "development_key": "claude-code-weekoverzicht-2026-w50",
+ "date_note": "Releases v2.1.339 tot en met v2.1.346, 7 tot en met 11 december 2026.",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "release",
+ "fit": {
+  "score": 0.65,
+  "why": "Lijkt op je duim bij de Claude Code-sandboxwijziging; release-overzicht zonder code."
+ },
+ "labels": [
+  "claude-code-hooks",
+  "claude-code-permissies",
+  "opentelemetry"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "plan mode",
+   "explanation": "Een stand in Claude Code waarin Claude eerst een plan maakt en dat aan jou voorlegt, voordat het iets aanpast."
+  },
+  {
+   "term": "hooks",
+   "explanation": "Stukjes code die automatisch draaien op een vast moment, bijvoorbeeld voor of na een stap van een AI-assistent."
+  },
+  {
+   "term": "OpenTelemetry",
+   "explanation": "Een open standaard om meetgegevens, logs en sporen (traces) van software te versturen, zodat elk monitoringhulpmiddel ze kan lezen."
+  },
+  {
+   "term": "sandbox",
+   "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
+  },
+  {
+   "term": "contextvenster",
+   "explanation": "De hoeveelheid tekst die een taalmodel in één keer kan bekijken: je vraag, de gesprekgeschiedenis en alles wat tools teruggaven."
+  }
+ ],
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-16T03:45:00Z",
+ "prompt_version": "taak-v2"
+}

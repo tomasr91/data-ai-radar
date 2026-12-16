@@ -1,0 +1,124 @@
+{
+ "format_version": 2,
+ "article_id": "6fcd64963ec2",
+ "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
+ "headline": "Eerst traces lezen, dan pas evals bouwen: een checklist voor agents",
+ "summary": "LangChain zet in één checklist op een rij hoe je tests (evals) voor een AI-agent opbouwt: van foutanalyse en een kleine dataset tot beoordelaars, herhaalde runs en een vaste plek in CI/CD.",
+ "story": [
+  "Victor Moreira van LangChain schreef een checklist voor wie een AI-agent wil testen. Zijn kernadvies: begin met de eenvoudigste test die iets zegt, en maak het pas ingewikkelder als die echte fouten mist. De eerste stap is geen code. Je leest 20 tot 50 echte sporen (traces) van de agent door, ongeveer een halfuur werk.",
+  "Daarna komt de foutanalyse (error analysis). Volgens het artikel hoort daar 60 tot 80 procent van je eval-werk in te zitten. Je deelt de fouten in groepen in, samen met een vakexpert, tot er geen nieuwe soorten fouten meer bijkomen. Pas dan weet je of je de prompt, een tool of het model moet aanpakken. Controleer ook eerst je datapijplijn: bij Witan Labs verschoof één fout bij het uitlezen een benchmark van 50 naar 73 procent.",
+  "Voor de tests zelf maakt Moreira onderscheid tussen drie niveaus. Een losse stap (welke tool kiest de agent), een hele beurt (klopt het antwoord en de route ernaartoe) en een heel gesprek. Hij raadt aan te beginnen bij de hele beurt. Een kleine set van 20 tot 50 goed nagekeken voorbeelden werkt volgens hem beter dan honderden verzonnen voorbeelden die niemand controleerde. Neem ook gevallen op waarin de agent iets juist níet moet doen.",
+  "Bij het beoordelen kies je per kenmerk een beoordelaar (grader). Code voor wat objectief is, een taalmodel als rechter (LLM-as-judge) voor wat subjectief is, en een mens bij twijfel. Liever geslaagd of gezakt dan een cijfer van 1 tot 5. Draai elke taak een paar keer, want een agent geeft niet altijd hetzelfde antwoord. Je meet dan of hij het minstens één keer haalt (pass@k) of elke keer (pass^k).",
+  "Het lijkt sterk op hoe je dbt-tests opbouwt. Wat altijd moet blijven werken, gaat als regressietest in CI/CD, net als een dbt-test die een pull request tegenhoudt. Dure beoordelingen door een taalmodel bewaar je voor de voorvertoning, goedkope codetests draai je bij elke commit. Voor een data-assistent op je Gold-laag is dit een bruikbaar stappenplan om te bewijzen dat antwoorden kloppen."
+ ],
+ "key_facts": [
+  "Auteur: Victor Moreira, Deployed Engineer bij LangChain; oorspronkelijk gepubliceerd op 27 maart 2026.",
+  "Advies: lees eerst 20 tot 50 echte traces (ongeveer 30 minuten) en besteed 60 tot 80 procent van het eval-werk aan foutanalyse.",
+  "Bij Witan Labs verschoof één fout bij het uitlezen van data een benchmark van 50 naar 73 procent.",
+  "Drie niveaus: losse stap (run), hele beurt (trace, aanbevolen startpunt) en heel gesprek (thread, met 'N-1 testing').",
+  "20 tot 50 zorgvuldig nagekeken voorbeelden werken volgens het artikel beter dan honderden niet-gecontroleerde synthetische.",
+  "Herhaal runs en meet pass@k (minstens één van k slaagt) of pass^k (alle k slagen); houd ook stappen, toolaanroepen, tokens, wachttijd en kosten bij."
+ ],
+ "personal_relevance": "Als je een AI-assistent op dbt-metadata of Gold-tabellen bouwt, is dit de manier om aan te tonen dat zijn antwoorden kloppen voordat collega's hem gebruiken.",
+ "experiment": "Schrijf 20 vragen met een bekend goed antwoord over een openbare dataset, laat een AI-assistent elke vraag drie keer beantwoorden en bereken per vraag pass@3 en pass^3.",
+ "limitations": [
+  "Het artikel is van maart 2026 en verscheen nu opnieuw in de feed; de aanpak is niet nieuw, wel bruikbaar.",
+  "Veel stappen verwijzen naar functies van LangSmith; het idee werkt ook met andere tools, zoals MLflow op Databricks, maar dat staat niet in het artikel.",
+  "De percentages (60 tot 80 procent foutanalyse, 20 tot 50 voorbeelden) zijn vuistregels van de auteur, geen gemeten uitkomst."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Agent Evaluation Readiness Checklist",
+   "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist"
+  }
+ ],
+ "topics": [
+  "ai_evaluation_observability",
+  "ai_agents_rag",
+  "ai_context_engineering"
+ ],
+ "quality": {
+  "depth": 0.75,
+  "practicality": 0.75,
+  "novelty": 0.45
+ },
+ "development_key": "eval-driven-development",
+ "date_note": "Oorspronkelijk gepubliceerd op 27 maart 2026; de feed toont 14 december 2026, waarschijnlijk door een herpublicatie.",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "praktisch",
+ "fit": {
+  "score": 0.55,
+  "why": "Concreter dan het LangChain-stuk over tools dat je te vaag vond; praktisch, maar zonder je eigen stack."
+ },
+ "labels": [
+  "agent-evals",
+  "llm-als-rechter",
+  "foutanalyse"
+ ],
+ "project_ref": null,
+ "showcase": {
+  "caption": "Een agent geeft niet altijd hetzelfde antwoord. Daarom draai je elke vraag drie keer en kijk je of hij minstens één keer slaagt (pass@3) of elke keer (pass^3).",
+  "language": "sql",
+  "code": "SELECT taak,\n  COUNT(*) AS pogingen,\n  SUM(CASE WHEN geslaagd THEN 1 ELSE 0 END) AS geslaagd,\n  BOOL_OR(geslaagd)  AS pass_at_3,\n  BOOL_AND(geslaagd) AS pass_hoch_3\nFROM runs\nGROUP BY taak\nORDER BY taak;",
+  "result": {
+   "columns": [
+    "taak",
+    "pogingen",
+    "geslaagd",
+    "pass_at_3",
+    "pass_hoch_3"
+   ],
+   "rows": [
+    [
+     "vraag_1",
+     3,
+     3,
+     true,
+     true
+    ],
+    [
+     "vraag_2",
+     3,
+     2,
+     true,
+     false
+    ],
+    [
+     "vraag_3",
+     3,
+     0,
+     false,
+     false
+    ]
+   ]
+  },
+  "note": "Het artikel geeft geen code; dit is het idee van pass@k en pass^k in gewone SQL."
+ },
+ "terms": [
+  {
+   "term": "traces",
+   "explanation": "Sporen van wat een AI-agent stap voor stap deed: welke vragen, toolaanroepen en antwoorden. Je gebruikt ze om fouten te zoeken en het systeem te verbeteren."
+  },
+  {
+   "term": "error analysis",
+   "explanation": "Foutanalyse: je leest mislukte antwoorden door en deelt ze in soorten fouten in, zodat je weet wat je moet verbeteren."
+  },
+  {
+   "term": "LLM-as-judge",
+   "explanation": "Een taalmodel dat het antwoord van een ander model beoordeelt aan de hand van vaste criteria, zoals een docent met een nakijkmodel."
+  },
+  {
+   "term": "pass@k",
+   "explanation": "De kans dat een agent een taak minstens één keer goed doet als je hem k keer laat proberen."
+  },
+  {
+   "term": "pass^k",
+   "explanation": "De kans dat een agent een taak elke keer goed doet als je hem k keer laat proberen. Strenger dan pass@k."
+  }
+ ],
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-16T04:10:00Z",
+ "prompt_version": "taak-v2"
+}
