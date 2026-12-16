@@ -1,123 +1,67 @@
 {
   "format_version": 1,
-  "generated_at": "2026-12-13T04:25:00Z",
+  "generated_at": "2026-12-16T04:21:41Z",
   "options": [
     {
-      "id": "een-definitielaag-voor-app-en-agents",
-      "title": "Eén laag met vaste definities voor dashboards, API en AI-agents",
-      "question": "Hoe zorg je dat een dashboard, een API, een MCP-server en een AI-agent hetzelfde getal geven, en welke onderdelen in Gold en de semantische laag heb je daarvoor nodig?",
-      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Traackr bouwde op Databricks één beheerde laag waar app, API, MCP-server en agents hun cijfers uit halen (blog van 11 december).",
+      "id": "medische-ontologie-als-context",
+      "title": "Een medische ontologie als tabellen: zo snapt een agent ziektebegrippen",
+      "question": "Hoe werkt een ontologie zoals SNOMED CT als tabellen in Unity Catalog, en hoe helpt die hiërarchie een agent om bijvoorbeeld alle subtypes van een ziekte mee te nemen?",
+      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': op 10 december liet Databricks zien hoe Genie met SNOMED CT in Unity Catalog ook subtypes van een ziekte vindt.",
       "topics": [
         "ai_on_data_platform",
-        "ai_context_engineering",
-        "dbt_analytics_engineering"
+        "ai_in_healthcare",
+        "ai_context_engineering"
       ],
       "area": "ai_op_data"
     },
     {
-      "id": "querysjablonen-voor-data-agents",
-      "title": "Voorbeeldquery's en querysjablonen: vaste antwoorden voor een data-agent",
-      "question": "Wanneer geef je een data-agent een voorbeeldquery of een sjabloon met parameters, en hoe zorg je dat hij de goedgekeurde query kiest in plaats van zelf SQL te verzinnen?",
-      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Microsoft bracht op 9 december querysjablonen met invulbare parameters uit voor Fabric data agents, naast de voorbeeldquery's die Genie al kent.",
-      "topics": [
-        "ai_on_data_platform",
-        "ai_context_engineering",
-        "powerbi_semantic_models"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "mcp-voor-data",
-      "title": "MCP: hoe AI-tools veilig bij je data komen",
-      "question": "Wat is het Model Context Protocol, hoe werkt een MCP-server voor data, en waar zitten de risico's voor rechten en gevoelige gegevens?",
-      "why": "MCP duikt overal op: Traackr zet een MCP-server op zijn data en het zoekmodel van Genie zoekt via MCP in Slack en Jira (11 december), maar de basis staat nog open op je ideeënlijst.",
+      "id": "zoeken-op-betekenis-op-delta",
+      "title": "Zoeken op betekenis met een index op je Delta-tabel",
+      "question": "Hoe werkt een zoekindex op betekenis (embeddings) direct op een Delta-tabel, en wanneer kies je dat voor een agent in plaats van gewone SQL-filters?",
+      "why": "Op 7 december verscheen dat zoeken op betekenis nu met een index gewoon op je Delta-tabel kan; dat is een bouwsteen om Silver- en Gold-tekstvelden voor AI te ontsluiten.",
       "topics": [
         "ai_agents_rag",
-        "data_governance_privacy"
+        "ai_on_data_platform"
       ],
       "area": "context_agents"
     },
     {
-      "id": "open-tabelformaten",
-      "title": "Delta, Iceberg en het open lakehouse: waarom de catalogus telt",
-      "question": "Wat is het verschil tussen Delta en Iceberg, en waarom maakt de catalogus steeds meer uit dan het tabelformaat?",
-      "why": "Een vergelijking van aanpakken van je ideeënlijst, die nog nooit als keuze langskwam en raakt aan hoe Unity Catalog met andere tools zoals Fabric samenwerkt.",
+      "id": "datacontracten",
+      "title": "Datacontracten tussen bron en model: meer dan een dbt-contract",
+      "question": "Wat zijn datacontracten, welk probleem lossen ze op, en hoe verschillen ze van dbt model contracts en tests?",
+      "why": "In de verdieping over dbt's bouwplan voor agents zijn contracts de eerste pijler; de vraag is hoe je die afspraken al bij de bronsystemen begint.",
       "topics": [
-        "data_architecture_modeling",
-        "databricks_data_engineering",
-        "metadata_lineage_catalogs"
+        "data_quality_observability",
+        "dbt_analytics_engineering",
+        "data_architecture_modeling"
       ],
       "area": "data_engineering"
     },
     {
-      "id": "lokvogels-voor-coding-agents",
-      "title": "Lokvogels (honeytokens): een coding agent stoppen die buiten zijn taak gaat",
-      "question": "Hoe werkt een lokvogel die een agent al stopt zodra hij hem leest, hoe verhoudt dat zich tot Deny-regels, hooks en een sandbox, en wat kun je er zelf mee bij Claude Code?",
-      "why": "Trend 'Agents krijgen vaste controles': Anthropic testte lokvogels als weigertekst via inference hooks (3 december), een extra vangnet naast de grenzen die je al instelt.",
+      "id": "kolom-lineage-impactanalyse",
+      "title": "Kolom-lineage gebruiken om te zien wat breekt",
+      "question": "Hoe zie je vooraf wat er breekt als je een kolom wijzigt, wat zien dbt en Unity Catalog wel en niet, en hoe gebruik je lineage als context voor een agent?",
+      "why": "Trend 'AI-agents nemen pipelinewerk over': Unity Catalog laat sinds eind november in bèta zien wat verderop breekt als je een tabel wijzigt.",
+      "topics": [
+        "metadata_lineage_catalogs",
+        "ai_context_engineering"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "van-idee-naar-agent-in-productie",
+      "title": "Van idee naar agent in productie: de stappen van Anthropic",
+      "question": "Welke stappen zet Anthropic om een agent van idee naar productie te brengen, en hoe zou dat eruitzien voor een kleine data-assistent op Databricks?",
+      "why": "Op 7 december deelde Anthropic zijn 13 stappen van idee naar agent in productie; handig als kader voor je AI-contextlaag.",
       "topics": [
         "claude_ai_development",
-        "veilige_agents"
+        "ai_agents_rag",
+        "ai_evaluation_observability"
       ],
       "area": "claude"
     }
   ],
   "history": [
-    {
-      "id": "metric-views-combineren-voor-agent",
-      "title": "Kleine metric views combineren zonder dubbel tellen, voor mens en agent",
-      "question": "Hoe voorkomen query-time joins en relaties tussen metric views dat sommen dubbel tellen, en wanneer kies je een vaste join, een relatie of een join in de query?",
-      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Databricks bracht deze week query-time joins en relaties tussen metric views in bèta, zodat een assistent over meerdere feiten kan rekenen zonder één groot model.",
-      "topics": [
-        "ai_on_data_platform",
-        "ai_context_engineering",
-        "powerbi_semantic_models"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "agent-in-shadow-mode",
-      "title": "Een agent eerst laten meedraaien in shadow mode, en dan pas live",
-      "question": "Hoe laat je een nieuwe agent veilig meedraaien op echte gevallen zonder dat zijn uitkomst telt, hoe vergelijk je hem met het bestaande proces, en wanneer zeg je go of no-go?",
-      "why": "Trend 'Agents krijgen vaste controles': Anthropic beschreef deze week hoe zijn engineers een agent via een golden dataset en shadow mode naar productie brengen.",
-      "topics": [
-        "ai_evaluation_observability",
-        "ai_agents_rag",
-        "veilige_agents"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "replace-using-momentopnamen",
-      "title": "Een tabel bijhouden met gedeeltelijke momentopnamen (REPLACE USING)",
-      "question": "Wat is een gedeeltelijke momentopname (partial snapshot), hoe houdt een REPLACE USING-flow een streaming table daarmee actueel, en wanneer kies je dit in plaats van CDC of een volledige load?",
-      "why": "REPLACE USING-flows in Lakeflow-pipelines zijn deze week algemeen beschikbaar geworden, en het past bij je wens om ingestion vanaf de basis te snappen.",
-      "topics": [
-        "data_ingestion",
-        "databricks_data_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "welk-claude-model-voor-welke-taak",
-      "title": "Welk Claude-model kies je voor welke taak?",
-      "question": "Hoe kies je tussen de Claude-modellen voor programmeren, analyse en agents, en hoe weeg je kwaliteit, snelheid en kosten tegen elkaar af?",
-      "why": "Anthropic gaf recent een eigen handleiding voor de modelkeuze, en T gebruikt Claude dagelijks bij dbt- en Databricks-werk.",
-      "topics": [
-        "claude_ai_development"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "zorgskills-voor-ai-assistent",
-      "title": "Zorgkennis meegeven aan een AI-assistent met skills (Vital Skills)",
-      "question": "Wat zijn de open-source Vital Skills van Databricks, wat leert zo'n skill een AI-assistent over werken met zorgdata, en wat is bruikbaar buiten de Amerikaanse regels?",
-      "why": "Databricks bracht open-source zorgskills uit voor Genie Code, en zorgdata is T's werkveld.",
-      "topics": [
-        "ai_in_healthcare",
-        "ai_context_engineering"
-      ],
-      "area": "new_tech"
-    },
     {
       "id": "claude-code-skills-hooks-subagents",
       "title": "Skills, hooks en subagents in Claude Code: wanneer gebruik je wat?",
@@ -752,6 +696,64 @@
       "topics": [
         "claude_ai_development",
         "cicd_data_deployment",
+        "veilige_agents"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "een-definitielaag-voor-app-en-agents",
+      "title": "Eén laag met vaste definities voor dashboards, API en AI-agents",
+      "question": "Hoe zorg je dat een dashboard, een API, een MCP-server en een AI-agent hetzelfde getal geven, en welke onderdelen in Gold en de semantische laag heb je daarvoor nodig?",
+      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Traackr bouwde op Databricks één beheerde laag waar app, API, MCP-server en agents hun cijfers uit halen (blog van 11 december).",
+      "topics": [
+        "ai_on_data_platform",
+        "ai_context_engineering",
+        "dbt_analytics_engineering"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "querysjablonen-voor-data-agents",
+      "title": "Voorbeeldquery's en querysjablonen: vaste antwoorden voor een data-agent",
+      "question": "Wanneer geef je een data-agent een voorbeeldquery of een sjabloon met parameters, en hoe zorg je dat hij de goedgekeurde query kiest in plaats van zelf SQL te verzinnen?",
+      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Microsoft bracht op 9 december querysjablonen met invulbare parameters uit voor Fabric data agents, naast de voorbeeldquery's die Genie al kent.",
+      "topics": [
+        "ai_on_data_platform",
+        "ai_context_engineering",
+        "powerbi_semantic_models"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "mcp-voor-data",
+      "title": "MCP: hoe AI-tools veilig bij je data komen",
+      "question": "Wat is het Model Context Protocol, hoe werkt een MCP-server voor data, en waar zitten de risico's voor rechten en gevoelige gegevens?",
+      "why": "MCP duikt overal op: Traackr zet een MCP-server op zijn data en het zoekmodel van Genie zoekt via MCP in Slack en Jira (11 december), maar de basis staat nog open op je ideeënlijst.",
+      "topics": [
+        "ai_agents_rag",
+        "data_governance_privacy"
+      ],
+      "area": "context_agents"
+    },
+    {
+      "id": "open-tabelformaten",
+      "title": "Delta, Iceberg en het open lakehouse: waarom de catalogus telt",
+      "question": "Wat is het verschil tussen Delta en Iceberg, en waarom maakt de catalogus steeds meer uit dan het tabelformaat?",
+      "why": "Een vergelijking van aanpakken van je ideeënlijst, die nog nooit als keuze langskwam en raakt aan hoe Unity Catalog met andere tools zoals Fabric samenwerkt.",
+      "topics": [
+        "data_architecture_modeling",
+        "databricks_data_engineering",
+        "metadata_lineage_catalogs"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "lokvogels-voor-coding-agents",
+      "title": "Lokvogels (honeytokens): een coding agent stoppen die buiten zijn taak gaat",
+      "question": "Hoe werkt een lokvogel die een agent al stopt zodra hij hem leest, hoe verhoudt dat zich tot Deny-regels, hooks en een sandbox, en wat kun je er zelf mee bij Claude Code?",
+      "why": "Trend 'Agents krijgen vaste controles': Anthropic testte lokvogels als weigertekst via inference hooks (3 december), een extra vangnet naast de grenzen die je al instelt.",
+      "topics": [
+        "claude_ai_development",
         "veilige_agents"
       ],
       "area": "claude"
