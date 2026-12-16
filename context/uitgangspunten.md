@@ -17,7 +17,7 @@ tussen vol uitleggen en overslaan. T kan regels in de app weghalen.
 
 - Korte nieuwtjes en kleine updates: een losse kleine functie, UI-aanpassing of uitrol naar een extra regio.
 - Aankondigingen over einde van support of versies die stoppen.
-- Klantverhalen met alleen resultaten of marketing, zonder concrete aanpak.
+- Praktijkcases en klantverhalen: minder relevant, weinig meerwaarde.
 - Fabric-onderdelen die hetzelfde doen als Databricks: Data Warehouse, Data Factory, Real-Time Intelligence, Fabric Apps, en algemene Fabric-praatjes.
 
 ## Twijfelgevallen
