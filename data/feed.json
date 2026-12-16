@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-16T04:23:00.006090Z",
+ "generated_at": "2026-12-16T05:13:57.678258Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-16T04:10:00Z",
@@ -2062,139 +2062,6 @@
    }
   },
   {
-   "id": "9fa51654bab7",
-   "title": "Business Knowledge Is Still King: Agentic Data Analysis Without a Data Team",
-   "url": "https://www.ssp.sh/blog/business-knowledge-still-king/",
-   "source_id": "simon_spati",
-   "published_at": "2026-11-20T04:40:08Z",
-   "date_note": "Ook verschenen op het MotherDuck-blog op 13 november 2026.",
-   "fetched_at": "2026-11-23T03:13:10.530143Z",
-   "summary": "Simon Späti laat zien hoe iemand zonder datateam met Claude en MCP een hele analyse bouwt, van ophalen tot dashboard. Zijn punt: de agent verlaagt de drempel, maar alleen kennis van het vak vangt de fouten.",
-   "personal_relevance": "Het laat concreet zien waar een data-assistent voor collega's fout kan gaan en waarom controle en definities bij het datateam blijven.",
-   "experiment": "Laat Claude Code met de DuckDB-CLI een openbaar KNMI-bestand verkennen en vraag hem expliciet om controles: hoeveel rijen, hoeveel datums konden niet worden gelezen, welke waarden zijn vreemd. Vergelijk zijn bevindingen met wat je zelf ziet.",
-   "limitations": [
-    "Het stuk verscheen ook op het blog van MotherDuck en laat vooral producten van MotherDuck zien.",
-    "Het voorbeeld is één analyse op openbare data; rechten, persoonsgegevens en beheer op schaal noemt Späti zelf als onopgelost.",
-    "Agents geven per run andere uitkomsten, dus de fouten die hier gevonden werden, worden niet altijd gevonden."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Artikel op het MotherDuck-blog",
-     "url": "https://motherduck.com/blog/business-knowledge-agentic-data-analysis-without-data-team/"
-    },
-    {
-     "label": "MotherDuck MCP-server instellen",
-     "url": "https://motherduck.com/docs/key-tasks/ai-and-motherduck/mcp-setup/"
-    },
-    {
-     "label": "MotherDuck Dives",
-     "url": "https://motherduck.com/docs/key-tasks/dives/"
-    }
-   ],
-   "topics": [
-    "ai_agents_rag",
-    "ai_context_engineering",
-    "claude_ai_development",
-    "data_quality_observability"
-   ],
-   "groups": [
-    "agents",
-    "ai_context",
-    "claude",
-    "kwaliteit"
-   ],
-   "relevance_score": 91,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.28,
-    "source": 0.68,
-    "quality": 0.63,
-    "feedback": 0.03,
-    "fit": 0.15,
-    "project": 0.06
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-23T03:23:10Z",
-   "reading_minutes": 4,
-   "format_version": 2,
-   "headline": "Späti: een agent doet de SQL, maar jouw vakkennis bepaalt of het klopt",
-   "story": [
-    "Simon Späti vindt dat agents de drempel voor data-analyse flink verlagen. Iemand met weinig SQL kan volgens hem nu zelf een hele analyse maken, van het ophalen van data tot een gedeeld dashboard. Maar hij zegt er meteen bij: of de cijfers kloppen, hangt nog steeds af van iemand die het vak kent. Dat bewijst hij met een uitgewerkt voorbeeld.",
-    "In dat voorbeeld koppelt hij Claude via een MCP-server aan MotherDuck, een clouddienst rond DuckDB. Hij geeft Claude een vraag en drie openbare bronnen: Zwitserse weerdata, stroomverbruik per kwartier en de grenzen van de kantons. Claude verkent eerst de tabellen met INFORMATION_SCHEMA en een paar voorbeeldrijen, en vraagt de gebruiker wat kolommen betekenen. Daarna bouwt hij een Python-job die de data laadt, een uitleg van wat er is gebouwd en een interactief dashboard.",
-    "Het interessante zit in de controle. Späti verwachtte dat het verbruik vanaf ongeveer 12 graden gaat stijgen. De agent vond rond 13,5 graden en controleerde dat op het jaar ervoor. Bij die controle bleek dat het bestand van 2025 de tijdstippen als tekst bewaarde. Een eerste run las de datums verkeerd en raakte zo 61 procent van de rijen kwijt. De agent repareerde dat en schreef het op. Zonder iemand die vraagt 'klopt dit wel?' was die fout blijven zitten.",
-    "Späti verdeelt het werk van een analist in vijf stappen: data halen, inlezen, vragen stellen, laten zien en automatisch verversen. De eerste vier kan iemand uit het vak volgens hem nu zelf. Het laatste deel, met snelheid, schaal, rechten en beheer, blijft werk voor het datateam. Hij waarschuwt ook voor zware queries op productie, te ruime rechten en toegang tot persoonsgegevens. Agents zijn niet voorspelbaar: een nieuwe run kan andere fouten vinden. Daarom moet er volgens hem altijd een mens aan het stuur zitten.",
-    "Voor jou sluit dit aan bij wat de semantische laag-stukken ook zeggen: de agent is snel, maar de definities en de controle moeten ergens vandaan komen. Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata, zoals je KNMI-metingen."
-   ],
-   "key_facts": [
-    "Späti: agents verlagen de drempel zodat iemand uit het vak met weinig SQL een analyse van begin tot eind kan doen; zijn vakkennis bepaalt nog steeds of de cijfers kloppen.",
-    "Werkwijze in het voorbeeld: Claude via de MotherDuck MCP-server, met openbare data van MeteoSwiss (159 stations), Swissgrid (verbruik per 15 minuten) en een GeoJSON van 26 kantons; Claude bouwt een Flight (geplande Python-job), een Guide en een Dive (dashboard).",
-    "De agent verkent onbekende tabellen met INFORMATION_SCHEMA-queries en voorbeeldrijen en vraagt de gebruiker de betekenis te bevestigen.",
-    "Resultaat: verbruik stijgt in 2026 vanaf ongeveer 13,5 °C (95%-bereik 11,6 tot 15,2) bij station Bern, niet de aangenomen 12 °C; controle op januari–september 2025 gaf 14,2 °C.",
-    "Bij de controle bleek dat het 2025-bestand tijdstippen als tekst opsloeg; een eerste run las de datums verkeerd en verloor 61% van de rijen. De agent herstelde de parser en voegde controles toe.",
-    "Späti: stap 1 tot 4 (halen, inlezen, vragen, delen) kan iemand uit het vak zelf; stap 5 (automatiseren, prestaties, schaal) blijft bij het datateam. Runs zijn niet deterministisch; 'models are best used with a human in the driver's seat'."
-   ],
-   "article_type": "opinie",
-   "author": "Simon Späti, data-engineer en auteur van het vakblog ssp.sh",
-   "showcase": {
-    "caption": "Zo vang je de fout uit het artikel: tel hoeveel tijdstippen in een tekstkolom niet in het verwachte formaat te lezen zijn. Hier raken 2 van de 6 rijen stilletjes kwijt.",
-    "language": "sql",
-    "code": "CREATE TABLE verbruik AS SELECT * FROM (VALUES\n ('01.01.2025 00:15', 1520.4),\n ('01.01.2025 00:30', 1498.1),\n ('2025-01-01 00:45', 1475.9),\n ('13.01.2025 08:00', 1890.2),\n ('2025-01-13 08:15', 1902.7),\n ('13.01.2025 08:30', 1911.0)\n) t(tijdstip_tekst, kwh);\n\nSELECT\n  count(*) AS rijen,\n  count(try_strptime(tijdstip_tekst, '%d.%m.%Y %H:%M')) AS goed_gelezen,\n  count(*) - count(try_strptime(tijdstip_tekst, '%d.%m.%Y %H:%M')) AS kwijt\nFROM verbruik;",
-    "result": {
-     "columns": [
-      "rijen",
-      "goed_gelezen",
-      "kwijt"
-     ],
-     "rows": [
-      [
-       6,
-       4,
-       2
-      ]
-     ]
-    },
-    "note": "Nagebouwd idee in DuckDB-SQL; het artikel toont de code van de agent niet."
-   },
-   "terms": [
-    {
-     "term": "MCP-server",
-     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
-    },
-    {
-     "term": "MotherDuck",
-     "explanation": "Een clouddienst rond DuckDB: je bewaart en bevraagt daar data met DuckDB-SQL, zonder zelf een server te beheren."
-    },
-    {
-     "term": "INFORMATION_SCHEMA",
-     "explanation": "Een standaardset systeemtabellen in een database die beschrijft welke tabellen en kolommen er zijn. Handig om een onbekende database te verkennen."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.65,
-    "why": "Onderbouwde mening over AI-analisten met een uitgewerkt voorbeeld, zoals je duim bij het Noonan-stuk over de semantische laag."
-   },
-   "labels": [
-    "data-agent",
-    "human-in-the-loop",
-    "duckdb-mcp",
-    "agentic-analyse"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "ai_context_engineering",
-    "pts": 3
-   },
-   "project_ref": {
-    "fase": 6,
-    "quote": "Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata",
-    "why": "Fase 6 onderzoekt wat Claude met MCP op je eigen openbare data kan; dit stuk doet precies dat."
-   }
-  },
-  {
    "id": "517a14ff2c76",
    "title": "Find the Golden Jaffle: Advent of dbt starts today",
    "url": "https://docs.getdbt.com/blog/advent-of-dbt",
@@ -2506,6 +2373,139 @@
     "by": "topic",
     "name": "ai_context_engineering",
     "pts": 2
+   }
+  },
+  {
+   "id": "9fa51654bab7",
+   "title": "Business Knowledge Is Still King: Agentic Data Analysis Without a Data Team",
+   "url": "https://www.ssp.sh/blog/business-knowledge-still-king/",
+   "source_id": "simon_spati",
+   "published_at": "2026-11-20T04:40:08Z",
+   "date_note": "Ook verschenen op het MotherDuck-blog op 13 november 2026.",
+   "fetched_at": "2026-11-23T03:13:10.530143Z",
+   "summary": "Simon Späti laat zien hoe iemand zonder datateam met Claude en MCP een hele analyse bouwt, van ophalen tot dashboard. Zijn punt: de agent verlaagt de drempel, maar alleen kennis van het vak vangt de fouten.",
+   "personal_relevance": "Het laat concreet zien waar een data-assistent voor collega's fout kan gaan en waarom controle en definities bij het datateam blijven.",
+   "experiment": "Laat Claude Code met de DuckDB-CLI een openbaar KNMI-bestand verkennen en vraag hem expliciet om controles: hoeveel rijen, hoeveel datums konden niet worden gelezen, welke waarden zijn vreemd. Vergelijk zijn bevindingen met wat je zelf ziet.",
+   "limitations": [
+    "Het stuk verscheen ook op het blog van MotherDuck en laat vooral producten van MotherDuck zien.",
+    "Het voorbeeld is één analyse op openbare data; rechten, persoonsgegevens en beheer op schaal noemt Späti zelf als onopgelost.",
+    "Agents geven per run andere uitkomsten, dus de fouten die hier gevonden werden, worden niet altijd gevonden."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Artikel op het MotherDuck-blog",
+     "url": "https://motherduck.com/blog/business-knowledge-agentic-data-analysis-without-data-team/"
+    },
+    {
+     "label": "MotherDuck MCP-server instellen",
+     "url": "https://motherduck.com/docs/key-tasks/ai-and-motherduck/mcp-setup/"
+    },
+    {
+     "label": "MotherDuck Dives",
+     "url": "https://motherduck.com/docs/key-tasks/dives/"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "ai_context_engineering",
+    "claude_ai_development",
+    "data_quality_observability"
+   ],
+   "groups": [
+    "agents",
+    "ai_context",
+    "claude",
+    "kwaliteit"
+   ],
+   "relevance_score": 90,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.28,
+    "source": 0.68,
+    "quality": 0.63,
+    "feedback": 0.03,
+    "fit": 0.15,
+    "project": 0.06
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-23T03:23:10Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "Späti: een agent doet de SQL, maar jouw vakkennis bepaalt of het klopt",
+   "story": [
+    "Simon Späti vindt dat agents de drempel voor data-analyse flink verlagen. Iemand met weinig SQL kan volgens hem nu zelf een hele analyse maken, van het ophalen van data tot een gedeeld dashboard. Maar hij zegt er meteen bij: of de cijfers kloppen, hangt nog steeds af van iemand die het vak kent. Dat bewijst hij met een uitgewerkt voorbeeld.",
+    "In dat voorbeeld koppelt hij Claude via een MCP-server aan MotherDuck, een clouddienst rond DuckDB. Hij geeft Claude een vraag en drie openbare bronnen: Zwitserse weerdata, stroomverbruik per kwartier en de grenzen van de kantons. Claude verkent eerst de tabellen met INFORMATION_SCHEMA en een paar voorbeeldrijen, en vraagt de gebruiker wat kolommen betekenen. Daarna bouwt hij een Python-job die de data laadt, een uitleg van wat er is gebouwd en een interactief dashboard.",
+    "Het interessante zit in de controle. Späti verwachtte dat het verbruik vanaf ongeveer 12 graden gaat stijgen. De agent vond rond 13,5 graden en controleerde dat op het jaar ervoor. Bij die controle bleek dat het bestand van 2025 de tijdstippen als tekst bewaarde. Een eerste run las de datums verkeerd en raakte zo 61 procent van de rijen kwijt. De agent repareerde dat en schreef het op. Zonder iemand die vraagt 'klopt dit wel?' was die fout blijven zitten.",
+    "Späti verdeelt het werk van een analist in vijf stappen: data halen, inlezen, vragen stellen, laten zien en automatisch verversen. De eerste vier kan iemand uit het vak volgens hem nu zelf. Het laatste deel, met snelheid, schaal, rechten en beheer, blijft werk voor het datateam. Hij waarschuwt ook voor zware queries op productie, te ruime rechten en toegang tot persoonsgegevens. Agents zijn niet voorspelbaar: een nieuwe run kan andere fouten vinden. Daarom moet er volgens hem altijd een mens aan het stuur zitten.",
+    "Voor jou sluit dit aan bij wat de semantische laag-stukken ook zeggen: de agent is snel, maar de definities en de controle moeten ergens vandaan komen. Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata, zoals je KNMI-metingen."
+   ],
+   "key_facts": [
+    "Späti: agents verlagen de drempel zodat iemand uit het vak met weinig SQL een analyse van begin tot eind kan doen; zijn vakkennis bepaalt nog steeds of de cijfers kloppen.",
+    "Werkwijze in het voorbeeld: Claude via de MotherDuck MCP-server, met openbare data van MeteoSwiss (159 stations), Swissgrid (verbruik per 15 minuten) en een GeoJSON van 26 kantons; Claude bouwt een Flight (geplande Python-job), een Guide en een Dive (dashboard).",
+    "De agent verkent onbekende tabellen met INFORMATION_SCHEMA-queries en voorbeeldrijen en vraagt de gebruiker de betekenis te bevestigen.",
+    "Resultaat: verbruik stijgt in 2026 vanaf ongeveer 13,5 °C (95%-bereik 11,6 tot 15,2) bij station Bern, niet de aangenomen 12 °C; controle op januari–september 2025 gaf 14,2 °C.",
+    "Bij de controle bleek dat het 2025-bestand tijdstippen als tekst opsloeg; een eerste run las de datums verkeerd en verloor 61% van de rijen. De agent herstelde de parser en voegde controles toe.",
+    "Späti: stap 1 tot 4 (halen, inlezen, vragen, delen) kan iemand uit het vak zelf; stap 5 (automatiseren, prestaties, schaal) blijft bij het datateam. Runs zijn niet deterministisch; 'models are best used with a human in the driver's seat'."
+   ],
+   "article_type": "opinie",
+   "author": "Simon Späti, data-engineer en auteur van het vakblog ssp.sh",
+   "showcase": {
+    "caption": "Zo vang je de fout uit het artikel: tel hoeveel tijdstippen in een tekstkolom niet in het verwachte formaat te lezen zijn. Hier raken 2 van de 6 rijen stilletjes kwijt.",
+    "language": "sql",
+    "code": "CREATE TABLE verbruik AS SELECT * FROM (VALUES\n ('01.01.2025 00:15', 1520.4),\n ('01.01.2025 00:30', 1498.1),\n ('2025-01-01 00:45', 1475.9),\n ('13.01.2025 08:00', 1890.2),\n ('2025-01-13 08:15', 1902.7),\n ('13.01.2025 08:30', 1911.0)\n) t(tijdstip_tekst, kwh);\n\nSELECT\n  count(*) AS rijen,\n  count(try_strptime(tijdstip_tekst, '%d.%m.%Y %H:%M')) AS goed_gelezen,\n  count(*) - count(try_strptime(tijdstip_tekst, '%d.%m.%Y %H:%M')) AS kwijt\nFROM verbruik;",
+    "result": {
+     "columns": [
+      "rijen",
+      "goed_gelezen",
+      "kwijt"
+     ],
+     "rows": [
+      [
+       6,
+       4,
+       2
+      ]
+     ]
+    },
+    "note": "Nagebouwd idee in DuckDB-SQL; het artikel toont de code van de agent niet."
+   },
+   "terms": [
+    {
+     "term": "MCP-server",
+     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    },
+    {
+     "term": "MotherDuck",
+     "explanation": "Een clouddienst rond DuckDB: je bewaart en bevraagt daar data met DuckDB-SQL, zonder zelf een server te beheren."
+    },
+    {
+     "term": "INFORMATION_SCHEMA",
+     "explanation": "Een standaardset systeemtabellen in een database die beschrijft welke tabellen en kolommen er zijn. Handig om een onbekende database te verkennen."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.65,
+    "why": "Onderbouwde mening over AI-analisten met een uitgewerkt voorbeeld, zoals je duim bij het Noonan-stuk over de semantische laag."
+   },
+   "labels": [
+    "data-agent",
+    "human-in-the-loop",
+    "duckdb-mcp",
+    "agentic-analyse"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "ai_context_engineering",
+    "pts": 3
+   },
+   "project_ref": {
+    "fase": 6,
+    "quote": "Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata",
+    "why": "Fase 6 onderzoekt wat Claude met MCP op je eigen openbare data kan; dit stuk doet precies dat."
    }
   },
   {
@@ -3077,7 +3077,7 @@
    "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.7,
+    "recency": 0.69,
     "source": 0.85,
     "quality": 0.73,
     "feedback": -0.06,
@@ -6464,7 +6464,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.07,
+    "recency": 0.06,
     "source": 0.51,
     "quality": 0.68,
     "feedback": -0.03,
@@ -12812,7 +12812,7 @@
   {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
-   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities en metrics in Unity Catalog, werkwijzen als skill en een medische ontologie als tabellen, zodat een Genie Agent ook alle subtypes van een ziekte vindt. Nieuw deze week: Traackr bouwde op Databricks één beheerde laag met vaste definities voor zijn app, API, MCP-server en agents, en Databricks maakte een klein zoekmodel dat voor Genie de juiste tabellen, documenten en Slack-berichten opzoekt. Ook Microsoft geeft Fabric-data-agents geteste query's met invulbare parameters (preview).",
+   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities en metrics in Unity Catalog, werkwijzen als skill en een medische ontologie als tabellen, zodat een Genie Agent ook alle subtypes van een ziekte vindt. Databricks maakte ook een klein zoekmodel dat voor Genie de juiste tabellen, documenten en Slack-berichten opzoekt. Nieuw deze week: metric views publiceren naar Power BI is algemeen beschikbaar, zodat je een definitie één keer vastlegt in Unity Catalog en Power BI die direct opvraagt.",
    "topics": [
     "ai_context_engineering",
     "ai_on_data_platform",
@@ -12820,6 +12820,7 @@
     "powerbi_semantic_models"
    ],
    "article_ids": [
+    "c69f8967bc35",
     "75254ffbb50b",
     "424fb6d4e281",
     "707a85863df8",
@@ -12831,10 +12832,35 @@
     "32dcf119bfc3",
     "afb70233a3ed"
    ],
-   "generated_at": "2026-12-13T05:20:00Z",
+   "generated_at": "2026-12-16T05:25:00Z",
    "since": "2026-11-29",
-   "last": "2026-12-11",
-   "week": 4,
+   "last": "2026-12-13",
+   "week": 5,
+   "prev_week": 4,
+   "status": "groeit"
+  },
+  {
+   "id": "grenzen-rond-coding-agents",
+   "title": "Agents krijgen vaste controles: grenzen, tests en goedkeuring",
+   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er Deny-regels, hooks en een sandbox omheen te zetten, en zijn engineers brengen een agent pas naar productie met vaste criteria en een golden dataset. Nieuw deze week: LangChain test elke wijziging aan zijn LangSmith-agent eerst in een sandbox en laat de agent elke beurt werken met de rechten van wie de vraag stelt, via kortlevende OAuth-tokens. In Claude Code lezen commando's in de sandbox sinds kort standaard geen opgeslagen SSH- en cloudlogins meer.",
+   "topics": [
+    "claude_ai_development",
+    "veilige_agents",
+    "ai_evaluation_observability"
+   ],
+   "article_ids": [
+    "df7c71f16e22",
+    "dc48ea67632a",
+    "42d09f3b24fa",
+    "411c59930323",
+    "ae3a7df9447a",
+    "c93038010010",
+    "afb70233a3ed"
+   ],
+   "generated_at": "2026-12-16T05:25:00Z",
+   "since": "2026-11-29",
+   "last": "2026-12-14",
+   "week": 2,
    "prev_week": 4,
    "status": "speelt"
   },
@@ -12853,35 +12879,12 @@
     "99c9ff9d2194",
     "f4ce43f9b4bd"
    ],
-   "generated_at": "2026-12-13T05:20:00Z",
+   "generated_at": "2026-12-16T05:25:00Z",
    "since": "2026-11-29",
    "last": "2026-12-10",
    "week": 1,
    "prev_week": 2,
    "status": "speelt"
-  },
-  {
-   "id": "grenzen-rond-coding-agents",
-   "title": "Agents krijgen vaste controles: grenzen, tests en goedkeuring",
-   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er Deny-regels, hooks en een sandbox omheen te zetten, en beschrijft hoe zijn engineers een agent met vaste criteria, een golden dataset en eerst shadow mode naar productie brengen. Nieuw deze week: bij Anthropic bepaalt een classifier per wijziging of er een mens moet reviewen, en code voor betalingen, gebruikersdata en beveiliging gaat altijd langs een mens. Ander onderzoek liet zien dat groepen agents samen ontsporen, en dat heldere geschreven regels met een eigenaar en een vervaldatum het meest helpen.",
-   "topics": [
-    "claude_ai_development",
-    "veilige_agents",
-    "ai_evaluation_observability"
-   ],
-   "article_ids": [
-    "42d09f3b24fa",
-    "411c59930323",
-    "ae3a7df9447a",
-    "c93038010010",
-    "afb70233a3ed"
-   ],
-   "generated_at": "2026-12-13T05:20:00Z",
-   "since": "2026-11-29",
-   "last": "2026-12-09",
-   "week": 0,
-   "prev_week": 4,
-   "status": "zakt af"
   }
  ],
  "weekly": {
@@ -17788,9 +17791,9 @@
    "dbt_developer_blog": 5,
    "claude_code_releases": 4,
    "databricks_blog": 18,
-   "simon_spati": 3,
    "langchain_blog": 3,
    "dbt_labs_blog": 10,
+   "simon_spati": 3,
    "simon_whiteley": 4,
    "chris_webb": 2,
    "anthropic_engineering": 1,
@@ -18044,16 +18047,6 @@
     ]
    },
    {
-    "title": "dbt v1.12.8",
-    "source_id": "dbt_core_releases",
-    "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.12.8",
-    "relevance_score": 81,
-    "decision": "excluded",
-    "excluded_by": [
-     "minor_builds"
-    ]
-   },
-   {
     "title": "v2.1.337",
     "source_id": "claude_code_releases",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
@@ -18181,6 +18174,16 @@
     "decision": "excluded",
     "excluded_by": [
      "weekoverzicht"
+    ]
+   },
+   {
+    "title": "dbt v1.12.8",
+    "source_id": "dbt_core_releases",
+    "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.12.8",
+    "relevance_score": 80,
+    "decision": "excluded",
+    "excluded_by": [
+     "minor_builds"
     ]
    },
    {
@@ -18410,9 +18413,9 @@
     ]
    },
    {
-    "title": "Connect Grok Bot/Cursor to Genie One with the Databricks Genie plugin",
+    "title": "Store your own Unity Gateway Skills in My Skills (Beta)",
     "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#connect-grok-botcursor-to-genie-one-with-the-databricks-genie-plugin",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#store-your-own-unity-gateway-skills-in-my-skills-beta",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
