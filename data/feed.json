@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-17T03:38:42.925053Z",
+ "generated_at": "2026-12-17T04:14:04.054777Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-17T03:37:20Z",
@@ -645,7 +645,7 @@
    "relevance_score": 98,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.64,
+    "recency": 0.63,
     "source": 0.51,
     "quality": 0.78,
     "feedback": 0.02,
@@ -922,7 +922,7 @@
    "relevance_score": 97,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.86,
+    "recency": 0.85,
     "source": 1.0,
     "quality": 0.63,
     "feedback": 0.01,
@@ -1621,7 +1621,7 @@
    "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.86,
+    "recency": 0.85,
     "source": 0.8,
     "quality": 0.62,
     "feedback": 0.03,
@@ -3827,7 +3827,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.17,
+    "recency": 0.16,
     "source": 0.85,
     "quality": 0.75,
     "feedback": -0.03,
@@ -5915,7 +5915,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.86,
+    "recency": 0.85,
     "source": 0.51,
     "quality": 0.55,
     "feedback": 0.01,
@@ -13149,8 +13149,20 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-16T04:21:41Z",
+  "generated_at": "2026-12-17T04:13:32Z",
   "options": [
+   {
+    "id": "power-bi-model-ai-klaar",
+    "title": "Je Power BI-model AI-klaar maken voordat je Copilot aanzet",
+    "question": "Wat moet er in een semantisch model op orde zijn (structuur, namen, beschrijvingen, AI-instellingen) voordat Copilot of een data agent er goede antwoorden op geeft, en hoe toets je dat?",
+    "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': deze week schreven Microsoft en een vakblogger dat het model boven je Gold-laag bepaalt of AI-antwoorden kloppen.",
+    "topics": [
+     "powerbi_semantic_models",
+     "ai_on_data_platform",
+     "ai_context_engineering"
+    ],
+    "area": "ai_op_data"
+   },
    {
     "id": "medische-ontologie-als-context",
     "title": "Een medische ontologie als tabellen: zo snapt een agent ziektebegrippen",
@@ -13164,6 +13176,17 @@
     "area": "ai_op_data"
    },
    {
+    "id": "overstappen-naar-dbt-v2",
+    "title": "dbt v2: wat verandert er en hoe stap je over?",
+    "question": "Wat is er anders in dbt v2 ten opzichte van dbt v1, wat betekent dat voor een bestaand dbt-project op Databricks, en hoe pak je de overstap stap voor stap aan?",
+    "why": "Deze maand kwam dbt lint uit voor dbt v2 en loopt de Advent of dbt om v2 te leren kennen; tijd om te weten wat het voor je eigen project betekent.",
+    "topics": [
+     "dbt_analytics_engineering",
+     "cicd_data_deployment"
+    ],
+    "area": "data_engineering"
+   },
+   {
     "id": "zoeken-op-betekenis-op-delta",
     "title": "Zoeken op betekenis met een index op je Delta-tabel",
     "question": "Hoe werkt een zoekindex op betekenis (embeddings) direct op een Delta-tabel, en wanneer kies je dat voor een agent in plaats van gewone SQL-filters?",
@@ -13175,37 +13198,12 @@
     "area": "context_agents"
    },
    {
-    "id": "datacontracten",
-    "title": "Datacontracten tussen bron en model: meer dan een dbt-contract",
-    "question": "Wat zijn datacontracten, welk probleem lossen ze op, en hoe verschillen ze van dbt model contracts en tests?",
-    "why": "In de verdieping over dbt's bouwplan voor agents zijn contracts de eerste pijler; de vraag is hoe je die afspraken al bij de bronsystemen begint.",
+    "id": "model-en-denkinspanning-kiezen",
+    "title": "Welk Claude-model en hoeveel denkinspanning kies je per taak?",
+    "question": "Hoe kies je tussen Haiku, Sonnet en Opus en de denkinspanning (effort), waarom kost wisselen tijdens een gesprek extra door de prompt cache, en wat betekent dat voor je eigen werk met Claude Code?",
+    "why": "Anthropic bracht op 14 december een modelrouter uit die per gesprek model en denkinspanning kiest, en schreef eerder deze maand dat oude trucs in agentinstructies Claude duurder maken, niet beter.",
     "topics": [
-     "data_quality_observability",
-     "dbt_analytics_engineering",
-     "data_architecture_modeling"
-    ],
-    "area": "data_engineering"
-   },
-   {
-    "id": "kolom-lineage-impactanalyse",
-    "title": "Kolom-lineage gebruiken om te zien wat breekt",
-    "question": "Hoe zie je vooraf wat er breekt als je een kolom wijzigt, wat zien dbt en Unity Catalog wel en niet, en hoe gebruik je lineage als context voor een agent?",
-    "why": "Trend 'AI-agents nemen pipelinewerk over': Unity Catalog laat sinds eind november in bèta zien wat verderop breekt als je een tabel wijzigt.",
-    "topics": [
-     "metadata_lineage_catalogs",
-     "ai_context_engineering"
-    ],
-    "area": "data_engineering"
-   },
-   {
-    "id": "van-idee-naar-agent-in-productie",
-    "title": "Van idee naar agent in productie: de stappen van Anthropic",
-    "question": "Welke stappen zet Anthropic om een agent van idee naar productie te brengen, en hoe zou dat eruitzien voor een kleine data-assistent op Databricks?",
-    "why": "Op 7 december deelde Anthropic zijn 13 stappen van idee naar agent in productie; handig als kader voor je AI-contextlaag.",
-    "topics": [
-     "claude_ai_development",
-     "ai_agents_rag",
-     "ai_evaluation_observability"
+     "claude_ai_development"
     ],
     "area": "claude"
    }
@@ -18329,19 +18327,19 @@
   "max_per_source": 12,
   "not_shown": [
    {
-    "title": "Use Unity Ontology from any agent with MCP tools",
+    "title": "GPT, Gemini, GLM, Kimi, and DeepSeek models support the Anthropic Messages API",
     "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#use-unity-ontology-from-any-agent-with-mcp-tools",
-    "relevance_score": 88,
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#gpt-gemini-glm-kimi-and-deepseek-models-support-the-anthropic-messages-api",
+    "relevance_score": 87,
     "decision": "excluded",
     "excluded_by": [
      "weekoverzicht"
     ]
    },
    {
-    "title": "GPT, Gemini, GLM, Kimi, and DeepSeek models support the Anthropic Messages API",
+    "title": "Use Unity Ontology from any agent with MCP tools",
     "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#gpt-gemini-glm-kimi-and-deepseek-models-support-the-anthropic-messages-api",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#use-unity-ontology-from-any-agent-with-mcp-tools",
     "relevance_score": 87,
     "decision": "excluded",
     "excluded_by": [
@@ -18432,17 +18430,6 @@
     ]
    },
    {
-    "title": "v2.1.345",
-    "source_id": "claude_code_releases",
-    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
-    "relevance_score": 84,
-    "decision": "excluded",
-    "excluded_by": [
-     "minor_builds",
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Sharing catalog metadata across data platforms, engines, and agents",
     "source_id": "databricks_blog",
     "url": "https://www.databricks.com/blog/sharing-catalog-metadata-across-data-platforms-engines-and-agents",
@@ -18465,6 +18452,17 @@
     "relevance_score": 83,
     "decision": "excluded",
     "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "v2.1.345",
+    "source_id": "claude_code_releases",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+    "relevance_score": 83,
+    "decision": "excluded",
+    "excluded_by": [
+     "minor_builds",
      "weekoverzicht"
     ]
    },
@@ -18543,16 +18541,6 @@
     "title": "Screen MCP tool calls and results for jailbreaks (Beta)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/service-policies/create-service-policy#use-a-built-in-policy",
-    "relevance_score": 81,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Analyze files in volumes with Genie Agents is generally available",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#analyze-files-in-volumes-with-genie-agents-is-generally-available",
     "relevance_score": 81,
     "decision": "excluded",
     "excluded_by": [
@@ -18642,6 +18630,16 @@
     "title": "New Azure Databricks-provided MCP connectors will use system.connectors",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#new-azure-databricks-provided-mcp-connectors-will-use-systemconnectors",
+    "relevance_score": 80,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Analyze files in volumes with Genie Agents is generally available",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#analyze-files-in-volumes-with-genie-agents-is-generally-available",
     "relevance_score": 80,
     "decision": "excluded",
     "excluded_by": [
