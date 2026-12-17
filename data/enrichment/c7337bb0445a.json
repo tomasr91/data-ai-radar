@@ -1,0 +1,111 @@
+{
+ "article_id": "c7337bb0445a",
+ "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Why-semantic-model-AI-readiness-comes-first-in-conversational/ba-p/5462340",
+ "headline": "Maak je Power BI-model eerst AI-klaar, en zet dan pas Copilot aan",
+ "summary": "Een checklist in vier stappen om een semantisch model voor te bereiden op vragen in gewone taal, met een agent-skill die het werk voor je doet.",
+ "story": [
+  "Gebruikers willen een vraag stellen en het juiste getal terugkrijgen. Daarvoor moet Copilot keuzes maken die een rapportbouwer normaal één keer maakt: welke maatstaf is omzet, welke kalender bepaalt 'vorig kwartaal'. In een gesprek komen die keuzes bij elke vraag terug. De auteur maakt daarom eerst het model klaar, want een paar foute antwoorden kosten snel het vertrouwen.",
+  "Hij werkt in een vaste volgorde. Eerst de structuur: een duidelijk sterschema (star schema) met vaste relaties en expliciete maatstaven in plaats van standaardsommen. Dan de betekenis: leesbare namen (Customer Number in plaats van CustNo), beschrijvingen en synoniemen. Pas daarna de AI-instellingen: een AI data schema met alleen zakelijk relevante velden, AI-instructies en verified answers. Microsoft zegt zelf dat instructies foute relaties niet kunnen repareren.",
+  "Het werk hoef je niet met de hand te doen. Met de semantic-model-authoring skill en een MCP-koppeling loopt een agent in GitHub Copilot CLI het model langs de checklist. Hij groepeert de bevindingen op ernst en voert alleen uit wat jij goedkeurt. Je bewaart het model eerst als PBIP-bestand in Git, zodat je elke wijziging kunt terugdraaien. Snelle aanpassingen kan ook Copilot in de Power BI-service doen.",
+  "Dit lijkt sterk op wat je in dbt doet met tests en beschrijvingen: de kwaliteit van de laag bepaalt de kwaliteit van het AI-antwoord. De auteur bouwde ook een notebook dat 18 of meer checks draait en een score geeft. Dat is een persoonlijk communityproject, geen product van Microsoft."
+ ],
+ "key_facts": [
+  "Blog op de Fabric Updates Blog van 16 december 2026, van auteur farhansoomro.",
+  "Volgorde: modelstructuur, zakelijke betekenis (namen, beschrijvingen, synoniemen), AI-instellingen (AI data schema, AI-instructies, verified answers), en testen met echte vragen.",
+  "Volgens Microsoft kunnen AI-instructies geen foute relaties of verkeerde aggregaties corrigeren.",
+  "Meerdere 'Prep data for AI'-functies zijn in preview.",
+  "De semantic-model-authoring skill werkt via GitHub Copilot CLI en vraagt Node.js 18 of hoger en schrijfrechten op het model.",
+  "De Semantic Model AI Readiness Analyzer draait 18+ checks met Semantic Link Labs; het is een MIT-gelicenseerd communityproject, niet ondersteund door Microsoft."
+ ],
+ "personal_relevance": "Als je Copilot of een data agent op je Power BI-modellen wilt loslaten, is dit de checklist om eerst af te werken.",
+ "experiment": "Neem een oefenmodel met openbare data, bewaar het als PBIP in Git en loop de checklist met de hand langs. Stel vijf vragen in Copilot voor en na het opschonen van namen en beschrijvingen.",
+ "limitations": [
+  "Meerdere AI-voorbereidingsfuncties zijn nog preview.",
+  "De skill werkt met GitHub Copilot CLI; of hij met andere agents werkt, zegt het artikel niet.",
+  "De analyzer is een persoonlijk project zonder ondersteuning: test hem eerst buiten productie."
+ ],
+ "availability_status": "preview",
+ "official_docs": [
+  {
+   "label": "Optimize your semantic model for Copilot",
+   "url": "https://learn.microsoft.com/power-bi/create-reports/copilot-evaluate-data"
+  },
+  {
+   "label": "Tutorial: prepare semantic model for AI",
+   "url": "https://learn.microsoft.com/power-bi/create-reports/tutorial-copilot-power-bi-prepare-model"
+  },
+  {
+   "label": "semantic-model-authoring skill",
+   "url": "https://github.com/microsoft/skills-for-fabric/tree/main/skills/semantic-model-authoring"
+  },
+  {
+   "label": "Semantic Model AI Readiness Analyzer",
+   "url": "https://github.com/SoomroFarhanH/SemanticModelBPforAI/tree/main/SemanticModel-AI-Readiness-Analyzer"
+  }
+ ],
+ "topics": [
+  "ai_on_data_platform",
+  "powerbi_semantic_models",
+  "ai_context_engineering"
+ ],
+ "quality": {
+  "depth": 0.75,
+  "practicality": 0.8,
+  "novelty": 0.55
+ },
+ "development_key": "powerbi-model-ai-klaar-dec-2026",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "praktisch",
+ "fit": {
+  "score": 0.75,
+  "why": "Praktische checklist voor een semantische laag als bron voor AI, zoals je duimen voor metric views en Genie-skills."
+ },
+ "labels": [
+  "power-bi-ai",
+  "semantische-laag-ai",
+  "agent-skills"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "AI data schema",
+   "explanation": "Een instelling in Power BI waarmee je kiest welke velden Copilot mag gebruiken, zodat sleutels en hulpkolommen buiten beeld blijven."
+  },
+  {
+   "term": "verified answers",
+   "explanation": "Vooraf goedgekeurde visuals in Power BI die Copilot toont als iemand een vaste vraag stelt, zodat dat antwoord altijd hetzelfde is."
+  },
+  {
+   "term": "PBIP",
+   "explanation": "Een Power BI-projectformaat dat een rapport en model als losse tekstbestanden opslaat, zodat je ze in Git kunt beheren."
+  },
+  {
+   "term": "skill",
+   "explanation": "Een map met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
+  }
+ ],
+ "showcase": {
+  "caption": "Waarom een expliciete maatstaf telt: 'omzet' als losse som telt geannuleerde orders mee, de vaste definitie niet. Een AI die zelf kiest, kan zo het verkeerde getal geven.",
+  "language": "sql",
+  "code": "SELECT\n  SUM(bedrag) AS omzet_standaard_som,\n  SUM(bedrag) FILTER (WHERE status = 'voltooid') AS omzet_vaste_definitie\nFROM orders;",
+  "result": {
+   "columns": [
+    "omzet_standaard_som",
+    "omzet_vaste_definitie"
+   ],
+   "rows": [
+    [
+     480.0,
+     250.0
+    ]
+   ]
+  },
+  "note": "Zo werkt het idee in gewone SQL; in Power BI leg je dit vast als DAX-maatstaf in het model."
+ },
+ "format_version": 2,
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-17T03:37:20Z",
+ "prompt_version": "taak-v2"
+}

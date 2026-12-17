@@ -1,0 +1,112 @@
+{
+ "article_id": "85e47d5fa0c8",
+ "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+ "headline": "Claude Code: zet je regels in de opzet, niet meer in de prompt",
+ "summary": "Anthropic herschrijft de best practices voor Claude Code: minder instructies in CLAUDE.md, meer harde grenzen via deny-regels, een sandbox, een Stop-hook en CI.",
+ "story": [
+  "Lydia Hallie van Anthropic zet de best practices voor Claude Code op hun kop. Vroeger stuurde je Claude met lange instructies en keurde je elke stap goed. Nu werkt het model uren zelfstandig. Daarom horen de regels volgens haar in je opzet: wat Claude mag, wat hij nooit mag, en wanneer het werk echt af is.",
+  "Het begint met snoeien in CLAUDE.md. Het commando /doctor prompt-audit zoekt verouderde instructies, zoals mapbeschrijvingen of 'denk goed na' in hoofdletters. Houd alleen over wat Claude niet in de code kan zien, en zeg erbij waarom een regel bestaat. Een harde 'nooit'-regel wordt een deny-regel, een hook of een controle in CI.",
+  "Daarna komen de grenzen. In auto mode beoordeelt een tweede model bijna elke actie; in een test van Anthropic hield dat 89 procent van de geplante gevaarlijke commando's tegen. Deny-regels in .claude/settings.json blokkeren dingen die je niet kunt terugdraaien, zoals git reset --hard of het lezen van .env. Een sandbox voegt een grens op besturingssysteemniveau toe, ook voor code van dependencies. Het is volgens het artikel geen volledige beveiliging.",
+  "De controle zit aan het eind. Een Stop-hook draait als Claude wil stoppen: geeft het script exit-code 2, dan moet Claude verder en leest hij de foutmelding. Vooraf laat je Claude acceptatietests schrijven die je zelf nakijkt, en met een deny-regel mag hij die tests daarna niet meer aanpassen. In CI draaien dezelfde checks, en een verse reviewer-sessie kijkt elke pull request na.",
+  "Voor Dataflow past dit bij fase 6: daar onderzoek je hoe je Claude Code veilig inzet, en deny-regels plus een Stop-hook zijn een goede eerste stap. Bij dbt-werk kan de Stop-hook bijvoorbeeld dbt build draaien op de gewijzigde modellen, zodat Claude pas stopt als de tests slagen."
+ ],
+ "key_facts": [
+  "Artikel van Lydia Hallie (Anthropic) op claude.dev, gepubliceerd op 16 december 2026, in vier delen: sturen, goedkeuren, controleren en orkestreren.",
+  "/doctor prompt-audit zoekt verouderde instructies in CLAUDE.md en skills en wijzigt pas iets na jouw akkoord.",
+  "Auto mode is sinds augustus de standaard; na drie blokkades op rij of twintig in totaal vraagt Claude het aan de gebruiker.",
+  "In een test met 1.053 betalende testers zag ongeveer 14% een geplant gevaarlijk commando; auto mode blokkeerde 89% daarvan. Het artikel zegt dat dit niet laat zien hoe vaak zulke commando's echt voorkomen.",
+  "Een Stop-hook met exit-code 2 stuurt Claude terug; exit-code 0 laat hem stoppen; hooks worden na tien minuten afgebroken.",
+  "De sandbox (aan te zetten met /sandbox) is volgens het artikel geen volledige beveiligingsgrens; op Linux en WSL2 zijn bubblewrap en socat nodig."
+ ],
+ "personal_relevance": "Je leert hoe je Claude Code lang en zelfstandig laat werken aan je dbt- of Databricks-repo zonder dat hij iets onomkeerbaars doet.",
+ "experiment": "Zet in een eigen oefenrepo (zonder werkdata) een .claude/settings.json met twee deny-regels en een Stop-hook die je tests draait. Laat Claude een kleine wijziging doen en kijk of hij terugkomt als een test faalt.",
+ "limitations": [
+  "De sandbox en deny-regels zijn geen volledige beveiliging: een script of grep -r kan een bestand nog steeds lezen.",
+  "Deny-regels en hooks uit de repo gelden niet in Project-threads in de cloud.",
+  "Claude Code Projects zit in bèta met een wachtlijst; cloudsessies vragen een Pro-, Max-, Ultra-, Team- of Enterprise-abonnement."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Rethinking Claude Code best practices",
+   "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+  },
+  {
+   "label": "Best practices (docs)",
+   "url": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "label": "Permissions",
+   "url": "https://code.claude.com/docs/en/permissions"
+  },
+  {
+   "label": "Sandboxing",
+   "url": "https://code.claude.com/docs/en/sandboxing"
+  },
+  {
+   "label": "Hooks guide",
+   "url": "https://code.claude.com/docs/en/hooks-guide"
+  }
+ ],
+ "topics": [
+  "claude_ai_development",
+  "veilige_agents",
+  "cicd_data_deployment"
+ ],
+ "quality": {
+  "depth": 0.9,
+  "practicality": 0.85,
+  "novelty": 0.7
+ },
+ "development_key": "claude-code-best-practices-dec-2026",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "praktisch",
+ "fit": {
+  "score": 0.75,
+  "why": "Praktisch stuk met echte configuratie, zoals je duimen voor dbt State en Genie-skills; wel minder data-specifiek."
+ },
+ "labels": [
+  "claude-code-permissies",
+  "claude-code-hooks",
+  "agent-sandbox"
+ ],
+ "project_ref": {
+  "fase": 6,
+  "quote": "Voor Dataflow past dit bij fase 6: daar onderzoek je hoe je Claude Code veilig inzet",
+  "why": "Fase 6 gaat over Claude Code veilig inzetten; dit artikel geeft de concrete instellingen."
+ },
+ "terms": [
+  {
+   "term": "CLAUDE.md",
+   "explanation": "Een bestand in je project dat Claude Code bij elke sessie inleest, met vaste afspraken en instructies."
+  },
+  {
+   "term": "deny-regel",
+   "explanation": "Een regel in de instellingen van Claude Code die een actie altijd blokkeert, bijvoorbeeld het lezen van .env of git reset --hard."
+  },
+  {
+   "term": "auto mode",
+   "explanation": "Een modus in Claude Code waarin Claude zelf doorwerkt en een controle per actie beslist of iets mag, zonder dat jij elke stap goedkeurt."
+  },
+  {
+   "term": "sandbox",
+   "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
+  },
+  {
+   "term": "Stop-hook",
+   "explanation": "Een hook in Claude Code die draait op het moment dat Claude wil stoppen, bijvoorbeeld om eerst een controle af te dwingen."
+  }
+ ],
+ "showcase": {
+  "caption": "Een Stop-hook die Claude pas laat stoppen als de checks slagen. Exit-code 2 stuurt Claude terug met de foutmelding.",
+  "language": "bash",
+  "code": "# .claude/settings.json\n{\n  \"hooks\": {\n    \"Stop\": [{\n      \"hooks\": [{\n        \"type\": \"command\",\n        \"command\": \"bash\",\n        \"args\": [\"${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh\"]\n      }]\n    }]\n  }\n}\n\n# .claude/hooks/on-stop.sh\n#!/bin/bash\ncd \"$CLAUDE_PROJECT_DIR\" || exit 2\n\n# Slagen de tests niet, laat Claude zien waarom en stuur hem terug\ndbt build --select state:modified+ >&2 || { echo \"Tests failed\"; exit 2; }",
+  "note": "De hook-notatie komt uit het artikel. Daar draait het script npm test; dbt build --select state:modified+ is hier ingevuld als dbt-voorbeeld en vraagt een eerder manifest voor state."
+ },
+ "format_version": 2,
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-17T03:36:36Z",
+ "prompt_version": "taak-v2"
+}
