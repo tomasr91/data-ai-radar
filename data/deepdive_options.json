@@ -1,7 +1,19 @@
 {
   "format_version": 1,
-  "generated_at": "2026-12-16T04:21:41Z",
+  "generated_at": "2026-12-17T04:13:32Z",
   "options": [
+    {
+      "id": "power-bi-model-ai-klaar",
+      "title": "Je Power BI-model AI-klaar maken voordat je Copilot aanzet",
+      "question": "Wat moet er in een semantisch model op orde zijn (structuur, namen, beschrijvingen, AI-instellingen) voordat Copilot of een data agent er goede antwoorden op geeft, en hoe toets je dat?",
+      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': deze week schreven Microsoft en een vakblogger dat het model boven je Gold-laag bepaalt of AI-antwoorden kloppen.",
+      "topics": [
+        "powerbi_semantic_models",
+        "ai_on_data_platform",
+        "ai_context_engineering"
+      ],
+      "area": "ai_op_data"
+    },
     {
       "id": "medische-ontologie-als-context",
       "title": "Een medische ontologie als tabellen: zo snapt een agent ziektebegrippen",
@@ -15,6 +27,17 @@
       "area": "ai_op_data"
     },
     {
+      "id": "overstappen-naar-dbt-v2",
+      "title": "dbt v2: wat verandert er en hoe stap je over?",
+      "question": "Wat is er anders in dbt v2 ten opzichte van dbt v1, wat betekent dat voor een bestaand dbt-project op Databricks, en hoe pak je de overstap stap voor stap aan?",
+      "why": "Deze maand kwam dbt lint uit voor dbt v2 en loopt de Advent of dbt om v2 te leren kennen; tijd om te weten wat het voor je eigen project betekent.",
+      "topics": [
+        "dbt_analytics_engineering",
+        "cicd_data_deployment"
+      ],
+      "area": "data_engineering"
+    },
+    {
       "id": "zoeken-op-betekenis-op-delta",
       "title": "Zoeken op betekenis met een index op je Delta-tabel",
       "question": "Hoe werkt een zoekindex op betekenis (embeddings) direct op een Delta-tabel, en wanneer kies je dat voor een agent in plaats van gewone SQL-filters?",
@@ -26,37 +49,12 @@
       "area": "context_agents"
     },
     {
-      "id": "datacontracten",
-      "title": "Datacontracten tussen bron en model: meer dan een dbt-contract",
-      "question": "Wat zijn datacontracten, welk probleem lossen ze op, en hoe verschillen ze van dbt model contracts en tests?",
-      "why": "In de verdieping over dbt's bouwplan voor agents zijn contracts de eerste pijler; de vraag is hoe je die afspraken al bij de bronsystemen begint.",
+      "id": "model-en-denkinspanning-kiezen",
+      "title": "Welk Claude-model en hoeveel denkinspanning kies je per taak?",
+      "question": "Hoe kies je tussen Haiku, Sonnet en Opus en de denkinspanning (effort), waarom kost wisselen tijdens een gesprek extra door de prompt cache, en wat betekent dat voor je eigen werk met Claude Code?",
+      "why": "Anthropic bracht op 14 december een modelrouter uit die per gesprek model en denkinspanning kiest, en schreef eerder deze maand dat oude trucs in agentinstructies Claude duurder maken, niet beter.",
       "topics": [
-        "data_quality_observability",
-        "dbt_analytics_engineering",
-        "data_architecture_modeling"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "kolom-lineage-impactanalyse",
-      "title": "Kolom-lineage gebruiken om te zien wat breekt",
-      "question": "Hoe zie je vooraf wat er breekt als je een kolom wijzigt, wat zien dbt en Unity Catalog wel en niet, en hoe gebruik je lineage als context voor een agent?",
-      "why": "Trend 'AI-agents nemen pipelinewerk over': Unity Catalog laat sinds eind november in bèta zien wat verderop breekt als je een tabel wijzigt.",
-      "topics": [
-        "metadata_lineage_catalogs",
-        "ai_context_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "van-idee-naar-agent-in-productie",
-      "title": "Van idee naar agent in productie: de stappen van Anthropic",
-      "question": "Welke stappen zet Anthropic om een agent van idee naar productie te brengen, en hoe zou dat eruitzien voor een kleine data-assistent op Databricks?",
-      "why": "Op 7 december deelde Anthropic zijn 13 stappen van idee naar agent in productie; handig als kader voor je AI-contextlaag.",
-      "topics": [
-        "claude_ai_development",
-        "ai_agents_rag",
-        "ai_evaluation_observability"
+        "claude_ai_development"
       ],
       "area": "claude"
     }
@@ -179,42 +177,6 @@
         "metadata_lineage_catalogs"
       ],
       "area": "context_agents"
-    },
-    {
-      "id": "gold-data-via-genie-in-teams-en-excel",
-      "title": "Gold-data via Genie in Teams en Excel: wat regel je vooraf?",
-      "question": "Hoe brengt Genie antwoorden uit je Gold-tabellen en metric views naar Teams en Excel, hoe werken de rechten van de vrager, en wat moet je als datateam vooraf inrichten?",
-      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': de Genie-app voor Teams is deze week algemeen beschikbaar en werkt met de rechten van wie de vraag stelt.",
-      "topics": [
-        "ai_on_data_platform",
-        "data_governance_privacy",
-        "powerbi_semantic_models"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "sporen-van-coding-agents-analyseren",
-      "title": "Sporen van coding agents als tabel: zien waar tokens weglekken",
-      "question": "Hoe leg je de sporen (traces) van coding agents zoals Claude Code vast als gewone tabel, en hoe vind je daarin falende tools, te volle context en terugkerend werk?",
-      "why": "Trend 'Agents veilig laten werken': Unity Gateway Insights zet de sporen van coding agents in Unity Catalog; Databricks vond zo zeven kleine MCP-bugs die veel tokens kostten.",
-      "topics": [
-        "claude_ai_development",
-        "ai_evaluation_observability",
-        "veilige_agents"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "getypeerde-graaf-als-code",
-      "title": "Een getypeerde kennisgraaf als code: houdt agentdata geldig",
-      "question": "Wat is een getypeerde graaf, hoe verschilt die van tabellen met joins, en hoe helpen schema en vooraf gecontroleerde query's in Git om data die agents schrijven geldig te houden?",
-      "why": "Simon Späti beschreef deze maand 'context als code' met een getypeerde graaf; het raakt je leerdoel kennisrepresentatie en knowledge graphs.",
-      "topics": [
-        "open_source_tools",
-        "ai_context_engineering",
-        "data_architecture_modeling"
-      ],
-      "area": "new_tech"
     },
     {
       "id": "dbt-alleen-bouwen-wat-veranderd-is",
@@ -527,18 +489,6 @@
       "area": "claude"
     },
     {
-      "id": "kolom-lineage-impactanalyse",
-      "title": "Vooraf zien wat breekt als je een kolom wijzigt (impactanalyse)",
-      "question": "Hoe gebruik je de lineage in Unity Catalog en dbt om vóór een wijziging te zien welke tabellen, rapporten en eigenaren geraakt worden, en wat ziet lineage níet?",
-      "why": "Unity Catalog kreeg deze week impactanalyse in de lineage (bèta), met per object hoe zwaar het geraakt wordt en wie de eigenaar is.",
-      "topics": [
-        "metadata_lineage_catalogs",
-        "dbt_analytics_engineering",
-        "ai_context_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
       "id": "statische-analyse-in-dbt",
       "title": "Fouten vinden vóór het draaien: statische analyse in dbt v2",
       "question": "Wat is statische analyse in dbt v2, hoe verschilt het van dbt-tests, en welke controles (zoals dbt lint en dbt check) zet je in je eigen project en release pipeline?",
@@ -642,18 +592,6 @@
       "area": "claude"
     },
     {
-      "id": "querysjablonen-voor-data-agents",
-      "title": "Voorbeeldquery's en querysjablonen: vaste antwoorden voor een data-agent",
-      "question": "Wanneer geef je een data-agent een voorbeeldquery of een sjabloon met parameters, en hoe zorg je dat hij de goedgekeurde query kiest in plaats van zelf SQL te verzinnen?",
-      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Microsoft bracht op 9 december querysjablonen met invulbare parameters uit voor Fabric data agents, naast de voorbeeldquery's die Genie al kent.",
-      "topics": [
-        "ai_on_data_platform",
-        "ai_context_engineering",
-        "powerbi_semantic_models"
-      ],
-      "area": "ai_op_data"
-    },
-    {
       "id": "datamodelleren-naast-lakebase",
       "title": "Blijft datamodelleren nodig als je app-data vanzelf in Delta staat?",
       "question": "Wat verandert er aan bronze, silver, gold en dbt-modellen als een app in Lakebase schrijft en de data direct als Delta-tabel beschikbaar is, en wat blijft mensenwerk?",
@@ -755,6 +693,64 @@
       "topics": [
         "claude_ai_development",
         "veilige_agents"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "medische-ontologie-als-context",
+      "title": "Een medische ontologie als tabellen: zo snapt een agent ziektebegrippen",
+      "question": "Hoe werkt een ontologie zoals SNOMED CT als tabellen in Unity Catalog, en hoe helpt die hiërarchie een agent om bijvoorbeeld alle subtypes van een ziekte mee te nemen?",
+      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': op 10 december liet Databricks zien hoe Genie met SNOMED CT in Unity Catalog ook subtypes van een ziekte vindt.",
+      "topics": [
+        "ai_on_data_platform",
+        "ai_in_healthcare",
+        "ai_context_engineering"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "zoeken-op-betekenis-op-delta",
+      "title": "Zoeken op betekenis met een index op je Delta-tabel",
+      "question": "Hoe werkt een zoekindex op betekenis (embeddings) direct op een Delta-tabel, en wanneer kies je dat voor een agent in plaats van gewone SQL-filters?",
+      "why": "Op 7 december verscheen dat zoeken op betekenis nu met een index gewoon op je Delta-tabel kan; dat is een bouwsteen om Silver- en Gold-tekstvelden voor AI te ontsluiten.",
+      "topics": [
+        "ai_agents_rag",
+        "ai_on_data_platform"
+      ],
+      "area": "context_agents"
+    },
+    {
+      "id": "datacontracten",
+      "title": "Datacontracten tussen bron en model: meer dan een dbt-contract",
+      "question": "Wat zijn datacontracten, welk probleem lossen ze op, en hoe verschillen ze van dbt model contracts en tests?",
+      "why": "In de verdieping over dbt's bouwplan voor agents zijn contracts de eerste pijler; de vraag is hoe je die afspraken al bij de bronsystemen begint.",
+      "topics": [
+        "data_quality_observability",
+        "dbt_analytics_engineering",
+        "data_architecture_modeling"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "kolom-lineage-impactanalyse",
+      "title": "Kolom-lineage gebruiken om te zien wat breekt",
+      "question": "Hoe zie je vooraf wat er breekt als je een kolom wijzigt, wat zien dbt en Unity Catalog wel en niet, en hoe gebruik je lineage als context voor een agent?",
+      "why": "Trend 'AI-agents nemen pipelinewerk over': Unity Catalog laat sinds eind november in bèta zien wat verderop breekt als je een tabel wijzigt.",
+      "topics": [
+        "metadata_lineage_catalogs",
+        "ai_context_engineering"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "van-idee-naar-agent-in-productie",
+      "title": "Van idee naar agent in productie: de stappen van Anthropic",
+      "question": "Welke stappen zet Anthropic om een agent van idee naar productie te brengen, en hoe zou dat eruitzien voor een kleine data-assistent op Databricks?",
+      "why": "Op 7 december deelde Anthropic zijn 13 stappen van idee naar agent in productie; handig als kader voor je AI-contextlaag.",
+      "topics": [
+        "claude_ai_development",
+        "ai_agents_rag",
+        "ai_evaluation_observability"
       ],
       "area": "claude"
     }
