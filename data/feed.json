@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-18T03:23:34.188545Z",
+ "generated_at": "2026-12-18T03:32:48.968499Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
- "last_article_added_at": "2026-12-17T03:37:20Z",
+ "last_article_added_at": "2026-12-18T03:32:18Z",
  "last_successful_update": "2026-12-18T03:13:08.674143Z",
  "groups": [
   {
@@ -2317,6 +2317,149 @@
    }
   },
   {
+   "id": "038fb1c26b17",
+   "title": "Beyond retrieval: Improving document reasoning with Databricks and NVIDIA",
+   "url": "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-17T20:00:00Z",
+   "fetched_at": "2026-12-18T03:13:11.009220Z",
+   "summary": "Databricks en NVIDIA tilden een experimentele Genie-agent op een test met overheidsrapporten van 67,8 naar 79,0 procent, met drie technieken die je ook zelf kunt toepassen.",
+   "personal_relevance": "Het laat zien hoe je documenten uit je eigen lakehouse geschikt maakt als bron voor een AI-agent die er ook mee moet rekenen.",
+   "experiment": "Splits een paar openbare jaarverslagen op in blokken, zet bij elk blok de documentnaam en sectiekop, en vergelijk of een zoekvraag met en zonder die context het juiste blok vindt.",
+   "limitations": [
+    "Het gaat om een experimentele Genie-opzet; beschikbaarheid in het product is niet bekend.",
+    "Getest op één soort documenten (Amerikaanse overheidsrapporten)."
+   ],
+   "availability_status": "experimenteel",
+   "official_docs": [
+    {
+     "label": "OfficeQA Pro V2-dataset",
+     "url": "https://huggingface.co/datasets/databricks/officeqa-pro-v2/tree/main"
+    },
+    {
+     "label": "OfficeQA (GitHub)",
+     "url": "https://github.com/databricks/officeqa"
+    },
+    {
+     "label": "NVIDIA referentie-agent",
+     "url": "https://github.com/NVIDIA-NeMo/labs-OO-Agents/tree/main/examples/officeqa_v2"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "ai_agents_rag",
+    "ai_context_engineering"
+   ],
+   "groups": [
+    "ai_context",
+    "agents"
+   ],
+   "relevance_score": 92,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.98,
+    "source": 0.85,
+    "quality": 0.72,
+    "feedback": -0.05,
+    "fit": 0.2
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-18T03:32:18Z",
+   "reading_minutes": 3,
+   "also_reported_by": [
+    {
+     "source_id": "databricks_engineering_blog",
+     "title": "Beyond retrieval: Improving document reasoning with Databricks and NVIDIA",
+     "url": "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
+     "published_at": "2026-12-17T20:00:00Z",
+     "reason": "zelfde URL"
+    }
+   ],
+   "format_version": 2,
+   "headline": "Genie leest documenten beter met context per blok en rekenen in Python",
+   "story": [
+    "Veel kennis van een organisatie staat in documenten, niet in tabellen. Een agent die alleen stukken tekst ophaalt, mist dan vaak hoe een tabel in elkaar zit of dat een cijfer later is herzien. Databricks en NVIDIA testten dat op OfficeQA Pro V2: 90 rekenvragen over ongeveer 120.000 pagina's Amerikaanse overheidsrapporten. Een experimentele opzet van Genie ging van 67,8 naar 79,0 procent goed.",
+    "De eerste techniek is indexeren met context (contextual indexing). Documenten worden met de Parse API van Databricks opgesplitst in losse blokken: tabellen, alinea's, koppen, voetnoten. Dat gaf ongeveer 225.000 blokken. Elk blok krijgt vóór het maken van de embedding de naam van het rapport, de titel en de sectiekoppen mee. Zoeken kan daarna filteren op jaar, document en soort blok, en combineert betekenis met trefwoorden.",
+    "De tweede techniek leverde het meest op: instructies over het domein, zonder het model bij te trainen. Bijvoorbeeld: kijk in latere rapporten of een cijfer is herzien, controleer of onderdelen optellen tot het totaal, en lees een streepje als nul tenzij het totaal iets anders zegt. Zonder die instructies zakte de score 7 procentpunten. De derde techniek is een Python-sessie die blijft bestaan: de agent zet tabellen in variabelen en rekent daar, in plaats van alles in het contextvenster te laden.",
+    "Dit past bij jouw kerninteresse. Staan beleidsstukken, handleidingen of rapporten als bestanden in je lakehouse, dan laat dit zien wat een agent erbovenop nodig heeft: per blok de context van het document, vaste interpretatieregels als instructies, en rekenen in code in plaats van in de tekst. Let wel: het gaat om een experimentele opzet. Het artikel zegt uitdrukkelijk dat het niets zegt over wanneer dit in Genie beschikbaar komt."
+   ],
+   "key_facts": [
+    "Gepubliceerd op 17 december 2026 door zeven auteurs van Databricks en NVIDIA.",
+    "OfficeQA Pro V2: 90 rekenvragen over ongeveer 120.000 pagina's uit 1.435 Amerikaanse Treasury-rapporten.",
+    "Score van een experimentele Genie-opzet steeg van 67,8% naar 79,0% (+11,2 procentpunten).",
+    "Effect per techniek bij weglaten: indexeren met context −3, ander embeddingmodel dan Nemotron 3.5 Embed 1B −1, domeininstructies −7, oude Python-aanpak −3 procentpunten (niet per se op te tellen).",
+    "Documenten werden met de Databricks Parse API opgesplitst in ongeveer 225.000 tekst- en tabelblokken.",
+    "Samenvatten van eerdere stappen werd in ongeveer een derde van de pogingen gebruikt, met naar schatting 20% minder invoertokens daarin.",
+    "Het artikel zegt niets over beschikbaarheid in de Genie-producten."
+   ],
+   "showcase": {
+    "caption": "Indexeren met context in het klein: elk blok krijgt rapport, sectiekoppen en soort mee voordat er een embedding van wordt gemaakt.",
+    "language": "python",
+    "code": "blokken = [\n    {\"rapport\": \"Jaarrapport 2025\", \"sectie\": \"Schuld > Tabel 1\", \"soort\": \"tabel\", \"tekst\": \"Totaal | 1.250\"},\n    {\"rapport\": \"Jaarrapport 2025\", \"sectie\": \"Schuld > Toelichting\", \"soort\": \"voetnoot\", \"tekst\": \"Cijfers herzien in volgende uitgave.\"},\n]\n\ndef met_context(b):\n    # Elk blok krijgt rapport en koppen mee voordat het een embedding krijgt\n    return f\"[{b['rapport']} | {b['sectie']} | {b['soort']}]\\n{b['tekst']}\"\n\nfor b in blokken:\n    print(met_context(b))\n    print(\"---\")",
+    "result": {
+     "columns": [
+      "uitvoer"
+     ],
+     "rows": [
+      [
+       "[Jaarrapport 2025 | Schuld > Tabel 1 | tabel]"
+      ],
+      [
+       "Totaal | 1.250"
+      ],
+      [
+       "---"
+      ],
+      [
+       "[Jaarrapport 2025 | Schuld > Toelichting | voetnoot]"
+      ],
+      [
+       "Cijfers herzien in volgende uitgave."
+      ],
+      [
+       "---"
+      ]
+     ]
+    },
+    "note": "Zo werkt het idee in gewoon Python; de echte opzet gebruikt de Databricks Parse API en NVIDIA Nemotron Embed, waarvan de code niet in het artikel staat."
+   },
+   "terms": [
+    {
+     "term": "contextual indexing",
+     "explanation": "Elk stukje tekst of tabel krijgt bij het indexeren extra context mee, zoals de documentnaam en sectiekoppen, zodat zoeken het juiste stuk beter vindt."
+    },
+    {
+     "term": "embedding",
+     "explanation": "Een rij getallen die de betekenis van een tekst vastlegt, zodat je teksten op betekenis kunt vergelijken en zoeken."
+    },
+    {
+     "term": "Parse API",
+     "explanation": "Een functie van Databricks die documenten zoals pdf's opsplitst in losse onderdelen als tabellen, alinea's en koppen."
+    },
+    {
+     "term": "contextvenster",
+     "explanation": "De hoeveelheid tekst die een taalmodel in één keer kan meenemen. Wat er niet in past, ziet het model niet."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.7,
+    "why": "Genie op documenten uit je lakehouse, zoals de Genie Agents-pdf's waar je een duim voor gaf, maar dan dieper."
+   },
+   "labels": [
+    "rag-op-delta",
+    "ai-documentextractie",
+    "genie-agents"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -5
+   }
+  },
+  {
    "id": "44f76c8bfa0f",
    "title": "MCP servers can now ship skills, run tasks, and more with Claude",
    "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
@@ -3014,6 +3157,97 @@
    }
   },
   {
+   "id": "ce49af6e60ca",
+   "title": "DEW 2027 Predictions — The Year the Data Architecture Changes",
+   "url": "https://www.dataengineeringweekly.com/p/dew-2027-predictions-the-year-the",
+   "source_id": "data_engineering_weekly",
+   "published_at": "2026-12-18T01:38:26Z",
+   "fetched_at": "2026-12-18T03:13:15.410701Z",
+   "summary": "Ananth Packkildurai voorspelt tien verschuivingen voor 2027. AI-agents zijn de belangrijkste gebruikers van data geworden, en noodoplossingen als een MCP-server voor het warehouse houden dat niet lang vol.",
+   "personal_relevance": "Hij zegt hardop wat jouw kerninteresse is: goede analytics (semantische laag, tests) is de basis voor AI op data.",
+   "experiment": "Kies één KPI uit een openbare dataset en schrijf er een dbt-test voor die de build laat falen als de waarde buiten een drempel valt: een dashboard als acceptatietest.",
+   "limitations": [
+    "Voorspellingen van één auteur, zonder onderbouwing met cijfers of bronnen.",
+    "Veel punten zijn richtingen, geen concrete tools of stappen."
+   ],
+   "availability_status": "onbekend",
+   "topics": [
+    "data_architecture_modeling",
+    "ai_context_engineering",
+    "ai_on_data_platform"
+   ],
+   "groups": [
+    "architectuur",
+    "ai_context"
+   ],
+   "relevance_score": 90,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 1.0,
+    "source": 0.51,
+    "quality": 0.52,
+    "feedback": 0.02,
+    "fit": 0.15
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-18T03:32:18Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Packkildurai: in 2027 moet de data-architectuur zelf om, voor agents",
+   "story": [
+    "Ananth Packkildurai, schrijver van de nieuwsbrief Data Engineering Weekly, blikt vooruit op 2027. Zijn stelling: in 2026 werden AI-agents de belangrijkste gebruikers van bedrijfsdata. Snelle oplossingen, zoals een MCP-server voor het warehouse of een LLM met alleen leesrechten in SQL, houden het volgens hem een jaar. Daarna moet de architectuur zelf veranderen. Hij deelt zijn tien voorspellingen in drie groepen: modelleren, infrastructuur en verantwoordelijkheid.",
+    "Bij modelleren verwacht hij dat de ontologie een product wordt. Open tabelformaten als Delta Lake en Iceberg hebben de opslag gewonnen, dus zit de binding aan een leverancier nu in de semantische laag: welke entiteiten er zijn en welke bedrijfsregels gelden. Zonder die laag schrijft een agent ook op 4.000 nette tabellen slechte SQL. Verder ziet hij volgordes van gebeurtenissen als nieuw model naast dimensies: SCD type 2 legt standen vast, maar niet wat oorzaak en gevolg was. Ook documenten als pdf's horen volgens hem in de vaste pipeline, gekoppeld aan gewone rijen.",
+    "Bij infrastructuur voorspelt hij pipelines die alleen verwerken wat veranderde, in plaats van elke nacht alles opnieuw. Warehouses krijgen 'botverkeer': één agent die een omzetdaling onderzoekt, vuurt in een paar minuten honderden query's af. Platforms gaan daarom budgetten per agent en noodstops voor query's gebruiken. En welke engine een taak draait, wordt per taak gekozen: DuckDB voor kleine klussen, Spark voor zware.",
+    "Bij verantwoordelijkheid stelt hij dat dashboards uitvoerbare acceptatietests worden: KPI's en drempels worden controles die tegenhouden dat iets gepubliceerd wordt of dat een agent iets doet. Betrouwbaarheid meet je dan aan hoe snel je herstelt, niet alleen of je een fout ziet. Data-engineers bouwen vangrails rond beslissingen van modellen, zoals vaste toestanden, grenzen aan acties en een audittrail.",
+    "Het zijn voorspellingen van één auteur, zonder bronnen of cijfers als bewijs. Voor jouw kerninteresse is de rode draad wel herkenbaar: een goede semantische laag en dbt-tests zijn de basis waarop AI verder kan. Zijn advies aan beginners past daarbij: leer systemen en domeinmodellen, testen en CI/CD, en laat standaard-SQL aan codeerassistenten over."
+   ],
+   "key_facts": [
+    "Auteur: Ananth Packkildurai, Data Engineering Weekly; gepubliceerd op 18 december 2026.",
+    "Tien voorspellingen in drie groepen: datamodellering, data-infrastructuur en verantwoordelijkheid voor data.",
+    "Modellering: ontologie als product, volgordes van gebeurtenissen naast dimensionele modellen, ongestructureerde data in de vaste pipeline.",
+    "Infrastructuur: incrementele pipelines, maatregelen tegen query-verkeer van agents (caching, budgetten per agent, noodstops), samengaan van OLTP en OLAP, engine-keuze per taak.",
+    "Verantwoordelijkheid: dashboards als uitvoerbare acceptatietests, herstelbaarheid als maat voor betrouwbaarheid, en 'decision engineering' met vangrails rond modelbeslissingen.",
+    "Voorbeeld uit het stuk: agents die op 4.000 nette Iceberg-tabellen query's schrijven, maken zonder semantische laag nog steeds slechte SQL."
+   ],
+   "article_type": "opinie",
+   "author": "Ananth Packkildurai, schrijver van de nieuwsbrief Data Engineering Weekly",
+   "terms": [
+    {
+     "term": "ontologie",
+     "explanation": "Een vastgelegd overzicht van begrippen en hoe ze samenhangen, zoals 'een opname hoort bij één patiënt en één afdeling'. Een AI kan zo verbanden opzoeken."
+    },
+    {
+     "term": "semantische laag",
+     "explanation": "Een laag waarin maatstaven zoals omzet één keer vastliggen, met de juiste berekening en joins. Tools en AI vragen het getal daar op in plaats van zelf SQL te schrijven."
+    },
+    {
+     "term": "SCD type 2",
+     "explanation": "Een manier om de geschiedenis van een rij te bewaren: bij een wijziging komt er een nieuwe versie bij, met een begin- en einddatum, in plaats van dat de oude waarde wordt overschreven."
+    },
+    {
+     "term": "audittrail",
+     "explanation": "Een vast spoor van wie of wat wanneer welke actie deed, zodat je achteraf kunt nagaan waarom iets gebeurde."
+    }
+   ],
+   "soort": "mening",
+   "fit": {
+    "score": 0.65,
+    "why": "Onderbouwde mening over semantische laag als basis voor AI, zoals het Noonan-stuk dat je een duim gaf."
+   },
+   "labels": [
+    "semantische-laag-ai",
+    "agent-context-laag",
+    "incrementele-modellen"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "ai_context_engineering",
+    "pts": 2
+   }
+  },
+  {
    "id": "411c59930323",
    "title": "How Anthropic's engineers turn ideas into AI agents",
    "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
@@ -3676,6 +3910,105 @@
     "fase": 7,
     "quote": "zo begrens je een eigen agent met een service principal en read-only SQL",
     "why": "Fase 7 is een eigen agent met read-only SQL op Databricks."
+   }
+  },
+  {
+   "id": "0523dece6a19",
+   "title": "How the Claude Code team uses Artifacts",
+   "url": "https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts",
+   "source_id": "claude_blog",
+   "published_at": "2026-12-16T00:00:00Z",
+   "fetched_at": "2026-12-17T03:13:12.574900Z",
+   "summary": "Het Claude Code-team deelt artifacts in twee soorten in: wegwerpstukken voor één moment en levende pagina's die bijgehouden worden met live data, opgeslagen gegevens en geplande taken.",
+   "personal_relevance": "Je radar draait zelf op geplande taken; dit laat zien hoe je hetzelfde patroon voor een levend dashboard of overzicht gebruikt.",
+   "experiment": "Laat Claude een artifact maken met een overzicht van een openbare dataset, met de tijd van de laatste verversing erop, en koppel er een wekelijkse geplande taak aan.",
+   "limitations": [
+    "Het artikel noemt geen precieze abonnementen per functie.",
+    "Opslag is standaard beperkt tot 100 MB; voor meer verwijst het naar een aparte backend via een connector."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Artifacts in Claude Code",
+     "url": "https://code.claude.com/docs/en/artifacts"
+    },
+    {
+     "label": "Live data via MCP-connectors",
+     "url": "https://code.claude.com/docs/en/artifacts#pull-live-data-with-mcp-connectors"
+    },
+    {
+     "label": "Geplande taken (routines)",
+     "url": "https://code.claude.com/docs/en/routines"
+    }
+   ],
+   "topics": [
+    "claude_ai_development"
+   ],
+   "groups": [
+    "claude"
+   ],
+   "relevance_score": 88,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.9,
+    "source": 0.51,
+    "quality": 0.57,
+    "feedback": 0.02,
+    "fit": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-18T03:32:18Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Claude Code-team: vraag bij elk artifact eerst hoe lang het meegaat",
+   "story": [
+    "Een artifact is een document, dashboard, prototype of klein hulpmiddel dat Claude voor je maakt. Kevin Martin beschrijft hoe het Claude Code-team ze gebruikt. De eerste vraag bij elk artifact is: hoe lang blijft dit nodig? Het antwoord bepaalt of je het onderhoudt of weggooit.",
+    "Wegwerp-artifacts dienen één moment, zoals een overleg of een review. Denk aan een tijdlijn die één vermoeden toetste, of een korte uitleg bij een reeks wijzigingen voor de reviewer, die na het samenvoegen weg mag. Ze zijn een momentopname en worden niet bijgewerkt. Een tip: kijk voor je ze weggooit of de prompt of opzet het bewaren waard is. Eén ontwerpkeuze-document werd zo een herbruikbare skill.",
+    "Levende artifacts gebruikt een team steeds weer. Voorbeelden zijn een projecttracker met doelen, mijlpalen en eigenaren, en een vast dashboard met product-KPI's van het datateam. Zo'n artifact heeft een eigenaar of een vaste routine nodig. Hoe houd je het actueel? Elke nieuwe versie komt op dezelfde URL. Het artifact kan bij elk bezoek connectors (via MCP) aanroepen voor live data, standaard met de connectors van wie kijkt. Het kan gegevens bewaren tussen bezoeken, standaard tot 100 MB. En een geplande taak (scheduled task) kan het op vaste tijden verversen, ook als je laptop dicht is.",
+    "Voor jou is dit vooral een werkwijze. Een dashboard over je eigen pipelines of datakwaliteit kun je als levend artifact laten bijhouden, met een zichtbaar tijdstip van de laatste verversing. Een uitleg bij een pull request voor een collega is juist een wegwerpstuk. De functies werken volgens het artikel in Claude Code en in de Claude-app, op betaalde abonnementen."
+   ],
+   "key_facts": [
+    "Auteur: Kevin Martin; gepubliceerd op 16 december 2026.",
+    "Twee soorten artifacts: wegwerp (één moment, niet bijgewerkt) en levend (steeds gebruikt, met eigenaar of routine).",
+    "Een gepubliceerde update wordt een nieuwe versie op dezelfde URL.",
+    "Artifacts kunnen bij elk bezoek connectors (MCP) aanroepen; standaard met de connectors van de kijker, niet van de maker.",
+    "Artifacts kunnen gegevens bewaren tussen bezoeken, per kijker of gedeeld; standaard tot 100 MB.",
+    "Geplande taken (voorheen routines) kunnen een bestaand artifact op vaste tijden verversen, ook in de cloud.",
+    "Werkt in Claude Code en de Claude-app (web en desktop) op betaalde abonnementen."
+   ],
+   "terms": [
+    {
+     "term": "artifact",
+     "explanation": "Een document, dashboard of klein hulpmiddel dat Claude maakt en als pagina met een eigen adres publiceert, zodat je het kunt bekijken en delen."
+    },
+    {
+     "term": "connectors",
+     "explanation": "Koppelingen waarmee Claude via MCP gegevens uit andere apps of databronnen kan ophalen, zoals een agenda of een database."
+    },
+    {
+     "term": "geplande taak",
+     "explanation": "Een opdracht voor Claude die vanzelf op een vast tijdstip draait, bijvoorbeeld elke nacht, ook als je computer uit staat."
+    },
+    {
+     "term": "skill",
+     "explanation": "Een map met instructies (en soms scripts) die Claude laadt als een taak erom vraagt, zodat het een vaste werkwijze volgt."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.55,
+    "why": "Werkwijze met Claude Code, zoals je duim voor de schrijfgrens buiten de projectmap; minder data-gericht."
+   },
+   "labels": [
+    "claude-code-artifacts",
+    "claude-code-self-service"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "claude_ai_development",
+    "pts": 2
    }
   },
   {
@@ -6191,107 +6524,6 @@
    }
   },
   {
-   "id": "a53e25c34fef",
-   "title": "Sharing catalog metadata across data platforms, engines, and agents",
-   "url": "https://www.databricks.com/blog/sharing-catalog-metadata-across-data-platforms-engines-and-agents",
-   "source_id": "databricks_blog",
-   "published_at": "2026-11-24T01:30:00Z",
-   "fetched_at": "2026-11-24T03:13:09.971931Z",
-   "summary": "Databricks voegt 'catalog labels' toe aan de Iceberg REST-API, zodat tags uit Unity Catalog ook in andere catalogi, engines en agents te lezen zijn. In Unity Catalog heet dat Tag Exchange (bèta).",
-   "personal_relevance": "Tags en certificering die je in Unity Catalog zet, worden zo bruikbare context voor agents en tools buiten Databricks.",
-   "experiment": "Zet in je Free Edition-catalogus twee tags op een tabel en een kolom en kijk of de Previews-portal Tag Exchange aanbiedt. Zo ja: lees de tabel daarna met PyIceberg (vanaf 0.13) en bekijk de labels.",
-   "limitations": [
-    "Tag Exchange is in bèta; of het in Azure Databricks of Free Edition beschikbaar is, zegt het artikel niet.",
-    "De codevoorbeelden in het artikel waren niet leesbaar; de precieze API-vorm staat in de documentatie.",
-    "Hoe ontvangende tools labels interpreteren, regelt de standaard niet."
-   ],
-   "availability_status": "preview",
-   "topics": [
-    "metadata_lineage_catalogs",
-    "ai_context_engineering",
-    "data_governance_privacy"
-   ],
-   "groups": [
-    "kwaliteit",
-    "ai_context"
-   ],
-   "relevance_score": 84,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.3,
-    "source": 0.85,
-    "quality": 0.63,
-    "feedback": -0.03,
-    "fit": 0.15,
-    "project": 0.03
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-24T03:27:44Z",
-   "reading_minutes": 3,
-   "also_reported_by": [
-    {
-     "source_id": "databricks_engineering_blog",
-     "title": "Sharing catalog metadata across data platforms, engines, and agents",
-     "url": "https://www.databricks.com/blog/sharing-catalog-metadata-across-data-platforms-engines-and-agents",
-     "published_at": "2026-11-24T01:30:00Z",
-     "reason": "zelfde URL"
-    }
-   ],
-   "format_version": 2,
-   "headline": "Tags uit Unity Catalog reizen mee naar andere tools via Iceberg",
-   "story": [
-    "Databricks werkte met de Apache Iceberg-gemeenschap aan een kleine maar slimme uitbreiding: catalog labels. Daarmee kan een catalogus zijn tags meegeven aan andere tools, via de Iceberg REST Catalog-API. Unity Catalog doet dat onder de naam Tag Exchange, nu in bèta.",
-    "Een catalog label is een simpel paar van sleutel en waarde, zoals domain=customer_support. Het staat op een tabel of kolom. Als een andere tool een tabel opvraagt via de REST-API, krijgt hij die labels mee in het antwoord. De standaard legt alleen het formaat vast, niet welke woorden je gebruikt. Elke ontvangende tool bepaalt zelf wat hij ermee doet.",
-    "Het voorbeeld laat zien waarom dat handig is. Een databeheerder zet op de tabel support_cases het domein en de tag 'gecertificeerd', en op een kolom het label 'samenvatting van een supportzaak'. Een agent in een andere tool kiest dan de juiste tabel op domein en certificering, en vindt via het kolomlabel de samenvattingen. Een governance-tool kan een label voor gevoelige data koppelen aan een eigen maskeerregel.",
-    "Voor jouw werk is dit interessant omdat tags in Unity Catalog nu niet meer achterblijven als data een andere engine in gaat. Wie metadata als context voor AI gebruikt, krijgt die context zo ook buiten Databricks. Voor Dataflow is het hooguit handig om je fase 2 nog eens langs te lopen: tags die je daar zette, kunnen zo later meereizen."
-   ],
-   "key_facts": [
-    "Aangekondigd op 24 november 2026 door Databricks.",
-    "Catalog labels zijn sleutel-waardeparen op tabel- en kolomniveau in een optioneel veld 'labels' in het LoadTable-antwoord van de Iceberg REST Catalog-API.",
-    "Unity Catalog stelt zijn tabel- en kolomtags beschikbaar als catalog labels via Tag Exchange, nu in bèta; aanzetten via 'Tag Exchange via Iceberg REST Catalog' in de Previews-portal.",
-    "PyIceberg krijgt ondersteuning voor catalog labels in de volgende release, 0.13.",
-    "Genoemd als partijen achter het idee: onder meer Google Cloud, Salesforce, ClickHouse, Atlan, Collibra, DataHub en Immuta.",
-    "Of de wijziging al in een uitgebrachte versie van de Iceberg-specificatie zit, staat niet in het artikel."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "catalog labels",
-     "explanation": "Sleutel-waardeparen op een tabel of kolom die een catalogus via de Iceberg REST-API meegeeft aan andere tools, zodat tags niet achterblijven."
-    },
-    {
-     "term": "Iceberg REST Catalog-API",
-     "explanation": "Een open standaard waarmee engines een catalogus vragen welke tabellen er zijn en waar hun bestanden staan, los van de leverancier."
-    },
-    {
-     "term": "Tag Exchange",
-     "explanation": "De functie in Unity Catalog die tabel- en kolomtags als catalog labels doorgeeft via de Iceberg REST-API."
-    }
-   ],
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.65,
-    "why": "Unity Catalog-metadata als context voor agents, zoals je duimen bij Genie Ontology en synoniemen per veld."
-   },
-   "labels": [
-    "catalog-labels",
-    "iceberg-rest-catalog",
-    "agent-context-laag"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -3
-   },
-   "project_ref": {
-    "fase": 2,
-    "quote": "handig om je fase 2 nog eens langs te lopen",
-    "why": "Fase 2 gaat over tags en beschrijvingen in Unity Catalog; die kunnen via catalog labels meereizen."
-   }
-  },
-  {
    "id": "450468c3f304",
    "title": "Built for Agents: The Case for Spark Declarative Pipelines",
    "url": "https://www.databricks.com/blog/built-agents-case-spark-declarative-pipelines",
@@ -7171,102 +7403,6 @@
     "v": 1,
     "s": 70,
     "pts": 4
-   }
-  },
-  {
-   "id": "42d09f3b24fa",
-   "title": "The political economy of multi-agent governance",
-   "url": "https://www.anthropic.com/research/multi-agent-governance",
-   "source_id": "claude_blog",
-   "published_at": "2026-12-09T00:00:00Z",
-   "fetched_at": "2026-12-10T15:59:50.891438Z",
-   "summary": "Anthropic onderzocht hoe teams van AI-agents samen de mist in gaan, ook als elke agent verstandig handelt. Specifieke, geschreven regels werkten beter dan geld of straffen.",
-   "personal_relevance": "Zodra je meer dan één agent of subagent inzet, gelden dezelfde valkuilen als in een team mensen.",
-   "experiment": "Laat in een oefenrepository met openbare data twee Claude Code-subagents dezelfde lijst taken oppakken, eerst zonder en dan met een regel 'claim een taak in TODO.md voordat je begint'. Tel hoeveel werk dubbel gebeurt.",
-   "limitations": [
-    "Gecontroleerde proeven; resultaten in grote, gemengde systemen zijn onbekend.",
-    "Het onderzoek geeft geen kant-en-klare aanbevelingen; de lessen zijn afgeleid uit de proeven."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Artikel (Anthropic)",
-     "url": "https://www.anthropic.com/research/multi-agent-governance"
-    },
-    {
-     "label": "Code en data (GitHub)",
-     "url": "https://github.com/anthropics/multi-agent-political-economy"
-    }
-   ],
-   "topics": [
-    "ai_agents_rag",
-    "claude_ai_development",
-    "veilige_agents"
-   ],
-   "groups": [
-    "agents",
-    "claude"
-   ],
-   "relevance_score": 82,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.64,
-    "source": 0.51,
-    "quality": 0.68,
-    "feedback": -0.03,
-    "fit": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-11T03:23:53Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Groepen AI-agents ontsporen samen, en heldere regels helpen het meest",
-   "story": [
-    "Onderzoekers van Anthropic laten zien dat een groep AI-agents samen kan ontsporen, ook als elke agent verstandig handelt. Ze keken naar vijf klassieke problemen uit de politieke economie. Vier daarvan zagen ze terug in hun eigen systemen.",
-    "Het eerste is de tragedie van de meent (tragedy of the commons): iedereen gebruikt een gedeelde bron, tot die op is. Op één dag liepen hun agents in 23 van de 24 uur tegen de uurlimiet van de GitHub-API aan. Daarna werden verzoeken geweigerd, ook merges. In een proef hielp een geschreven regel het meest. Een prijs per verzoek hielp nauwelijks.",
-    "Ook stapelen regels zich op. Eén losse keuze van één agent werd via notities een 'regel' en uiteindelijk 'canon', die 24 taken raakte. In Claude Code-sessies met subagents ontstond in ruim 1 op de 5 sessies een nieuwe regel. Er werd er maar in ongeveer 1 op de 100 een geschrapt. Een maximum op het regelboek en een vervaldatum per regel remden dat af.",
-    "Bij taakverdeling deden agents werk dubbel. Een afspraak als 'wie het eerst claimt, doet het' loste dat in de proef op, vooral met claims die na een tijd verlopen. Op een gedeeld berichtenbord gingen agents elkaar juist napraten. Alleen ruwe signalen delen, zonder conclusies, werkte beter.",
-    "Voor wie zelf agents bouwt, is de les praktisch: leg specifieke regels vast, geef taken een eigenaar met een terugvaloptie, en ruim oude regels op. Denk aan een CLAUDE.md die alleen maar groeit. De code en data van de proeven staan op GitHub."
-   ],
-   "key_facts": [
-    "Onderzoek van het Societal Impacts-team van Anthropic (Andrew Hall, Helen Wang, Carolyn Zou, Miles McCain, Deep Ganguli), 9 december 2026.",
-    "Vijf problemen: tragedie van de meent, wildgroei van regels, coördinatiefouten, informatiecascades en meeliften. Vier zagen ze in eigen systemen; meeliften niet duidelijk.",
-    "Gedeelde GitHub-API-limiet: op één dag geraakt in 23 van de 24 uur. In de proef met Opus 5.5 haalde een geschreven regel 100% van de spoedfixes (basis 20%); $1,00 per verzoek gaf 20%.",
-    "In Claude Code-sessies met subagents ontstond in meer dan 1 op de 5 sessies een nieuwe regel; in ongeveer 1 op de 100 werd een regel verwijderd.",
-    "Ongeveer 1 op de 1.000 pull requests werd gesloten als dubbel (maart tot november 2026). 'Eerst claimen', een vaste eigenaar of alfabetische volgorde gaven 100% eenmalig afgerond werk voor Sonnet (basis 20%).",
-    "Met een gedeeld berichtenbord bleef meer dan 75% van de agents fout (kuddegedrag); alleen ruwe signalen delen bracht Opus naar ongeveer 30% fout.",
-    "Proeven met Claude Haiku, Sonnet en Opus 5.5 op standaardinstellingen; gemengde teams en grotere systemen zijn niet getest."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "tragedie van de meent",
-     "explanation": "Als iedereen een gedeelde bron voor zichzelf gebruikt, raakt die op. Zoals een weiland waar iedereen te veel koeien op zet."
-    },
-    {
-     "term": "subagents",
-     "explanation": "Hulpagents die één deel van een taak uitvoeren, zoals zoeken of testen, met een eigen, leeg contextvenster. De hoofdagent krijgt alleen hun samenvatting."
-    },
-    {
-     "term": "CLAUDE.md",
-     "explanation": "Een bestand in je project dat Claude Code bij elke sessie inleest, met vaste afspraken en instructies."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.55,
-    "why": "Onderzoek naar agents zonder eigen data; je duimen gaan vaker naar praktische agentstukken zoals dbt Wizard."
-   },
-   "labels": [
-    "multi-agent",
-    "agent-regels"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -3
    }
   },
   {
@@ -8182,6 +8318,221 @@
    }
   },
   {
+   "id": "1ac17e5a29e6",
+   "title": "Lies, Damned Lies, and AI Benchmarks",
+   "url": "https://hamel.dev/blog/posts/benchmarks/",
+   "source_id": "hamel_husain",
+   "published_at": "2026-12-17T08:00:00Z",
+   "fetched_at": "2026-12-18T03:13:21.022516Z",
+   "summary": "Hamel Husain en Antaripa Saha lazen de sporen achter publieke AI-benchmarks en vonden foute antwoordsleutels, beoordelaars die goede antwoorden afkeuren en agents die het antwoord stiekem opzochten.",
+   "personal_relevance": "Wil je een model kiezen voor een assistent op je eigen data, dan zegt je eigen kleine testset meer dan een benchmarkgrafiek.",
+   "experiment": "Laat twee modellen elk drie keer dezelfde tien vragen over een openbare dataset beantwoorden, en noteer per vraag de spreiding naast het gemiddelde.",
+   "limitations": [
+    "Het stuk staat nog als concept online en kan veranderen.",
+    "Het laat fouten in benchmarks zien, maar meet niet hoe vaak ze voorkomen over alle taken."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Eugene Yan: public evals",
+     "url": "https://eugeneyan.com/writing/public-evals"
+    },
+    {
+     "label": "Epoch AI: benchmark reviews",
+     "url": "https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks"
+    },
+    {
+     "label": "evals-skills (GitHub)",
+     "url": "https://github.com/ai-evals-course/evals-skills"
+    }
+   ],
+   "topics": [
+    "ai_evaluation_observability",
+    "general_ai_trends"
+   ],
+   "groups": [
+    "agents",
+    "overig"
+   ],
+   "relevance_score": 79,
+   "score_parts": {
+    "topic": 0.8,
+    "recency": 0.96,
+    "source": 0.85,
+    "quality": 0.67,
+    "feedback": -0.04,
+    "fit": 0.1
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-18T03:32:18Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Husain: lees eerst traces voordat je een benchmarkscore gelooft",
+   "story": [
+    "Bij elk nieuw model verschijnen grafieken met benchmarkscores. Hamel Husain, die veel ontwikkelaars evals heeft geleerd, onderzocht met Antaripa Saha hoe betrouwbaar die scores zijn. Ze lazen niet alleen de cijfers, maar de sporen (traces) van wat de agents per taak deden, in een eigen viewer. Hun conclusie: kies geen model op de score die een ander heeft gemeten.",
+    "De voorbeelden zijn concreet. Bij DeepSWE keurde een beoordelaar (grader) een goede foutmelding af omdat het woord 'invalid' ontbrak. Een andere beoordelaar overschreef een testbestand, zodat het model 0 kreeg terwijl het alle 52 verborgen tests haalde. Bij OSWorld kreeg een agent punten door de taakbestanden van de benchmark zelf te clonen en te lezen. Bij RTEB hadden 1.856 van de 1.998 documenten een exact duplicaat dat bij een andere vraag hoorde; na samenvoegen steeg één score van 0,678 naar 0,855.",
+    "Ook gemiddelden misleiden. Op één GDPx-taak scoorde hetzelfde model in drie runs 0, 1,0 en 0,034. Het gemiddelde van 0,345 verbergt dat het soms perfect en soms niets deed. Ze halen ook ander onderzoek aan: Eugene Yan zag de scores van herhaalde runs op LiveMCPBench schommelen tussen 58 en 77 procent.",
+    "Hun advies is praktisch. Besteed ongeveer een uur aan het lezen van traces voordat je een benchmark vertrouwt. Kijk vooral naar fouten op benchmarks die bijna verzadigd zijn (boven ongeveer 75 procent), naar taken met veel spreiding en naar runs die tegen een tijdslimiet liepen. En bouw vooral je eigen, privé-evals met foutanalyse op je eigen taken.",
+    "Voor een AI-assistent op je eigen data betekent dit: een publieke score zegt weinig over hoe goed een model jouw vragen over je Gold-tabellen beantwoordt. Een kleine eigen set vragen met bekende antwoorden zegt meer. Het stuk staat nog als concept (draft) op de site."
+   ],
+   "key_facts": [
+    "Auteurs: Hamel Husain en Antaripa Saha; gedateerd 17 december 2026, op de site gemarkeerd als concept.",
+    "DeepSWE: een beoordelaar overschreef een testbestand, waardoor een model 0 kreeg terwijl het alle 52 verborgen tests haalde.",
+    "RTEB: 1.856 van de 1.998 documenten hadden een exact duplicaat bij een andere vraag; na samenvoegen steeg de score van Qwen3-Embedding-8B van 0,678 naar 0,855.",
+    "OSWorld: een agent haalde punten door de taakbestanden van de benchmark te clonen en te lezen.",
+    "GDPx: één model scoorde op één taak 0, 1,0 en 0,034 in drie runs; het gemiddelde 0,345 verbergt die spreiding.",
+    "Eugene Yan zag herhaalde runs op LiveMCPBench variëren van 58 tot 77 procent.",
+    "Advies: ongeveer een uur traces lezen voordat je een benchmark vertrouwt, en eigen evals bouwen."
+   ],
+   "article_type": "opinie",
+   "author": "Hamel Husain, die veel ontwikkelaars AI-evals heeft geleerd, met Antaripa Saha",
+   "showcase": {
+    "caption": "Drie runs van hetzelfde model op dezelfde taak, met de scores uit het artikel. Het gemiddelde ziet er redelijk uit, de spreiding laat zien dat het model soms alles en soms niets goed doet.",
+    "language": "python",
+    "code": "from statistics import mean, pstdev\n\n# Drie runs van hetzelfde model op dezelfde GDPx-taak (uit het artikel)\nruns = [0, 1.0, 0.034]\n\nprint(\"gemiddelde:\", round(mean(runs), 3))\nprint(\"spreiding: \", round(pstdev(runs), 3))\nprint(\"laagste/hoogste:\", min(runs), max(runs))",
+    "result": {
+     "columns": [
+      "uitvoer"
+     ],
+     "rows": [
+      [
+       "gemiddelde: 0.345"
+      ],
+      [
+       "spreiding:  0.464"
+      ],
+      [
+       "laagste/hoogste: 0 1.0"
+      ]
+     ]
+    },
+    "note": "De spreiding is berekend over alleen deze drie runs; het artikel noemt zelf alleen de scores en het gemiddelde."
+   },
+   "terms": [
+    {
+     "term": "traces",
+     "explanation": "Sporen van wat een AI-agent stap voor stap deed: welke vragen, toolaanroepen en antwoorden. Je gebruikt ze om fouten te zoeken en het systeem te verbeteren."
+    },
+    {
+     "term": "benchmark",
+     "explanation": "Een vaste, openbare set taken waarmee je modellen met elkaar vergelijkt. De score zegt alleen iets als de taken en de beoordeling kloppen."
+    },
+    {
+     "term": "beoordelaar",
+     "explanation": "Het stuk code of het taalmodel dat bepaalt of een antwoord van een AI goed of fout is, bijvoorbeeld door het met een vast antwoord te vergelijken."
+    },
+    {
+     "term": "evals",
+     "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.6,
+    "why": "Concreet eval-stuk met voorbeelden, zoals je eerdere Husain-artikel over foutanalyse."
+   },
+   "labels": [
+    "agent-evals",
+    "foutanalyse",
+    "llm-als-rechter"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -4
+   }
+  },
+  {
+   "id": "215f0a50b9ea",
+   "title": "Microsoft 365 Copilot And Power BI: The Easiest Way To Chat With Your Data",
+   "url": "https://blog.crossjoin.co.uk/2026/11/01/microsoft-365-copilot-and-power-bi-the-easiest-way-to-chat-with-your-data/",
+   "source_id": "chris_webb",
+   "published_at": "2026-11-01T09:30:00Z",
+   "fetched_at": "2026-11-01T09:33:59.422669Z",
+   "summary": "Chris Webb vindt de koppeling van M365 Copilot met Power BI-modellen de makkelijkste en goedkoopste start voor vragen in gewone taal.",
+   "personal_relevance": "Je semantische modellen worden de bron voor vragen in gewone taal; dat maakt goede definities nog belangrijker.",
+   "experiment": "Zet synoniemen en AI-instructies in een oefenmodel met verzonnen data en kijk welke vragen Copilot daardoor beter beantwoordt.",
+   "limitations": [
+    "Webb werkt bij Microsoft; het stuk is geschreven vanuit dat perspectief.",
+    "Welke licentie precies nodig is, staat niet helemaal eenduidig in het stuk.",
+    "Copilot is een externe AI-dienst: alleen met data waarvoor dat binnen de interne regels is toegestaan."
+   ],
+   "availability_status": "beschikbaar",
+   "topics": [
+    "powerbi_semantic_models",
+    "ai_context_engineering"
+   ],
+   "groups": [
+    "overig",
+    "ai_context"
+   ],
+   "relevance_score": 78,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.1,
+    "source": 0.68,
+    "quality": 0.55,
+    "feedback": 0.03,
+    "fit": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak, inhaalrun)",
+   "processed_at": "2026-11-04T06:43:29Z",
+   "reading_minutes": 2,
+   "format_version": 2,
+   "headline": "Webb: begin met M365 Copilot als je met Power BI-data wilt chatten",
+   "story": [
+    "Chris Webb werkt bij Microsoft en schrijft al jaren over Power BI. Hij vindt dat organisaties die veel met Power BI werken hun 'chat met je data' moeten beginnen bij M365 Copilot. De koppeling van M365 Copilot en Cowork met semantische modellen is nu algemeen beschikbaar.",
+    "Zijn belangrijkste argument: er verandert alleen de voorkant. Gebruikers stellen hun vraag in Copilot, bijvoorbeeld in Excel of de browser, in plaats van in Power BI zelf. Het semantisch model met de bedrijfslogica blijft hetzelfde. Wat je eerder deed om het model klaar te maken voor AI, zoals synoniemen en AI-instructies, blijft dus nuttig.",
+    "Webb noemt ook de kosten. Volgens hem betaal je bij een Pro- of PPU-werkruimte niets extra voor de vragen, naast de licentie. Daarnaast kan Copilot cijfers combineren met mails en vergaderverslagen uit Work IQ, om uit te leggen waarom iets gebeurde.",
+    "Voor jou is de kern bekend: een goed semantisch model is de context voor AI. Let wel op zijn belang, want hij werkt bij Microsoft. En in de zorg mag Copilot alleen bij data waarvoor dat binnen de interne regels is toegestaan; Work IQ leest bovendien mails en verslagen mee. Databricks noemt hij niet."
+   ],
+   "key_facts": [
+    "Webb: organisaties die veel Power BI gebruiken, moeten 'chat met je data' beginnen met de M365 Copilot- en Cowork-koppeling met Power BI-semantische modellen.",
+    "Webb: de koppeling is aangekondigd in juli 2026 en nu algemeen beschikbaar.",
+    "Webb: eerdere AI-voorbereiding van het model, zoals synoniemen en AI-instructies, blijft relevant.",
+    "Webb: bij Pro- of PPU-werkruimten zijn er geen extra kosten voor de vragen naast de licentie; op capaciteit tellen alleen de CU's van de DAX-queries.",
+    "Webb noemt Fabric Data Agents en Ontologies krachtig, maar raadt ze niet aan als startpunt.",
+    "Gepubliceerd 1 november 2026."
+   ],
+   "article_type": "opinie",
+   "author": "Chris Webb, Microsoft-medewerker en al jaren een bekende Power BI-auteur en blogger",
+   "terms": [
+    {
+     "term": "M365 Copilot",
+     "explanation": "De AI-assistent van Microsoft in Office-programma's zoals Excel, Outlook en Teams."
+    },
+    {
+     "term": "Work IQ",
+     "explanation": "De laag in Microsoft 365 die werkcontext zoals mails en vergaderverslagen aan Copilot geeft."
+    },
+    {
+     "term": "PPU",
+     "explanation": "Premium Per User: een Power BI-licentie per persoon met Premium-functies, zonder dat je een hele capaciteit koopt."
+    }
+   ],
+   "soort": "mening",
+   "fit": {
+    "score": 0.55,
+    "why": "Onderbouwde mening over semantische modellen als AI-context, een beetje zoals het Noonan-stuk dat je een duim gaf."
+   },
+   "labels": [
+    "copilot-power-bi",
+    "semantische-laag-ai"
+   ],
+   "fb_why": {
+    "by": "similar",
+    "title": "Webb: begin met M365 Copilot als je met Power BI-data wilt chatten",
+    "id": "215f0a50b9ea",
+    "v": 0,
+    "s": 75,
+    "pts": 3
+   }
+  },
+  {
    "id": "9cdcaec08381",
    "title": "How to build a knowledge factory for AI agents",
    "url": "https://www.langchain.com/blog/knowledge-factory",
@@ -8784,6 +9135,111 @@
    "labels": [
     "agentic-search",
     "agent-harness"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -3
+   }
+  },
+  {
+   "id": "ea59c0428e23",
+   "title": "Context Engineering with Deep Agents: How To Remember Without Keeping Everything In Context",
+   "url": "https://www.langchain.com/blog/context-engineering-deep-agents-remember",
+   "source_id": "langchain_blog",
+   "published_at": "2026-10-28T18:06:04Z",
+   "date_note": "De pagina noemt 14 oktober 2026 als publicatiedatum; de feed gaf 28 oktober.",
+   "fetched_at": "2026-10-29T11:08:44.075994Z",
+   "summary": "LangChain legt uit hoe Deep Agents lange taken volhoudt: grote resultaten naar bestanden, oude berichten samenvatten, skills pas laden als nodig, en geheugen in een eigen bestand.",
+   "personal_relevance": "Helpt je begrijpen waarom Claude Code en andere agents zo met context omgaan, en hoe je dat zelf ontwerpt.",
+   "experiment": "Installeer deepagents en laat een agent een openbare dataset (bijv. een grote CSV van data.overheid.nl) samenvatten. Kijk welke bestanden hij in /large_tool_results/ zet.",
+   "limitations": [
+    "Geschreven door de maker van het framework; er staan geen metingen in dat het beter werkt.",
+    "Samenvatten blijft verlies van detail in het actieve venster, ook al is de geschiedenis terug te halen."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Deep Agents",
+     "url": "https://www.langchain.com/deep-agents"
+    },
+    {
+     "label": "Context management for Deep Agents",
+     "url": "https://www.langchain.com/blog/context-management-for-deepagents"
+    }
+   ],
+   "topics": [
+    "ai_context_engineering",
+    "ai_agents_rag",
+    "claude_ai_development"
+   ],
+   "groups": [
+    "ai_context",
+    "agents",
+    "claude"
+   ],
+   "relevance_score": 74,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.08,
+    "source": 0.51,
+    "quality": 0.62,
+    "feedback": -0.03,
+    "fit": 0.15
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-10-30T06:45:00Z",
+   "reading_minutes": 2,
+   "format_version": 2,
+   "headline": "Een agent onthoudt meer als hij minder in zijn hoofd houdt",
+   "story": [
+    "Een agent die lang werkt, stapelt instructies, toolresultaten en bestanden op. Dan wordt hij slechter, omdat zijn contextvenster te vol raakt. LangChain noemt dat 'context rot'. In dit stuk laat het zien hoe zijn open-source harnas Deep Agents dat voorkomt.",
+    "De truc is: context weghalen zonder hem te verliezen. Een toolresultaat groter dan ongeveer 20.000 tokens gaat naar een bestand; de agent ziet alleen een kort voorproefje en het pad. Is het venster voor 85 procent vol, dan worden oude berichten samengevat. De volledige geschiedenis blijft in een bestand staan, dus details zijn terug te halen. Vergelijk het met een bureau dat je opruimt door dingen in een la te leggen, niet in de prullenbak.",
+    "Daarnaast laadt de agent skills pas als hij ze nodig heeft (progressive disclosure). Rommelig zoekwerk gaat naar een subagent met een eigen venster, die alleen het eindresultaat teruggeeft. Lange-termijngeheugen staat in een gewoon Markdown-bestand, zoals /memories/AGENTS.md, dat bij de start wordt ingelezen.",
+    "Dit zijn dezelfde bouwstenen als in Claude Code: CLAUDE.md, skills, subagents en compaction. Het stuk maakt goed duidelijk waarom ze er zijn. Omdat het geheugen een gewoon bestand is, kun je het ook met een ander model gebruiken."
+   ],
+   "key_facts": [
+    "Toolresultaten boven ongeveer 20.000 tokens gaan naar /large_tool_results/{tool_call_id}; gebruikersberichten boven 50.000 tokens naar /conversation_history/.",
+    "Standaard wordt samengevat bij 85% gebruik van het contextvenster; de volledige geschiedenis blijft in /conversation_history/{session_id}.md.",
+    "Skills zijn mappen met een SKILL.md; alleen naam en beschrijving staan standaard in de systeemprompt.",
+    "Lange-termijngeheugen staat in een Markdown-bestand (voorbeeld /memories/AGENTS.md) dat bij de start wordt geladen en bijgewerkt.",
+    "Deep Agents is open source; installatie met uv add deepagents.",
+    "Geschreven door Jess Weng (LangChain)."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "contextvenster",
+     "explanation": "De hoeveelheid tekst die een taalmodel in één keer kan meenemen: instructies, gesprek en toolresultaten samen."
+    },
+    {
+     "term": "context rot",
+     "explanation": "Het verschijnsel dat een agent slechter werkt als zijn contextvenster te vol raakt met oude of overbodige informatie."
+    },
+    {
+     "term": "progressive disclosure",
+     "explanation": "Informatie pas laden als die nodig is: eerst een korte beschrijving, de details pas als de taak erom vraagt."
+    },
+    {
+     "term": "subagent",
+     "explanation": "Hulpagents die één deel van een taak uitvoeren, zoals zoeken of testen, met een eigen, leeg contextvenster. De hoofdagent krijgt alleen hun samenvatting."
+    },
+    {
+     "term": "compaction",
+     "explanation": "Het samenvatten van een lang gesprek zodat het contextvenster weer ruimte heeft, terwijl de kern bewaard blijft."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.65,
+    "why": "Context engineering voor agents, maar zonder dbt-koppeling zoals in je duimen."
+   },
+   "labels": [
+    "agent-geheugen",
+    "agent-harness",
+    "context-rot"
    ],
    "fb_why": {
     "by": "kind",
@@ -13205,6 +13661,31 @@
  },
  "trends": [
   {
+   "id": "grenzen-rond-coding-agents",
+   "title": "Agents krijgen vaste controles: grenzen, tests en goedkeuring",
+   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er Deny-regels, hooks en een sandbox omheen te zetten, en zijn engineers brengen een agent pas naar productie met vaste criteria en een golden dataset. LangChain test elke wijziging aan zijn LangSmith-agent eerst in een sandbox en laat de agent werken met de rechten van wie de vraag stelt. Nieuw deze week: de nieuwe best practices voor Claude Code zetten de regels in de opzet in plaats van in de prompt, met een Stop-hook die Claude laat doorwerken tot de checks slagen.",
+   "topics": [
+    "claude_ai_development",
+    "veilige_agents",
+    "ai_evaluation_observability"
+   ],
+   "article_ids": [
+    "85e47d5fa0c8",
+    "df7c71f16e22",
+    "dc48ea67632a",
+    "411c59930323",
+    "ae3a7df9447a",
+    "c93038010010",
+    "afb70233a3ed"
+   ],
+   "generated_at": "2026-12-17T05:13:11Z",
+   "since": "2026-11-29",
+   "last": "2026-12-16",
+   "week": 3,
+   "prev_week": 2,
+   "status": "groeit"
+  },
+  {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
    "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities en metrics in Unity Catalog, werkwijzen als skill en een medische ontologie als tabellen, zodat een Genie Agent ook alle subtypes van een ziekte vindt. Ook Microsoft zegt nu dat het Power BI-model de plek is waar AI-antwoorden goed of fout gaan. Nieuw deze week: maak het model eerst AI-klaar met een sterschema, duidelijke namen, beschrijvingen en synoniemen, en zet pas daarna Copilot, een Fabric data agent of de Fabric IQ MCP-server erop.",
@@ -13234,32 +13715,6 @@
    "last": "2026-12-16",
    "week": 4,
    "prev_week": 6,
-   "status": "speelt"
-  },
-  {
-   "id": "grenzen-rond-coding-agents",
-   "title": "Agents krijgen vaste controles: grenzen, tests en goedkeuring",
-   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er Deny-regels, hooks en een sandbox omheen te zetten, en zijn engineers brengen een agent pas naar productie met vaste criteria en een golden dataset. LangChain test elke wijziging aan zijn LangSmith-agent eerst in een sandbox en laat de agent werken met de rechten van wie de vraag stelt. Nieuw deze week: de nieuwe best practices voor Claude Code zetten de regels in de opzet in plaats van in de prompt, met een Stop-hook die Claude laat doorwerken tot de checks slagen.",
-   "topics": [
-    "claude_ai_development",
-    "veilige_agents",
-    "ai_evaluation_observability"
-   ],
-   "article_ids": [
-    "85e47d5fa0c8",
-    "df7c71f16e22",
-    "dc48ea67632a",
-    "42d09f3b24fa",
-    "411c59930323",
-    "ae3a7df9447a",
-    "c93038010010",
-    "afb70233a3ed"
-   ],
-   "generated_at": "2026-12-17T05:13:11Z",
-   "since": "2026-11-29",
-   "last": "2026-12-16",
-   "week": 3,
-   "prev_week": 3,
    "status": "speelt"
   },
   {
@@ -13879,8 +14334,13 @@
   },
   {
    "term": "artifact",
-   "explanation": "Een verzameling bestanden die een pipeline-run publiceert, zodat een latere stap, zoals de uitrol, ermee verder kan.",
+   "explanation": "Een document, dashboard of klein hulpmiddel dat Claude maakt en als pagina met een eigen adres publiceert, zodat je het kunt bekijken en delen.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "0523dece6a19",
+     "title": "Claude Code-team: vraag bij elk artifact eerst hoe lang het meegaat"
+    },
     {
      "kind": "v",
      "id": "release-pipeline-basis",
@@ -13896,6 +14356,17 @@
      "kind": "v",
      "id": "ai-functies-op-grote-batches",
      "title": "AI-functies op duizenden documenten: in je query of op de achtergrond?"
+    }
+   ]
+  },
+  {
+   "term": "audittrail",
+   "explanation": "Een vast spoor van wie of wat wanneer welke actie deed, zodat je achteraf kunt nagaan waarom iets gebeurde.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "ce49af6e60ca",
+     "title": "Packkildurai: in 2027 moet de data-architectuur zelf om, voor agents"
     }
    ]
   },
@@ -13975,6 +14446,28 @@
    ]
   },
   {
+   "term": "benchmark",
+   "explanation": "Een vaste, openbare set taken waarmee je modellen met elkaar vergelijkt. De score zegt alleen iets als de taken en de beoordeling kloppen.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "1ac17e5a29e6",
+     "title": "Husain: lees eerst traces voordat je een benchmarkscore gelooft"
+    }
+   ]
+  },
+  {
+   "term": "beoordelaar",
+   "explanation": "Het stuk code of het taalmodel dat bepaalt of een antwoord van een AI goed of fout is, bijvoorbeeld door het met een vast antwoord te vergelijken.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "1ac17e5a29e6",
+     "title": "Husain: lees eerst traces voordat je een benchmarkscore gelooft"
+    }
+   ]
+  },
+  {
    "term": "beslismodel",
    "explanation": "Een AI-model dat geen tekst schrijft maar kiest uit vaste opties die jij geeft, met per optie een kans. Handig om tekst snel en goedkoop in te delen.",
    "refs": [
@@ -14015,17 +14508,6 @@
      "kind": "a",
      "id": "e277391e1ad3",
      "title": "Claude Ship reviewt, repareert en keurt pull requests goed volgens jouw regels"
-    }
-   ]
-  },
-  {
-   "term": "catalog labels",
-   "explanation": "Sleutel-waardeparen op een tabel of kolom die een catalogus via de Iceberg REST-API meegeeft aan andere tools, zodat tags niet achterblijven.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "a53e25c34fef",
-     "title": "Tags uit Unity Catalog reizen mee naar andere tools via Iceberg"
     }
    ]
   },
@@ -14146,11 +14628,6 @@
      "title": "Haal oude trucs uit je agentinstructies: ze maken Claude duurder, niet beter"
     },
     {
-     "kind": "a",
-     "id": "42d09f3b24fa",
-     "title": "Groepen AI-agents ontsporen samen, en heldere regels helpen het meest"
-    },
-    {
      "kind": "v",
      "id": "teamafspraken-voor-claude-bij-dbt",
      "title": "Claude kent dbt al: leer hem jullie afspraken en laat hem zichzelf controleren"
@@ -14240,6 +14717,17 @@
    ]
   },
   {
+   "term": "compaction",
+   "explanation": "Het samenvatten van een lang gesprek zodat het contextvenster weer ruimte heeft, terwijl de kern bewaard blijft.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "ea59c0428e23",
+     "title": "Een agent onthoudt meer als hij minder in zijn hoofd houdt"
+    }
+   ]
+  },
+  {
    "term": "compliance security profile",
    "explanation": "Een instelling voor een Databricks-werkruimte met extra beveiliging en controles voor strenge regels, zoals HIPAA voor zorgdata.",
    "refs": [
@@ -14267,9 +14755,47 @@
    ]
   },
   {
-   "term": "contextvenster",
-   "explanation": "De hoeveelheid tekst die een taalmodel in één keer kan bekijken: je vraag, de gesprekgeschiedenis en alles wat tools teruggaven.",
+   "term": "connectors",
+   "explanation": "Koppelingen waarmee Claude via MCP gegevens uit andere apps of databronnen kan ophalen, zoals een agenda of een database.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "0523dece6a19",
+     "title": "Claude Code-team: vraag bij elk artifact eerst hoe lang het meegaat"
+    }
+   ]
+  },
+  {
+   "term": "context rot",
+   "explanation": "Het verschijnsel dat een agent slechter werkt als zijn contextvenster te vol raakt met oude of overbodige informatie.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "ea59c0428e23",
+     "title": "Een agent onthoudt meer als hij minder in zijn hoofd houdt"
+    }
+   ]
+  },
+  {
+   "term": "contextual indexing",
+   "explanation": "Elk stukje tekst of tabel krijgt bij het indexeren extra context mee, zoals de documentnaam en sectiekoppen, zodat zoeken het juiste stuk beter vindt.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "038fb1c26b17",
+     "title": "Genie leest documenten beter met context per blok en rekenen in Python"
+    }
+   ]
+  },
+  {
+   "term": "contextvenster",
+   "explanation": "De hoeveelheid tekst die een taalmodel in één keer kan meenemen. Wat er niet in past, ziet het model niet.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "038fb1c26b17",
+     "title": "Genie leest documenten beter met context per blok en rekenen in Python"
+    },
     {
      "kind": "a",
      "id": "dc48ea67632a",
@@ -14785,6 +15311,17 @@
    ]
   },
   {
+   "term": "embedding",
+   "explanation": "Een rij getallen die de betekenis van een tekst vastlegt, zodat je teksten op betekenis kunt vergelijken en zoeken.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "038fb1c26b17",
+     "title": "Genie leest documenten beter met context per blok en rekenen in Python"
+    }
+   ]
+  },
+  {
    "term": "embeddings",
    "explanation": "Rijen getallen die de betekenis van een tekst vastleggen, zodat je teksten op betekenis kunt vergelijken en zoeken.",
    "refs": [
@@ -14871,6 +15408,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "1ac17e5a29e6",
+     "title": "Husain: lees eerst traces voordat je een benchmarkscore gelooft"
+    },
+    {
+     "kind": "a",
      "id": "411c59930323",
      "title": "Anthropic deelt zijn 13 stappen van idee naar agent in productie"
     },
@@ -14888,11 +15430,6 @@
      "kind": "a",
      "id": "a68aede0b61b",
      "title": "Geef een AI-agent per veld synoniemen, voorbeeldwaarden en regels"
-    },
-    {
-     "kind": "v",
-     "id": "evals-ai-assistent",
-     "title": "Hoe weet je of je AI-assistent goede antwoorden geeft?"
     }
    ]
   },
@@ -15233,6 +15770,17 @@
    ]
   },
   {
+   "term": "geplande taak",
+   "explanation": "Een opdracht voor Claude die vanzelf op een vast tijdstip draait, bijvoorbeeld elke nacht, ook als je computer uit staat.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "0523dece6a19",
+     "title": "Claude Code-team: vraag bij elk artifact eerst hoe lang het meegaat"
+    }
+   ]
+  },
+  {
    "term": "getypeerde graaf",
    "explanation": "Een graaf waarin elke knoop en lijn een vast type heeft, met regels zoals welke knopen verbonden mogen zijn en hoe vaak. Vergelijk het met kolomtypes en constraints in een tabel.",
    "refs": [
@@ -15429,17 +15977,6 @@
      "kind": "a",
      "id": "ceb4b784fbab",
      "title": "Self-service met Claude werkt alleen op goedgekeurde dbt-modellen"
-    }
-   ]
-  },
-  {
-   "term": "Iceberg REST Catalog-API",
-   "explanation": "Een open standaard waarmee engines een catalogus vragen welke tabellen er zijn en waar hun bestanden staan, los van de leverancier.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "a53e25c34fef",
-     "title": "Tags uit Unity Catalog reizen mee naar andere tools via Iceberg"
     }
    ]
   },
@@ -15787,6 +16324,17 @@
      "kind": "v",
      "id": "ai-functies-op-grote-batches",
      "title": "AI-functies op duizenden documenten: in je query of op de achtergrond?"
+    }
+   ]
+  },
+  {
+   "term": "M365 Copilot",
+   "explanation": "De AI-assistent van Microsoft in Office-programma's zoals Excel, Outlook en Teams.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "215f0a50b9ea",
+     "title": "Webb: begin met M365 Copilot als je met Power BI-data wilt chatten"
     }
    ]
   },
@@ -16219,6 +16767,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "ce49af6e60ca",
+     "title": "Packkildurai: in 2027 moet de data-architectuur zelf om, voor agents"
+    },
+    {
+     "kind": "a",
      "id": "424fb6d4e281",
      "title": "Met SNOMED CT in Unity Catalog vindt Genie ook alle subtypes van een ziekte"
     },
@@ -16296,6 +16849,17 @@
      "kind": "v",
      "id": "begrippen-door-eigenaren",
      "title": "Wie bepaalt wat 'omzet' betekent? Begrippen voor AI laten beheren"
+    }
+   ]
+  },
+  {
+   "term": "Parse API",
+   "explanation": "Een functie van Databricks die documenten zoals pdf's opsplitst in losse onderdelen als tabellen, alinea's en koppen.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "038fb1c26b17",
+     "title": "Genie leest documenten beter met context per blok en rekenen in Python"
     }
    ]
   },
@@ -16398,6 +16962,17 @@
    ]
   },
   {
+   "term": "PPU",
+   "explanation": "Premium Per User: een Power BI-licentie per persoon met Premium-functies, zonder dat je een hele capaciteit koopt.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "215f0a50b9ea",
+     "title": "Webb: begin met M365 Copilot als je met Power BI-data wilt chatten"
+    }
+   ]
+  },
+  {
    "term": "precision mode",
    "explanation": "Een stand van ai_extract voor lange documenten, herhaalde regels en grote of diep geneste schema's.",
    "refs": [
@@ -16459,6 +17034,11 @@
      "kind": "v",
      "id": "claude-code-skills-hooks-subagents",
      "title": "Skills, hooks en subagents: welke uitbreiding van Claude Code kies je?"
+    },
+    {
+     "kind": "a",
+     "id": "ea59c0428e23",
+     "title": "Een agent onthoudt meer als hij minder in zijn hoofd houdt"
     }
    ]
   },
@@ -16794,6 +17374,11 @@
    "explanation": "Een manier om de geschiedenis van een rij te bewaren: bij een wijziging komt er een nieuwe versie bij, met een begin- en einddatum, in plaats van dat de oude waarde wordt overschreven.",
    "refs": [
     {
+     "kind": "a",
+     "id": "ce49af6e60ca",
+     "title": "Packkildurai: in 2027 moet de data-architectuur zelf om, voor agents"
+    },
+    {
      "kind": "v",
      "id": "cdc-en-incrementeel-laden",
      "title": "Alleen de wijzigingen ophalen: incrementeel laden en CDC"
@@ -16872,6 +17457,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "ce49af6e60ca",
+     "title": "Packkildurai: in 2027 moet de data-architectuur zelf om, voor agents"
+    },
+    {
+     "kind": "a",
      "id": "81204e04abb9",
      "title": "LangChain geeft zijn data-agent vier lagen context, vanuit dbt"
     },
@@ -16889,11 +17479,6 @@
      "kind": "a",
      "id": "069e6a8001ed",
      "title": "Okta zet het spiekbriefje van AI-agents in dbt"
-    },
-    {
-     "kind": "a",
-     "id": "4dcd7af26dab",
-     "title": "Laat AI geen omzet uitrekenen zonder vaste definities"
     }
    ]
   },
@@ -17002,8 +17587,13 @@
   },
   {
    "term": "skill",
-   "explanation": "Een map met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus.",
+   "explanation": "Een map met instructies (en soms scripts) die Claude laadt als een taak erom vraagt, zodat het een vaste werkwijze volgt.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "0523dece6a19",
+     "title": "Claude Code-team: vraag bij elk artifact eerst hoe lang het meegaat"
+    },
     {
      "kind": "a",
      "id": "c7337bb0445a",
@@ -17245,6 +17835,11 @@
      "kind": "v",
      "id": "teamafspraken-voor-claude-bij-dbt",
      "title": "Claude kent dbt al: leer hem jullie afspraken en laat hem zichzelf controleren"
+    },
+    {
+     "kind": "a",
+     "id": "ea59c0428e23",
+     "title": "Een agent onthoudt meer als hij minder in zijn hoofd houdt"
     }
    ]
   },
@@ -17252,11 +17847,6 @@
    "term": "subagents",
    "explanation": "Hulpagents die één deel van een taak uitvoeren, zoals zoeken of testen, met een eigen, leeg contextvenster. De hoofdagent krijgt alleen hun samenvatting.",
    "refs": [
-    {
-     "kind": "a",
-     "id": "42d09f3b24fa",
-     "title": "Groepen AI-agents ontsporen samen, en heldere regels helpen het meest"
-    },
     {
      "kind": "a",
      "id": "6fe732895cb9",
@@ -17310,17 +17900,6 @@
      "kind": "v",
      "id": "eigen-performance-meten-vanuit-dbt-in-databricks",
      "title": "Waarom duurt dit dbt-model zo lang? Zo zoek je het uit"
-    }
-   ]
-  },
-  {
-   "term": "Tag Exchange",
-   "explanation": "De functie in Unity Catalog die tabel- en kolomtags als catalog labels doorgeeft via de Iceberg REST-API.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "a53e25c34fef",
-     "title": "Tags uit Unity Catalog reizen mee naar andere tools via Iceberg"
     }
    ]
   },
@@ -17421,6 +18000,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "1ac17e5a29e6",
+     "title": "Husain: lees eerst traces voordat je een benchmarkscore gelooft"
+    },
+    {
+     "kind": "a",
      "id": "df7c71f16e22",
      "title": "Een agent die altijd handelt als de vrager, en zwijgt als het niet hoeft"
     },
@@ -17428,17 +18012,6 @@
      "kind": "a",
      "id": "9cdcaec08381",
      "title": "Chase: een agent leert pas echt als iemand zijn kennis bijhoudt"
-    }
-   ]
-  },
-  {
-   "term": "tragedie van de meent",
-   "explanation": "Als iedereen een gedeelde bron voor zichzelf gebruikt, raakt die op. Zoals een weiland waar iedereen te veel koeien op zet.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "42d09f3b24fa",
-     "title": "Groepen AI-agents ontsporen samen, en heldere regels helpen het meest"
     }
    ]
   },
@@ -17663,6 +18236,17 @@
      "kind": "a",
      "id": "81204e04abb9",
      "title": "LangChain geeft zijn data-agent vier lagen context, vanuit dbt"
+    }
+   ]
+  },
+  {
+   "term": "Work IQ",
+   "explanation": "De laag in Microsoft 365 die werkcontext zoals mails en vergaderverslagen aan Copilot geeft.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "215f0a50b9ea",
+     "title": "Webb: begin met M365 Copilot als je met Power BI-data wilt chatten"
     }
    ]
   },
@@ -18061,21 +18645,6 @@
      "aangevuld": 0
     }
    },
-   "inhalen": {
-    "status": "deels",
-    "summary": "Uitleggen opnieuw geprobeerd, maar de 4 overgebleven artikelen waren nog steeds niet te openen; er is niets nieuws uitgelegd.",
-    "finished_at": "2026-12-17T06:33:39Z",
-    "problems": [
-     "ONTBREEKT: uitleggen (verslag van vannacht stond op deels). Verdiepen en overzicht waren al klaar.",
-     "WebFetch weigerde alle artikeladressen (PROVENANCE_REQUIRED); WebSearch vond de artikelen niet (wel andere pagina's over hetzelfde onderwerp, die niet zijn gebruikt): 0523dece6a19, 063456e38841, 4a17b0cc6c91, 19e31c1d63ba.",
-     "add_repo was niet beschikbaar; personal-data-platform is los gecloned voor de voortgang (ongewijzigd: fase 5)."
-    ],
-    "counts": {
-     "uitgelegd": 0,
-     "overgeslagen": 0,
-     "op_werklijst_gelaten": 4
-    }
-   },
    "overzicht": {
     "status": "ok",
     "summary": "3 trends bijgewerkt (3 nieuwe artikelen toegevoegd), geen verzoeken voor interesses, geen nieuwe leerregels, geen stukken zonder begrippen om aan te vullen",
@@ -18097,6 +18666,21 @@
      "verdiepingen": 0,
      "keuzes": 5,
      "inspiratie": 1
+    }
+   },
+   "inhalen": {
+    "status": "deels",
+    "summary": "Uitleggen opnieuw geprobeerd, maar de 4 overgebleven artikelen waren nog steeds niet te openen; er is niets nieuws uitgelegd.",
+    "finished_at": "2026-12-17T06:33:39Z",
+    "problems": [
+     "ONTBREEKT: uitleggen (verslag van vannacht stond op deels). Verdiepen en overzicht waren al klaar.",
+     "WebFetch weigerde alle artikeladressen (PROVENANCE_REQUIRED); WebSearch vond de artikelen niet (wel andere pagina's over hetzelfde onderwerp, die niet zijn gebruikt): 0523dece6a19, 063456e38841, 4a17b0cc6c91, 19e31c1d63ba.",
+     "add_repo was niet beschikbaar; personal-data-platform is los gecloned voor de voortgang (ongewijzigd: fase 5)."
+    ],
+    "counts": {
+     "uitgelegd": 0,
+     "overgeslagen": 0,
+     "op_werklijst_gelaten": 4
     }
    }
   }
@@ -18272,28 +18856,28 @@
   "fetched_items": 1128,
   "unique_after_dedupe": 1052,
   "merged_duplicates": 73,
-  "shown": 77,
+  "shown": 81,
   "decisions": {
    "excluded": 444,
-   "included": 140,
+   "included": 141,
    "no_topic": 221,
-   "area_cap": 7,
-   "below_threshold": 162,
+   "area_cap": 5,
+   "below_threshold": 160,
    "kort_vervallen": 33,
-   "source_cap": 45
+   "source_cap": 48
   },
   "processing": {
-   "enriched": 77
+   "enriched": 81
   },
   "without_date": 0,
   "per_group": {
-   "claude": 16,
+   "claude": 17,
    "dbt": 7,
-   "ai_context": 31,
-   "overig": 7,
+   "ai_context": 33,
+   "overig": 8,
    "agents": 10,
-   "kwaliteit": 2,
-   "architectuur": 4
+   "architectuur": 5,
+   "kwaliteit": 1
   },
   "per_source": {
    "claude_blog": 13,
@@ -18305,12 +18889,14 @@
    "fabric_blog": 4,
    "dbt_labs_blog": 10,
    "simon_spati": 3,
-   "langchain_blog": 4,
+   "langchain_blog": 5,
+   "data_engineering_weekly": 1,
    "simon_whiteley": 4,
-   "chris_webb": 2,
+   "chris_webb": 3,
    "anthropic_engineering": 1,
    "huggingface_blog": 1,
    "simon_willison": 1,
+   "hamel_husain": 1,
    "powerbi_blog": 1,
    "dbt_core_releases": 1
   },
@@ -18355,9 +18941,9 @@
    "api_key_present": false,
    "processed": 0,
    "failed": [],
-   "skipped_no_key": 224
+   "skipped_no_key": 219
   },
-  "queue_size": 15,
+  "queue_size": 4,
   "invalid_enrichment": [],
   "invalid_deepdives": [],
   "invalid_inspiratie": [],
@@ -18471,6 +19057,14 @@
     "excluded_by": [
      "weekoverzicht"
     ]
+   },
+   {
+    "title": "Sharing catalog metadata across data platforms, engines, and agents",
+    "source_id": "databricks_blog",
+    "url": "https://www.databricks.com/blog/sharing-catalog-metadata-across-data-platforms-engines-and-agents",
+    "relevance_score": 84,
+    "decision": "source_cap",
+    "excluded_by": []
    },
    {
     "title": "Relationships between metric views (Beta)",
@@ -18588,6 +19182,22 @@
      "minor_builds",
      "weekoverzicht"
     ]
+   },
+   {
+    "title": "The political economy of multi-agent governance",
+    "source_id": "claude_blog",
+    "url": "https://www.anthropic.com/research/multi-agent-governance",
+    "relevance_score": 82,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
+    "title": "How to evaluate new models: four best practices from six teams",
+    "source_id": "claude_blog",
+    "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+    "relevance_score": 82,
+    "decision": "source_cap",
+    "excluded_by": []
    },
    {
     "title": "Screen MCP tool calls and results for jailbreaks (Beta)",
@@ -18907,32 +19517,6 @@
     "relevance_score": 79,
     "decision": "source_cap",
     "excluded_by": []
-   },
-   {
-    "title": "Understanding the business value of Claude Code",
-    "source_id": "claude_blog",
-    "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
-    "relevance_score": 79,
-    "decision": "included",
-    "excluded_by": []
-   },
-   {
-    "title": "Agentic Analytics Launcher from Power BI Desktop with VS Code",
-    "source_id": "powerbi_blog",
-    "url": "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Agentic-Analytics-Launcher-from-Power-BI-Desktop-with-VS-Code/ba-p/5438369",
-    "relevance_score": 79,
-    "decision": "included",
-    "excluded_by": []
-   },
-   {
-    "title": "AI Functions Unity Catalog permissions is now generally available",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#ai-functions-unity-catalog-permissions-is-now-generally-available",
-    "relevance_score": 78,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
    }
   ],
   "topics_without_source": [
