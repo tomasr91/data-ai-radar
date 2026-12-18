@@ -63,6 +63,64 @@
   ],
   "history": [
     {
+      "id": "claude-code-skills-hooks-subagents",
+      "title": "Skills, hooks en subagents in Claude Code: wanneer gebruik je wat?",
+      "question": "Hoe breid je Claude Code uit met skills, hooks en subagents, en welke past bij welk soort werk in een dbt-project?",
+      "why": "Agent Skills worden ondergebracht bij de Agentic AI Foundation, zo schreef Simon Willison deze week.",
+      "topics": [
+        "claude_ai_development",
+        "ai_agents_rag"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "agents-uitrollen-als-code",
+      "title": "Een AI-agent uitrollen zoals een dbt-model: versiebeheer, CI en lineage",
+      "question": "Hoe breng je AI-agents en hun semantische definities onder dezelfde pull requests, tests en omgevingen als je dbt-modellen, en hoe kan dat op Databricks?",
+      "why": "Under Armour beheert zijn Snowflake-agents nu als dbt-modellen; een kolomwijziging breekt dan de CI in plaats van het antwoord aan een gebruiker.",
+      "topics": [
+        "cicd_data_deployment",
+        "ai_agents_rag",
+        "dbt_analytics_engineering"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "teamafspraken-voor-claude-bij-dbt",
+      "title": "Wat Claude écht helpt bij dbt-werk: teamafspraken in CLAUDE.md en skills",
+      "question": "Welke instructies, skills en controles maken Claude Code betrouwbaar in een dbt-project, nu de modellen dbt zelf al kennen?",
+      "why": "Een proef van dbt Labs liet deze week zien dat skills over dbt weinig toevoegen, maar dat werkwijze en teamafspraken het verschil maken.",
+      "topics": [
+        "claude_ai_development",
+        "dbt_analytics_engineering"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "asset-bundles-basis",
+      "title": "Bundles: je Databricks-project als code uitrollen, vanaf de basis",
+      "question": "Wat is een bundle, wat staat er in databricks.yml, en hoe rol je hetzelfde project uit naar dev, test en prod?",
+      "why": "Deze week kregen bundles een gedeelde Python-omgeving via pyproject.toml, en de documentatie noemt ze nu Declarative Automation Bundles; tijd voor de basis.",
+      "topics": [
+        "cicd_data_deployment",
+        "databricks_data_engineering"
+      ],
+      "area": "data_engineering",
+      "level": "beginner"
+    },
+    {
+      "id": "release-pipeline-basis",
+      "title": "Van ontwikkeling naar productie: een release pipeline uitgelegd",
+      "question": "Wat is een release pipeline, welke stappen zitten erin, en hoe ziet dat eruit voor een dbt- en Databricks-project in Azure DevOps?",
+      "why": "Het artikel over Lakebase liet een pipeline zien die per pull request een eigen testomgeving maakt; eerst de basis van stages, omgevingen en goedkeuringen.",
+      "topics": [
+        "cicd_data_deployment",
+        "dbt_analytics_engineering"
+      ],
+      "area": "data_engineering",
+      "level": "beginner"
+    },
+    {
       "id": "cdc-en-incrementeel-laden",
       "title": "Alleen de wijzigingen ophalen: incrementeel laden en CDC",
       "question": "Hoe laad je alleen wat er in de bron veranderd is, welke manieren zijn er (tijdstempel, change data feed, CDC, MERGE), en hoe ga je om met updates en verwijderingen?",
@@ -121,65 +179,6 @@
         "metadata_lineage_catalogs"
       ],
       "area": "context_agents"
-    },
-    {
-      "id": "dbt-alleen-bouwen-wat-veranderd-is",
-      "title": "dbt alleen laten bouwen wat veranderd is: hoe werkt dat?",
-      "question": "Hoe bepaalt dbt welke modellen nieuwe brondata hebben en dus opnieuw gebouwd moeten worden, en wat kan daarvan in dbt Core en wat alleen in het dbt-platform?",
-      "why": "Virgin Media O2 bespaarde zo ongeveer 30 procent rekenkosten met dbt State; je gaf dat artikel een duim omhoog omdat het bij je stack past.",
-      "topics": [
-        "dbt_analytics_engineering",
-        "cicd_data_deployment"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "genie-zoekt-in-documenten-uit-volumes",
-      "title": "Genie laten antwoorden uit pdf's in je volumes: hoe werkt dat?",
-      "question": "Hoe leest en indexeert een Genie Agent documenten uit een Unity Catalog-volume, hoe combineert hij die met tabellen en metric views, en hoe controleer je of de antwoorden kloppen?",
-      "why": "Sinds 11 november kunnen Genie Agents in Public Preview documenten uit volumes gebruiken; je gaf dat artikel een duim omhoog.",
-      "topics": [
-        "ai_on_data_platform",
-        "ai_agents_rag",
-        "data_governance_privacy"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "differential-en-property-tests-voor-dbt",
-      "title": "Property- en differential tests: Claude zijn dbt-werk laten bewijzen",
-      "question": "Wat zijn property tests en differential tests, hoe pas je ze toe op dbt-modellen en macro's, en hoe laat je Claude ze zelf draaien voordat jij nakijkt?",
-      "why": "Past bij de trend 'Agents worden beter door controles en metingen': het Claude Code-team beschreef op 16 november hoe Claude zo zijn eigen werk controleert.",
-      "topics": [
-        "claude_ai_development",
-        "ai_evaluation_observability",
-        "dbt_analytics_engineering"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "jobs-starten-na-andere-jobs",
-      "title": "Jobs laten starten als een andere job klaar is: orkestratie in Lakeflow Jobs",
-      "question": "Hoe laat je de ene job starten zodra een andere klaar is in plaats van op een vaste tijd, welke andere triggers zijn er, en hoe zet je zo een dbt-job achter een ingestion-job?",
-      "why": "Sinds 3 november kan een Lakeflow Job in bèta starten zodra andere jobs klaar zijn, ook over werkruimtes heen; dat past bij fase 5 van Dataflow, waar de dbt-job na de ingestion-job moet draaien.",
-      "topics": [
-        "databricks_data_engineering",
-        "data_ingestion",
-        "cicd_data_deployment"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "presentatielaag-naast-gold",
-      "title": "Een presentatielaag naast Gold: analisten laten bouwen met een weg terug",
-      "question": "Hoe geef je analisten een eigen plek bovenop Gold om maatstaven te bouwen, zonder schaduwlogica, en hoe komt een goede definitie daarna via review in Gold terecht?",
-      "why": "Martin McMillan (Advancing Analytics) stelde op 2 november zo'n laag voor, met rechten en certificering in Unity Catalog, en noemt het belangrijk voor Genie en metric views.",
-      "topics": [
-        "data_architecture_modeling",
-        "data_governance_privacy",
-        "powerbi_semantic_models"
-      ],
-      "area": "data_engineering"
     },
     {
       "id": "ai-verrijking-als-incrementeel-dbt-model",
