@@ -1,0 +1,93 @@
+{
+  "format_version": 2,
+  "article_id": "067189f9d6ae",
+  "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
+  "headline": "Databricks laat 700 'softwarefabrieken' van agents draaien op Omnigent",
+  "summary": "Met het open-source Omnigent laat Databricks groepen agents, zoals Claude Code, zelf werk vinden, uitvoeren en controleren, waarna een mens het resultaat goedkeurt.",
+  "story": [
+    "Een prompt doet een taak één keer. Een automatisering doet die taak telkens als er iets gebeurt. Databricks gaat een stap verder met wat het een softwarefabriek (software factory) noemt: een groep agents die zelf werk vindt, het uitvoert, het controleert, een mens laat goedkeuren en leert van eerdere feedback. Intern draaien er meer dan 700, op Omnigent.",
+    "Omnigent is een open-source meta-harness: één laag waarmee je codeerassistenten als Claude Code en Codex aanstuurt en tussen modellen wisselt. Een regisseur (orchestrator) deelt een taak op in deeltaken en geeft die aan werkers. Elke werker heeft een eigen harness en een eigen sandbox of git worktree, en een kostenbudget per werker; wie daarboven wil, moet goedkeuring vragen. De gereedschappen daarvoor komen via een MCP-server van Omnigent.",
+    "Een fabriek start op een schema of een gebeurtenis, zoals een Jira-ticket, een Slack-bericht of een PagerDuty-melding, en draait door als je laptop dicht is. Bij een codemigratie ziet dat er zo uit: een afhankelijkheidsgraaf, per onderdeel een eigen worktree, bouwen en testen met een beperkt aantal herkansingen, een review en tot slot een mens die het samenvoegen goedkeurt. Een gedeeld geheugen, gebouwd op het geheugen van Agent Bricks, blijft bij de gebruiker en niet bij één assistent.",
+    "De cijfers komen van Databricks zelf: 46.000 samengevoegde pull requests in een maand, en een betrouwbaarheidsfabriek met 650 pull requests in tien dagen waarvan 92 procent zonder extra menselijke ronde werd samengevoegd. Bij support werd 58 procent van de doorgezette tickets zonder mens opgelost. Hoe goed die wijzigingen waren, valt van buiten niet na te gaan.",
+    "Voor jou is het vooral een voorbeeld van hoe je Claude Code veilig laat doorwerken: elke werker afgeschermd, een budget en een mens die goedkeurt. Hetzelfde patroon zou je kunnen gebruiken voor terugkerend dbt-werk, zoals ontbrekende tests of beschrijvingen aanvullen. Het artikel noemt geen koppeling met Unity Catalog of de AI Gateway."
+  ],
+  "key_facts": [
+    "Auteurs: Evelyn Hur, Elise Gonzales en Julie Mills (Databricks); gepubliceerd op 17 december 2026.",
+    "Omnigent is een open-source meta-harness voor codeerassistenten zoals Claude Code en Codex.",
+    "Databricks bouwde intern meer dan 700 softwarefabrieken en voegde vorige maand 46.000 pull requests samen.",
+    "Betrouwbaarheidsfabriek: 650+ pull requests in tien dagen (150 bugfixes, 2.000 extra tests), 92% samengevoegd zonder extra menselijke ronde.",
+    "Supportfabriek: 58% van de doorgezette tickets zelfstandig opgelost; binnen 24 uur opgelost steeg van 27% naar 70%.",
+    "Drie patronen: regisseur met werkers, parallelle pogingen die met een vaste maat worden gescoord, en langlopende specialisten.",
+    "Gedeeld geheugen op Agent Bricks: volgens een interne test drie keer vaker geslaagd, 31% minder tokens en 26% sneller dan zonder geheugen."
+  ],
+  "personal_relevance": "Het laat zien hoe je Claude Code langer zelfstandig laat werken met afscherming, budget en menselijke goedkeuring.",
+  "experiment": "Laat Claude Code in een aparte git worktree voor een openbaar dbt-voorbeeldproject ontbrekende tests voorstellen, met een pull request die je zelf goedkeurt.",
+  "limitations": [
+    "Alle cijfers komen van Databricks zelf en zijn niet onafhankelijk getoetst.",
+    "Het artikel geeft geen code of configuratie en noemt geen status (preview of GA) naast 'open source'."
+  ],
+  "availability_status": "beschikbaar",
+  "official_docs": [
+    {
+      "label": "Omnigent",
+      "url": "https://omnigent.ai/"
+    },
+    {
+      "label": "Omnigent quickstart",
+      "url": "https://omnigent.ai/quickstart/install"
+    },
+    {
+      "label": "Agent Bricks-geheugen",
+      "url": "https://www.databricks.com/blog/introducing-agent-memory-databricks"
+    }
+  ],
+  "topics": [
+    "claude_ai_development",
+    "veilige_agents",
+    "ai_agents_rag"
+  ],
+  "quality": {
+    "depth": 0.65,
+    "practicality": 0.4,
+    "novelty": 0.65
+  },
+  "development_key": "omnigent-meta-harness",
+  "date_note": "",
+  "exceptional": false,
+  "soort": "praktijk",
+  "fit": {
+    "score": 0.45,
+    "why": "Over agents en Claude Code, maar vooral een praktijkverhaal met eigen cijfers, waar je eerder een duim omlaag voor gaf."
+  },
+  "labels": [
+    "agent-harness",
+    "multi-agent",
+    "human-in-the-loop"
+  ],
+  "project_ref": null,
+  "terms": [
+    {
+      "term": "meta-harness",
+      "explanation": "Een laag boven losse codeerassistenten, waarmee je ze vanuit één plek aanstuurt, van model wisselt en samen laat werken."
+    },
+    {
+      "term": "harness",
+      "explanation": "Alles wat om een taalmodel heen gebouwd is: welke tools het mag gebruiken, welke context het krijgt en wanneer het zijn werk controleert."
+    },
+    {
+      "term": "sandbox",
+      "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
+    },
+    {
+      "term": "git worktree",
+      "explanation": "Een extra werkmap van dezelfde Git-repository, met een eigen branch, zodat je aan meerdere wijzigingen tegelijk kunt werken."
+    },
+    {
+      "term": "orchestrator",
+      "explanation": "De agent die een grote taak opdeelt in deeltaken, die aan andere agents geeft en de resultaten samenbrengt."
+    }
+  ],
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-18T03:32:54Z",
+  "prompt_version": "taak-v2"
+}
