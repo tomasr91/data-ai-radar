@@ -1,0 +1,77 @@
+{
+  "format_version": 2,
+  "article_id": "ce49af6e60ca",
+  "url": "https://www.dataengineeringweekly.com/p/dew-2027-predictions-the-year-the",
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-18T03:32:18Z",
+  "prompt_version": "taak-v2",
+  "date_note": "",
+  "exceptional": false,
+  "headline": "Packkildurai: in 2027 moet de data-architectuur zelf om, voor agents",
+  "summary": "Ananth Packkildurai voorspelt tien verschuivingen voor 2027. AI-agents zijn de belangrijkste gebruikers van data geworden, en noodoplossingen als een MCP-server voor het warehouse houden dat niet lang vol.",
+  "story": [
+    "Ananth Packkildurai, schrijver van de nieuwsbrief Data Engineering Weekly, blikt vooruit op 2027. Zijn stelling: in 2026 werden AI-agents de belangrijkste gebruikers van bedrijfsdata. Snelle oplossingen, zoals een MCP-server voor het warehouse of een LLM met alleen leesrechten in SQL, houden het volgens hem een jaar. Daarna moet de architectuur zelf veranderen. Hij deelt zijn tien voorspellingen in drie groepen: modelleren, infrastructuur en verantwoordelijkheid.",
+    "Bij modelleren verwacht hij dat de ontologie een product wordt. Open tabelformaten als Delta Lake en Iceberg hebben de opslag gewonnen, dus zit de binding aan een leverancier nu in de semantische laag: welke entiteiten er zijn en welke bedrijfsregels gelden. Zonder die laag schrijft een agent ook op 4.000 nette tabellen slechte SQL. Verder ziet hij volgordes van gebeurtenissen als nieuw model naast dimensies: SCD type 2 legt standen vast, maar niet wat oorzaak en gevolg was. Ook documenten als pdf's horen volgens hem in de vaste pipeline, gekoppeld aan gewone rijen.",
+    "Bij infrastructuur voorspelt hij pipelines die alleen verwerken wat veranderde, in plaats van elke nacht alles opnieuw. Warehouses krijgen 'botverkeer': één agent die een omzetdaling onderzoekt, vuurt in een paar minuten honderden query's af. Platforms gaan daarom budgetten per agent en noodstops voor query's gebruiken. En welke engine een taak draait, wordt per taak gekozen: DuckDB voor kleine klussen, Spark voor zware.",
+    "Bij verantwoordelijkheid stelt hij dat dashboards uitvoerbare acceptatietests worden: KPI's en drempels worden controles die tegenhouden dat iets gepubliceerd wordt of dat een agent iets doet. Betrouwbaarheid meet je dan aan hoe snel je herstelt, niet alleen of je een fout ziet. Data-engineers bouwen vangrails rond beslissingen van modellen, zoals vaste toestanden, grenzen aan acties en een audittrail.",
+    "Het zijn voorspellingen van één auteur, zonder bronnen of cijfers als bewijs. Voor jouw kerninteresse is de rode draad wel herkenbaar: een goede semantische laag en dbt-tests zijn de basis waarop AI verder kan. Zijn advies aan beginners past daarbij: leer systemen en domeinmodellen, testen en CI/CD, en laat standaard-SQL aan codeerassistenten over."
+  ],
+  "key_facts": [
+    "Auteur: Ananth Packkildurai, Data Engineering Weekly; gepubliceerd op 18 december 2026.",
+    "Tien voorspellingen in drie groepen: datamodellering, data-infrastructuur en verantwoordelijkheid voor data.",
+    "Modellering: ontologie als product, volgordes van gebeurtenissen naast dimensionele modellen, ongestructureerde data in de vaste pipeline.",
+    "Infrastructuur: incrementele pipelines, maatregelen tegen query-verkeer van agents (caching, budgetten per agent, noodstops), samengaan van OLTP en OLAP, engine-keuze per taak.",
+    "Verantwoordelijkheid: dashboards als uitvoerbare acceptatietests, herstelbaarheid als maat voor betrouwbaarheid, en 'decision engineering' met vangrails rond modelbeslissingen.",
+    "Voorbeeld uit het stuk: agents die op 4.000 nette Iceberg-tabellen query's schrijven, maken zonder semantische laag nog steeds slechte SQL."
+  ],
+  "personal_relevance": "Hij zegt hardop wat jouw kerninteresse is: goede analytics (semantische laag, tests) is de basis voor AI op data.",
+  "experiment": "Kies één KPI uit een openbare dataset en schrijf er een dbt-test voor die de build laat falen als de waarde buiten een drempel valt: een dashboard als acceptatietest.",
+  "limitations": [
+    "Voorspellingen van één auteur, zonder onderbouwing met cijfers of bronnen.",
+    "Veel punten zijn richtingen, geen concrete tools of stappen."
+  ],
+  "availability_status": "onbekend",
+  "official_docs": [],
+  "topics": [
+    "data_architecture_modeling",
+    "ai_context_engineering",
+    "ai_on_data_platform"
+  ],
+  "quality": {
+    "depth": 0.55,
+    "practicality": 0.45,
+    "novelty": 0.55
+  },
+  "development_key": "dew-voorspellingen-2027",
+  "article_type": "opinie",
+  "author": "Ananth Packkildurai, schrijver van de nieuwsbrief Data Engineering Weekly",
+  "soort": "mening",
+  "fit": {
+    "score": 0.65,
+    "why": "Onderbouwde mening over semantische laag als basis voor AI, zoals het Noonan-stuk dat je een duim gaf."
+  },
+  "labels": [
+    "semantische-laag-ai",
+    "agent-context-laag",
+    "incrementele-modellen"
+  ],
+  "project_ref": null,
+  "terms": [
+    {
+      "term": "ontologie",
+      "explanation": "Een vastgelegd overzicht van begrippen en hoe ze samenhangen, zoals 'een opname hoort bij één patiënt en één afdeling'. Een AI kan zo verbanden opzoeken."
+    },
+    {
+      "term": "semantische laag",
+      "explanation": "Een laag waarin maatstaven zoals omzet één keer vastliggen, met de juiste berekening en joins. Tools en AI vragen het getal daar op in plaats van zelf SQL te schrijven."
+    },
+    {
+      "term": "SCD type 2",
+      "explanation": "Een manier om de geschiedenis van een rij te bewaren: bij een wijziging komt er een nieuwe versie bij, met een begin- en einddatum, in plaats van dat de oude waarde wordt overschreven."
+    },
+    {
+      "term": "audittrail",
+      "explanation": "Een vast spoor van wie of wat wanneer welke actie deed, zodat je achteraf kunt nagaan waarom iets gebeurde."
+    }
+  ]
+}

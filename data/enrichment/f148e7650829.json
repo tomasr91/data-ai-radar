@@ -1,0 +1,101 @@
+{
+  "format_version": 2,
+  "article_id": "f148e7650829",
+  "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-18T03:32:18Z",
+  "prompt_version": "taak-v2",
+  "date_note": "",
+  "exceptional": false,
+  "headline": "Zes teams testen nieuwe modellen op eigen werk, niet op benchmarks",
+  "summary": "Optiver, Rogo, Deloitte, Walleye, Factory en Box laten zien hoe ze een nieuw model toetsen: met taken uit hun eigen werk, per effort-niveau, en met meer dan alleen goed of fout.",
+  "story": [
+    "Anthropic verzamelde hoe zes bedrijven een nieuw model beoordelen. Daaruit komen vier vuistregels. Bouw je evals uit echt werk, met antwoorden en beoordelingsschema's (rubrics) van vakexperts. Test bij elk nieuw model opnieuw alle effort-niveaus. Meet meer dan goed of fout: ook wachttijd, kosten en hoe constant het model is. En controleer de eval zelf: schrap taken die elk model haalt en maak moeilijkere.",
+    "Optiver gebruikt het examen van 88 vragen dat ook hun stagiairs maken, vijf keer per effort-niveau. Opus 5.5 op medium scoorde 75,7 procent, ongeveer gelijk aan Opus 5 op extra-high (75,0), met 53 procent minder uitvoertokens. Rogo heeft 928 onderzoekstaken met gemiddeld 17 gewogen criteria per taak, geschreven door 52 financiële professionals. Ze beoordelen de redenering, niet alleen het eindgetal.",
+    "Deloitte zoekt per soort werk het laagste effort-niveau dat een vaste lat haalt. Bij code-review telt het zowel gevonden fouten als valse meldingen, zodat een model niet scoort door alles af te keuren. Ook de tijd die een reviewer kwijt is aan verbeteren telt als kosten. Box gebruikt beoordelingsschema's met 'vallen': een stellige bewering die niet in de documenten staat, kost punten. Walleye laat de agent werken in een echte kopie van hun code, om te zien waar een mens moet blijven meekijken.",
+    "Het stuk komt van Anthropic zelf en de cijfers vergelijken vooral Opus 5.5 met Opus 5, dus lees het ook als reclame. De werkwijze is wel bruikbaar. Bouw je een AI-assistent op je Gold-tabellen, dan maak je een set vragen met antwoorden die een collega controleerde. Met een vaste lat kies je daarna het goedkoopste niveau dat die lat haalt, en bij een nieuw model draai je de set opnieuw."
+  ],
+  "key_facts": [
+    "Auteur: Sara Mote (Anthropic); gepubliceerd op 17 december 2026.",
+    "Vier vuistregels: evals uit echt werk, elk effort-niveau opnieuw testen, meer meten dan goed/fout, en de eval zelf controleren.",
+    "Optiver: 88 examenvragen, vijf runs per niveau; Opus 5.5 medium 75,7% tegen Opus 5 extra-high 75,0%, met 53% minder uitvoertokens.",
+    "Rogo: 928 taken, 15.656 criteria van 52 financiële professionals, gemiddeld 17 gewogen criteria per taak.",
+    "Deloitte: Opus 5.5 op het laagste niveau vond 72% van de bekende fouten in code, Opus 5 op high 56%.",
+    "Factory: Opus 5.5 op medium haalt intern het niveau van Opus 5 op high met 20 tot 25% minder uitvoertokens.",
+    "Box: rubrics met 'vallen' voor beweringen die niet in de documenten staan; Opus 5.5 haalde dezelfde kwaliteit met ongeveer een derde van de tokens."
+  ],
+  "personal_relevance": "Het geeft een vaste aanpak om te bewijzen dat een assistent op je eigen data goed genoeg is, en welk niveau daarvoor genoeg is.",
+  "experiment": "Maak twintig vragen met gecontroleerde antwoorden over een openbare dataset, draai ze op twee effort-niveaus en noteer per niveau score, tokens en tijd.",
+  "limitations": [
+    "Het artikel komt van Anthropic en vergelijkt vooral de eigen modellen.",
+    "De evals van de bedrijven zelf zijn niet openbaar, dus de cijfers zijn niet na te rekenen."
+  ],
+  "availability_status": "onbekend",
+  "official_docs": [
+    {
+      "label": "Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+    },
+    {
+      "label": "Model en effort-niveau kiezen in Claude Code",
+      "url": "https://claude.com/resources/articles/claude-model-and-effort-level-in-claude-code"
+    }
+  ],
+  "topics": [
+    "ai_evaluation_observability",
+    "claude_ai_development"
+  ],
+  "quality": {
+    "depth": 0.7,
+    "practicality": 0.6,
+    "novelty": 0.5
+  },
+  "development_key": "eigen-evals-nieuwe-modellen-dec-2026",
+  "soort": "praktijk",
+  "fit": {
+    "score": 0.5,
+    "why": "Concrete eval-aanpak, maar ook een verzameling klantvoorbeelden, waar je eerder minder van hield."
+  },
+  "labels": [
+    "agent-evals",
+    "claude-modellen"
+  ],
+  "project_ref": null,
+  "showcase": {
+    "caption": "Met de Optiver-cijfers uit het artikel: welk effort-niveau is het goedkoopste dat jouw lat van 75 procent haalt?",
+    "language": "python",
+    "code": "# Optiver: score per effort-niveau (gemiddelde van 5 runs), uit het artikel\nscores = {\n    \"Opus 5.5\": {\"low\": 74.3, \"medium\": 75.7, \"high\": 75.9, \"extra-high\": 76.8},\n    \"Opus 5\":   {\"low\": 68.4, \"medium\": 72.0, \"high\": 73.4, \"extra-high\": 75.0},\n}\nlat = 75.0  # jouw eigen kwaliteitslat\n\nfor model, per_niveau in scores.items():\n    # niveaus staan op volgorde van goedkoop naar duur\n    keuze = next((n for n, s in per_niveau.items() if s >= lat), \"geen\")\n    print(f\"{model}: laagste niveau boven {lat}% = {keuze}\")",
+    "result": {
+      "columns": [
+        "uitvoer"
+      ],
+      "rows": [
+        [
+          "Opus 5.5: laagste niveau boven 75.0% = medium"
+        ],
+        [
+          "Opus 5: laagste niveau boven 75.0% = extra-high"
+        ]
+      ]
+    },
+    "note": "De scores zijn Optivers gemiddelden over vijf runs per niveau; tokens en kosten tellen in deze keuze nog niet mee."
+  },
+  "terms": [
+    {
+      "term": "evals",
+      "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
+    },
+    {
+      "term": "rubrics",
+      "explanation": "Beoordelingsschema's met vaste criteria, waarmee je een open antwoord van een AI op meerdere punten scoort in plaats van alleen goed of fout."
+    },
+    {
+      "term": "effort-niveaus",
+      "explanation": "Instellingen die bepalen hoeveel een model nadenkt voor het antwoordt. Hoger is vaak beter, maar kost meer tokens en tijd."
+    },
+    {
+      "term": "uitvoertokens",
+      "explanation": "De stukjes tekst die een model produceert. Je betaalt per token, dus minder uitvoertokens betekent lagere kosten."
+    }
+  ]
+}

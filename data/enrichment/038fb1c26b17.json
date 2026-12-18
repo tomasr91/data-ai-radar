@@ -1,0 +1,119 @@
+{
+  "format_version": 2,
+  "article_id": "038fb1c26b17",
+  "url": "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-18T03:32:18Z",
+  "prompt_version": "taak-v2",
+  "date_note": "",
+  "exceptional": false,
+  "headline": "Genie leest documenten beter met context per blok en rekenen in Python",
+  "summary": "Databricks en NVIDIA tilden een experimentele Genie-agent op een test met overheidsrapporten van 67,8 naar 79,0 procent, met drie technieken die je ook zelf kunt toepassen.",
+  "story": [
+    "Veel kennis van een organisatie staat in documenten, niet in tabellen. Een agent die alleen stukken tekst ophaalt, mist dan vaak hoe een tabel in elkaar zit of dat een cijfer later is herzien. Databricks en NVIDIA testten dat op OfficeQA Pro V2: 90 rekenvragen over ongeveer 120.000 pagina's Amerikaanse overheidsrapporten. Een experimentele opzet van Genie ging van 67,8 naar 79,0 procent goed.",
+    "De eerste techniek is indexeren met context (contextual indexing). Documenten worden met de Parse API van Databricks opgesplitst in losse blokken: tabellen, alinea's, koppen, voetnoten. Dat gaf ongeveer 225.000 blokken. Elk blok krijgt vóór het maken van de embedding de naam van het rapport, de titel en de sectiekoppen mee. Zoeken kan daarna filteren op jaar, document en soort blok, en combineert betekenis met trefwoorden.",
+    "De tweede techniek leverde het meest op: instructies over het domein, zonder het model bij te trainen. Bijvoorbeeld: kijk in latere rapporten of een cijfer is herzien, controleer of onderdelen optellen tot het totaal, en lees een streepje als nul tenzij het totaal iets anders zegt. Zonder die instructies zakte de score 7 procentpunten. De derde techniek is een Python-sessie die blijft bestaan: de agent zet tabellen in variabelen en rekent daar, in plaats van alles in het contextvenster te laden.",
+    "Dit past bij jouw kerninteresse. Staan beleidsstukken, handleidingen of rapporten als bestanden in je lakehouse, dan laat dit zien wat een agent erbovenop nodig heeft: per blok de context van het document, vaste interpretatieregels als instructies, en rekenen in code in plaats van in de tekst. Let wel: het gaat om een experimentele opzet. Het artikel zegt uitdrukkelijk dat het niets zegt over wanneer dit in Genie beschikbaar komt."
+  ],
+  "key_facts": [
+    "Gepubliceerd op 17 december 2026 door zeven auteurs van Databricks en NVIDIA.",
+    "OfficeQA Pro V2: 90 rekenvragen over ongeveer 120.000 pagina's uit 1.435 Amerikaanse Treasury-rapporten.",
+    "Score van een experimentele Genie-opzet steeg van 67,8% naar 79,0% (+11,2 procentpunten).",
+    "Effect per techniek bij weglaten: indexeren met context −3, ander embeddingmodel dan Nemotron 3.5 Embed 1B −1, domeininstructies −7, oude Python-aanpak −3 procentpunten (niet per se op te tellen).",
+    "Documenten werden met de Databricks Parse API opgesplitst in ongeveer 225.000 tekst- en tabelblokken.",
+    "Samenvatten van eerdere stappen werd in ongeveer een derde van de pogingen gebruikt, met naar schatting 20% minder invoertokens daarin.",
+    "Het artikel zegt niets over beschikbaarheid in de Genie-producten."
+  ],
+  "personal_relevance": "Het laat zien hoe je documenten uit je eigen lakehouse geschikt maakt als bron voor een AI-agent die er ook mee moet rekenen.",
+  "experiment": "Splits een paar openbare jaarverslagen op in blokken, zet bij elk blok de documentnaam en sectiekop, en vergelijk of een zoekvraag met en zonder die context het juiste blok vindt.",
+  "limitations": [
+    "Het gaat om een experimentele Genie-opzet; beschikbaarheid in het product is niet bekend.",
+    "Getest op één soort documenten (Amerikaanse overheidsrapporten)."
+  ],
+  "availability_status": "experimenteel",
+  "official_docs": [
+    {
+      "label": "OfficeQA Pro V2-dataset",
+      "url": "https://huggingface.co/datasets/databricks/officeqa-pro-v2/tree/main"
+    },
+    {
+      "label": "OfficeQA (GitHub)",
+      "url": "https://github.com/databricks/officeqa"
+    },
+    {
+      "label": "NVIDIA referentie-agent",
+      "url": "https://github.com/NVIDIA-NeMo/labs-OO-Agents/tree/main/examples/officeqa_v2"
+    }
+  ],
+  "topics": [
+    "ai_on_data_platform",
+    "ai_agents_rag",
+    "ai_context_engineering"
+  ],
+  "quality": {
+    "depth": 0.85,
+    "practicality": 0.6,
+    "novelty": 0.7
+  },
+  "development_key": "genie-documenten-redeneren-dec-2026",
+  "soort": "achtergrond",
+  "fit": {
+    "score": 0.7,
+    "why": "Genie op documenten uit je lakehouse, zoals de Genie Agents-pdf's waar je een duim voor gaf, maar dan dieper."
+  },
+  "labels": [
+    "rag-op-delta",
+    "ai-documentextractie",
+    "genie-agents"
+  ],
+  "project_ref": null,
+  "showcase": {
+    "caption": "Indexeren met context in het klein: elk blok krijgt rapport, sectiekoppen en soort mee voordat er een embedding van wordt gemaakt.",
+    "language": "python",
+    "code": "blokken = [\n    {\"rapport\": \"Jaarrapport 2025\", \"sectie\": \"Schuld > Tabel 1\", \"soort\": \"tabel\", \"tekst\": \"Totaal | 1.250\"},\n    {\"rapport\": \"Jaarrapport 2025\", \"sectie\": \"Schuld > Toelichting\", \"soort\": \"voetnoot\", \"tekst\": \"Cijfers herzien in volgende uitgave.\"},\n]\n\ndef met_context(b):\n    # Elk blok krijgt rapport en koppen mee voordat het een embedding krijgt\n    return f\"[{b['rapport']} | {b['sectie']} | {b['soort']}]\\n{b['tekst']}\"\n\nfor b in blokken:\n    print(met_context(b))\n    print(\"---\")",
+    "result": {
+      "columns": [
+        "uitvoer"
+      ],
+      "rows": [
+        [
+          "[Jaarrapport 2025 | Schuld > Tabel 1 | tabel]"
+        ],
+        [
+          "Totaal | 1.250"
+        ],
+        [
+          "---"
+        ],
+        [
+          "[Jaarrapport 2025 | Schuld > Toelichting | voetnoot]"
+        ],
+        [
+          "Cijfers herzien in volgende uitgave."
+        ],
+        [
+          "---"
+        ]
+      ]
+    },
+    "note": "Zo werkt het idee in gewoon Python; de echte opzet gebruikt de Databricks Parse API en NVIDIA Nemotron Embed, waarvan de code niet in het artikel staat."
+  },
+  "terms": [
+    {
+      "term": "contextual indexing",
+      "explanation": "Elk stukje tekst of tabel krijgt bij het indexeren extra context mee, zoals de documentnaam en sectiekoppen, zodat zoeken het juiste stuk beter vindt."
+    },
+    {
+      "term": "embedding",
+      "explanation": "Een rij getallen die de betekenis van een tekst vastlegt, zodat je teksten op betekenis kunt vergelijken en zoeken."
+    },
+    {
+      "term": "Parse API",
+      "explanation": "Een functie van Databricks die documenten zoals pdf's opsplitst in losse onderdelen als tabellen, alinea's en koppen."
+    },
+    {
+      "term": "contextvenster",
+      "explanation": "De hoeveelheid tekst die een taalmodel in één keer kan meenemen. Wat er niet in past, ziet het model niet."
+    }
+  ]
+}
