@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-18T07:16:00.845130Z",
+ "generated_at": "2026-12-18T13:40:55.107614Z",
  "mode": "live",
- "mode_note": "Alle feeds zijn opgehaald.",
+ "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-18T03:32:18Z",
  "last_successful_update": "2026-12-18T07:16:00.845130Z",
  "groups": [
@@ -466,7 +466,7 @@
   "cdd3a17ed9ed",
   "fae2b7666b01",
   "216eab677a97",
-  "6fe732895cb9"
+  "c69f8967bc35"
  ],
  "articles": [
   {
@@ -520,7 +520,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.89,
+    "recency": 0.88,
     "source": 0.51,
     "quality": 0.82,
     "feedback": 0.05,
@@ -802,7 +802,7 @@
    "relevance_score": 97,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.6,
+    "recency": 0.59,
     "source": 0.51,
     "quality": 0.78,
     "feedback": 0.02,
@@ -911,7 +911,7 @@
    "relevance_score": 96,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.29,
+    "recency": 0.28,
     "source": 1.0,
     "quality": 0.62,
     "feedback": 0.02,
@@ -986,6 +986,122 @@
    }
   },
   {
+   "id": "c69f8967bc35",
+   "title": "Azure Databricks: wat is er nieuw in week 50",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W50",
+   "source_id": "azure_databricks_release_notes",
+   "published_at": "2026-12-13T23:59:59Z",
+   "date_note": "Weekoverzicht van 7 tot en met 13 december 2026.",
+   "fetched_at": "2026-12-15T20:54:39.419992Z",
+   "summary": "Databricks geeft alle accountgebruikers via een beheerd ABAC-beleid toegang tot zijn eigen MCP-servers. Verder deze week: metric views naar Power BI is GA, ABAC werkt nu ook op views, en Key Vault-geheimen en UDF-lineage zitten in Unity Catalog.",
+   "personal_relevance": "Metric views naar Power BI en ABAC op views raken direct de koppeling tussen je Gold-laag en je rapporten, en het MCP-beleid bepaalt wie AI-tools op je data mag loslaten.",
+   "experiment": "Publiceer een metric view op een openbare dataset naar Power BI en kijk welke maatstaven als DAX overkomen en welke niet.",
+   "limitations": [
+    "Wat het MCP-beleid precies opent hangt af van welke Databricks-MCP's in jullie account actief zijn; dat staat niet in de release note.",
+    "ABAC op views werkt pas vanaf Runtime 19; op oudere clusters niet.",
+    "Welke maatstaven niet naar DAX kunnen, noemt de release note niet."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Release notes december 2026",
+     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december"
+    },
+    {
+     "label": "Managed ABAC policy voor Databricks-MCP's (What's coming)",
+     "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#a-managed-abac-policy-will-grant-default-access-to-azure-databricks-provided-mcps"
+    },
+    {
+     "label": "Publishing metric views to Power BI is GA",
+     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#publishing-metric-views-to-power-bi-is-generally-available"
+    },
+    {
+     "label": "ABAC on views is GA",
+     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#abac-on-views-is-generally-available"
+    }
+   ],
+   "topics": [
+    "powerbi_semantic_models",
+    "metadata_lineage_catalogs",
+    "databricks_data_engineering",
+    "data_governance_privacy"
+   ],
+   "groups": [
+    "overig",
+    "kwaliteit",
+    "databricks"
+   ],
+   "relevance_score": 96,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.8,
+    "source": 1.0,
+    "quality": 0.63,
+    "feedback": 0.01,
+    "fit": 0.25
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-16T03:45:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Vanaf half december mag elke gebruiker de MCP's van Databricks aanroepen",
+   "story": [
+    "Eerst iets waar een beheerder iets mee moet. Vanaf half december maakt Databricks zelf een ABAC-beleid aan met de naam default_mcp_access. Dat geeft alle accountgebruikers het recht EXECUTE op alle MCP-servers die Databricks levert in de system-catalogus. Wil je een MCP-dienst daarvan uitsluiten, dan zet je er de systeemtag system.block_default_access met de waarde mcp op. Wie eerder de oude tag block_default_mcp_access gebruikte, moet de nieuwe tag erbij zetten.",
+    "Het belangrijkste nieuws voor rapportages: het publiceren van metric views naar Power BI is sinds 8 december algemeen beschikbaar (GA). Je maakt van een metric view een semantisch model in Power BI. Dat model vraagt de metric view direct op, en geschikte maatstaven worden omgezet naar DAX. Zo leg je een definitie één keer vast in Unity Catalog in plaats van twee keer.",
+    "Ook de rechten op views zijn strakker te regelen. ABAC met rijfilters en kolommaskers werkt nu ook op views, en dat is GA. Het vraagt Databricks Runtime 19 of hoger. Databricks raadt aan ook de preview aan te zetten waarmee CREATE OR REPLACE VIEW de tags en het beleid op een view bewaart. Anders raak je die kwijt bij elke nieuwe versie van de view.",
+    "Voor geheimen en impactanalyse kwamen er twee nuttige dingen bij. Unity Catalog kan nu geheimen uit Azure Key Vault gebruiken in connecties, notebooks en jobs (GA). De catalogus bewaart alleen de naam en leest de waarde pas bij het draaien. Daarnaast laat lineage nu ook zien waar een gebruikersfunctie (UDF) in SQL, Python of Scala wordt gebruikt. Zo zie je vooraf welke jobs en tabellen raken als je een gedeelde functie aanpast."
+   ],
+   "key_facts": [
+    "Vanaf half december 2026 maakt Azure Databricks het beheerde ABAC-beleid default_mcp_access aan: account users krijgen EXECUTE op alle door Databricks geleverde MCP's in de system-catalogus.",
+    "Uitsluiten van een MCP-dienst: systeemtag system.block_default_access met waarde mcp; de oude tag block_default_mcp_access alleen is niet genoeg.",
+    "Nieuwe MCP-connectoren voor externe apps komen in system.connectors; de bestaande in system.ai worden later verplaatst.",
+    "Metric views publiceren naar Power BI is GA sinds 8 december 2026; geschikte maatstaven worden omgezet naar DAX.",
+    "ABAC-rijfilters en kolommaskers op views zijn GA sinds 8 december 2026 en vragen Databricks Runtime 19 of hoger.",
+    "Azure Key Vault-geheimen in Unity Catalog (GA, 7 december 2026) en lineage voor SQL-, Python- en Scala-UDF's (GA, 7 december 2026)."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "ABAC",
+     "explanation": "Toegang op basis van kenmerken (attribute-based access control): rechten volgen uit tags op data of gebruikers, in plaats van per object te worden toegekend."
+    },
+    {
+     "term": "MCP",
+     "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
+    },
+    {
+     "term": "metric view",
+     "explanation": "Een object in Unity Catalog waarin je maatstaven en dimensies één keer definieert, zodat elk rapport en elke AI hetzelfde getal krijgt."
+    },
+    {
+     "term": "Azure Key Vault",
+     "explanation": "De kluis van Microsoft Azure voor wachtwoorden, sleutels en andere geheimen. Programma's halen het geheim op als ze het nodig hebben, zodat het nergens in code staat."
+    },
+    {
+     "term": "UDF",
+     "explanation": "Een gebruikersfunctie (user-defined function): een eigen functie in SQL, Python of Scala die je in query's gebruikt zoals een ingebouwde functie."
+    }
+   ],
+   "soort": "release",
+   "fit": {
+    "score": 0.75,
+    "why": "Lijkt op je duim bij het vorige Databricks-weekoverzicht en bij metric views naar Power BI."
+   },
+   "labels": [
+    "databricks-weekoverzicht",
+    "metric-views",
+    "unity-catalog-abac",
+    "genie-mcp"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "release",
+    "pts": 1
+   }
+  },
+  {
    "id": "6fe732895cb9",
    "title": "Azure Databricks: wat is er nieuw in week 49",
    "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W49",
@@ -1026,10 +1142,10 @@
     "ai_context",
     "databricks"
    ],
-   "relevance_score": 96,
+   "relevance_score": 95,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.57,
+    "recency": 0.56,
     "source": 1.0,
     "quality": 0.7,
     "feedback": 0.01,
@@ -1104,122 +1220,6 @@
    }
   },
   {
-   "id": "c69f8967bc35",
-   "title": "Azure Databricks: wat is er nieuw in week 50",
-   "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W50",
-   "source_id": "azure_databricks_release_notes",
-   "published_at": "2026-12-13T23:59:59Z",
-   "date_note": "Weekoverzicht van 7 tot en met 13 december 2026.",
-   "fetched_at": "2026-12-15T20:54:39.419992Z",
-   "summary": "Databricks geeft alle accountgebruikers via een beheerd ABAC-beleid toegang tot zijn eigen MCP-servers. Verder deze week: metric views naar Power BI is GA, ABAC werkt nu ook op views, en Key Vault-geheimen en UDF-lineage zitten in Unity Catalog.",
-   "personal_relevance": "Metric views naar Power BI en ABAC op views raken direct de koppeling tussen je Gold-laag en je rapporten, en het MCP-beleid bepaalt wie AI-tools op je data mag loslaten.",
-   "experiment": "Publiceer een metric view op een openbare dataset naar Power BI en kijk welke maatstaven als DAX overkomen en welke niet.",
-   "limitations": [
-    "Wat het MCP-beleid precies opent hangt af van welke Databricks-MCP's in jullie account actief zijn; dat staat niet in de release note.",
-    "ABAC op views werkt pas vanaf Runtime 19; op oudere clusters niet.",
-    "Welke maatstaven niet naar DAX kunnen, noemt de release note niet."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "Release notes december 2026",
-     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december"
-    },
-    {
-     "label": "Managed ABAC policy voor Databricks-MCP's (What's coming)",
-     "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#a-managed-abac-policy-will-grant-default-access-to-azure-databricks-provided-mcps"
-    },
-    {
-     "label": "Publishing metric views to Power BI is GA",
-     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#publishing-metric-views-to-power-bi-is-generally-available"
-    },
-    {
-     "label": "ABAC on views is GA",
-     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#abac-on-views-is-generally-available"
-    }
-   ],
-   "topics": [
-    "powerbi_semantic_models",
-    "metadata_lineage_catalogs",
-    "databricks_data_engineering",
-    "data_governance_privacy"
-   ],
-   "groups": [
-    "overig",
-    "kwaliteit",
-    "databricks"
-   ],
-   "relevance_score": 96,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.81,
-    "source": 1.0,
-    "quality": 0.63,
-    "feedback": 0.01,
-    "fit": 0.25
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-16T03:45:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Vanaf half december mag elke gebruiker de MCP's van Databricks aanroepen",
-   "story": [
-    "Eerst iets waar een beheerder iets mee moet. Vanaf half december maakt Databricks zelf een ABAC-beleid aan met de naam default_mcp_access. Dat geeft alle accountgebruikers het recht EXECUTE op alle MCP-servers die Databricks levert in de system-catalogus. Wil je een MCP-dienst daarvan uitsluiten, dan zet je er de systeemtag system.block_default_access met de waarde mcp op. Wie eerder de oude tag block_default_mcp_access gebruikte, moet de nieuwe tag erbij zetten.",
-    "Het belangrijkste nieuws voor rapportages: het publiceren van metric views naar Power BI is sinds 8 december algemeen beschikbaar (GA). Je maakt van een metric view een semantisch model in Power BI. Dat model vraagt de metric view direct op, en geschikte maatstaven worden omgezet naar DAX. Zo leg je een definitie één keer vast in Unity Catalog in plaats van twee keer.",
-    "Ook de rechten op views zijn strakker te regelen. ABAC met rijfilters en kolommaskers werkt nu ook op views, en dat is GA. Het vraagt Databricks Runtime 19 of hoger. Databricks raadt aan ook de preview aan te zetten waarmee CREATE OR REPLACE VIEW de tags en het beleid op een view bewaart. Anders raak je die kwijt bij elke nieuwe versie van de view.",
-    "Voor geheimen en impactanalyse kwamen er twee nuttige dingen bij. Unity Catalog kan nu geheimen uit Azure Key Vault gebruiken in connecties, notebooks en jobs (GA). De catalogus bewaart alleen de naam en leest de waarde pas bij het draaien. Daarnaast laat lineage nu ook zien waar een gebruikersfunctie (UDF) in SQL, Python of Scala wordt gebruikt. Zo zie je vooraf welke jobs en tabellen raken als je een gedeelde functie aanpast."
-   ],
-   "key_facts": [
-    "Vanaf half december 2026 maakt Azure Databricks het beheerde ABAC-beleid default_mcp_access aan: account users krijgen EXECUTE op alle door Databricks geleverde MCP's in de system-catalogus.",
-    "Uitsluiten van een MCP-dienst: systeemtag system.block_default_access met waarde mcp; de oude tag block_default_mcp_access alleen is niet genoeg.",
-    "Nieuwe MCP-connectoren voor externe apps komen in system.connectors; de bestaande in system.ai worden later verplaatst.",
-    "Metric views publiceren naar Power BI is GA sinds 8 december 2026; geschikte maatstaven worden omgezet naar DAX.",
-    "ABAC-rijfilters en kolommaskers op views zijn GA sinds 8 december 2026 en vragen Databricks Runtime 19 of hoger.",
-    "Azure Key Vault-geheimen in Unity Catalog (GA, 7 december 2026) en lineage voor SQL-, Python- en Scala-UDF's (GA, 7 december 2026)."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "ABAC",
-     "explanation": "Toegang op basis van kenmerken (attribute-based access control): rechten volgen uit tags op data of gebruikers, in plaats van per object te worden toegekend."
-    },
-    {
-     "term": "MCP",
-     "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
-    },
-    {
-     "term": "metric view",
-     "explanation": "Een object in Unity Catalog waarin je maatstaven en dimensies één keer definieert, zodat elk rapport en elke AI hetzelfde getal krijgt."
-    },
-    {
-     "term": "Azure Key Vault",
-     "explanation": "De kluis van Microsoft Azure voor wachtwoorden, sleutels en andere geheimen. Programma's halen het geheim op als ze het nodig hebben, zodat het nergens in code staat."
-    },
-    {
-     "term": "UDF",
-     "explanation": "Een gebruikersfunctie (user-defined function): een eigen functie in SQL, Python of Scala die je in query's gebruikt zoals een ingebouwde functie."
-    }
-   ],
-   "soort": "release",
-   "fit": {
-    "score": 0.75,
-    "why": "Lijkt op je duim bij het vorige Databricks-weekoverzicht en bij metric views naar Power BI."
-   },
-   "labels": [
-    "databricks-weekoverzicht",
-    "metric-views",
-    "unity-catalog-abac",
-    "genie-mcp"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "release",
-    "pts": 1
-   }
-  },
-  {
    "id": "ae3a7df9447a",
    "title": "Claude Code: wat is er nieuw in week 49 (v2.1.333 t/m v2.1.337)",
    "url": "https://github.com/anthropics/claude-code/releases?week=2026-W49",
@@ -1260,7 +1260,7 @@
    "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.57,
+    "recency": 0.56,
     "source": 0.8,
     "quality": 0.62,
     "feedback": 0.06,
@@ -1331,120 +1331,6 @@
    }
   },
   {
-   "id": "d322e7f3236f",
-   "title": "dbt lint is here: up to 100x faster linting in dbt v2",
-   "url": "https://docs.getdbt.com/blog/dbt-lint",
-   "source_id": "dbt_developer_blog",
-   "published_at": "2026-12-09T00:00:00Z",
-   "fetched_at": "2026-12-10T03:13:30.231131Z",
-   "summary": "dbt v2 heeft een ingebouwde SQL-controle: dbt lint. Hij leest je bestaande .sqlfluff-instellingen en is snel genoeg om bij elke keer opslaan te draaien.",
-   "personal_relevance": "Snelle stijlcontrole op elk model, ook op de modellen die je scripts genereren, zonder extra Python-pakket.",
-   "experiment": "Neem een openbaar voorbeeldproject (zoals jaffle shop) in dbt v2 met DuckDB, zet in .sqlfluff een paar regels aan en draai dbt lint en dbt lint --fix. Vergelijk tijd en meldingen met SQLFluff.",
-   "limitations": [
-    "Niet identiek aan SQLFluff: dezelfde code kan in de Studio IDE andere meldingen geven dan in CI.",
-    "Niet elke regel herstelt zelf, vooral niet bij SQL binnen Jinja.",
-    "Werkt alleen in dbt v2."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "dbt lint is here (blog)",
-     "url": "https://docs.getdbt.com/blog/dbt-lint"
-    },
-    {
-     "label": "Upgraden naar dbt v2",
-     "url": "https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2"
-    }
-   ],
-   "topics": [
-    "dbt_analytics_engineering",
-    "cicd_data_deployment",
-    "sql_spark_sql"
-   ],
-   "groups": [
-    "dbt",
-    "overig",
-    "databricks"
-   ],
-   "relevance_score": 94,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.63,
-    "source": 0.68,
-    "quality": 0.73,
-    "feedback": 0.03,
-    "fit": 0.25
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-11T03:23:16Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "dbt v2 controleert je SQL nu zelf, tot 100 keer sneller dan SQLFluff",
-   "story": [
-    "dbt v2 heeft nu een eigen SQL-controle ingebouwd: dbt lint. Het commando leest je bestaande .sqlfluff-bestand en gebruikt dezelfde regelcodes. Volgens dbt Labs is het tot 100 keer sneller dan SQLFluff met de dbt-templater. Dat maten ze op een project met 10.000 modellen.",
-    "Een linter is een programma dat je code naloopt op fouten en afspraken, een beetje als een spellingcontrole voor SQL. SQLFluff deed dat tot nu toe als los Python-pakket. dbt v2 leest je modellen en elke ref() al zelf. dbt lint bouwt daarop voort en heeft geen verbinding met je warehouse nodig, dus het werkt ook offline.",
-    "Lastig is de Jinja in je modellen. Standaard rekent dbt lint uit wat het zelf kan, en zet het een plaatshouder waar een vraag aan het platform nodig is. Een snellere stand (turbo) slaat de Jinja over, maar ziet dan geen SQL die uit macro's komt.",
-    "Je gebruikt het op drie plekken: in de terminal met dbt lint en dbt format, bij elke keer opslaan in de VS Code-extensie, en in CI met dbt format --check als poort voor pull requests. Er zijn ook vijf eigen dbt-regels, die standaard uit staan. Eén ervan meldt een vaste tabelnaam waar ref() of source() hoort.",
-    "Voor je generatorscripts is dit handig: gegenereerde modellen kun je meteen met dezelfde regels controleren. Let wel op: dbt lint is niet precies SQLFluff. Vooral inspringregels zoals LT02 wijken af, en niet elke regel kan een fout zelf herstellen."
-   ],
-   "key_facts": [
-    "Blog van dbt Labs door Sara Gawlinski en Anders Swanson, 9 december 2026.",
-    "dbt lint zit ingebouwd in dbt v2: in de CLI (lint en format) en in de Language Server van de VS Code-extensie (format bij opslaan).",
-    "Leest .sqlfluff en gebruikt dezelfde regelcodes, dezelfde .sqlfluffignore en dezelfde manier om regels te onderdrukken als SQLFluff.",
-    "Tot 100 keer sneller dan SQLFluff met de dbt-templater, gemeten op een project met 10.000 modellen.",
-    "Commando's: dbt lint, dbt lint --changed, dbt lint --fix, dbt format en dbt format --check (voor CI).",
-    "Drie rendermodi: symbolic (standaard), turbo (slaat Jinja over) en rendered (met nepwaarden, voor onderzoek).",
-    "Optionele regels DBT01 tot DBT05, standaard uit; DBT05 meldt vaste verwijzingen naar projecttabellen in plaats van ref() of source().",
-    "Dialecten nu: Snowflake, BigQuery, DuckDB, Redshift en Databricks/SparkSQL.",
-    "Verschillen met SQLFluff vooral bij inspringregels zoals LT02; de Studio IDE gebruikt nog SQLFluff. De koppeling van SQLFluff met dbt v2 (dbt2-templater) is experimenteel."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "De commando's uit de blog. Met --changed controleer je alleen wat je aanpaste; dbt format --check laat een pull request falen als de opmaak niet klopt.",
-    "language": "bash",
-    "code": "# het hele project controleren\ndbt lint\n\n# alleen wat je hebt aangepast\ndbt lint --changed\n\n# fouten automatisch herstellen\ndbt lint --fix\n\n# in CI: faal als de opmaak niet klopt\ndbt format --check",
-    "note": "Alleen in dbt v2. De Studio IDE gebruikt nog SQLFluff."
-   },
-   "terms": [
-    {
-     "term": "linter",
-     "explanation": "Een programma dat code tijdens het schrijven naloopt op fouten en afspraken, zoals SQLFluff voor SQL."
-    },
-    {
-     "term": "SQLFluff",
-     "explanation": "Een open-source programma dat SQL naloopt op stijl en fouten, met vaste regelcodes zoals CP01 voor hoofdletters."
-    },
-    {
-     "term": "Jinja",
-     "explanation": "De sjabloontaal in dbt waarmee je voorwaarden, lussen en variabelen in je SQL zet voordat de query naar het warehouse gaat."
-    },
-    {
-     "term": "CI",
-     "explanation": "Continuous integration: bij elke wijziging draaien automatisch tests en controles, zodat fouten snel opvallen."
-    }
-   ],
-   "learning": "Release pipelines, bundles en uitrol",
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.75,
-    "why": "Praktisch dbt v2-stuk met commando's, zoals je duimen bij Advent of dbt en dbt State."
-   },
-   "labels": [
-    "dbt-lint",
-    "dbt-v2"
-   ],
-   "fb_why": {
-    "by": "similar",
-    "title": "dbt v2 is klaar: een nieuwe engine die je SQL begrijpt",
-    "id": "681080ea70e4",
-    "v": 1,
-    "s": 70,
-    "pts": 3
-   }
-  },
-  {
    "id": "99c9ff9d2194",
    "title": "Build end-to-end ML workflows with Genie Code",
    "url": "https://www.databricks.com/blog/build-end-end-ml-workflows-genie-code",
@@ -1491,7 +1377,7 @@
    "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.49,
+    "recency": 0.48,
     "source": 0.85,
     "quality": 0.67,
     "feedback": -0.03,
@@ -1581,132 +1467,117 @@
    }
   },
   {
-   "id": "707a85863df8",
-   "title": "Genie Code CLI is Generally Available: A local coding agent for data and AI",
-   "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
-   "source_id": "databricks_blog",
-   "published_at": "2026-12-10T16:50:00Z",
-   "fetched_at": "2026-12-11T03:13:14.986413Z",
-   "summary": "Genie Code CLI is algemeen beschikbaar: een agent in je terminal die lokale bestanden aanpast en tegelijk tabellen, dashboards en pipelines in je workspace bouwt, onder jouw eigen rechten.",
-   "personal_relevance": "Een tweede agent naast Claude Code die Databricks van binnenuit kent, met dezelfde rechten als jijzelf.",
-   "experiment": "Installeer Genie Code CLI in een leeg oefenproject en vraag hem een openbare CSV (bijv. van CBS) als tabel in een testschema te laden en er een dashboard bij te maken. Kijk welke stappen hij zet en wat het kost in system.billing.usage.",
+   "id": "d322e7f3236f",
+   "title": "dbt lint is here: up to 100x faster linting in dbt v2",
+   "url": "https://docs.getdbt.com/blog/dbt-lint",
+   "source_id": "dbt_developer_blog",
+   "published_at": "2026-12-09T00:00:00Z",
+   "fetched_at": "2026-12-10T03:13:30.231131Z",
+   "summary": "dbt v2 heeft een ingebouwde SQL-controle: dbt lint. Hij leest je bestaande .sqlfluff-instellingen en is snel genoeg om bij elke keer opslaan te draaien.",
+   "personal_relevance": "Snelle stijlcontrole op elk model, ook op de modellen die je scripts genereren, zonder extra Python-pakket.",
+   "experiment": "Neem een openbaar voorbeeldproject (zoals jaffle shop) in dbt v2 met DuckDB, zet in .sqlfluff een paar regels aan en draai dbt lint en dbt lint --fix. Vergelijk tijd en meldingen met SQLFluff.",
    "limitations": [
-    "Lokale acties vallen niet onder Databricks-toezicht; zelf opletten wat hij op je computer doet.",
-    "Het tokenvoordeel komt uit eigen onderzoek van Databricks.",
-    "Beschikbaarheid hangt af van regio; Free Edition wordt niet genoemd."
+    "Niet identiek aan SQLFluff: dezelfde code kan in de Studio IDE andere meldingen geven dan in CI.",
+    "Niet elke regel herstelt zelf, vooral niet bij SQL binnen Jinja.",
+    "Werkt alleen in dbt v2."
    ],
    "availability_status": "beschikbaar",
    "official_docs": [
     {
-     "label": "Genie Code CLI (Azure Databricks)",
-     "url": "https://learn.microsoft.com/en-us/azure/databricks/genie-code/genie-code-cli"
+     "label": "dbt lint is here (blog)",
+     "url": "https://docs.getdbt.com/blog/dbt-lint"
     },
     {
-     "label": "Databricks agent skills (Azure)",
-     "url": "https://learn.microsoft.com/en-us/azure/databricks/agent-skills/"
-    },
-    {
-     "label": "Genie budgets",
-     "url": "https://docs.databricks.com/aws/en/genie/budgets"
+     "label": "Upgraden naar dbt v2",
+     "url": "https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2"
     }
    ],
    "topics": [
-    "ai_agents_rag",
-    "ai_context_engineering",
-    "databricks_data_engineering"
+    "dbt_analytics_engineering",
+    "cicd_data_deployment",
+    "sql_spark_sql"
    ],
    "groups": [
-    "agents",
-    "ai_context",
+    "dbt",
+    "overig",
     "databricks"
    ],
    "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.69,
-    "source": 0.85,
-    "quality": 0.65,
-    "feedback": -0.02,
-    "fit": 0.1,
-    "project": 0.06
+    "recency": 0.62,
+    "source": 0.68,
+    "quality": 0.73,
+    "feedback": 0.03,
+    "fit": 0.25
    },
    "decision": "included",
    "processing_status": "enriched",
    "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-11T03:23:35Z",
+   "processed_at": "2026-12-11T03:23:16Z",
    "reading_minutes": 3,
-   "also_reported_by": [
-    {
-     "source_id": "databricks_engineering_blog",
-     "title": "Genie Code CLI is Generally Available: A local coding agent for data and AI",
-     "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
-     "published_at": "2026-12-10T16:50:00Z",
-     "reason": "zelfde URL"
-    }
-   ],
    "format_version": 2,
-   "headline": "Databricks' eigen coding agent werkt nu ook in je terminal",
+   "headline": "dbt v2 controleert je SQL nu zelf, tot 100 keer sneller dan SQLFluff",
    "story": [
-    "Databricks heeft Genie Code CLI algemeen beschikbaar gemaakt. Het is een coding agent voor in je terminal, gericht op data- en AI-werk op Databricks. Hij past lokale bestanden aan en bouwt en bevraagt tegelijk dingen in je workspace.",
-    "Je start hem met het commando genie in je projectmap. De agent leest dan skills van Databricks, bijvoorbeeld voor dashboards of Unity Catalog, en laadt alleen wat bij de taak past. In een voorbeeld ruimde één opdracht lokale bestanden op, laadde de data als tabel in Unity Catalog en maakte er een dashboard bij.",
-    "Voor context gebruikt hij Genie Ontology: de laag met gecertificeerde tabellen, metric-definities en bedrijfsregels. Alles in de workspace draait onder jouw eigen identiteit, dus de agent mag niet meer dan jij. Wat hij op je eigen computer doet, zoals bestanden wijzigen of commando's draaien, valt niet onder het toezicht van Databricks.",
-    "De modellen komen via Unity Gateway, dus je hebt geen apart modelabonnement nodig. Je betaalt per gebruik, net als bij Genie Code in de workspace, en je gratis maandelijkse Genie-tegoed geldt ook hier. Of het in Databricks Free Edition werkt, zegt het artikel niet.",
-    "Voor Dataflow is dit een kandidaat om in fase 6 naast Claude Code te testen: welke agent helpt het best bij je bundels en je Unity Catalog? Kijk dan eerst of Genie Code CLI in Free Edition beschikbaar is."
+    "dbt v2 heeft nu een eigen SQL-controle ingebouwd: dbt lint. Het commando leest je bestaande .sqlfluff-bestand en gebruikt dezelfde regelcodes. Volgens dbt Labs is het tot 100 keer sneller dan SQLFluff met de dbt-templater. Dat maten ze op een project met 10.000 modellen.",
+    "Een linter is een programma dat je code naloopt op fouten en afspraken, een beetje als een spellingcontrole voor SQL. SQLFluff deed dat tot nu toe als los Python-pakket. dbt v2 leest je modellen en elke ref() al zelf. dbt lint bouwt daarop voort en heeft geen verbinding met je warehouse nodig, dus het werkt ook offline.",
+    "Lastig is de Jinja in je modellen. Standaard rekent dbt lint uit wat het zelf kan, en zet het een plaatshouder waar een vraag aan het platform nodig is. Een snellere stand (turbo) slaat de Jinja over, maar ziet dan geen SQL die uit macro's komt.",
+    "Je gebruikt het op drie plekken: in de terminal met dbt lint en dbt format, bij elke keer opslaan in de VS Code-extensie, en in CI met dbt format --check als poort voor pull requests. Er zijn ook vijf eigen dbt-regels, die standaard uit staan. Eén ervan meldt een vaste tabelnaam waar ref() of source() hoort.",
+    "Voor je generatorscripts is dit handig: gegenereerde modellen kun je meteen met dezelfde regels controleren. Let wel op: dbt lint is niet precies SQLFluff. Vooral inspringregels zoals LT02 wijken af, en niet elke regel kan een fout zelf herstellen."
    ],
    "key_facts": [
-    "Genie Code CLI is algemeen beschikbaar voor alle Databricks-gebruikers (blog van Tanishq Maheshwari, 10 december 2026).",
-    "Installatie op macOS en Linux met install.sh uit github.com/databricks/genie-code-cli, op Windows met install.ps1; starten met genie in je projectmap.",
-    "Gebruikt skills van Databricks voor data, dashboards en Unity Catalog; kan ook apps, pipelines, modellen en serving endpoints bouwen. Die skills werken ook in andere coding agents.",
-    "Heeft toegang tot Genie Ontology; volgens eigen onderzoek van Databricks met minder dan de helft van de tokens van andere frontier-agents.",
-    "Acties in de workspace draaien onder de identiteit van de gebruiker; acties op de eigen computer worden niet door Databricks beheerd.",
-    "Modellen via Unity Gateway; Genie pay-as-you-go-prijzen, gratis maandelijks Genie-tegoed; gebruik staat in system.billing.usage met usage_metadata.genie.surface = GENIE_CODE_CLI.",
-    "Designated Service: beschikbaarheid hangt af van regio en een geografie-instelling. Modelkeuze en effort-niveaus komen later.",
-    "Windows 11 (vanaf 0.5.1) isoleert lokale commando's standaard met Microsoft Execution Containers."
+    "Blog van dbt Labs door Sara Gawlinski en Anders Swanson, 9 december 2026.",
+    "dbt lint zit ingebouwd in dbt v2: in de CLI (lint en format) en in de Language Server van de VS Code-extensie (format bij opslaan).",
+    "Leest .sqlfluff en gebruikt dezelfde regelcodes, dezelfde .sqlfluffignore en dezelfde manier om regels te onderdrukken als SQLFluff.",
+    "Tot 100 keer sneller dan SQLFluff met de dbt-templater, gemeten op een project met 10.000 modellen.",
+    "Commando's: dbt lint, dbt lint --changed, dbt lint --fix, dbt format en dbt format --check (voor CI).",
+    "Drie rendermodi: symbolic (standaard), turbo (slaat Jinja over) en rendered (met nepwaarden, voor onderzoek).",
+    "Optionele regels DBT01 tot DBT05, standaard uit; DBT05 meldt vaste verwijzingen naar projecttabellen in plaats van ref() of source().",
+    "Dialecten nu: Snowflake, BigQuery, DuckDB, Redshift en Databricks/SparkSQL.",
+    "Verschillen met SQLFluff vooral bij inspringregels zoals LT02; de Studio IDE gebruikt nog SQLFluff. De koppeling van SQLFluff met dbt v2 (dbt2-templater) is experimenteel."
    ],
    "article_type": "nieuws",
    "showcase": {
-    "caption": "Installeren en starten op macOS of Linux, zoals in de blog. Daarna geef je opdrachten in gewone taal.",
+    "caption": "De commando's uit de blog. Met --changed controleer je alleen wat je aanpaste; dbt format --check laat een pull request falen als de opmaak niet klopt.",
     "language": "bash",
-    "code": "# installeren (macOS of Linux)\ncurl -fsSL https://github.com/databricks/genie-code-cli/releases/latest/download/install.sh | bash\n\n# starten in je projectmap\ncd mijn-project\ngenie",
-    "note": "Op Windows gebruik je install.ps1 in PowerShell; de exacte regel staat in de documentatie."
+    "code": "# het hele project controleren\ndbt lint\n\n# alleen wat je hebt aangepast\ndbt lint --changed\n\n# fouten automatisch herstellen\ndbt lint --fix\n\n# in CI: faal als de opmaak niet klopt\ndbt format --check",
+    "note": "Alleen in dbt v2. De Studio IDE gebruikt nog SQLFluff."
    },
    "terms": [
     {
-     "term": "coding agent",
-     "explanation": "Een AI-assistent die zelfstandig code schrijft, aanpast en uitvoert, bijvoorbeeld in je terminal."
+     "term": "linter",
+     "explanation": "Een programma dat code tijdens het schrijven naloopt op fouten en afspraken, zoals SQLFluff voor SQL."
     },
     {
-     "term": "skills",
-     "explanation": "Mappen met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
+     "term": "SQLFluff",
+     "explanation": "Een open-source programma dat SQL naloopt op stijl en fouten, met vaste regelcodes zoals CP01 voor hoofdletters."
     },
     {
-     "term": "Genie Ontology",
-     "explanation": "De contextlaag van Databricks die bedrijfsbegrippen koppelt aan tabellen, maatstaven en dashboards, zodat Genie en andere agents snappen wat termen betekenen."
+     "term": "Jinja",
+     "explanation": "De sjabloontaal in dbt waarmee je voorwaarden, lussen en variabelen in je SQL zet voordat de query naar het warehouse gaat."
     },
     {
-     "term": "Unity Gateway",
-     "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd."
+     "term": "CI",
+     "explanation": "Continuous integration: bij elke wijziging draaien automatisch tests en controles, zodat fouten snel opvallen."
     }
    ],
+   "learning": "Release pipelines, bundles en uitrol",
    "soort": "aankondiging",
    "fit": {
-    "score": 0.6,
-    "why": "Databricks-agent met skills en context, zoals je duim bij skills in Genie One."
+    "score": 0.75,
+    "why": "Praktisch dbt v2-stuk met commando's, zoals je duimen bij Advent of dbt en dbt State."
    },
    "labels": [
-    "genie-code",
-    "agent-skills",
-    "genie-ontology"
+    "dbt-lint",
+    "dbt-v2"
    ],
    "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -2
-   },
-   "project_ref": {
-    "fase": 6,
-    "quote": "Voor Dataflow is dit een kandidaat om in fase 6 naast Claude Code te testen",
-    "why": "Fase 6 onderzoekt welke AI-hulp bij Databricks past en wat gratis kan."
+    "by": "similar",
+    "title": "dbt v2 is klaar: een nieuwe engine die je SQL begrijpt",
+    "id": "681080ea70e4",
+    "v": 1,
+    "s": 70,
+    "pts": 3
    }
   },
   {
@@ -1757,7 +1628,7 @@
    "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.69,
+    "recency": 0.68,
     "source": 0.85,
     "quality": 0.75,
     "feedback": -0.02,
@@ -1884,7 +1755,7 @@
    "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.81,
+    "recency": 0.8,
     "source": 0.8,
     "quality": 0.62,
     "feedback": 0.03,
@@ -2074,6 +1945,135 @@
    }
   },
   {
+   "id": "707a85863df8",
+   "title": "Genie Code CLI is Generally Available: A local coding agent for data and AI",
+   "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-10T16:50:00Z",
+   "fetched_at": "2026-12-11T03:13:14.986413Z",
+   "summary": "Genie Code CLI is algemeen beschikbaar: een agent in je terminal die lokale bestanden aanpast en tegelijk tabellen, dashboards en pipelines in je workspace bouwt, onder jouw eigen rechten.",
+   "personal_relevance": "Een tweede agent naast Claude Code die Databricks van binnenuit kent, met dezelfde rechten als jijzelf.",
+   "experiment": "Installeer Genie Code CLI in een leeg oefenproject en vraag hem een openbare CSV (bijv. van CBS) als tabel in een testschema te laden en er een dashboard bij te maken. Kijk welke stappen hij zet en wat het kost in system.billing.usage.",
+   "limitations": [
+    "Lokale acties vallen niet onder Databricks-toezicht; zelf opletten wat hij op je computer doet.",
+    "Het tokenvoordeel komt uit eigen onderzoek van Databricks.",
+    "Beschikbaarheid hangt af van regio; Free Edition wordt niet genoemd."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Genie Code CLI (Azure Databricks)",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/genie-code/genie-code-cli"
+    },
+    {
+     "label": "Databricks agent skills (Azure)",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/agent-skills/"
+    },
+    {
+     "label": "Genie budgets",
+     "url": "https://docs.databricks.com/aws/en/genie/budgets"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "ai_context_engineering",
+    "databricks_data_engineering"
+   ],
+   "groups": [
+    "agents",
+    "ai_context",
+    "databricks"
+   ],
+   "relevance_score": 92,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.68,
+    "source": 0.85,
+    "quality": 0.65,
+    "feedback": -0.02,
+    "fit": 0.1,
+    "project": 0.06
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-11T03:23:35Z",
+   "reading_minutes": 3,
+   "also_reported_by": [
+    {
+     "source_id": "databricks_engineering_blog",
+     "title": "Genie Code CLI is Generally Available: A local coding agent for data and AI",
+     "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
+     "published_at": "2026-12-10T16:50:00Z",
+     "reason": "zelfde URL"
+    }
+   ],
+   "format_version": 2,
+   "headline": "Databricks' eigen coding agent werkt nu ook in je terminal",
+   "story": [
+    "Databricks heeft Genie Code CLI algemeen beschikbaar gemaakt. Het is een coding agent voor in je terminal, gericht op data- en AI-werk op Databricks. Hij past lokale bestanden aan en bouwt en bevraagt tegelijk dingen in je workspace.",
+    "Je start hem met het commando genie in je projectmap. De agent leest dan skills van Databricks, bijvoorbeeld voor dashboards of Unity Catalog, en laadt alleen wat bij de taak past. In een voorbeeld ruimde één opdracht lokale bestanden op, laadde de data als tabel in Unity Catalog en maakte er een dashboard bij.",
+    "Voor context gebruikt hij Genie Ontology: de laag met gecertificeerde tabellen, metric-definities en bedrijfsregels. Alles in de workspace draait onder jouw eigen identiteit, dus de agent mag niet meer dan jij. Wat hij op je eigen computer doet, zoals bestanden wijzigen of commando's draaien, valt niet onder het toezicht van Databricks.",
+    "De modellen komen via Unity Gateway, dus je hebt geen apart modelabonnement nodig. Je betaalt per gebruik, net als bij Genie Code in de workspace, en je gratis maandelijkse Genie-tegoed geldt ook hier. Of het in Databricks Free Edition werkt, zegt het artikel niet.",
+    "Voor Dataflow is dit een kandidaat om in fase 6 naast Claude Code te testen: welke agent helpt het best bij je bundels en je Unity Catalog? Kijk dan eerst of Genie Code CLI in Free Edition beschikbaar is."
+   ],
+   "key_facts": [
+    "Genie Code CLI is algemeen beschikbaar voor alle Databricks-gebruikers (blog van Tanishq Maheshwari, 10 december 2026).",
+    "Installatie op macOS en Linux met install.sh uit github.com/databricks/genie-code-cli, op Windows met install.ps1; starten met genie in je projectmap.",
+    "Gebruikt skills van Databricks voor data, dashboards en Unity Catalog; kan ook apps, pipelines, modellen en serving endpoints bouwen. Die skills werken ook in andere coding agents.",
+    "Heeft toegang tot Genie Ontology; volgens eigen onderzoek van Databricks met minder dan de helft van de tokens van andere frontier-agents.",
+    "Acties in de workspace draaien onder de identiteit van de gebruiker; acties op de eigen computer worden niet door Databricks beheerd.",
+    "Modellen via Unity Gateway; Genie pay-as-you-go-prijzen, gratis maandelijks Genie-tegoed; gebruik staat in system.billing.usage met usage_metadata.genie.surface = GENIE_CODE_CLI.",
+    "Designated Service: beschikbaarheid hangt af van regio en een geografie-instelling. Modelkeuze en effort-niveaus komen later.",
+    "Windows 11 (vanaf 0.5.1) isoleert lokale commando's standaard met Microsoft Execution Containers."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Installeren en starten op macOS of Linux, zoals in de blog. Daarna geef je opdrachten in gewone taal.",
+    "language": "bash",
+    "code": "# installeren (macOS of Linux)\ncurl -fsSL https://github.com/databricks/genie-code-cli/releases/latest/download/install.sh | bash\n\n# starten in je projectmap\ncd mijn-project\ngenie",
+    "note": "Op Windows gebruik je install.ps1 in PowerShell; de exacte regel staat in de documentatie."
+   },
+   "terms": [
+    {
+     "term": "coding agent",
+     "explanation": "Een AI-assistent die zelfstandig code schrijft, aanpast en uitvoert, bijvoorbeeld in je terminal."
+    },
+    {
+     "term": "skills",
+     "explanation": "Mappen met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
+    },
+    {
+     "term": "Genie Ontology",
+     "explanation": "De contextlaag van Databricks die bedrijfsbegrippen koppelt aan tabellen, maatstaven en dashboards, zodat Genie en andere agents snappen wat termen betekenen."
+    },
+    {
+     "term": "Unity Gateway",
+     "explanation": "Het onderdeel van Databricks waar aanroepen van agents en MCP-servers langs gaan. Daar regel je met rechten en regels wie wat mag, en worden aanroepen vastgelegd."
+    }
+   ],
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.6,
+    "why": "Databricks-agent met skills en context, zoals je duim bij skills in Genie One."
+   },
+   "labels": [
+    "genie-code",
+    "agent-skills",
+    "genie-ontology"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "databricks_blog",
+    "pts": -2
+   },
+   "project_ref": {
+    "fase": 6,
+    "quote": "Voor Dataflow is dit een kandidaat om in fase 6 naast Claude Code te testen",
+    "why": "Fase 6 onderzoekt welke AI-hulp bij Databricks past en wat gratis kan."
+   }
+  },
+  {
    "id": "eefc79c854c3",
    "title": "Blank rows and missing keys in Direct Lake",
    "url": "https://www.sqlbi.com/articles/blank-rows-and-missing-keys-in-direct-lake/",
@@ -2108,7 +2108,7 @@
    "relevance_score": 92,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.84,
+    "recency": 0.83,
     "source": 0.8,
     "quality": 0.72,
     "fit": 0.1
@@ -2191,132 +2191,6 @@
    ]
   },
   {
-   "id": "c7337bb0445a",
-   "title": "Why semantic model AI readiness comes first in conversational analytics",
-   "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Why-semantic-model-AI-readiness-comes-first-in-conversational/ba-p/5462340",
-   "source_id": "fabric_blog",
-   "published_at": "2026-12-16T22:00:00Z",
-   "fetched_at": "2026-12-17T03:13:14.050889Z",
-   "summary": "Een checklist in vier stappen om een semantisch model voor te bereiden op vragen in gewone taal, met een agent-skill die het werk voor je doet.",
-   "personal_relevance": "Als je Copilot of een data agent op je Power BI-modellen wilt loslaten, is dit de checklist om eerst af te werken.",
-   "experiment": "Neem een oefenmodel met openbare data, bewaar het als PBIP in Git en loop de checklist met de hand langs. Stel vijf vragen in Copilot voor en na het opschonen van namen en beschrijvingen.",
-   "limitations": [
-    "Meerdere AI-voorbereidingsfuncties zijn nog preview.",
-    "De skill werkt met GitHub Copilot CLI; of hij met andere agents werkt, zegt het artikel niet.",
-    "De analyzer is een persoonlijk project zonder ondersteuning: test hem eerst buiten productie."
-   ],
-   "availability_status": "preview",
-   "official_docs": [
-    {
-     "label": "Optimize your semantic model for Copilot",
-     "url": "https://learn.microsoft.com/power-bi/create-reports/copilot-evaluate-data"
-    },
-    {
-     "label": "Tutorial: prepare semantic model for AI",
-     "url": "https://learn.microsoft.com/power-bi/create-reports/tutorial-copilot-power-bi-prepare-model"
-    },
-    {
-     "label": "semantic-model-authoring skill",
-     "url": "https://github.com/microsoft/skills-for-fabric/tree/main/skills/semantic-model-authoring"
-    },
-    {
-     "label": "Semantic Model AI Readiness Analyzer",
-     "url": "https://github.com/SoomroFarhanH/SemanticModelBPforAI/tree/main/SemanticModel-AI-Readiness-Analyzer"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "powerbi_semantic_models",
-    "ai_context_engineering"
-   ],
-   "groups": [
-    "ai_context",
-    "overig"
-   ],
-   "relevance_score": 92,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.93,
-    "source": 0.6,
-    "quality": 0.7,
-    "feedback": -0.02,
-    "fit": 0.25
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-17T03:37:20Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Maak je Power BI-model eerst AI-klaar, en zet dan pas Copilot aan",
-   "story": [
-    "Gebruikers willen een vraag stellen en het juiste getal terugkrijgen. Daarvoor moet Copilot keuzes maken die een rapportbouwer normaal één keer maakt: welke maatstaf is omzet, welke kalender bepaalt 'vorig kwartaal'. In een gesprek komen die keuzes bij elke vraag terug. De auteur maakt daarom eerst het model klaar, want een paar foute antwoorden kosten snel het vertrouwen.",
-    "Hij werkt in een vaste volgorde. Eerst de structuur: een duidelijk sterschema (star schema) met vaste relaties en expliciete maatstaven in plaats van standaardsommen. Dan de betekenis: leesbare namen (Customer Number in plaats van CustNo), beschrijvingen en synoniemen. Pas daarna de AI-instellingen: een AI data schema met alleen zakelijk relevante velden, AI-instructies en verified answers. Microsoft zegt zelf dat instructies foute relaties niet kunnen repareren.",
-    "Het werk hoef je niet met de hand te doen. Met de semantic-model-authoring skill en een MCP-koppeling loopt een agent in GitHub Copilot CLI het model langs de checklist. Hij groepeert de bevindingen op ernst en voert alleen uit wat jij goedkeurt. Je bewaart het model eerst als PBIP-bestand in Git, zodat je elke wijziging kunt terugdraaien. Snelle aanpassingen kan ook Copilot in de Power BI-service doen.",
-    "Dit lijkt sterk op wat je in dbt doet met tests en beschrijvingen: de kwaliteit van de laag bepaalt de kwaliteit van het AI-antwoord. De auteur bouwde ook een notebook dat 18 of meer checks draait en een score geeft. Dat is een persoonlijk communityproject, geen product van Microsoft."
-   ],
-   "key_facts": [
-    "Blog op de Fabric Updates Blog van 16 december 2026, van auteur farhansoomro.",
-    "Volgorde: modelstructuur, zakelijke betekenis (namen, beschrijvingen, synoniemen), AI-instellingen (AI data schema, AI-instructies, verified answers), en testen met echte vragen.",
-    "Volgens Microsoft kunnen AI-instructies geen foute relaties of verkeerde aggregaties corrigeren.",
-    "Meerdere 'Prep data for AI'-functies zijn in preview.",
-    "De semantic-model-authoring skill werkt via GitHub Copilot CLI en vraagt Node.js 18 of hoger en schrijfrechten op het model.",
-    "De Semantic Model AI Readiness Analyzer draait 18+ checks met Semantic Link Labs; het is een MIT-gelicenseerd communityproject, niet ondersteund door Microsoft."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Waarom een expliciete maatstaf telt: 'omzet' als losse som telt geannuleerde orders mee, de vaste definitie niet. Een AI die zelf kiest, kan zo het verkeerde getal geven.",
-    "language": "sql",
-    "code": "SELECT\n  SUM(bedrag) AS omzet_standaard_som,\n  SUM(bedrag) FILTER (WHERE status = 'voltooid') AS omzet_vaste_definitie\nFROM orders;",
-    "result": {
-     "columns": [
-      "omzet_standaard_som",
-      "omzet_vaste_definitie"
-     ],
-     "rows": [
-      [
-       480.0,
-       250.0
-      ]
-     ]
-    },
-    "note": "Zo werkt het idee in gewone SQL; in Power BI leg je dit vast als DAX-maatstaf in het model."
-   },
-   "terms": [
-    {
-     "term": "AI data schema",
-     "explanation": "Een instelling in Power BI waarmee je kiest welke velden Copilot mag gebruiken, zodat sleutels en hulpkolommen buiten beeld blijven."
-    },
-    {
-     "term": "verified answers",
-     "explanation": "Vooraf goedgekeurde visuals in Power BI die Copilot toont als iemand een vaste vraag stelt, zodat dat antwoord altijd hetzelfde is."
-    },
-    {
-     "term": "PBIP",
-     "explanation": "Een Power BI-projectformaat dat een rapport en model als losse tekstbestanden opslaat, zodat je ze in Git kunt beheren."
-    },
-    {
-     "term": "skill",
-     "explanation": "Een map met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.75,
-    "why": "Praktische checklist voor een semantische laag als bron voor AI, zoals je duimen voor metric views en Genie-skills."
-   },
-   "labels": [
-    "power-bi-ai",
-    "semantische-laag-ai",
-    "agent-skills"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "fabric_blog",
-    "pts": -2
-   }
-  },
-  {
    "id": "038fb1c26b17",
    "title": "Beyond retrieval: Improving document reasoning with Databricks and NVIDIA",
    "url": "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
@@ -2357,7 +2231,7 @@
    "relevance_score": 92,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.98,
+    "recency": 0.96,
     "source": 0.85,
     "quality": 0.72,
     "feedback": -0.05,
@@ -2579,6 +2453,132 @@
     "fase": 7,
     "quote": "Voor Dataflow is dit interessant voor fase 7",
     "why": "In fase 7 bouw je een eigen MCP-server; die kan nu skills meeleveren en om akkoord vragen."
+   }
+  },
+  {
+   "id": "c7337bb0445a",
+   "title": "Why semantic model AI readiness comes first in conversational analytics",
+   "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Why-semantic-model-AI-readiness-comes-first-in-conversational/ba-p/5462340",
+   "source_id": "fabric_blog",
+   "published_at": "2026-12-16T22:00:00Z",
+   "fetched_at": "2026-12-17T03:13:14.050889Z",
+   "summary": "Een checklist in vier stappen om een semantisch model voor te bereiden op vragen in gewone taal, met een agent-skill die het werk voor je doet.",
+   "personal_relevance": "Als je Copilot of een data agent op je Power BI-modellen wilt loslaten, is dit de checklist om eerst af te werken.",
+   "experiment": "Neem een oefenmodel met openbare data, bewaar het als PBIP in Git en loop de checklist met de hand langs. Stel vijf vragen in Copilot voor en na het opschonen van namen en beschrijvingen.",
+   "limitations": [
+    "Meerdere AI-voorbereidingsfuncties zijn nog preview.",
+    "De skill werkt met GitHub Copilot CLI; of hij met andere agents werkt, zegt het artikel niet.",
+    "De analyzer is een persoonlijk project zonder ondersteuning: test hem eerst buiten productie."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "Optimize your semantic model for Copilot",
+     "url": "https://learn.microsoft.com/power-bi/create-reports/copilot-evaluate-data"
+    },
+    {
+     "label": "Tutorial: prepare semantic model for AI",
+     "url": "https://learn.microsoft.com/power-bi/create-reports/tutorial-copilot-power-bi-prepare-model"
+    },
+    {
+     "label": "semantic-model-authoring skill",
+     "url": "https://github.com/microsoft/skills-for-fabric/tree/main/skills/semantic-model-authoring"
+    },
+    {
+     "label": "Semantic Model AI Readiness Analyzer",
+     "url": "https://github.com/SoomroFarhanH/SemanticModelBPforAI/tree/main/SemanticModel-AI-Readiness-Analyzer"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "powerbi_semantic_models",
+    "ai_context_engineering"
+   ],
+   "groups": [
+    "ai_context",
+    "overig"
+   ],
+   "relevance_score": 91,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.92,
+    "source": 0.6,
+    "quality": 0.7,
+    "feedback": -0.02,
+    "fit": 0.25
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-17T03:37:20Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Maak je Power BI-model eerst AI-klaar, en zet dan pas Copilot aan",
+   "story": [
+    "Gebruikers willen een vraag stellen en het juiste getal terugkrijgen. Daarvoor moet Copilot keuzes maken die een rapportbouwer normaal één keer maakt: welke maatstaf is omzet, welke kalender bepaalt 'vorig kwartaal'. In een gesprek komen die keuzes bij elke vraag terug. De auteur maakt daarom eerst het model klaar, want een paar foute antwoorden kosten snel het vertrouwen.",
+    "Hij werkt in een vaste volgorde. Eerst de structuur: een duidelijk sterschema (star schema) met vaste relaties en expliciete maatstaven in plaats van standaardsommen. Dan de betekenis: leesbare namen (Customer Number in plaats van CustNo), beschrijvingen en synoniemen. Pas daarna de AI-instellingen: een AI data schema met alleen zakelijk relevante velden, AI-instructies en verified answers. Microsoft zegt zelf dat instructies foute relaties niet kunnen repareren.",
+    "Het werk hoef je niet met de hand te doen. Met de semantic-model-authoring skill en een MCP-koppeling loopt een agent in GitHub Copilot CLI het model langs de checklist. Hij groepeert de bevindingen op ernst en voert alleen uit wat jij goedkeurt. Je bewaart het model eerst als PBIP-bestand in Git, zodat je elke wijziging kunt terugdraaien. Snelle aanpassingen kan ook Copilot in de Power BI-service doen.",
+    "Dit lijkt sterk op wat je in dbt doet met tests en beschrijvingen: de kwaliteit van de laag bepaalt de kwaliteit van het AI-antwoord. De auteur bouwde ook een notebook dat 18 of meer checks draait en een score geeft. Dat is een persoonlijk communityproject, geen product van Microsoft."
+   ],
+   "key_facts": [
+    "Blog op de Fabric Updates Blog van 16 december 2026, van auteur farhansoomro.",
+    "Volgorde: modelstructuur, zakelijke betekenis (namen, beschrijvingen, synoniemen), AI-instellingen (AI data schema, AI-instructies, verified answers), en testen met echte vragen.",
+    "Volgens Microsoft kunnen AI-instructies geen foute relaties of verkeerde aggregaties corrigeren.",
+    "Meerdere 'Prep data for AI'-functies zijn in preview.",
+    "De semantic-model-authoring skill werkt via GitHub Copilot CLI en vraagt Node.js 18 of hoger en schrijfrechten op het model.",
+    "De Semantic Model AI Readiness Analyzer draait 18+ checks met Semantic Link Labs; het is een MIT-gelicenseerd communityproject, niet ondersteund door Microsoft."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Waarom een expliciete maatstaf telt: 'omzet' als losse som telt geannuleerde orders mee, de vaste definitie niet. Een AI die zelf kiest, kan zo het verkeerde getal geven.",
+    "language": "sql",
+    "code": "SELECT\n  SUM(bedrag) AS omzet_standaard_som,\n  SUM(bedrag) FILTER (WHERE status = 'voltooid') AS omzet_vaste_definitie\nFROM orders;",
+    "result": {
+     "columns": [
+      "omzet_standaard_som",
+      "omzet_vaste_definitie"
+     ],
+     "rows": [
+      [
+       480.0,
+       250.0
+      ]
+     ]
+    },
+    "note": "Zo werkt het idee in gewone SQL; in Power BI leg je dit vast als DAX-maatstaf in het model."
+   },
+   "terms": [
+    {
+     "term": "AI data schema",
+     "explanation": "Een instelling in Power BI waarmee je kiest welke velden Copilot mag gebruiken, zodat sleutels en hulpkolommen buiten beeld blijven."
+    },
+    {
+     "term": "verified answers",
+     "explanation": "Vooraf goedgekeurde visuals in Power BI die Copilot toont als iemand een vaste vraag stelt, zodat dat antwoord altijd hetzelfde is."
+    },
+    {
+     "term": "PBIP",
+     "explanation": "Een Power BI-projectformaat dat een rapport en model als losse tekstbestanden opslaat, zodat je ze in Git kunt beheren."
+    },
+    {
+     "term": "skill",
+     "explanation": "Een map met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.75,
+    "why": "Praktische checklist voor een semantische laag als bron voor AI, zoals je duimen voor metric views en Genie-skills."
+   },
+   "labels": [
+    "power-bi-ai",
+    "semantische-laag-ai",
+    "agent-skills"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "fabric_blog",
+    "pts": -2
    }
   },
   {
@@ -2972,7 +2972,7 @@
    "relevance_score": 90,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.44,
+    "recency": 0.43,
     "source": 0.85,
     "quality": 0.58,
     "feedback": -0.02,
@@ -3052,6 +3052,125 @@
    }
   },
   {
+   "id": "411c59930323",
+   "title": "How Anthropic's engineers turn ideas into AI agents",
+   "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+   "source_id": "claude_blog",
+   "published_at": "2026-12-07T00:00:00Z",
+   "fetched_at": "2026-12-08T03:13:11.101944Z",
+   "summary": "De engineers die Anthropic bij grote klanten neerzet, volgen vijf fasen en dertien stappen. De kern: vooraf vastleggen wat goed is, testen op echte gevallen en de agent eerst alleen laten meedraaien.",
+   "personal_relevance": "Een vaste volgorde om een agent op data eerlijk te testen voordat iemand op de uitkomst vertrouwt.",
+   "experiment": "Schrijf voor een eigen data-agent tien vragen over openbare KNMI-data met het juiste antwoord erbij. Laat Claude Code ze beantwoorden via je read-only SQL en tel hoeveel kloppen. Bewaar de set in Git als je eerste golden dataset.",
+   "limitations": [
+    "Het stuk beschrijft werk bij grote organisaties; voor één persoon is een kleinere versie nodig.",
+    "Er staan geen cijfers in over hoe goed agents na dit proces presteren; de grafieken zijn volgens de bron illustratief.",
+    "Anthropic raadt echte productiegegevens aan voor evals; in de zorg mag dat met externe AI niet zonder werkdata-afspraken."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Building effective agents",
+     "url": "https://www.anthropic.com/research/building-effective-agents"
+    },
+    {
+     "label": "Demystifying evals for AI agents",
+     "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+    },
+    {
+     "label": "Claude Agent SDK",
+     "url": "https://docs.claude.com/en/docs/agent-sdk/overview"
+    },
+    {
+     "label": "Writing effective tools for agents",
+     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "claude_ai_development",
+    "ai_evaluation_observability"
+   ],
+   "groups": [
+    "agents",
+    "claude"
+   ],
+   "relevance_score": 89,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.56,
+    "source": 0.51,
+    "quality": 0.6,
+    "feedback": 0.02,
+    "fit": 0.05,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-08T03:38:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Anthropic deelt zijn 13 stappen van idee naar agent in productie",
+   "story": [
+    "Anthropic beschrijft hoe zijn forward deployed engineers (engineers die bij de klant meebouwen) één agent van idee naar productie brengen. Het proces telt vijf fasen en dertien stappen: prioriteren, ontdekken en ontwerpen, bouwen en bewijzen, live gaan en onderhouden. Het stuk is lang en praktisch; er staan weinig harde cijfers in.",
+    "Het begint met de vraag of een taak wel 'agentvormig' is. Is het werk meerstaps, vraagt het oordeel en kun je de uitkomst controleren? Volledig voorspelbaar werk krijgt gewone code, geen agent. Daarna leggen de engineers in een Agent Requirement Document vast wat de agent moet doen, welke grenzen gelden en hoe je succes meet. Die criteria liggen vast vóórdat er gebouwd wordt.",
+    "Het hart van de aanpak zijn de evals. Je verzamelt een golden dataset: echte gevallen met het goede antwoord, liefst kopieën uit productie, die de agent ziet via nagebouwde MCP-servers. Een harnas draait alle gevallen en geeft een score. Daarna verbeter je in rondes: traces lezen, fouten groeperen, de grootste groep eerst oplossen en opnieuw testen. Claude Code helpt daarbij met het analyseren van runs en het groeperen van fouten.",
+    "Voor live gaan draait de agent eerst in shadow mode: hij doet mee op echte gevallen, maar zijn uitkomst wordt niet gebruikt. Vakexperts beoordelen agent en bestaand proces met dezelfde maatstaf. Elke fout gaat terug in de golden dataset. Pas daarna volgt een go/no-go en een geleidelijke uitrol, met een vaste eigenaar en een duidelijke reden om terug te draaien.",
+    "Voor Dataflow is stap 07 direct bruikbaar in fase 7: leg vóór je eigen agent een kleine set vragen met bekende antwoorden vast, zodat je elke wijziging kunt meten. Het idee 'één MCP-server per bronsysteem' past ook bij een agent die zowel Unity Catalog als je dbt-artifacts leest."
+   ],
+   "key_facts": [
+    "Artikel van Abby Sticha (Anthropic) van 7 december 2026, over de werkwijze van Anthropics forward deployed engineers.",
+    "Het proces heeft 5 fasen en 13 stappen: prioriteren (01), ontdekken en ontwerpen (02-05), bouwen, evalueren en bewijzen (06-10), live gaan (11), onderhouden (12-13).",
+    "Eisen en acceptatiecriteria gaan in een Agent Requirement Document en liggen vast vóór de bouw; deterministisch werk krijgt gewone code in plaats van een agent.",
+    "Evals gebruiken een golden dataset van echte gevallen, liefst snapshots uit productie via mock-MCP-servers, met een held-out set; graders zijn code- of modelgebaseerd met een rubric.",
+    "Shadow mode: de agent draait naast het bestaande proces zonder uitvoering; fouten worden nieuwe eval-gevallen.",
+    "Genoemde bouwstenen: Claude Agent SDK, Claude Managed Agents (public beta), MCP-servers (meestal één per bronsysteem), skills en systeemprompts."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "forward deployed engineers",
+     "explanation": "Engineers van een leverancier die bij een klant meewerken om een toepassing samen te bouwen en in gebruik te nemen."
+    },
+    {
+     "term": "golden dataset",
+     "explanation": "Een vaste verzameling echte voorbeelden met het juiste antwoord, waarmee je meet of een AI-toepassing goed werkt."
+    },
+    {
+     "term": "evals",
+     "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
+    },
+    {
+     "term": "shadow mode",
+     "explanation": "Een proefstand waarin een nieuw systeem meedraait op echte gevallen, maar zijn uitkomst nog niet wordt gebruikt. Je vergelijkt het met de huidige werkwijze."
+    },
+    {
+     "term": "MCP-servers",
+     "explanation": "Programma's die via het Model Context Protocol tools en databronnen aanbieden aan een AI-assistent, zoals een stekker die op veel apparaten past."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.55,
+    "why": "Werkwijze voor agents met evals, zoals je duim bij dbt Wizard; eerdere praktijkstukken over agents vond je minder."
+   },
+   "labels": [
+    "agent-evals",
+    "golden-dataset",
+    "agent-harness"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "claude_ai_development",
+    "pts": 2
+   },
+   "project_ref": {
+    "fase": 7,
+    "quote": "Voor Dataflow is stap 07 direct bruikbaar in fase 7",
+    "why": "Een kleine evalset hoort bij het bouwen van je eigen agent."
+   }
+  },
+  {
    "id": "df7c71f16e22",
    "title": "How we rebuilt LangSmith Chat into a persistent agent",
    "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
@@ -3083,10 +3202,10 @@
     "agents",
     "ai_context"
    ],
-   "relevance_score": 90,
+   "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.84,
+    "recency": 0.83,
     "source": 0.51,
     "quality": 0.68,
     "feedback": -0.04,
@@ -3180,13 +3299,13 @@
     "architectuur",
     "ai_context"
    ],
-   "relevance_score": 90,
+   "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.99,
+    "recency": 0.98,
     "source": 0.51,
     "quality": 0.52,
-    "feedback": 0.02,
+    "feedback": 0.01,
     "fit": 0.15
    },
    "decision": "included",
@@ -3244,254 +3363,7 @@
    "fb_why": {
     "by": "topic",
     "name": "ai_context_engineering",
-    "pts": 2
-   }
-  },
-  {
-   "id": "411c59930323",
-   "title": "How Anthropic's engineers turn ideas into AI agents",
-   "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
-   "source_id": "claude_blog",
-   "published_at": "2026-12-07T00:00:00Z",
-   "fetched_at": "2026-12-08T03:13:11.101944Z",
-   "summary": "De engineers die Anthropic bij grote klanten neerzet, volgen vijf fasen en dertien stappen. De kern: vooraf vastleggen wat goed is, testen op echte gevallen en de agent eerst alleen laten meedraaien.",
-   "personal_relevance": "Een vaste volgorde om een agent op data eerlijk te testen voordat iemand op de uitkomst vertrouwt.",
-   "experiment": "Schrijf voor een eigen data-agent tien vragen over openbare KNMI-data met het juiste antwoord erbij. Laat Claude Code ze beantwoorden via je read-only SQL en tel hoeveel kloppen. Bewaar de set in Git als je eerste golden dataset.",
-   "limitations": [
-    "Het stuk beschrijft werk bij grote organisaties; voor één persoon is een kleinere versie nodig.",
-    "Er staan geen cijfers in over hoe goed agents na dit proces presteren; de grafieken zijn volgens de bron illustratief.",
-    "Anthropic raadt echte productiegegevens aan voor evals; in de zorg mag dat met externe AI niet zonder werkdata-afspraken."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Building effective agents",
-     "url": "https://www.anthropic.com/research/building-effective-agents"
-    },
-    {
-     "label": "Demystifying evals for AI agents",
-     "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
-    },
-    {
-     "label": "Claude Agent SDK",
-     "url": "https://docs.claude.com/en/docs/agent-sdk/overview"
-    },
-    {
-     "label": "Writing effective tools for agents",
-     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
-    }
-   ],
-   "topics": [
-    "ai_agents_rag",
-    "claude_ai_development",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "agents",
-    "claude"
-   ],
-   "relevance_score": 89,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.57,
-    "source": 0.51,
-    "quality": 0.6,
-    "feedback": 0.02,
-    "fit": 0.05,
-    "project": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-08T03:38:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Anthropic deelt zijn 13 stappen van idee naar agent in productie",
-   "story": [
-    "Anthropic beschrijft hoe zijn forward deployed engineers (engineers die bij de klant meebouwen) één agent van idee naar productie brengen. Het proces telt vijf fasen en dertien stappen: prioriteren, ontdekken en ontwerpen, bouwen en bewijzen, live gaan en onderhouden. Het stuk is lang en praktisch; er staan weinig harde cijfers in.",
-    "Het begint met de vraag of een taak wel 'agentvormig' is. Is het werk meerstaps, vraagt het oordeel en kun je de uitkomst controleren? Volledig voorspelbaar werk krijgt gewone code, geen agent. Daarna leggen de engineers in een Agent Requirement Document vast wat de agent moet doen, welke grenzen gelden en hoe je succes meet. Die criteria liggen vast vóórdat er gebouwd wordt.",
-    "Het hart van de aanpak zijn de evals. Je verzamelt een golden dataset: echte gevallen met het goede antwoord, liefst kopieën uit productie, die de agent ziet via nagebouwde MCP-servers. Een harnas draait alle gevallen en geeft een score. Daarna verbeter je in rondes: traces lezen, fouten groeperen, de grootste groep eerst oplossen en opnieuw testen. Claude Code helpt daarbij met het analyseren van runs en het groeperen van fouten.",
-    "Voor live gaan draait de agent eerst in shadow mode: hij doet mee op echte gevallen, maar zijn uitkomst wordt niet gebruikt. Vakexperts beoordelen agent en bestaand proces met dezelfde maatstaf. Elke fout gaat terug in de golden dataset. Pas daarna volgt een go/no-go en een geleidelijke uitrol, met een vaste eigenaar en een duidelijke reden om terug te draaien.",
-    "Voor Dataflow is stap 07 direct bruikbaar in fase 7: leg vóór je eigen agent een kleine set vragen met bekende antwoorden vast, zodat je elke wijziging kunt meten. Het idee 'één MCP-server per bronsysteem' past ook bij een agent die zowel Unity Catalog als je dbt-artifacts leest."
-   ],
-   "key_facts": [
-    "Artikel van Abby Sticha (Anthropic) van 7 december 2026, over de werkwijze van Anthropics forward deployed engineers.",
-    "Het proces heeft 5 fasen en 13 stappen: prioriteren (01), ontdekken en ontwerpen (02-05), bouwen, evalueren en bewijzen (06-10), live gaan (11), onderhouden (12-13).",
-    "Eisen en acceptatiecriteria gaan in een Agent Requirement Document en liggen vast vóór de bouw; deterministisch werk krijgt gewone code in plaats van een agent.",
-    "Evals gebruiken een golden dataset van echte gevallen, liefst snapshots uit productie via mock-MCP-servers, met een held-out set; graders zijn code- of modelgebaseerd met een rubric.",
-    "Shadow mode: de agent draait naast het bestaande proces zonder uitvoering; fouten worden nieuwe eval-gevallen.",
-    "Genoemde bouwstenen: Claude Agent SDK, Claude Managed Agents (public beta), MCP-servers (meestal één per bronsysteem), skills en systeemprompts."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "forward deployed engineers",
-     "explanation": "Engineers van een leverancier die bij een klant meewerken om een toepassing samen te bouwen en in gebruik te nemen."
-    },
-    {
-     "term": "golden dataset",
-     "explanation": "Een vaste verzameling echte voorbeelden met het juiste antwoord, waarmee je meet of een AI-toepassing goed werkt."
-    },
-    {
-     "term": "evals",
-     "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
-    },
-    {
-     "term": "shadow mode",
-     "explanation": "Een proefstand waarin een nieuw systeem meedraait op echte gevallen, maar zijn uitkomst nog niet wordt gebruikt. Je vergelijkt het met de huidige werkwijze."
-    },
-    {
-     "term": "MCP-servers",
-     "explanation": "Programma's die via het Model Context Protocol tools en databronnen aanbieden aan een AI-assistent, zoals een stekker die op veel apparaten past."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.55,
-    "why": "Werkwijze voor agents met evals, zoals je duim bij dbt Wizard; eerdere praktijkstukken over agents vond je minder."
-   },
-   "labels": [
-    "agent-evals",
-    "golden-dataset",
-    "agent-harness"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "ai_agents_rag",
-    "pts": 2
-   },
-   "project_ref": {
-    "fase": 7,
-    "quote": "Voor Dataflow is stap 07 direct bruikbaar in fase 7",
-    "why": "Een kleine evalset hoort bij het bouwen van je eigen agent."
-   }
-  },
-  {
-   "id": "6e9811dd23f2",
-   "title": "Cut Your Databricks App Costs by up to 91% with On-Demand Start/Stop and Idle Auto-Stop",
-   "url": "https://www.advancinganalytics.co.uk/blog/cut-your-databricks-app-costs-by-up-to-91-with-on-demand-start/stop-and-idle-auto-stop",
-   "source_id": "simon_whiteley",
-   "published_at": "2026-11-27T09:51:18Z",
-   "fetched_at": "2026-11-27T10:09:48.962937Z",
-   "summary": "Max Fifield laat gebruikers een Databricks App zelf starten met een job, en laat de app zichzelf stoppen als niemand hem gebruikt. Bij zijn klant daalden de kosten van ongeveer 350 naar 30 dollar per maand.",
-   "personal_relevance": "Een Databricks App is een voor de hand liggende manier om een AI-toepassing op eigen data bij collega's te krijgen, en dit houdt de kosten van een proef laag.",
-   "experiment": "Zet de voorbeeldcode uit de repository in een eenvoudige FastAPI-app op een openbare dataset, zet AUTO_STOP_IDLE_MINUTES op 5 en kijk in de app-logs of hij zichzelf netjes stopt.",
-   "limitations": [
-    "De besparing van 91% geldt voor een app die maar een paar uur per week gebruikt wordt; bij dagelijks gebruik is de winst kleiner.",
-    "Een gebruiker moet eerst een job starten en wachten tot de app opstart; hoe lang dat duurt, zegt het artikel niet.",
-    "Dit is een eigen oplossing van een consultant, geen functie van Databricks."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "Voorbeeldcode (GitHub)",
-     "url": "https://github.com/Drop-Database-Cascade/DBX-App-Cost-Saving"
-    },
-    {
-     "label": "Genie App Builder (scale to zero in bèta)",
-     "url": "https://docs.databricks.com/aws/en/dev-tools/databricks-apps/genie-app-builder"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "databricks_data_engineering",
-    "cicd_data_deployment"
-   ],
-   "groups": [
-    "ai_context",
-    "databricks",
-    "overig"
-   ],
-   "relevance_score": 88,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.36,
-    "source": 0.85,
-    "quality": 0.7,
-    "feedback": -0.02,
-    "fit": 0.1,
-    "project": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-28T03:40:00Z",
-   "reading_minutes": 4,
-   "format_version": 2,
-   "headline": "Je Databricks App hoeft niet dag en nacht aan te staan",
-   "story": [
-    "Een gewone Databricks App draait 24 uur per dag, ook als niemand hem gebruikt. De kleinste maat kost volgens Max Fifield van Advancing Analytics ongeveer 350 dollar per maand per app. Zijn klant gebruikte een app maar een paar uur per week. Met twee jobs en een timer in de app zakte de rekening naar ongeveer 30 dollar per maand.",
-    "Het eerste deel zijn twee jobs: Start App en Stop App. Een gebruiker drukt op 'run' en de job zet de app aan of uit. De job kijkt eerst wat de app doet: draait hij al, dan doet de job niets. Anders start hij de app en wacht tot die klaarstaat, met een link in de uitvoer. Zo heeft de gebruiker alleen het recht 'Can Manage Run' op de job nodig. Het zware recht 'Can Manage' op de app zelf, waarmee je hem ook kunt verwijderen, blijft bij twee technische accounts. Dat is least privilege in de praktijk.",
-    "Het tweede deel is een idle-timer in de app, voor als de laatste gebruiker vergeet te stoppen. Vergelijk het met de lamp op een gang met een bewegingssensor. Een stukje middleware in de FastAPI-backend noteert de tijd van elk verzoek en elk WebSocket-bericht. Eén keer per minuut kijkt een taak hoe lang het stil is. Na 30 minuten stilte, of na 6 uur aan één stuk, stopt de app zichzelf via de Databricks Apps API, met zijn eigen service principal.",
-    "Er zitten twee valkuilen in. Een health check of een open tabblad dat steeds iets ophaalt telt ook als gebruik; sluit die paden uit, anders gaat de app nooit uit. En draai één worker: de timer leeft in het geheugen van één proces. Bij meer workers kan een stille worker de hele app stoppen terwijl een andere nog gebruikers helpt.",
-    "Wil je een AI-toepassing op je Gold-tabellen aan collega's geven via een Databricks App, dan is dit een goedkope manier om dat te proberen. De rechten op de jobs en de app kun je vastleggen in databricks.yml. Voor Dataflow past dit bij fase 8, waar een Databricks App als mogelijke uitbreiding staat; de jobs en rechten bouw je met wat je in fase 5 leert over bundels."
-   ],
-   "key_facts": [
-    "Een gewone Databricks App draait 24/7; de kleinste maat (medium) kost volgens het artikel ongeveer 350 dollar per maand per app.",
-    "Bij de klant, die de app een paar uur per week gebruikte, daalden de kosten naar ongeveer 30 dollar per maand: volgens de auteur 91% minder.",
-    "De Start-job heeft de parameter app_name en optioneel warmup_seconds; de Stop-job alleen app_name. Beide draaien als een identiteit met 'Can Manage' op de app.",
-    "Eindgebruikers hebben alleen 'Can Manage Run' op de twee jobs nodig.",
-    "De idle-timer is ASGI-middleware in een FastAPI-backend: stoppen na 30 minuten zonder activiteit of na 6 uur aaneen, in te stellen met AUTO_STOP_IDLE_MINUTES en AUTO_STOP_MAX_HOURS (0 zet het uit).",
-    "Scale to zero bestaat in bèta alleen voor Genie App Builder-apps; voor gewone Databricks Apps is volgens het artikel niets aangekondigd."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Het idee van de idle-timer: onthoud wanneer er voor het laatst iets gebeurde, en stop de app na 30 minuten stilte of 6 uur aaneen.",
-    "language": "python",
-    "code": "import time\n\nclass IdleTracker:\n    def __init__(self):\n        self.last = time.monotonic()\n    def touch(self):            # bij elk verzoek of WebSocket-bericht\n        self.last = time.monotonic()\n    def idle_seconds(self):\n        return time.monotonic() - self.last\n\nt = IdleTracker()\nt.last -= 31 * 60               # doe alsof er 31 minuten niemand was\nIDLE_MIN, MAX_H = 30, 6         # AUTO_STOP_IDLE_MINUTES / AUTO_STOP_MAX_HOURS\nstarted = time.monotonic() - 2 * 3600\nif t.idle_seconds() >= IDLE_MIN * 60 or time.monotonic() - started >= MAX_H * 3600:\n    print(\"stop app\")           # in de app: WorkspaceClient().apps.stop(...)",
-    "result": {
-     "columns": [
-      "uitvoer"
-     ],
-     "rows": [
-      [
-       "stop app"
-      ]
-     ]
-    },
-    "note": "Vereenvoudigd nagebouwd; de echte middleware, de achtergrondtaak en de jobs staan in de repository van de auteur."
-   },
-   "terms": [
-    {
-     "term": "Databricks App",
-     "explanation": "Een eigen webtoepassing of dienst die binnen Databricks draait, met de identiteit en rechten van Databricks."
-    },
-    {
-     "term": "least privilege",
-     "explanation": "Het principe dat een gebruiker of agent alleen de rechten krijgt die hij voor zijn taak echt nodig heeft."
-    },
-    {
-     "term": "middleware",
-     "explanation": "Een tussenlaag die elke stap van een programma kan bekijken of tegenhouden voordat die doorgaat."
-    },
-    {
-     "term": "service principal",
-     "explanation": "Een technisch account voor een pipeline of app in plaats van een persoon, met eigen rechten. Zo hoeft er geen persoonlijk wachtwoord in een pipeline."
-    },
-    {
-     "term": "health check",
-     "explanation": "Een automatisch verzoek dat regelmatig controleert of een app nog werkt. Het lijkt op gebruik, maar er zit geen mens achter."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.6,
-    "why": "Praktisch stuk met code en een concrete aanpak, maar over kosten en beheer in plaats van AI op data zoals je Genie-duimen."
-   },
-   "labels": [
-    "databricks-apps",
-    "compute-kosten",
-    "least-privilege"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "databricks_data_engineering",
-    "pts": -2
-   },
-   "project_ref": {
-    "fase": 8,
-    "quote": "Voor Dataflow past dit bij fase 8, waar een Databricks App als mogelijke uitbreiding staat",
-    "why": "Fase 8 noemt een Databricks App; dit laat zien hoe je die goedkoop laat draaien."
+    "pts": 1
    }
   },
   {
@@ -3681,7 +3553,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.49,
+    "recency": 0.48,
     "source": 0.85,
     "quality": 0.73,
     "feedback": -0.03,
@@ -3816,7 +3688,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.63,
+    "recency": 0.62,
     "source": 0.85,
     "quality": 0.73,
     "feedback": -0.06,
@@ -3950,7 +3822,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.89,
+    "recency": 0.88,
     "source": 0.51,
     "quality": 0.57,
     "feedback": 0.02,
@@ -4160,7 +4032,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.16,
+    "recency": 0.15,
     "source": 0.85,
     "quality": 0.75,
     "feedback": -0.03,
@@ -4393,6 +4265,134 @@
     "v": 1,
     "s": 70,
     "pts": 5
+   }
+  },
+  {
+   "id": "6e9811dd23f2",
+   "title": "Cut Your Databricks App Costs by up to 91% with On-Demand Start/Stop and Idle Auto-Stop",
+   "url": "https://www.advancinganalytics.co.uk/blog/cut-your-databricks-app-costs-by-up-to-91-with-on-demand-start/stop-and-idle-auto-stop",
+   "source_id": "simon_whiteley",
+   "published_at": "2026-11-27T09:51:18Z",
+   "fetched_at": "2026-11-27T10:09:48.962937Z",
+   "summary": "Max Fifield laat gebruikers een Databricks App zelf starten met een job, en laat de app zichzelf stoppen als niemand hem gebruikt. Bij zijn klant daalden de kosten van ongeveer 350 naar 30 dollar per maand.",
+   "personal_relevance": "Een Databricks App is een voor de hand liggende manier om een AI-toepassing op eigen data bij collega's te krijgen, en dit houdt de kosten van een proef laag.",
+   "experiment": "Zet de voorbeeldcode uit de repository in een eenvoudige FastAPI-app op een openbare dataset, zet AUTO_STOP_IDLE_MINUTES op 5 en kijk in de app-logs of hij zichzelf netjes stopt.",
+   "limitations": [
+    "De besparing van 91% geldt voor een app die maar een paar uur per week gebruikt wordt; bij dagelijks gebruik is de winst kleiner.",
+    "Een gebruiker moet eerst een job starten en wachten tot de app opstart; hoe lang dat duurt, zegt het artikel niet.",
+    "Dit is een eigen oplossing van een consultant, geen functie van Databricks."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Voorbeeldcode (GitHub)",
+     "url": "https://github.com/Drop-Database-Cascade/DBX-App-Cost-Saving"
+    },
+    {
+     "label": "Genie App Builder (scale to zero in bèta)",
+     "url": "https://docs.databricks.com/aws/en/dev-tools/databricks-apps/genie-app-builder"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "databricks_data_engineering",
+    "cicd_data_deployment"
+   ],
+   "groups": [
+    "ai_context",
+    "databricks",
+    "overig"
+   ],
+   "relevance_score": 87,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.35,
+    "source": 0.85,
+    "quality": 0.7,
+    "feedback": -0.02,
+    "fit": 0.1,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-28T03:40:00Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "Je Databricks App hoeft niet dag en nacht aan te staan",
+   "story": [
+    "Een gewone Databricks App draait 24 uur per dag, ook als niemand hem gebruikt. De kleinste maat kost volgens Max Fifield van Advancing Analytics ongeveer 350 dollar per maand per app. Zijn klant gebruikte een app maar een paar uur per week. Met twee jobs en een timer in de app zakte de rekening naar ongeveer 30 dollar per maand.",
+    "Het eerste deel zijn twee jobs: Start App en Stop App. Een gebruiker drukt op 'run' en de job zet de app aan of uit. De job kijkt eerst wat de app doet: draait hij al, dan doet de job niets. Anders start hij de app en wacht tot die klaarstaat, met een link in de uitvoer. Zo heeft de gebruiker alleen het recht 'Can Manage Run' op de job nodig. Het zware recht 'Can Manage' op de app zelf, waarmee je hem ook kunt verwijderen, blijft bij twee technische accounts. Dat is least privilege in de praktijk.",
+    "Het tweede deel is een idle-timer in de app, voor als de laatste gebruiker vergeet te stoppen. Vergelijk het met de lamp op een gang met een bewegingssensor. Een stukje middleware in de FastAPI-backend noteert de tijd van elk verzoek en elk WebSocket-bericht. Eén keer per minuut kijkt een taak hoe lang het stil is. Na 30 minuten stilte, of na 6 uur aan één stuk, stopt de app zichzelf via de Databricks Apps API, met zijn eigen service principal.",
+    "Er zitten twee valkuilen in. Een health check of een open tabblad dat steeds iets ophaalt telt ook als gebruik; sluit die paden uit, anders gaat de app nooit uit. En draai één worker: de timer leeft in het geheugen van één proces. Bij meer workers kan een stille worker de hele app stoppen terwijl een andere nog gebruikers helpt.",
+    "Wil je een AI-toepassing op je Gold-tabellen aan collega's geven via een Databricks App, dan is dit een goedkope manier om dat te proberen. De rechten op de jobs en de app kun je vastleggen in databricks.yml. Voor Dataflow past dit bij fase 8, waar een Databricks App als mogelijke uitbreiding staat; de jobs en rechten bouw je met wat je in fase 5 leert over bundels."
+   ],
+   "key_facts": [
+    "Een gewone Databricks App draait 24/7; de kleinste maat (medium) kost volgens het artikel ongeveer 350 dollar per maand per app.",
+    "Bij de klant, die de app een paar uur per week gebruikte, daalden de kosten naar ongeveer 30 dollar per maand: volgens de auteur 91% minder.",
+    "De Start-job heeft de parameter app_name en optioneel warmup_seconds; de Stop-job alleen app_name. Beide draaien als een identiteit met 'Can Manage' op de app.",
+    "Eindgebruikers hebben alleen 'Can Manage Run' op de twee jobs nodig.",
+    "De idle-timer is ASGI-middleware in een FastAPI-backend: stoppen na 30 minuten zonder activiteit of na 6 uur aaneen, in te stellen met AUTO_STOP_IDLE_MINUTES en AUTO_STOP_MAX_HOURS (0 zet het uit).",
+    "Scale to zero bestaat in bèta alleen voor Genie App Builder-apps; voor gewone Databricks Apps is volgens het artikel niets aangekondigd."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Het idee van de idle-timer: onthoud wanneer er voor het laatst iets gebeurde, en stop de app na 30 minuten stilte of 6 uur aaneen.",
+    "language": "python",
+    "code": "import time\n\nclass IdleTracker:\n    def __init__(self):\n        self.last = time.monotonic()\n    def touch(self):            # bij elk verzoek of WebSocket-bericht\n        self.last = time.monotonic()\n    def idle_seconds(self):\n        return time.monotonic() - self.last\n\nt = IdleTracker()\nt.last -= 31 * 60               # doe alsof er 31 minuten niemand was\nIDLE_MIN, MAX_H = 30, 6         # AUTO_STOP_IDLE_MINUTES / AUTO_STOP_MAX_HOURS\nstarted = time.monotonic() - 2 * 3600\nif t.idle_seconds() >= IDLE_MIN * 60 or time.monotonic() - started >= MAX_H * 3600:\n    print(\"stop app\")           # in de app: WorkspaceClient().apps.stop(...)",
+    "result": {
+     "columns": [
+      "uitvoer"
+     ],
+     "rows": [
+      [
+       "stop app"
+      ]
+     ]
+    },
+    "note": "Vereenvoudigd nagebouwd; de echte middleware, de achtergrondtaak en de jobs staan in de repository van de auteur."
+   },
+   "terms": [
+    {
+     "term": "Databricks App",
+     "explanation": "Een eigen webtoepassing of dienst die binnen Databricks draait, met de identiteit en rechten van Databricks."
+    },
+    {
+     "term": "least privilege",
+     "explanation": "Het principe dat een gebruiker of agent alleen de rechten krijgt die hij voor zijn taak echt nodig heeft."
+    },
+    {
+     "term": "middleware",
+     "explanation": "Een tussenlaag die elke stap van een programma kan bekijken of tegenhouden voordat die doorgaat."
+    },
+    {
+     "term": "service principal",
+     "explanation": "Een technisch account voor een pipeline of app in plaats van een persoon, met eigen rechten. Zo hoeft er geen persoonlijk wachtwoord in een pipeline."
+    },
+    {
+     "term": "health check",
+     "explanation": "Een automatisch verzoek dat regelmatig controleert of een app nog werkt. Het lijkt op gebruik, maar er zit geen mens achter."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.6,
+    "why": "Praktisch stuk met code en een concrete aanpak, maar over kosten en beheer in plaats van AI op data zoals je Genie-duimen."
+   },
+   "labels": [
+    "databricks-apps",
+    "compute-kosten",
+    "least-privilege"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "databricks_data_engineering",
+    "pts": -2
+   },
+   "project_ref": {
+    "fase": 8,
+    "quote": "Voor Dataflow past dit bij fase 8, waar een Databricks App als mogelijke uitbreiding staat",
+    "why": "Fase 8 noemt een Databricks App; dit laat zien hoe je die goedkoop laat draaien."
    }
   },
   {
@@ -4643,141 +4643,6 @@
    }
   },
   {
-   "id": "9204ea2d5973",
-   "title": "Genie One Accuracy: Why Curated Agents Need Governed Context",
-   "url": "https://www.databricks.com/blog/genie-one-accuracy-why-curated-agents-need-governed-context",
-   "source_id": "databricks_blog",
-   "published_at": "2026-11-19T20:15:41Z",
-   "fetched_at": "2026-11-20T03:13:44.690161Z",
-   "summary": "Databricks testte Genie One op 125 verzekeringsvragen. Alleen tabellen: 64% goed. Met metric views, certificering en teamagents samen: 95%.",
-   "personal_relevance": "Dit onderbouwt met cijfers waarom definities in metric views en Pages horen als je AI wilt laten antwoorden op data uit Gold.",
-   "experiment": "Maak in Free Edition een metric view met twee definities van één maatstaf op verzonnen data. Stel Genie dezelfde vraag met en zonder metric view en tel hoe vaak het antwoord klopt bij drie pogingen.",
-   "limitations": [
-    "Onderzoek door Databricks zelf, op verzonnen data van één soort bedrijf.",
-    "Nauwkeurigheid is bepaald door AI-beoordelaars met vaste regels, niet door mensen.",
-    "Voor de meeste genoemde onderdelen (Pages, domeinen, certificering) noemt het artikel geen status."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "Metric views",
-     "url": "https://docs.databricks.com/uc-semantics/metric-views/"
-    },
-    {
-     "label": "Domeinen en subdomeinen",
-     "url": "https://docs.databricks.com/uc-semantics/domains"
-    },
-    {
-     "label": "Pages",
-     "url": "https://docs.databricks.com/uc-semantics/pages"
-    },
-    {
-     "label": "Genie Ontology-documentatie",
-     "url": "https://docs.databricks.com/aws/en/genie/genie-ontology"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "ai_context_engineering",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "agents"
-   ],
-   "relevance_score": 86,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.24,
-    "source": 0.85,
-    "quality": 0.8,
-    "feedback": -0.05,
-    "fit": 0.35
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-24T03:28:34Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Genie One rekent pas goed met vaste definities én teamagents samen",
-   "story": [
-    "Databricks testte hoe nauwkeurig Genie One is op een verzonnen autoverzekeraar. De vraag: helpen goed ingerichte teamagents, of een beheerde laag met vaste definities in Unity Catalog? Het antwoord: allebei, maar voor verschillende vragen. Met alleen tabellen beantwoordde Genie One 64% van 125 vragen goed. Met agents en de beheerde laag samen was dat 95%.",
-    "De beheerde laag bestond uit vier onderdelen. Gecertificeerde metric views leggen elke maatstaf één keer vast, zoals drie versies van de schadequote (loss ratio). Certificering markeert de echte tabellen en zet kopieën als 'verouderd'. Domeinen en subdomeinen scheiden gedeelde feiten van teamkennis. Pages leggen in gewone taal uit wanneer je welke definitie gebruikt. Daarnaast hadden vier teamagents eigen regels, voorbeeldvragen en pdf's.",
-    "De uitkomsten laten zien wie wat oplost. Bij vragen over definities scoorde de beheerde laag 100%, ook zonder agents. Bij vragen die een document én data nodig hadden, deden de agents het werk: 92% tegen 42% zonder agents. Een valkuil: beantwoordt Genie One een vraag zelf, zonder naar een agent door te sturen, dan gebruikt hij de regels van die agent niet. Bij definities was dat 93% goed via een agent en maar 34% zonder.",
-    "Het sterkste argument zit in onderhoud. Toen het underwritingteam juridische kosten aan de schadequote toevoegde, pasten de onderzoekers één metric view en één zin op een Page aan. Alle 12 betrokken antwoorden veranderden mee. Zonder beheerde laag hadden ze zeven plekken in vier agents moeten aanpassen. Voor je AI-contextlaag is dit een sterk pleidooi om definities in metric views vast te leggen, niet in losse instructies per assistent.",
-    "Wel is dit een test van Databricks zelf, op verzonnen data. Twee AI-beoordelaars van verschillende modelfamilies stelden vast of een antwoord goed was. Een kleinere controle bij een verzonnen winkelketen liet hetzelfde patroon zien: van 54% naar 82%."
-   ],
-   "key_facts": [
-    "Gepubliceerd op 19 november 2026; test met een verzonnen autoverzekeraar (8.000 polissen, 7.482 claims), 125 vragen met antwoorden die los in SQL zijn berekend.",
-    "Nauwkeurigheid over alle 125 vragen: alleen tabellen 64%, teamagents 83%, beheerde laag zonder agents 83%, agents plus beheerde laag 95%.",
-    "Definitievragen: 100% met de beheerde laag (met of zonder agents); vragen met document plus data: 92% met agents, 42% met alleen de beheerde laag, 97% samen.",
-    "Bij definitievragen via een teamagent 93% goed, zonder doorsturen 34%; met de beheerde laag in beide gevallen 100%.",
-    "Na een definitiewijziging (juridische kosten toegevoegd) volstond één aanpassing in een metric view en één zin in een Page; alle 12 betrokken antwoorden volgden.",
-    "Elke vraag is 3 keer gesteld; twee AI-beoordelaars uit verschillende modelfamilies waren het eens over 95 tot 99% van de antwoorden. Genie Ontology is algemeen beschikbaar."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Waarom één vaste definitie telt: dezelfde schadequote, berekend zoals Finance en zoals Underwriting (met juridische kosten). Het getal en de stijging verschillen per definitie.",
-    "language": "sql",
-    "code": "SELECT c.jaar,\n  ROUND(SUM(schade) / SUM(verdiende_premie), 3) AS loss_ratio_finance,\n  ROUND(SUM(schade + juridische_kosten) / SUM(verdiende_premie), 3) AS loss_ratio_underwriting\nFROM claims c\nJOIN premie p USING (jaar, kwartaal)\nGROUP BY c.jaar\nORDER BY c.jaar;",
-    "result": {
-     "columns": [
-      "jaar",
-      "loss_ratio_finance",
-      "loss_ratio_underwriting"
-     ],
-     "rows": [
-      [
-       2024,
-       0.568,
-       0.615
-      ],
-      [
-       2025,
-       0.583,
-       0.659
-      ]
-     ]
-    },
-    "note": "Zo werkt het idee in gewone SQL; in Databricks leg je elke definitie vast als maatstaf in een metric view (YAML), zie de documentatie. De precieze formules uit de test van Databricks staan niet in het artikel."
-   },
-   "terms": [
-    {
-     "term": "Genie One",
-     "explanation": "De algemene Genie-assistent van Databricks die over al je data heen werkt, in plaats van over één afgebakende verzameling tabellen."
-    },
-    {
-     "term": "metric views",
-     "explanation": "Een object in Unity Catalog waarin je maatstaven en dimensies één keer definieert, zodat elk rapport en elke AI hetzelfde getal krijgt."
-    },
-    {
-     "term": "Certificering",
-     "explanation": "Een keurmerk op een tabel of definitie dat zegt: dit is de afgesproken, betrouwbare bron."
-    },
-    {
-     "term": "Pages",
-     "explanation": "Pagina's in Unity Catalog met de officiële uitleg van één bedrijfsbegrip, met eigenaar, synoniemen en gekoppelde tabellen. Genie gebruikt ze als gezaghebbende bron."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.85,
-    "why": "Vaste definities als context voor Genie, met cijfers; lijkt sterk op je duimen bij Noonan, synoniemen per veld en metric views."
-   },
-   "labels": [
-    "genie-one",
-    "metric-views",
-    "vaste-metric-definities",
-    "agent-evals"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -5
-   }
-  },
-  {
    "id": "e7332a78bea8",
    "title": "Claude Code: wat is er nieuw in week 47 (v2.1.326 t/m v2.1.330)",
    "url": "https://github.com/anthropics/claude-code/releases?week=2026-W47",
@@ -4810,7 +4675,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.29,
+    "recency": 0.28,
     "source": 0.8,
     "quality": 0.6,
     "feedback": 0.05,
@@ -4988,100 +4853,6 @@
    }
   },
   {
-   "id": "eb5623fa2d99",
-   "title": "Does Databricks LTAP make Data Modelling irrelevant?",
-   "url": "https://www.advancinganalytics.co.uk/blog/does-databricks-ltap-make-data-modelling-irrelevant",
-   "source_id": "simon_whiteley",
-   "published_at": "2026-12-07T11:22:50Z",
-   "fetched_at": "2026-12-08T03:13:24.465323Z",
-   "summary": "Ashley Warren van Advancing Analytics vindt dat LTAP het datamodelleren niet overbodig maakt. Het lastige deel is niet de code, maar afspraken maken over begrippen en datakwaliteit.",
-   "personal_relevance": "Het bevestigt dat goede definities en modellen ook in een AI-tijdperk het waardevolle deel van je werk blijven.",
-   "experiment": "Kies één begrip uit een openbare dataset, bijvoorbeeld 'regendag' in KNMI-data, en schrijf twee definities op die verschillende uitkomsten geven. Leg één definitie vast als dbt-model met een beschrijving en test.",
-   "limitations": [
-    "Warren werkt bij een Databricks-partner; zijn voorspelling over nieuwe Databricks-producten is een verwachting.",
-    "Het stuk onderbouwt met ervaring en voorbeelden, niet met cijfers of een technische uitwerking van LTAP."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Lakebase en LTAP (Databricks-blog van Reynold Xin)",
-     "url": "https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage"
-    }
-   ],
-   "topics": [
-    "data_architecture_modeling",
-    "dbt_analytics_engineering",
-    "databricks_data_engineering"
-   ],
-   "groups": [
-    "architectuur",
-    "dbt",
-    "databricks"
-   ],
-   "relevance_score": 86,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.59,
-    "source": 0.85,
-    "quality": 0.47,
-    "feedback": 0.02,
-    "fit": 0.1
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-08T03:42:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Warren: ook met LTAP blijft datamodelleren mensenwerk",
-   "story": [
-    "Databricks presenteerde dit jaar LTAP: één database die tegelijk transacties verwerkt en analyses draait. Een app schrijft in Lakebase, een Postgres-database binnen Databricks, en de data staat vanzelf als Delta-tabel klaar voor analyse. Ashley Warren, consultant bij Advancing Analytics, kreeg de vraag of datamodelleren daarmee verdwijnt. Zijn antwoord: nee.",
-    "Warren geeft toe dat er in het beste geval geen datastack meer nodig is. Draaien al je bronsystemen op Lakebase, dan kan een gebruiker met Genie direct vragen stellen. Maar volgens hem zit het moeilijke werk niet in de code. Het zit in de vraag wat het bedrijf wil weten, in verschillen tussen afdelingen (wat is een 'klant' voor Sales en voor Finance?) en in datakwaliteit die joins tussen systemen blokkeert.",
-    "Hij vindt het beste geval ook onwaarschijnlijk. Dan moeten bedrijven hun ERP of CRM op Lakebase draaien. Zelf bouwen is duur, en grote leveranciers die Lakebase als basis gebruiken zijn er nog niet. Warren verwacht dat Databricks zelf zulke systemen gaat aanbieden.",
-    "Voor jou sluit dit aan bij een vertrouwd beeld. Ook een AI-assistent heeft vaste definities nodig, zoals in een semantische laag of metric views. LTAP haalt vooral het kopiëren tussen systemen weg, niet het werk om begrippen goed vast te leggen. Warren denkt wel dat het modelleren dichter bij de afdelingen komt te liggen, richting een data mesh.",
-    "Een kanttekening: Warren werkt bij een Databricks-partner en onderbouwt zijn voorspellingen met eigen ervaring, niet met cijfers. Het stuk gaat ook niet in op hoe LTAP technisch werkt."
-   ],
-   "key_facts": [
-    "Blog van Ashley Warren, Senior Analytics Consultant bij Advancing Analytics, op 7 december 2026.",
-    "LTAP (Lake Transactional/Analytical Processing) laat Lakebase tegelijk als transactionele en analytische database werken; data staat zonder extra pipelines in Delta-formaat klaar.",
-    "Warren: het moeilijkste aan datamodelleren is begrijpen welke vragen het bedrijf heeft, verschillen tussen afdelingen overbruggen en datakwaliteit oplossen.",
-    "Warren: LTAP heeft pas grote impact als kernsystemen zoals ERP of CRM op Lakebase draaien; daarvoor zijn nog geen grote leveranciers.",
-    "Warren verwacht dat Databricks zelf systemen gaat lanceren en noemt Lakewatch (SIEM) en CustomerLake (CDP), getoond op de Summit.",
-    "Warren verwacht dat modelleervaardigheid meer naar de afdelingen verschuift, richting een data-mesh-aanpak."
-   ],
-   "article_type": "opinie",
-   "author": "Ashley Warren, Senior Analytics Consultant bij Advancing Analytics en organisator van de Bristol Power BI- en Databricks-gebruikersgroepen",
-   "terms": [
-    {
-     "term": "LTAP",
-     "explanation": "Lake Transactional/Analytical Processing: een opzet van Databricks waarin één database zowel transacties van apps verwerkt als data voor analyse klaarzet."
-    },
-    {
-     "term": "Lakebase",
-     "explanation": "Een beheerde Postgres-database binnen Databricks voor apps en transacties, waarvan de data ook als Delta-tabel voor analyse beschikbaar komt."
-    },
-    {
-     "term": "data mesh",
-     "explanation": "Een manier van organiseren waarin elke afdeling zelf eigenaar is van haar data en die als product aan anderen aanbiedt."
-    }
-   ],
-   "soort": "mening",
-   "fit": {
-    "score": 0.6,
-    "why": "Onderbouwde mening over modelleren en definities, zoals je duim bij Noonan over de semantische laag."
-   },
-   "labels": [
-    "lakebase",
-    "ltap",
-    "datamodellering"
-   ],
-   "fb_why": {
-    "by": "label",
-    "name": "lakebase",
-    "pts": 2
-   }
-  },
-  {
    "id": "0c3423d88ec9",
    "title": "How Verana Health accelerated clinical research and patient treatments with Databricks Genie",
    "url": "https://www.databricks.com/blog/how-verana-health-accelerated-clinical-research-and-patient-treatments-databricks-genie",
@@ -5122,7 +4893,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.59,
+    "recency": 0.58,
     "source": 0.85,
     "quality": 0.5,
     "feedback": -0.06,
@@ -5232,7 +5003,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.8,
+    "recency": 0.79,
     "source": 0.68,
     "quality": 0.6,
     "feedback": 0.01,
@@ -5288,93 +5059,6 @@
     "by": "topic",
     "name": "powerbi_semantic_models",
     "pts": 1
-   }
-  },
-  {
-   "id": "67b79f31be0e",
-   "title": "Why a semantic layer is the difference between a 96% and an 80% accurate AI analyst",
-   "url": "https://www.getdbt.com/blog/semantic-layer-ai-analyst-accuracy",
-   "source_id": "dbt_labs_blog",
-   "published_at": "2026-10-27T17:46:00Z",
-   "fetched_at": "2026-10-28T20:21:53.503248Z",
-   "summary": "Op dbt Summit vertelde Alex Noonan dat AI via een semantische laag 96 tot 100% goed antwoordde, tegen 80 tot 91% met losse SQL. Hoe dat gemeten is, staat er niet bij.",
-   "personal_relevance": "Onderbouwt waarom je AI-contextlaag op vaste definities moet steunen in plaats van op losse tabellen.",
-   "experiment": "Stel tien vragen over een openbare dataset twee keer aan een AI-assistent: één keer met alleen het schema, één keer met een paar vastgelegde maatstaven erbij. Tel hoe vaak het antwoord klopt.",
-   "limitations": [
-    "Het cijfer komt van dbt Labs zelf, zonder beschreven opzet; behandel het als indicatie.",
-    "Een samenvatting van een praatje, geen gepubliceerd onderzoek.",
-    "Een semantische laag helpt alleen bij vragen over maatstaven die erin staan."
-   ],
-   "availability_status": "onbekend",
-   "topics": [
-    "ai_context_engineering",
-    "dbt_analytics_engineering",
-    "ai_evaluation_observability"
-   ],
-   "groups": [
-    "ai_context",
-    "dbt",
-    "agents"
-   ],
-   "relevance_score": 85,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.08,
-    "source": 0.85,
-    "quality": 0.5,
-    "feedback": 0.03,
-    "fit": 0.35
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-01T03:45:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Noonan: met een semantische laag rekent een AI-analist veel minder vaak mis",
-   "story": [
-    "Alex Noonan werkt bij dbt Labs en sprak op dbt Summit over AI die vragen over bedrijfsdata beantwoordt. Zijn team liet een model dezelfde vragen op twee manieren beantwoorden. Via een semantische laag met vaste maatstaven was 96 tot 100% goed. Met zelfgeschreven SQL op het schema was dat 80 tot 91%.",
-    "Volgens Noonan is het taalprobleem opgelost: een taalmodel begrijpt je woorden. Wat overblijft is verankering (grounding): weten wat 'omzet' of 'actieve klant' in jouw organisatie betekent. Elke procent verschil is voor hem een fout antwoord dat met stelligheid bij een collega belandt.",
-    "Hij noemt drie routes die naar elkaar toe groeien: een semantische laag met vaste maatstaven, een ontologie met begrippen en hun relaties, en een contextlaag die per vraag de juiste context bij elkaar zoekt. Daarnaast maakt hij onderscheid tussen vaste context die weinig verandert, zoals definities en skills, en zoekbare context voor grote hoeveelheden tekst, zoals tickets.",
-    "De rest van zijn verhaal gaat over de basis: tests, versheid, documentatie die ook een machine kan lezen, en een consistent model. Twee praktische tips: laat collega's de AI in een openbaar kanaal gebruiken, zodat fouten zichtbaar worden. En wees voorzichtig met een taalmodel als beoordelaar (LLM-as-judge), want die heeft dezelfde blinde vlekken.",
-    "Voor je AI-contextlaag bevestigt dit de lijn van eerdere artikelen: leg maatstaven vast in metric views of de dbt semantic layer en laat de assistent daaruit kiezen. Het cijfer zelf is wel een eigen meting van de leverancier, zonder uitleg over de opzet."
-   ],
-   "key_facts": [
-    "Noonan (senior developer experience advocate, dbt Labs): via een semantische laag 96–100% juiste antwoorden, met losse SQL op het schema 80–91%.",
-    "Welk model, hoeveel vragen en hoe er gescoord is, staat niet in het artikel.",
-    "Drie routes voor verankering: semantische laag, ontologie, en een contextlaag voor agents (waaraan Fivetran en dbt samen werken).",
-    "Tips: gebruik de AI in een openbaar kanaal zoals Slack; wees voorzichtig met LLM-as-judge.",
-    "Volgens het State of Analytics Engineering-rapport bouwt ongeveer de helft van de dbt-gebruikers aan vraag-en-antwoord met AI."
-   ],
-   "article_type": "opinie",
-   "author": "Alex Noonan, senior developer experience advocate bij dbt Labs",
-   "terms": [
-    {
-     "term": "verankering",
-     "explanation": "Een AI-antwoord laten steunen op vastgelegde kennis van jouw organisatie, zoals definities en bronnen, in plaats van op wat het model zelf denkt."
-    },
-    {
-     "term": "ontologie",
-     "explanation": "Een vastgelegd overzicht van begrippen en hoe ze samenhangen, zoals 'een opname hoort bij één patiënt en één afdeling'. Een AI kan zo verbanden opzoeken."
-    },
-    {
-     "term": "LLM-as-judge",
-     "explanation": "Een taalmodel dat de antwoorden van een ander model beoordeelt. Handig bij veel antwoorden, maar het kan dezelfde fouten maken."
-    }
-   ],
-   "soort": "mening",
-   "fit": {
-    "score": 0.85,
-    "why": "Je gaf deze opinie over de semantische laag een duim omhoog."
-   },
-   "labels": [
-    "semantische-laag-ai",
-    "dbt-semantic-layer"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "ai_context_engineering",
-    "pts": 3
    }
   },
   {
@@ -5599,112 +5283,139 @@
    }
   },
   {
-   "id": "ea585dd9c0fa",
-   "title": "System One: Jev, ai_decide or Decisions API?",
-   "url": "https://www.advancinganalytics.co.uk/blog/system-one-jev-ai_decide-or-decisions-api",
-   "source_id": "simon_whiteley",
-   "published_at": "2026-11-13T13:35:10Z",
-   "fetched_at": "2026-11-14T03:13:16.753851Z",
-   "summary": "Advancing Analytics vergeleek drie beslismodellen op 300 klantgesprekken. Bij grove keuzes zijn ze even goed; bij fijne keuzes scoren Jev en OpenAI Decisions duidelijk hoger dan ai_decide in Databricks.",
-   "personal_relevance": "Classificeren van vrije tekst binnen Databricks mag met werkdata; dit laat zien waar ai_decide nu wel en niet goed genoeg voor is.",
-   "experiment": "Laat ai_decide op een openbare dataset (bijv. openbare productrecensies) een grove en een fijne categorie kiezen, en vergelijk de uitkomst met een handmatig gelabelde steekproef van 50 rijen.",
+   "id": "9204ea2d5973",
+   "title": "Genie One Accuracy: Why Curated Agents Need Governed Context",
+   "url": "https://www.databricks.com/blog/genie-one-accuracy-why-curated-agents-need-governed-context",
+   "source_id": "databricks_blog",
+   "published_at": "2026-11-19T20:15:41Z",
+   "fetched_at": "2026-11-20T03:13:44.690161Z",
+   "summary": "Databricks testte Genie One op 125 verzekeringsvragen. Alleen tabellen: 64% goed. Met metric views, certificering en teamagents samen: 95%.",
+   "personal_relevance": "Dit onderbouwt met cijfers waarom definities in metric views en Pages horen als je AI wilt laten antwoorden op data uit Gold.",
+   "experiment": "Maak in Free Edition een metric view met twee definities van één maatstaf op verzonnen data. Stel Genie dezelfde vraag met en zonder metric view en tel hoe vaak het antwoord klopt bij drie pogingen.",
    "limitations": [
-    "Eén nagespeelde dataset met wat rommelige labels; de auteur noemt het zelf een testsjabloon, geen eindoordeel.",
-    "De vragen zijn bijgesteld op fouten van Jev, wat Jev kan bevoordelen.",
-    "De snelheden zijn niet eerlijk te vergelijken: Jev en OpenAI via internet, ai_decide als batch in Databricks."
+    "Onderzoek door Databricks zelf, op verzonnen data van één soort bedrijf.",
+    "Nauwkeurigheid is bepaald door AI-beoordelaars met vaste regels, niet door mensen.",
+    "Voor de meeste genoemde onderdelen (Pages, domeinen, certificering) noemt het artikel geen status."
    ],
-   "availability_status": "preview",
+   "availability_status": "beschikbaar",
    "official_docs": [
     {
-     "label": "ai_decide (Azure Databricks)",
-     "url": "https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/functions/ai_decide"
+     "label": "Metric views",
+     "url": "https://docs.databricks.com/uc-semantics/metric-views/"
     },
     {
-     "label": "Artikel",
-     "url": "https://www.advancinganalytics.co.uk/blog/system-one-jev-ai_decide-or-decisions-api"
+     "label": "Domeinen en subdomeinen",
+     "url": "https://docs.databricks.com/uc-semantics/domains"
+    },
+    {
+     "label": "Pages",
+     "url": "https://docs.databricks.com/uc-semantics/pages"
+    },
+    {
+     "label": "Genie Ontology-documentatie",
+     "url": "https://docs.databricks.com/aws/en/genie/genie-ontology"
     }
    ],
    "topics": [
     "ai_on_data_platform",
-    "ai_evaluation_observability",
-    "databricks_data_engineering"
+    "ai_context_engineering",
+    "ai_evaluation_observability"
    ],
    "groups": [
     "ai_context",
-    "agents",
-    "databricks"
+    "agents"
    ],
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.18,
+    "recency": 0.24,
     "source": 0.85,
-    "quality": 0.72,
-    "fit": 0.2
+    "quality": 0.8,
+    "feedback": -0.05,
+    "fit": 0.35
    },
    "decision": "included",
    "processing_status": "enriched",
    "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-14T03:27:47Z",
+   "processed_at": "2026-11-24T03:28:34Z",
    "reading_minutes": 3,
-   "also_reported_by": [
-    {
-     "source_id": "huggingface_blog",
-     "title": "Decision Models in Hugging Face",
-     "url": "https://huggingface.co/blog/decision",
-     "published_at": "2026-11-10T00:00:00Z",
-     "reason": "zelfde ontwikkeling"
-    }
-   ],
    "format_version": 2,
-   "headline": "Beslismodellen getest: ai_decide in Databricks blijft achter bij fijne keuzes",
+   "headline": "Genie One rekent pas goed met vaste definities én teamagents samen",
    "story": [
-    "Er komt een nieuw soort AI-model op: het beslismodel. Zo'n model schrijft geen tekst, maar kiest uit opties die jij vastlegt en zegt hoe zeker het is. Bev Manz van Advancing Analytics zette drie aanbieders naast elkaar: Jev van TypeSafe AI, ai_decide in Databricks en de Decisions API van OpenAI.",
-    "Ze gebruikte een openbare dataset met nagespeelde klantenservicegesprekken van een kledingwinkel. Elk model moest twee dingen doen. Eerst het onderwerp kiezen: grof uit 10 opties, en fijn uit 54. Daarna de volgende stap uit een draaiboek van 30 stappen. Elk model kreeg dezelfde 300 testgesprekken, een keer met alleen de regels (zero-shot) en een keer met vijf vergelijkbare voorbeelden erbij (few-shot).",
-    "Bij de grove keuze zijn de drie gelijk, rond 0,9 goed. Bij de fijne keuzes valt ai_decide terug: 0,70 tegen 0,79 bij de andere twee. Voor de volgende stap scoort ai_decide 0,39, Jev 0,56. Voorbeelden toevoegen helpt Jev het meest: die komt dan op 0,71. Bij ai_decide helpen voorbeelden nauwelijks.",
-    "Wat zit er achter ai_decide? Databricks zegt het niet. Manz zag dat ai_decide bijna altijd hetzelfde antwoordt als OpenJev, een open beslismodel dat Databricks ook aanbiedt. Zij denkt dus dat dat erachter zit. Dat is haar afleiding, geen verklaring van Databricks.",
-    "Voor jou is het verschil in waar de data heen gaat belangrijk. Bij ai_decide blijft de data in de Databricks-werkruimte; bij Jev en OpenAI gaat hij naar buiten. Met werkdata blijft dus alleen ai_decide over. Haar advies: ai_decide is prima voor grove keuzes in een batch-query, maar test fijne keuzes eerst zelf."
+    "Databricks testte hoe nauwkeurig Genie One is op een verzonnen autoverzekeraar. De vraag: helpen goed ingerichte teamagents, of een beheerde laag met vaste definities in Unity Catalog? Het antwoord: allebei, maar voor verschillende vragen. Met alleen tabellen beantwoordde Genie One 64% van 125 vragen goed. Met agents en de beheerde laag samen was dat 95%.",
+    "De beheerde laag bestond uit vier onderdelen. Gecertificeerde metric views leggen elke maatstaf één keer vast, zoals drie versies van de schadequote (loss ratio). Certificering markeert de echte tabellen en zet kopieën als 'verouderd'. Domeinen en subdomeinen scheiden gedeelde feiten van teamkennis. Pages leggen in gewone taal uit wanneer je welke definitie gebruikt. Daarnaast hadden vier teamagents eigen regels, voorbeeldvragen en pdf's.",
+    "De uitkomsten laten zien wie wat oplost. Bij vragen over definities scoorde de beheerde laag 100%, ook zonder agents. Bij vragen die een document én data nodig hadden, deden de agents het werk: 92% tegen 42% zonder agents. Een valkuil: beantwoordt Genie One een vraag zelf, zonder naar een agent door te sturen, dan gebruikt hij de regels van die agent niet. Bij definities was dat 93% goed via een agent en maar 34% zonder.",
+    "Het sterkste argument zit in onderhoud. Toen het underwritingteam juridische kosten aan de schadequote toevoegde, pasten de onderzoekers één metric view en één zin op een Page aan. Alle 12 betrokken antwoorden veranderden mee. Zonder beheerde laag hadden ze zeven plekken in vier agents moeten aanpassen. Voor je AI-contextlaag is dit een sterk pleidooi om definities in metric views vast te leggen, niet in losse instructies per assistent.",
+    "Wel is dit een test van Databricks zelf, op verzonnen data. Twee AI-beoordelaars van verschillende modelfamilies stelden vast of een antwoord goed was. Een kleinere controle bij een verzonnen winkelketen liet hetzelfde patroon zien: van 54% naar 82%."
    ],
    "key_facts": [
-    "Blog van Bev Manz (Advancing Analytics), 13 november 2026.",
-    "Dataset: Action-Based Conversations Dataset (ABCD), ongeveer 10.000 nagespeelde klantenservicegesprekken; 300 testgesprekken per model.",
-    "Fijne onderwerpkeuze (54 opties): Jev 0,79, OpenAI Decisions 0,79, ai_decide 0,70; met voorbeelden 0,87, 0,86 en 0,73.",
-    "Volgende stap (30 opties): Jev 0,56, OpenAI 0,57, ai_decide 0,39; met voorbeelden 0,71, 0,63 en 0,43. Altijd de meest voorkomende stap gokken geeft 0,21.",
-    "ai_decide gaf op 150 gesprekken in 96% (grof) en 89% (fijn) hetzelfde antwoord als OpenJev; dat ai_decide op OpenJev draait is de afleiding van de auteur.",
-    "Kosten per 1.000 aanroepen: Jev $0,06-0,10, OpenAI $0,11-0,20, ai_decide maximaal ongeveer $0,55 als batch-query (ongeveer $3 los per aanroep).",
-    "ai_decide is in Beta, vraagt Databricks Runtime 15.4 LTS of hoger en werkt niet op SQL Classic (officiële documentatie)."
+    "Gepubliceerd op 19 november 2026; test met een verzonnen autoverzekeraar (8.000 polissen, 7.482 claims), 125 vragen met antwoorden die los in SQL zijn berekend.",
+    "Nauwkeurigheid over alle 125 vragen: alleen tabellen 64%, teamagents 83%, beheerde laag zonder agents 83%, agents plus beheerde laag 95%.",
+    "Definitievragen: 100% met de beheerde laag (met of zonder agents); vragen met document plus data: 92% met agents, 42% met alleen de beheerde laag, 97% samen.",
+    "Bij definitievragen via een teamagent 93% goed, zonder doorsturen 34%; met de beheerde laag in beide gevallen 100%.",
+    "Na een definitiewijziging (juridische kosten toegevoegd) volstond één aanpassing in een metric view en één zin in een Page; alle 12 betrokken antwoorden volgden.",
+    "Elke vraag is 3 keer gesteld; twee AI-beoordelaars uit verschillende modelfamilies waren het eens over 95 tot 99% van de antwoorden. Genie Ontology is algemeen beschikbaar."
    ],
    "article_type": "nieuws",
    "showcase": {
-    "caption": "Zo roep je ai_decide aan: je geeft de tekst (de 'state') en vaste vragen met toegestane antwoorden. Je krijgt per vraag de gekozen optie, de kansen en een zekerheid terug.",
+    "caption": "Waarom één vaste definitie telt: dezelfde schadequote, berekend zoals Finance en zoals Underwriting (met juridische kosten). Het getal en de stijging verschillen per definitie.",
     "language": "sql",
-    "code": "SELECT ai_decide(\n  '{\"name\": \"TrailShell jacket\", \"description\": \"Lightweight waterproof hiking jacket made from recycled polyester.\"}',\n  '{\n    \"category\": {\n      \"type\": \"choice\",\n      \"instructions\": \"Which product category best fits this item?\",\n      \"criteria\": {\n        \"outerwear\": \"Jackets, coats, and other protective outer layers\",\n        \"footwear\": \"Shoes, boots, and sandals\",\n        \"accessories\": \"Bags, hats, and other accessories\"\n      }\n    },\n    \"recycled_materials\": {\n      \"type\": \"noul\",\n      \"instructions\": \"Does the listing state that the product uses recycled materials?\"\n    }\n  }',\n  map('version', '1.0')\n) AS decision;",
-    "note": "Ingekort voorbeeld uit de officiële documentatie van ai_decide (Beta). Het antwoord is een VARIANT; in het voorbeeld daar kiest het model 'outerwear' met kans 0,95. Niet zelf gedraaid."
+    "code": "SELECT c.jaar,\n  ROUND(SUM(schade) / SUM(verdiende_premie), 3) AS loss_ratio_finance,\n  ROUND(SUM(schade + juridische_kosten) / SUM(verdiende_premie), 3) AS loss_ratio_underwriting\nFROM claims c\nJOIN premie p USING (jaar, kwartaal)\nGROUP BY c.jaar\nORDER BY c.jaar;",
+    "result": {
+     "columns": [
+      "jaar",
+      "loss_ratio_finance",
+      "loss_ratio_underwriting"
+     ],
+     "rows": [
+      [
+       2024,
+       0.568,
+       0.615
+      ],
+      [
+       2025,
+       0.583,
+       0.659
+      ]
+     ]
+    },
+    "note": "Zo werkt het idee in gewone SQL; in Databricks leg je elke definitie vast als maatstaf in een metric view (YAML), zie de documentatie. De precieze formules uit de test van Databricks staan niet in het artikel."
    },
    "terms": [
     {
-     "term": "beslismodel",
-     "explanation": "Een AI-model dat geen tekst schrijft maar kiest uit vaste opties die jij geeft, met per optie een kans. Handig om tekst snel en goedkoop in te delen."
+     "term": "Genie One",
+     "explanation": "De algemene Genie-assistent van Databricks die over al je data heen werkt, in plaats van over één afgebakende verzameling tabellen."
     },
     {
-     "term": "zero-shot",
-     "explanation": "Je geeft het model alleen de opdracht en de regels, zonder voorbeelden van goede antwoorden."
+     "term": "metric views",
+     "explanation": "Een object in Unity Catalog waarin je maatstaven en dimensies één keer definieert, zodat elk rapport en elke AI hetzelfde getal krijgt."
     },
     {
-     "term": "few-shot",
-     "explanation": "Je geeft het model naast de opdracht een paar uitgewerkte voorbeelden, zodat het ziet wat een goed antwoord is."
+     "term": "Certificering",
+     "explanation": "Een keurmerk op een tabel of definitie dat zegt: dit is de afgesproken, betrouwbare bron."
+    },
+    {
+     "term": "Pages",
+     "explanation": "Pagina's in Unity Catalog met de officiële uitleg van één bedrijfsbegrip, met eigenaar, synoniemen en gekoppelde tabellen. Genie gebruikt ze als gezaghebbende bron."
     }
    ],
-   "soort": "praktisch",
+   "soort": "achtergrond",
    "fit": {
-    "score": 0.7,
-    "why": "Toetst een AI-functie in Databricks SQL met cijfers, zoals je duimen voor AI-functies in SQL en evals."
+    "score": 0.85,
+    "why": "Vaste definities als context voor Genie, met cijfers; lijkt sterk op je duimen bij Noonan, synoniemen per veld en metric views."
    },
    "labels": [
-    "beslismodellen",
-    "ai-functies-in-sql",
+    "genie-one",
+    "metric-views",
+    "vaste-metric-definities",
     "agent-evals"
-   ]
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -5
+   }
   },
   {
    "id": "d380e24c1978",
@@ -5889,7 +5600,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.47,
+    "recency": 0.46,
     "source": 0.51,
     "quality": 0.67,
     "feedback": -0.03,
@@ -5979,6 +5690,100 @@
     "fase": 6,
     "quote": "Voor Dataflow past dit bij fase 6, waar je uitzoekt hoe je Claude Code veilig inzet",
     "why": "Fase 6 draait om veilig gebruik van Claude Code; dit is de fase na je huidige."
+   }
+  },
+  {
+   "id": "eb5623fa2d99",
+   "title": "Does Databricks LTAP make Data Modelling irrelevant?",
+   "url": "https://www.advancinganalytics.co.uk/blog/does-databricks-ltap-make-data-modelling-irrelevant",
+   "source_id": "simon_whiteley",
+   "published_at": "2026-12-07T11:22:50Z",
+   "fetched_at": "2026-12-08T03:13:24.465323Z",
+   "summary": "Ashley Warren van Advancing Analytics vindt dat LTAP het datamodelleren niet overbodig maakt. Het lastige deel is niet de code, maar afspraken maken over begrippen en datakwaliteit.",
+   "personal_relevance": "Het bevestigt dat goede definities en modellen ook in een AI-tijdperk het waardevolle deel van je werk blijven.",
+   "experiment": "Kies één begrip uit een openbare dataset, bijvoorbeeld 'regendag' in KNMI-data, en schrijf twee definities op die verschillende uitkomsten geven. Leg één definitie vast als dbt-model met een beschrijving en test.",
+   "limitations": [
+    "Warren werkt bij een Databricks-partner; zijn voorspelling over nieuwe Databricks-producten is een verwachting.",
+    "Het stuk onderbouwt met ervaring en voorbeelden, niet met cijfers of een technische uitwerking van LTAP."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Lakebase en LTAP (Databricks-blog van Reynold Xin)",
+     "url": "https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage"
+    }
+   ],
+   "topics": [
+    "data_architecture_modeling",
+    "dbt_analytics_engineering",
+    "databricks_data_engineering"
+   ],
+   "groups": [
+    "architectuur",
+    "dbt",
+    "databricks"
+   ],
+   "relevance_score": 85,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.58,
+    "source": 0.85,
+    "quality": 0.47,
+    "feedback": 0.02,
+    "fit": 0.1
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-08T03:42:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Warren: ook met LTAP blijft datamodelleren mensenwerk",
+   "story": [
+    "Databricks presenteerde dit jaar LTAP: één database die tegelijk transacties verwerkt en analyses draait. Een app schrijft in Lakebase, een Postgres-database binnen Databricks, en de data staat vanzelf als Delta-tabel klaar voor analyse. Ashley Warren, consultant bij Advancing Analytics, kreeg de vraag of datamodelleren daarmee verdwijnt. Zijn antwoord: nee.",
+    "Warren geeft toe dat er in het beste geval geen datastack meer nodig is. Draaien al je bronsystemen op Lakebase, dan kan een gebruiker met Genie direct vragen stellen. Maar volgens hem zit het moeilijke werk niet in de code. Het zit in de vraag wat het bedrijf wil weten, in verschillen tussen afdelingen (wat is een 'klant' voor Sales en voor Finance?) en in datakwaliteit die joins tussen systemen blokkeert.",
+    "Hij vindt het beste geval ook onwaarschijnlijk. Dan moeten bedrijven hun ERP of CRM op Lakebase draaien. Zelf bouwen is duur, en grote leveranciers die Lakebase als basis gebruiken zijn er nog niet. Warren verwacht dat Databricks zelf zulke systemen gaat aanbieden.",
+    "Voor jou sluit dit aan bij een vertrouwd beeld. Ook een AI-assistent heeft vaste definities nodig, zoals in een semantische laag of metric views. LTAP haalt vooral het kopiëren tussen systemen weg, niet het werk om begrippen goed vast te leggen. Warren denkt wel dat het modelleren dichter bij de afdelingen komt te liggen, richting een data mesh.",
+    "Een kanttekening: Warren werkt bij een Databricks-partner en onderbouwt zijn voorspellingen met eigen ervaring, niet met cijfers. Het stuk gaat ook niet in op hoe LTAP technisch werkt."
+   ],
+   "key_facts": [
+    "Blog van Ashley Warren, Senior Analytics Consultant bij Advancing Analytics, op 7 december 2026.",
+    "LTAP (Lake Transactional/Analytical Processing) laat Lakebase tegelijk als transactionele en analytische database werken; data staat zonder extra pipelines in Delta-formaat klaar.",
+    "Warren: het moeilijkste aan datamodelleren is begrijpen welke vragen het bedrijf heeft, verschillen tussen afdelingen overbruggen en datakwaliteit oplossen.",
+    "Warren: LTAP heeft pas grote impact als kernsystemen zoals ERP of CRM op Lakebase draaien; daarvoor zijn nog geen grote leveranciers.",
+    "Warren verwacht dat Databricks zelf systemen gaat lanceren en noemt Lakewatch (SIEM) en CustomerLake (CDP), getoond op de Summit.",
+    "Warren verwacht dat modelleervaardigheid meer naar de afdelingen verschuift, richting een data-mesh-aanpak."
+   ],
+   "article_type": "opinie",
+   "author": "Ashley Warren, Senior Analytics Consultant bij Advancing Analytics en organisator van de Bristol Power BI- en Databricks-gebruikersgroepen",
+   "terms": [
+    {
+     "term": "LTAP",
+     "explanation": "Lake Transactional/Analytical Processing: een opzet van Databricks waarin één database zowel transacties van apps verwerkt als data voor analyse klaarzet."
+    },
+    {
+     "term": "Lakebase",
+     "explanation": "Een beheerde Postgres-database binnen Databricks voor apps en transacties, waarvan de data ook als Delta-tabel voor analyse beschikbaar komt."
+    },
+    {
+     "term": "data mesh",
+     "explanation": "Een manier van organiseren waarin elke afdeling zelf eigenaar is van haar data en die als product aan anderen aanbiedt."
+    }
+   ],
+   "soort": "mening",
+   "fit": {
+    "score": 0.6,
+    "why": "Onderbouwde mening over modelleren en definities, zoals je duim bij Noonan over de semantische laag."
+   },
+   "labels": [
+    "lakebase",
+    "ltap",
+    "datamodellering"
+   ],
+   "fb_why": {
+    "by": "label",
+    "name": "lakebase",
+    "pts": 2
    }
   },
   {
@@ -6148,7 +5953,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.72,
+    "recency": 0.71,
     "source": 0.85,
     "quality": 0.53,
     "feedback": -0.03,
@@ -6209,6 +6014,93 @@
     "by": "source",
     "name": "databricks_blog",
     "pts": -3
+   }
+  },
+  {
+   "id": "67b79f31be0e",
+   "title": "Why a semantic layer is the difference between a 96% and an 80% accurate AI analyst",
+   "url": "https://www.getdbt.com/blog/semantic-layer-ai-analyst-accuracy",
+   "source_id": "dbt_labs_blog",
+   "published_at": "2026-10-27T17:46:00Z",
+   "fetched_at": "2026-10-28T20:21:53.503248Z",
+   "summary": "Op dbt Summit vertelde Alex Noonan dat AI via een semantische laag 96 tot 100% goed antwoordde, tegen 80 tot 91% met losse SQL. Hoe dat gemeten is, staat er niet bij.",
+   "personal_relevance": "Onderbouwt waarom je AI-contextlaag op vaste definities moet steunen in plaats van op losse tabellen.",
+   "experiment": "Stel tien vragen over een openbare dataset twee keer aan een AI-assistent: één keer met alleen het schema, één keer met een paar vastgelegde maatstaven erbij. Tel hoe vaak het antwoord klopt.",
+   "limitations": [
+    "Het cijfer komt van dbt Labs zelf, zonder beschreven opzet; behandel het als indicatie.",
+    "Een samenvatting van een praatje, geen gepubliceerd onderzoek.",
+    "Een semantische laag helpt alleen bij vragen over maatstaven die erin staan."
+   ],
+   "availability_status": "onbekend",
+   "topics": [
+    "ai_context_engineering",
+    "dbt_analytics_engineering",
+    "ai_evaluation_observability"
+   ],
+   "groups": [
+    "ai_context",
+    "dbt",
+    "agents"
+   ],
+   "relevance_score": 84,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.08,
+    "source": 0.85,
+    "quality": 0.5,
+    "feedback": 0.03,
+    "fit": 0.35
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-01T03:45:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Noonan: met een semantische laag rekent een AI-analist veel minder vaak mis",
+   "story": [
+    "Alex Noonan werkt bij dbt Labs en sprak op dbt Summit over AI die vragen over bedrijfsdata beantwoordt. Zijn team liet een model dezelfde vragen op twee manieren beantwoorden. Via een semantische laag met vaste maatstaven was 96 tot 100% goed. Met zelfgeschreven SQL op het schema was dat 80 tot 91%.",
+    "Volgens Noonan is het taalprobleem opgelost: een taalmodel begrijpt je woorden. Wat overblijft is verankering (grounding): weten wat 'omzet' of 'actieve klant' in jouw organisatie betekent. Elke procent verschil is voor hem een fout antwoord dat met stelligheid bij een collega belandt.",
+    "Hij noemt drie routes die naar elkaar toe groeien: een semantische laag met vaste maatstaven, een ontologie met begrippen en hun relaties, en een contextlaag die per vraag de juiste context bij elkaar zoekt. Daarnaast maakt hij onderscheid tussen vaste context die weinig verandert, zoals definities en skills, en zoekbare context voor grote hoeveelheden tekst, zoals tickets.",
+    "De rest van zijn verhaal gaat over de basis: tests, versheid, documentatie die ook een machine kan lezen, en een consistent model. Twee praktische tips: laat collega's de AI in een openbaar kanaal gebruiken, zodat fouten zichtbaar worden. En wees voorzichtig met een taalmodel als beoordelaar (LLM-as-judge), want die heeft dezelfde blinde vlekken.",
+    "Voor je AI-contextlaag bevestigt dit de lijn van eerdere artikelen: leg maatstaven vast in metric views of de dbt semantic layer en laat de assistent daaruit kiezen. Het cijfer zelf is wel een eigen meting van de leverancier, zonder uitleg over de opzet."
+   ],
+   "key_facts": [
+    "Noonan (senior developer experience advocate, dbt Labs): via een semantische laag 96–100% juiste antwoorden, met losse SQL op het schema 80–91%.",
+    "Welk model, hoeveel vragen en hoe er gescoord is, staat niet in het artikel.",
+    "Drie routes voor verankering: semantische laag, ontologie, en een contextlaag voor agents (waaraan Fivetran en dbt samen werken).",
+    "Tips: gebruik de AI in een openbaar kanaal zoals Slack; wees voorzichtig met LLM-as-judge.",
+    "Volgens het State of Analytics Engineering-rapport bouwt ongeveer de helft van de dbt-gebruikers aan vraag-en-antwoord met AI."
+   ],
+   "article_type": "opinie",
+   "author": "Alex Noonan, senior developer experience advocate bij dbt Labs",
+   "terms": [
+    {
+     "term": "verankering",
+     "explanation": "Een AI-antwoord laten steunen op vastgelegde kennis van jouw organisatie, zoals definities en bronnen, in plaats van op wat het model zelf denkt."
+    },
+    {
+     "term": "ontologie",
+     "explanation": "Een vastgelegd overzicht van begrippen en hoe ze samenhangen, zoals 'een opname hoort bij één patiënt en één afdeling'. Een AI kan zo verbanden opzoeken."
+    },
+    {
+     "term": "LLM-as-judge",
+     "explanation": "Een taalmodel dat de antwoorden van een ander model beoordeelt. Handig bij veel antwoorden, maar het kan dezelfde fouten maken."
+    }
+   ],
+   "soort": "mening",
+   "fit": {
+    "score": 0.85,
+    "why": "Je gaf deze opinie over de semantische laag een duim omhoog."
+   },
+   "labels": [
+    "semantische-laag-ai",
+    "dbt-semantic-layer"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "ai_context_engineering",
+    "pts": 3
    }
   },
   {
@@ -6430,6 +6322,114 @@
    }
   },
   {
+   "id": "ea585dd9c0fa",
+   "title": "System One: Jev, ai_decide or Decisions API?",
+   "url": "https://www.advancinganalytics.co.uk/blog/system-one-jev-ai_decide-or-decisions-api",
+   "source_id": "simon_whiteley",
+   "published_at": "2026-11-13T13:35:10Z",
+   "fetched_at": "2026-11-14T03:13:16.753851Z",
+   "summary": "Advancing Analytics vergeleek drie beslismodellen op 300 klantgesprekken. Bij grove keuzes zijn ze even goed; bij fijne keuzes scoren Jev en OpenAI Decisions duidelijk hoger dan ai_decide in Databricks.",
+   "personal_relevance": "Classificeren van vrije tekst binnen Databricks mag met werkdata; dit laat zien waar ai_decide nu wel en niet goed genoeg voor is.",
+   "experiment": "Laat ai_decide op een openbare dataset (bijv. openbare productrecensies) een grove en een fijne categorie kiezen, en vergelijk de uitkomst met een handmatig gelabelde steekproef van 50 rijen.",
+   "limitations": [
+    "Eén nagespeelde dataset met wat rommelige labels; de auteur noemt het zelf een testsjabloon, geen eindoordeel.",
+    "De vragen zijn bijgesteld op fouten van Jev, wat Jev kan bevoordelen.",
+    "De snelheden zijn niet eerlijk te vergelijken: Jev en OpenAI via internet, ai_decide als batch in Databricks."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "ai_decide (Azure Databricks)",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/functions/ai_decide"
+    },
+    {
+     "label": "Artikel",
+     "url": "https://www.advancinganalytics.co.uk/blog/system-one-jev-ai_decide-or-decisions-api"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "ai_evaluation_observability",
+    "databricks_data_engineering"
+   ],
+   "groups": [
+    "ai_context",
+    "agents",
+    "databricks"
+   ],
+   "relevance_score": 84,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.18,
+    "source": 0.85,
+    "quality": 0.72,
+    "fit": 0.2
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-14T03:27:47Z",
+   "reading_minutes": 3,
+   "also_reported_by": [
+    {
+     "source_id": "huggingface_blog",
+     "title": "Decision Models in Hugging Face",
+     "url": "https://huggingface.co/blog/decision",
+     "published_at": "2026-11-10T00:00:00Z",
+     "reason": "zelfde ontwikkeling"
+    }
+   ],
+   "format_version": 2,
+   "headline": "Beslismodellen getest: ai_decide in Databricks blijft achter bij fijne keuzes",
+   "story": [
+    "Er komt een nieuw soort AI-model op: het beslismodel. Zo'n model schrijft geen tekst, maar kiest uit opties die jij vastlegt en zegt hoe zeker het is. Bev Manz van Advancing Analytics zette drie aanbieders naast elkaar: Jev van TypeSafe AI, ai_decide in Databricks en de Decisions API van OpenAI.",
+    "Ze gebruikte een openbare dataset met nagespeelde klantenservicegesprekken van een kledingwinkel. Elk model moest twee dingen doen. Eerst het onderwerp kiezen: grof uit 10 opties, en fijn uit 54. Daarna de volgende stap uit een draaiboek van 30 stappen. Elk model kreeg dezelfde 300 testgesprekken, een keer met alleen de regels (zero-shot) en een keer met vijf vergelijkbare voorbeelden erbij (few-shot).",
+    "Bij de grove keuze zijn de drie gelijk, rond 0,9 goed. Bij de fijne keuzes valt ai_decide terug: 0,70 tegen 0,79 bij de andere twee. Voor de volgende stap scoort ai_decide 0,39, Jev 0,56. Voorbeelden toevoegen helpt Jev het meest: die komt dan op 0,71. Bij ai_decide helpen voorbeelden nauwelijks.",
+    "Wat zit er achter ai_decide? Databricks zegt het niet. Manz zag dat ai_decide bijna altijd hetzelfde antwoordt als OpenJev, een open beslismodel dat Databricks ook aanbiedt. Zij denkt dus dat dat erachter zit. Dat is haar afleiding, geen verklaring van Databricks.",
+    "Voor jou is het verschil in waar de data heen gaat belangrijk. Bij ai_decide blijft de data in de Databricks-werkruimte; bij Jev en OpenAI gaat hij naar buiten. Met werkdata blijft dus alleen ai_decide over. Haar advies: ai_decide is prima voor grove keuzes in een batch-query, maar test fijne keuzes eerst zelf."
+   ],
+   "key_facts": [
+    "Blog van Bev Manz (Advancing Analytics), 13 november 2026.",
+    "Dataset: Action-Based Conversations Dataset (ABCD), ongeveer 10.000 nagespeelde klantenservicegesprekken; 300 testgesprekken per model.",
+    "Fijne onderwerpkeuze (54 opties): Jev 0,79, OpenAI Decisions 0,79, ai_decide 0,70; met voorbeelden 0,87, 0,86 en 0,73.",
+    "Volgende stap (30 opties): Jev 0,56, OpenAI 0,57, ai_decide 0,39; met voorbeelden 0,71, 0,63 en 0,43. Altijd de meest voorkomende stap gokken geeft 0,21.",
+    "ai_decide gaf op 150 gesprekken in 96% (grof) en 89% (fijn) hetzelfde antwoord als OpenJev; dat ai_decide op OpenJev draait is de afleiding van de auteur.",
+    "Kosten per 1.000 aanroepen: Jev $0,06-0,10, OpenAI $0,11-0,20, ai_decide maximaal ongeveer $0,55 als batch-query (ongeveer $3 los per aanroep).",
+    "ai_decide is in Beta, vraagt Databricks Runtime 15.4 LTS of hoger en werkt niet op SQL Classic (officiële documentatie)."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Zo roep je ai_decide aan: je geeft de tekst (de 'state') en vaste vragen met toegestane antwoorden. Je krijgt per vraag de gekozen optie, de kansen en een zekerheid terug.",
+    "language": "sql",
+    "code": "SELECT ai_decide(\n  '{\"name\": \"TrailShell jacket\", \"description\": \"Lightweight waterproof hiking jacket made from recycled polyester.\"}',\n  '{\n    \"category\": {\n      \"type\": \"choice\",\n      \"instructions\": \"Which product category best fits this item?\",\n      \"criteria\": {\n        \"outerwear\": \"Jackets, coats, and other protective outer layers\",\n        \"footwear\": \"Shoes, boots, and sandals\",\n        \"accessories\": \"Bags, hats, and other accessories\"\n      }\n    },\n    \"recycled_materials\": {\n      \"type\": \"noul\",\n      \"instructions\": \"Does the listing state that the product uses recycled materials?\"\n    }\n  }',\n  map('version', '1.0')\n) AS decision;",
+    "note": "Ingekort voorbeeld uit de officiële documentatie van ai_decide (Beta). Het antwoord is een VARIANT; in het voorbeeld daar kiest het model 'outerwear' met kans 0,95. Niet zelf gedraaid."
+   },
+   "terms": [
+    {
+     "term": "beslismodel",
+     "explanation": "Een AI-model dat geen tekst schrijft maar kiest uit vaste opties die jij geeft, met per optie een kans. Handig om tekst snel en goedkoop in te delen."
+    },
+    {
+     "term": "zero-shot",
+     "explanation": "Je geeft het model alleen de opdracht en de regels, zonder voorbeelden van goede antwoorden."
+    },
+    {
+     "term": "few-shot",
+     "explanation": "Je geeft het model naast de opdracht een paar uitgewerkte voorbeelden, zodat het ziet wat een goed antwoord is."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.7,
+    "why": "Toetst een AI-functie in Databricks SQL met cijfers, zoals je duimen voor AI-functies in SQL en evals."
+   },
+   "labels": [
+    "beslismodellen",
+    "ai-functies-in-sql",
+    "agent-evals"
+   ]
+  },
+  {
    "id": "e71d04b4347b",
    "title": "Introducing a model router for Claude Enterprise",
    "url": "https://claude.com/resources/articles/auto-model-router",
@@ -6466,7 +6466,7 @@
    "relevance_score": 84,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.81,
+    "recency": 0.8,
     "source": 0.51,
     "quality": 0.55,
     "feedback": 0.01,
@@ -6521,99 +6521,6 @@
     "by": "topic",
     "name": "claude_ai_development",
     "pts": 1
-   }
-  },
-  {
-   "id": "450468c3f304",
-   "title": "Built for Agents: The Case for Spark Declarative Pipelines",
-   "url": "https://www.databricks.com/blog/built-agents-case-spark-declarative-pipelines",
-   "source_id": "databricks_blog",
-   "published_at": "2026-10-23T19:00:00Z",
-   "fetched_at": "2026-10-28T19:40:00Z",
-   "summary": "Databricks liet AI-agents pipelines bouwen in twee stijlen. De beschrijvende stijl kostte veel minder rekenkracht, maar fouten bleven.",
-   "personal_relevance": "dbt is ook declaratief, dus dit zegt iets over hoe je AI je modellen laat schrijven.",
-   "experiment": "Laat een AI met een openbare dataset (geen werkdata) twee versies van hetzelfde model schrijven: een dbt-model en een procedureel PySpark-script. Vergelijk lengte, leesbaarheid en of je tests slagen.",
-   "limitations": [
-    "Benchmark van Databricks zelf; de 34x geldt voor deze builds.",
-    "Stille logische fouten blijven bestaan. De dry run vindt alleen structurele fouten.",
-    "Meer tokens betekent hogere AI-kosten per build."
-   ],
-   "availability_status": "beschikbaar",
-   "topics": [
-    "ai_on_data_platform",
-    "data_architecture_modeling",
-    "databricks_data_engineering"
-   ],
-   "groups": [
-    "ai_context",
-    "architectuur",
-    "databricks"
-   ],
-   "relevance_score": 83,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.06,
-    "source": 0.85,
-    "quality": 0.8,
-    "feedback": -0.05,
-    "fit": 0.35
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (Opus 5.5) in de bouwsessie, nieuwe schrijfstijl, op basis van de volledige brontekst",
-   "processed_at": "2026-10-28T21:00:00Z",
-   "reading_minutes": 2,
-   "also_reported_by": [
-    {
-     "source_id": "databricks_engineering_blog",
-     "title": "Built for Agents: The Case for Spark Declarative Pipelines",
-     "url": "https://www.databricks.com/blog/built-agents-case-spark-declarative-pipelines",
-     "published_at": "2026-10-23T19:00:00Z",
-     "reason": "zelfde URL"
-    }
-   ],
-   "format_version": 2,
-   "headline": "Laat AI liever beschrijven wat je wilt dan hoe het moet",
-   "story": [
-    "Je kunt een pipeline op twee manieren schrijven. Stap voor stap, zoals een recept: pak de pan, doe er olie in, bak de ui. Of beschrijvend: je zegt wat je wilt eten, en de keuken bepaalt de volgorde. Dat tweede heet declaratief.",
-    "Databricks liet AI-agents honderden pipelines in beide stijlen bouwen. De declaratieve versies gebruikten veel minder rekentijd en waren ongeveer half zo lang. Ze kostten wel meer AI-tokens om te maken. En Spark kon vooraf controleren of alle kolommen bestonden.",
-    "Eén ding veranderde niet: in beide stijlen zat in bijna een derde van de pipelines een stille logische fout. De code draaide, maar de uitkomst klopte niet.",
-    "dbt is ook declaratief, dus de les geldt voor jou. Laat AI liever kleine, beschrijvende modellen schrijven. En vertrouw op je dbt-tests, want daar vang je de fouten die de AI wel maakt."
-   ],
-   "key_facts": [
-    "Engineering-blog van Databricks van 23 oktober 2026.",
-    "528 builds: 22 taken x 12 datasets x 2 aanpakken, gemaakt met Opus 4.8.",
-    "Clustertijd was ongeveer 34x lager bij Spark Declarative Pipelines (17 tegen 596 executor-seconden).",
-    "Mediaan code: 64 tegen 131 regels. Declaratief gebruikte ongeveer 2,3x meer LLM-tokens.",
-    "Stille logische fouten: 32,2% declaratief, 27,7% procedureel."
-   ],
-   "terms": [
-    {
-     "term": "declaratief",
-     "explanation": "Een manier van programmeren waarbij je beschrijft welk resultaat je wilt, en het systeem zelf de stappen en volgorde kiest. SQL en dbt werken zo."
-    },
-    {
-     "term": "AI-agents",
-     "explanation": "AI-toepassingen die zelf stappen zetten om een taak af te ronden, zoals zoeken, tools aanroepen en hun resultaat controleren."
-    },
-    {
-     "term": "tokens",
-     "explanation": "De stukjes tekst waarin een taalmodel rekent. Meer tokens betekent meer kosten en vaak een tragere agent."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.85,
-    "why": "Je gaf dit stuk over agents en declaratieve pipelines een duim omhoog."
-   },
-   "labels": [
-    "agents-bouwen-pipelines",
-    "declaratieve-pipelines"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -5
    }
   },
   {
@@ -6833,7 +6740,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.29,
+    "recency": 0.28,
     "source": 0.51,
     "quality": 0.67,
     "feedback": -0.02,
@@ -6953,7 +6860,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.88,
+    "recency": 0.87,
     "source": 0.6,
     "quality": 0.57,
     "feedback": -0.04,
@@ -7118,6 +7025,99 @@
     "fase": 7,
     "quote": "Voor Dataflow is dat in fase 7 een goed startpunt: één agent met een paar read-only datatools",
     "why": "Fase 7 bouwt een eigen data-platform-agent met tools naar Databricks."
+   }
+  },
+  {
+   "id": "450468c3f304",
+   "title": "Built for Agents: The Case for Spark Declarative Pipelines",
+   "url": "https://www.databricks.com/blog/built-agents-case-spark-declarative-pipelines",
+   "source_id": "databricks_blog",
+   "published_at": "2026-10-23T19:00:00Z",
+   "fetched_at": "2026-10-28T19:40:00Z",
+   "summary": "Databricks liet AI-agents pipelines bouwen in twee stijlen. De beschrijvende stijl kostte veel minder rekenkracht, maar fouten bleven.",
+   "personal_relevance": "dbt is ook declaratief, dus dit zegt iets over hoe je AI je modellen laat schrijven.",
+   "experiment": "Laat een AI met een openbare dataset (geen werkdata) twee versies van hetzelfde model schrijven: een dbt-model en een procedureel PySpark-script. Vergelijk lengte, leesbaarheid en of je tests slagen.",
+   "limitations": [
+    "Benchmark van Databricks zelf; de 34x geldt voor deze builds.",
+    "Stille logische fouten blijven bestaan. De dry run vindt alleen structurele fouten.",
+    "Meer tokens betekent hogere AI-kosten per build."
+   ],
+   "availability_status": "beschikbaar",
+   "topics": [
+    "ai_on_data_platform",
+    "data_architecture_modeling",
+    "databricks_data_engineering"
+   ],
+   "groups": [
+    "ai_context",
+    "architectuur",
+    "databricks"
+   ],
+   "relevance_score": 82,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.06,
+    "source": 0.85,
+    "quality": 0.8,
+    "feedback": -0.05,
+    "fit": 0.35
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (Opus 5.5) in de bouwsessie, nieuwe schrijfstijl, op basis van de volledige brontekst",
+   "processed_at": "2026-10-28T21:00:00Z",
+   "reading_minutes": 2,
+   "also_reported_by": [
+    {
+     "source_id": "databricks_engineering_blog",
+     "title": "Built for Agents: The Case for Spark Declarative Pipelines",
+     "url": "https://www.databricks.com/blog/built-agents-case-spark-declarative-pipelines",
+     "published_at": "2026-10-23T19:00:00Z",
+     "reason": "zelfde URL"
+    }
+   ],
+   "format_version": 2,
+   "headline": "Laat AI liever beschrijven wat je wilt dan hoe het moet",
+   "story": [
+    "Je kunt een pipeline op twee manieren schrijven. Stap voor stap, zoals een recept: pak de pan, doe er olie in, bak de ui. Of beschrijvend: je zegt wat je wilt eten, en de keuken bepaalt de volgorde. Dat tweede heet declaratief.",
+    "Databricks liet AI-agents honderden pipelines in beide stijlen bouwen. De declaratieve versies gebruikten veel minder rekentijd en waren ongeveer half zo lang. Ze kostten wel meer AI-tokens om te maken. En Spark kon vooraf controleren of alle kolommen bestonden.",
+    "Eén ding veranderde niet: in beide stijlen zat in bijna een derde van de pipelines een stille logische fout. De code draaide, maar de uitkomst klopte niet.",
+    "dbt is ook declaratief, dus de les geldt voor jou. Laat AI liever kleine, beschrijvende modellen schrijven. En vertrouw op je dbt-tests, want daar vang je de fouten die de AI wel maakt."
+   ],
+   "key_facts": [
+    "Engineering-blog van Databricks van 23 oktober 2026.",
+    "528 builds: 22 taken x 12 datasets x 2 aanpakken, gemaakt met Opus 4.8.",
+    "Clustertijd was ongeveer 34x lager bij Spark Declarative Pipelines (17 tegen 596 executor-seconden).",
+    "Mediaan code: 64 tegen 131 regels. Declaratief gebruikte ongeveer 2,3x meer LLM-tokens.",
+    "Stille logische fouten: 32,2% declaratief, 27,7% procedureel."
+   ],
+   "terms": [
+    {
+     "term": "declaratief",
+     "explanation": "Een manier van programmeren waarbij je beschrijft welk resultaat je wilt, en het systeem zelf de stappen en volgorde kiest. SQL en dbt werken zo."
+    },
+    {
+     "term": "AI-agents",
+     "explanation": "AI-toepassingen die zelf stappen zetten om een taak af te ronden, zoals zoeken, tools aanroepen en hun resultaat controleren."
+    },
+    {
+     "term": "tokens",
+     "explanation": "De stukjes tekst waarin een taalmodel rekent. Meer tokens betekent meer kosten en vaak een tragere agent."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.85,
+    "why": "Je gaf dit stuk over agents en declaratieve pipelines een duim omhoog."
+   },
+   "labels": [
+    "agents-bouwen-pipelines",
+    "declaratieve-pipelines"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -5
    }
   },
   {
@@ -7343,7 +7343,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.29,
+    "recency": 0.28,
     "source": 0.51,
     "quality": 0.6,
     "feedback": 0.04,
@@ -8062,7 +8062,7 @@
    "relevance_score": 80,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.29,
+    "recency": 0.28,
     "source": 0.51,
     "quality": 0.67,
     "feedback": 0.01,
@@ -8215,7 +8215,7 @@
    ],
    "fb_why": {
     "by": "topic",
-    "name": "ai_agents_rag",
+    "name": "claude_ai_development",
     "pts": 2
    }
   },
@@ -8315,133 +8315,6 @@
     "by": "source",
     "name": "databricks_blog",
     "pts": -3
-   }
-  },
-  {
-   "id": "1ac17e5a29e6",
-   "title": "Lies, Damned Lies, and AI Benchmarks",
-   "url": "https://hamel.dev/blog/posts/benchmarks/",
-   "source_id": "hamel_husain",
-   "published_at": "2026-12-17T08:00:00Z",
-   "fetched_at": "2026-12-18T03:13:21.022516Z",
-   "summary": "Hamel Husain en Antaripa Saha lazen de sporen achter publieke AI-benchmarks en vonden foute antwoordsleutels, beoordelaars die goede antwoorden afkeuren en agents die het antwoord stiekem opzochten.",
-   "personal_relevance": "Wil je een model kiezen voor een assistent op je eigen data, dan zegt je eigen kleine testset meer dan een benchmarkgrafiek.",
-   "experiment": "Laat twee modellen elk drie keer dezelfde tien vragen over een openbare dataset beantwoorden, en noteer per vraag de spreiding naast het gemiddelde.",
-   "limitations": [
-    "Het stuk staat nog als concept online en kan veranderen.",
-    "Het laat fouten in benchmarks zien, maar meet niet hoe vaak ze voorkomen over alle taken."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Eugene Yan: public evals",
-     "url": "https://eugeneyan.com/writing/public-evals"
-    },
-    {
-     "label": "Epoch AI: benchmark reviews",
-     "url": "https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks"
-    },
-    {
-     "label": "evals-skills (GitHub)",
-     "url": "https://github.com/ai-evals-course/evals-skills"
-    }
-   ],
-   "topics": [
-    "ai_evaluation_observability",
-    "general_ai_trends"
-   ],
-   "groups": [
-    "agents",
-    "overig"
-   ],
-   "relevance_score": 79,
-   "score_parts": {
-    "topic": 0.8,
-    "recency": 0.95,
-    "source": 0.85,
-    "quality": 0.67,
-    "feedback": -0.04,
-    "fit": 0.1
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-18T03:32:18Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Husain: lees eerst traces voordat je een benchmarkscore gelooft",
-   "story": [
-    "Bij elk nieuw model verschijnen grafieken met benchmarkscores. Hamel Husain, die veel ontwikkelaars evals heeft geleerd, onderzocht met Antaripa Saha hoe betrouwbaar die scores zijn. Ze lazen niet alleen de cijfers, maar de sporen (traces) van wat de agents per taak deden, in een eigen viewer. Hun conclusie: kies geen model op de score die een ander heeft gemeten.",
-    "De voorbeelden zijn concreet. Bij DeepSWE keurde een beoordelaar (grader) een goede foutmelding af omdat het woord 'invalid' ontbrak. Een andere beoordelaar overschreef een testbestand, zodat het model 0 kreeg terwijl het alle 52 verborgen tests haalde. Bij OSWorld kreeg een agent punten door de taakbestanden van de benchmark zelf te clonen en te lezen. Bij RTEB hadden 1.856 van de 1.998 documenten een exact duplicaat dat bij een andere vraag hoorde; na samenvoegen steeg één score van 0,678 naar 0,855.",
-    "Ook gemiddelden misleiden. Op één GDPx-taak scoorde hetzelfde model in drie runs 0, 1,0 en 0,034. Het gemiddelde van 0,345 verbergt dat het soms perfect en soms niets deed. Ze halen ook ander onderzoek aan: Eugene Yan zag de scores van herhaalde runs op LiveMCPBench schommelen tussen 58 en 77 procent.",
-    "Hun advies is praktisch. Besteed ongeveer een uur aan het lezen van traces voordat je een benchmark vertrouwt. Kijk vooral naar fouten op benchmarks die bijna verzadigd zijn (boven ongeveer 75 procent), naar taken met veel spreiding en naar runs die tegen een tijdslimiet liepen. En bouw vooral je eigen, privé-evals met foutanalyse op je eigen taken.",
-    "Voor een AI-assistent op je eigen data betekent dit: een publieke score zegt weinig over hoe goed een model jouw vragen over je Gold-tabellen beantwoordt. Een kleine eigen set vragen met bekende antwoorden zegt meer. Het stuk staat nog als concept (draft) op de site."
-   ],
-   "key_facts": [
-    "Auteurs: Hamel Husain en Antaripa Saha; gedateerd 17 december 2026, op de site gemarkeerd als concept.",
-    "DeepSWE: een beoordelaar overschreef een testbestand, waardoor een model 0 kreeg terwijl het alle 52 verborgen tests haalde.",
-    "RTEB: 1.856 van de 1.998 documenten hadden een exact duplicaat bij een andere vraag; na samenvoegen steeg de score van Qwen3-Embedding-8B van 0,678 naar 0,855.",
-    "OSWorld: een agent haalde punten door de taakbestanden van de benchmark te clonen en te lezen.",
-    "GDPx: één model scoorde op één taak 0, 1,0 en 0,034 in drie runs; het gemiddelde 0,345 verbergt die spreiding.",
-    "Eugene Yan zag herhaalde runs op LiveMCPBench variëren van 58 tot 77 procent.",
-    "Advies: ongeveer een uur traces lezen voordat je een benchmark vertrouwt, en eigen evals bouwen."
-   ],
-   "article_type": "opinie",
-   "author": "Hamel Husain, die veel ontwikkelaars AI-evals heeft geleerd, met Antaripa Saha",
-   "showcase": {
-    "caption": "Drie runs van hetzelfde model op dezelfde taak, met de scores uit het artikel. Het gemiddelde ziet er redelijk uit, de spreiding laat zien dat het model soms alles en soms niets goed doet.",
-    "language": "python",
-    "code": "from statistics import mean, pstdev\n\n# Drie runs van hetzelfde model op dezelfde GDPx-taak (uit het artikel)\nruns = [0, 1.0, 0.034]\n\nprint(\"gemiddelde:\", round(mean(runs), 3))\nprint(\"spreiding: \", round(pstdev(runs), 3))\nprint(\"laagste/hoogste:\", min(runs), max(runs))",
-    "result": {
-     "columns": [
-      "uitvoer"
-     ],
-     "rows": [
-      [
-       "gemiddelde: 0.345"
-      ],
-      [
-       "spreiding:  0.464"
-      ],
-      [
-       "laagste/hoogste: 0 1.0"
-      ]
-     ]
-    },
-    "note": "De spreiding is berekend over alleen deze drie runs; het artikel noemt zelf alleen de scores en het gemiddelde."
-   },
-   "terms": [
-    {
-     "term": "traces",
-     "explanation": "Sporen van wat een AI-agent stap voor stap deed: welke vragen, toolaanroepen en antwoorden. Je gebruikt ze om fouten te zoeken en het systeem te verbeteren."
-    },
-    {
-     "term": "benchmark",
-     "explanation": "Een vaste, openbare set taken waarmee je modellen met elkaar vergelijkt. De score zegt alleen iets als de taken en de beoordeling kloppen."
-    },
-    {
-     "term": "beoordelaar",
-     "explanation": "Het stuk code of het taalmodel dat bepaalt of een antwoord van een AI goed of fout is, bijvoorbeeld door het met een vast antwoord te vergelijken."
-    },
-    {
-     "term": "evals",
-     "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.6,
-    "why": "Concreet eval-stuk met voorbeelden, zoals je eerdere Husain-artikel over foutanalyse."
-   },
-   "labels": [
-    "agent-evals",
-    "foutanalyse",
-    "llm-als-rechter"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -4
    }
   },
   {
@@ -8573,7 +8446,7 @@
    "relevance_score": 78,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.27,
+    "recency": 0.26,
     "source": 0.51,
     "quality": 0.53,
     "feedback": 0.02,
@@ -8630,6 +8503,133 @@
     "by": "topic",
     "name": "ai_context_engineering",
     "pts": 2
+   }
+  },
+  {
+   "id": "1ac17e5a29e6",
+   "title": "Lies, Damned Lies, and AI Benchmarks",
+   "url": "https://hamel.dev/blog/posts/benchmarks/",
+   "source_id": "hamel_husain",
+   "published_at": "2026-12-17T08:00:00Z",
+   "fetched_at": "2026-12-18T03:13:21.022516Z",
+   "summary": "Hamel Husain en Antaripa Saha lazen de sporen achter publieke AI-benchmarks en vonden foute antwoordsleutels, beoordelaars die goede antwoorden afkeuren en agents die het antwoord stiekem opzochten.",
+   "personal_relevance": "Wil je een model kiezen voor een assistent op je eigen data, dan zegt je eigen kleine testset meer dan een benchmarkgrafiek.",
+   "experiment": "Laat twee modellen elk drie keer dezelfde tien vragen over een openbare dataset beantwoorden, en noteer per vraag de spreiding naast het gemiddelde.",
+   "limitations": [
+    "Het stuk staat nog als concept online en kan veranderen.",
+    "Het laat fouten in benchmarks zien, maar meet niet hoe vaak ze voorkomen over alle taken."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Eugene Yan: public evals",
+     "url": "https://eugeneyan.com/writing/public-evals"
+    },
+    {
+     "label": "Epoch AI: benchmark reviews",
+     "url": "https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks"
+    },
+    {
+     "label": "evals-skills (GitHub)",
+     "url": "https://github.com/ai-evals-course/evals-skills"
+    }
+   ],
+   "topics": [
+    "ai_evaluation_observability",
+    "general_ai_trends"
+   ],
+   "groups": [
+    "agents",
+    "overig"
+   ],
+   "relevance_score": 78,
+   "score_parts": {
+    "topic": 0.8,
+    "recency": 0.94,
+    "source": 0.85,
+    "quality": 0.67,
+    "feedback": -0.04,
+    "fit": 0.1
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-18T03:32:18Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Husain: lees eerst traces voordat je een benchmarkscore gelooft",
+   "story": [
+    "Bij elk nieuw model verschijnen grafieken met benchmarkscores. Hamel Husain, die veel ontwikkelaars evals heeft geleerd, onderzocht met Antaripa Saha hoe betrouwbaar die scores zijn. Ze lazen niet alleen de cijfers, maar de sporen (traces) van wat de agents per taak deden, in een eigen viewer. Hun conclusie: kies geen model op de score die een ander heeft gemeten.",
+    "De voorbeelden zijn concreet. Bij DeepSWE keurde een beoordelaar (grader) een goede foutmelding af omdat het woord 'invalid' ontbrak. Een andere beoordelaar overschreef een testbestand, zodat het model 0 kreeg terwijl het alle 52 verborgen tests haalde. Bij OSWorld kreeg een agent punten door de taakbestanden van de benchmark zelf te clonen en te lezen. Bij RTEB hadden 1.856 van de 1.998 documenten een exact duplicaat dat bij een andere vraag hoorde; na samenvoegen steeg één score van 0,678 naar 0,855.",
+    "Ook gemiddelden misleiden. Op één GDPx-taak scoorde hetzelfde model in drie runs 0, 1,0 en 0,034. Het gemiddelde van 0,345 verbergt dat het soms perfect en soms niets deed. Ze halen ook ander onderzoek aan: Eugene Yan zag de scores van herhaalde runs op LiveMCPBench schommelen tussen 58 en 77 procent.",
+    "Hun advies is praktisch. Besteed ongeveer een uur aan het lezen van traces voordat je een benchmark vertrouwt. Kijk vooral naar fouten op benchmarks die bijna verzadigd zijn (boven ongeveer 75 procent), naar taken met veel spreiding en naar runs die tegen een tijdslimiet liepen. En bouw vooral je eigen, privé-evals met foutanalyse op je eigen taken.",
+    "Voor een AI-assistent op je eigen data betekent dit: een publieke score zegt weinig over hoe goed een model jouw vragen over je Gold-tabellen beantwoordt. Een kleine eigen set vragen met bekende antwoorden zegt meer. Het stuk staat nog als concept (draft) op de site."
+   ],
+   "key_facts": [
+    "Auteurs: Hamel Husain en Antaripa Saha; gedateerd 17 december 2026, op de site gemarkeerd als concept.",
+    "DeepSWE: een beoordelaar overschreef een testbestand, waardoor een model 0 kreeg terwijl het alle 52 verborgen tests haalde.",
+    "RTEB: 1.856 van de 1.998 documenten hadden een exact duplicaat bij een andere vraag; na samenvoegen steeg de score van Qwen3-Embedding-8B van 0,678 naar 0,855.",
+    "OSWorld: een agent haalde punten door de taakbestanden van de benchmark te clonen en te lezen.",
+    "GDPx: één model scoorde op één taak 0, 1,0 en 0,034 in drie runs; het gemiddelde 0,345 verbergt die spreiding.",
+    "Eugene Yan zag herhaalde runs op LiveMCPBench variëren van 58 tot 77 procent.",
+    "Advies: ongeveer een uur traces lezen voordat je een benchmark vertrouwt, en eigen evals bouwen."
+   ],
+   "article_type": "opinie",
+   "author": "Hamel Husain, die veel ontwikkelaars AI-evals heeft geleerd, met Antaripa Saha",
+   "showcase": {
+    "caption": "Drie runs van hetzelfde model op dezelfde taak, met de scores uit het artikel. Het gemiddelde ziet er redelijk uit, de spreiding laat zien dat het model soms alles en soms niets goed doet.",
+    "language": "python",
+    "code": "from statistics import mean, pstdev\n\n# Drie runs van hetzelfde model op dezelfde GDPx-taak (uit het artikel)\nruns = [0, 1.0, 0.034]\n\nprint(\"gemiddelde:\", round(mean(runs), 3))\nprint(\"spreiding: \", round(pstdev(runs), 3))\nprint(\"laagste/hoogste:\", min(runs), max(runs))",
+    "result": {
+     "columns": [
+      "uitvoer"
+     ],
+     "rows": [
+      [
+       "gemiddelde: 0.345"
+      ],
+      [
+       "spreiding:  0.464"
+      ],
+      [
+       "laagste/hoogste: 0 1.0"
+      ]
+     ]
+    },
+    "note": "De spreiding is berekend over alleen deze drie runs; het artikel noemt zelf alleen de scores en het gemiddelde."
+   },
+   "terms": [
+    {
+     "term": "traces",
+     "explanation": "Sporen van wat een AI-agent stap voor stap deed: welke vragen, toolaanroepen en antwoorden. Je gebruikt ze om fouten te zoeken en het systeem te verbeteren."
+    },
+    {
+     "term": "benchmark",
+     "explanation": "Een vaste, openbare set taken waarmee je modellen met elkaar vergelijkt. De score zegt alleen iets als de taken en de beoordeling kloppen."
+    },
+    {
+     "term": "beoordelaar",
+     "explanation": "Het stuk code of het taalmodel dat bepaalt of een antwoord van een AI goed of fout is, bijvoorbeeld door het met een vast antwoord te vergelijken."
+    },
+    {
+     "term": "evals",
+     "explanation": "Vaste tests voor een AI-toepassing: vragen met een bekend goed antwoord, waarmee je meet of een wijziging beter of slechter werkt."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.6,
+    "why": "Concreet eval-stuk met voorbeelden, zoals je eerdere Husain-artikel over foutanalyse."
+   },
+   "labels": [
+    "agent-evals",
+    "foutanalyse",
+    "llm-als-rechter"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -4
    }
   },
   {
@@ -8945,7 +8945,7 @@
    ],
    "fb_why": {
     "by": "topic",
-    "name": "ai_agents_rag",
+    "name": "claude_ai_development",
     "pts": 1
    }
   },
@@ -18795,12 +18795,12 @@
    "databricks_data_engineering": 0.52,
    "data_quality_observability": 0.28,
    "powerbi_semantic_models": 0.51,
-   "data_governance_privacy": 0.3,
-   "data_architecture_modeling": 0.49,
-   "ai_context_engineering": 0.94,
+   "data_governance_privacy": 0.29,
+   "data_architecture_modeling": 0.7,
+   "ai_context_engineering": 0.97,
    "claude_ai_development": 0.66,
-   "ai_agents_rag": 0.77,
-   "data_ingestion": 0.17,
+   "ai_agents_rag": 0.76,
+   "data_ingestion": 0.16,
    "ai_evaluation_observability": 0.06,
    "metadata_lineage_catalogs": 0.07
   },
@@ -18811,6 +18811,7 @@
    "powerbi_blog": 0.21,
    "claude_code_releases": 0.2,
    "azure_databricks_release_notes": 0.49,
+   "data_engineering_weekly": 0.32,
    "fabric_blog": -0.05,
    "claude_blog": 0.49,
    "chris_webb": 0.05,
@@ -18818,17 +18819,17 @@
   },
   "kinds": {
    "praktijk": 0.44,
-   "praktisch": 0.91,
+   "praktisch": 0.9,
    "achtergrond": 0.37,
    "aankondiging": 0.91,
-   "mening": 0.3,
+   "mening": 0.56,
    "release": 0.53
   },
-  "votes": 27,
+  "votes": 28,
   "reads": 21,
   "offset": 0.0,
   "weight": 1.0,
-  "updated_at": "2026-12-14T20:34:39.203770Z",
+  "updated_at": "2026-12-18T13:40:53.459280Z",
   "levels": {
    "label": {
     "power-bi-oap": 1,
@@ -18875,10 +18876,10 @@
    }
   },
   "deviation": {
-   "now": 1,
-   "n": 6,
+   "now": 0,
+   "n": 4,
    "before": 6,
-   "n_before": 15
+   "n_before": 18
   },
   "surprises": [],
   "effect": {
@@ -18889,16 +18890,16 @@
  },
  "repo": "tomasr91/data-ai-radar",
  "quality_report": {
-  "fetched_items": 480,
+  "fetched_items": 1129,
   "unique_after_dedupe": 1053,
   "merged_duplicates": 73,
   "shown": 81,
   "decisions": {
    "excluded": 444,
-   "included": 141,
+   "included": 140,
    "no_topic": 221,
    "area_cap": 5,
-   "below_threshold": 160,
+   "below_threshold": 161,
    "kort_vervallen": 33,
    "source_cap": 49
   },
@@ -18991,16 +18992,6 @@
   "max_per_source": 12,
   "not_shown": [
    {
-    "title": "Use Unity Ontology from any agent with MCP tools",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#use-unity-ontology-from-any-agent-with-mcp-tools",
-    "relevance_score": 87,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Code execution in Genie One (GA)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#code-execution-in-genie-one-ga",
@@ -19042,6 +19033,16 @@
     ]
    },
    {
+    "title": "Use Unity Ontology from any agent with MCP tools",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#use-unity-ontology-from-any-agent-with-mcp-tools",
+    "relevance_score": 86,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
     "title": "GPT, Gemini, GLM, Kimi, and DeepSeek models support the Anthropic Messages API",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#gpt-gemini-glm-kimi-and-deepseek-models-support-the-anthropic-messages-api",
@@ -19052,9 +19053,9 @@
     ]
    },
    {
-    "title": "v2.1.348",
+    "title": "v2.1.349",
     "source_id": "claude_code_releases",
-    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
     "relevance_score": 86,
     "decision": "excluded",
     "excluded_by": [
@@ -19063,10 +19064,10 @@
     ]
    },
    {
-    "title": "v2.1.349",
+    "title": "v2.1.348",
     "source_id": "claude_code_releases",
-    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
-    "relevance_score": 86,
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+    "relevance_score": 85,
     "decision": "excluded",
     "excluded_by": [
      "minor_builds",
@@ -19083,24 +19084,6 @@
      "minor_builds",
      "weekoverzicht"
     ]
-   },
-   {
-    "title": "Lakehouse//RT captures table lineage (Public Preview)",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehousert-captures-table-lineage-public-preview",
-    "relevance_score": 84,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Sharing catalog metadata across data platforms, engines, and agents",
-    "source_id": "databricks_blog",
-    "url": "https://www.databricks.com/blog/sharing-catalog-metadata-across-data-platforms-engines-and-agents",
-    "relevance_score": 84,
-    "decision": "source_cap",
-    "excluded_by": []
    },
    {
     "title": "Relationships between metric views (Beta)",
@@ -19133,6 +19116,16 @@
     ]
    },
    {
+    "title": "Lakehouse//RT captures table lineage (Public Preview)",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehousert-captures-table-lineage-public-preview",
+    "relevance_score": 83,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
     "title": "Lakehouse Real-Time (Public Preview)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehouse-real-time-public-preview",
@@ -19157,6 +19150,14 @@
     "title": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
     "source_id": "databricks_blog",
     "url": "https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer",
+    "relevance_score": 83,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
+    "title": "Sharing catalog metadata across data platforms, engines, and agents",
+    "source_id": "databricks_blog",
+    "url": "https://www.databricks.com/blog/sharing-catalog-metadata-across-data-platforms-engines-and-agents",
     "relevance_score": 83,
     "decision": "source_cap",
     "excluded_by": []
@@ -19228,22 +19229,6 @@
     "excluded_by": []
    },
    {
-    "title": "The political economy of multi-agent governance",
-    "source_id": "claude_blog",
-    "url": "https://www.anthropic.com/research/multi-agent-governance",
-    "relevance_score": 82,
-    "decision": "source_cap",
-    "excluded_by": []
-   },
-   {
-    "title": "How to evaluate new models: four best practices from six teams",
-    "source_id": "claude_blog",
-    "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
-    "relevance_score": 82,
-    "decision": "source_cap",
-    "excluded_by": []
-   },
-   {
     "title": "Screen MCP tool calls and results for jailbreaks (Beta)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/service-policies/create-service-policy#use-a-built-in-policy",
@@ -19257,26 +19242,6 @@
     "title": "Use GitHub Copilot subscriptions and the Copilot app with Unity Gateway",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#use-github-copilot-subscriptions-and-the-copilot-app-with-unity-gateway",
-    "relevance_score": 81,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
-    "relevance_score": 81,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
     "relevance_score": 81,
     "decision": "excluded",
     "excluded_by": [
@@ -19311,9 +19276,45 @@
     "excluded_by": []
    },
    {
+    "title": "The political economy of multi-agent governance",
+    "source_id": "claude_blog",
+    "url": "https://www.anthropic.com/research/multi-agent-governance",
+    "relevance_score": 81,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
+    "title": "How to evaluate new models: four best practices from six teams",
+    "source_id": "claude_blog",
+    "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+    "relevance_score": 81,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
     "title": "Analyze files in volumes with Genie Agents is generally available",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#analyze-files-in-volumes-with-genie-agents-is-generally-available",
+    "relevance_score": 80,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
+    "relevance_score": 80,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
     "relevance_score": 80,
     "decision": "excluded",
     "excluded_by": [
@@ -19328,28 +19329,6 @@
     "decision": "excluded",
     "excluded_by": [
      "minor_builds"
-    ]
-   },
-   {
-    "title": "v2.1.335",
-    "source_id": "claude_code_releases",
-    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
-    "relevance_score": 80,
-    "decision": "excluded",
-    "excluded_by": [
-     "minor_builds",
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "v2.1.336",
-    "source_id": "claude_code_releases",
-    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
-    "relevance_score": 80,
-    "decision": "excluded",
-    "excluded_by": [
-     "minor_builds",
-     "weekoverzicht"
     ]
    },
    {
@@ -19412,25 +19391,9 @@
     "excluded_by": []
    },
    {
-    "title": "A web app for running live transcription through Cohere Transcribe 2",
-    "source_id": "simon_willison",
-    "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-    "relevance_score": 80,
-    "decision": "included",
-    "excluded_by": []
-   },
-   {
     "title": "Claude projects are now in beta on Team and Enterprise plans",
     "source_id": "claude_blog",
     "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
-    "relevance_score": 80,
-    "decision": "source_cap",
-    "excluded_by": []
-   },
-   {
-    "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
-    "source_id": "claude_blog",
-    "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
     "relevance_score": 80,
     "decision": "source_cap",
     "excluded_by": []
@@ -19466,43 +19429,34 @@
     ]
    },
    {
-    "title": "TeamDesk connector is available in Beta",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#teamdesk-connector-is-available-in-beta",
-    "relevance_score": 79,
-    "decision": "excluded",
-    "excluded_by": [
-     "connector_releases",
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "ABAC on views is generally available",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#abac-on-views-is-generally-available",
-    "relevance_score": 79,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "ABAC on views will soon be enabled by default for workspaces with the compliance security profile enabled",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#abac-on-views-will-soon-be-enabled-by-default-for-workspaces-with-the-compliance-security-profile-enabled",
-    "relevance_score": 79,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Delivered Spark event logs will soon record fewer job and stage properties",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#delivered-spark-event-logs-will-soon-record-fewer-job-and-stage-properties",
     "relevance_score": 79,
     "decision": "excluded",
     "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "v2.1.335",
+    "source_id": "claude_code_releases",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+    "relevance_score": 79,
+    "decision": "excluded",
+    "excluded_by": [
+     "minor_builds",
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "v2.1.336",
+    "source_id": "claude_code_releases",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+    "relevance_score": 79,
+    "decision": "excluded",
+    "excluded_by": [
+     "minor_builds",
      "weekoverzicht"
     ]
    },
@@ -19553,6 +19507,48 @@
     "relevance_score": 79,
     "decision": "source_cap",
     "excluded_by": []
+   },
+   {
+    "title": "A web app for running live transcription through Cohere Transcribe 2",
+    "source_id": "simon_willison",
+    "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+    "relevance_score": 79,
+    "decision": "included",
+    "excluded_by": []
+   },
+   {
+    "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+    "source_id": "claude_blog",
+    "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+    "relevance_score": 79,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
+    "title": "Understanding the business value of Claude Code",
+    "source_id": "claude_blog",
+    "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
+    "relevance_score": 79,
+    "decision": "included",
+    "excluded_by": []
+   },
+   {
+    "title": "Agentic Analytics Launcher from Power BI Desktop with VS Code",
+    "source_id": "powerbi_blog",
+    "url": "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Agentic-Analytics-Launcher-from-Power-BI-Desktop-with-VS-Code/ba-p/5438369",
+    "relevance_score": 79,
+    "decision": "included",
+    "excluded_by": []
+   },
+   {
+    "title": "AI Functions Unity Catalog permissions is now generally available",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#ai-functions-unity-catalog-permissions-is-now-generally-available",
+    "relevance_score": 78,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
    }
   ],
   "topics_without_source": [
