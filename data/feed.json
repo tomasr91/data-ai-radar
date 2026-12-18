@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-18T04:15:38.254114Z",
+ "generated_at": "2026-12-18T05:14:03.259066Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-18T03:32:18Z",
@@ -1997,7 +1997,7 @@
    "relevance_score": 92,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.5,
+    "recency": 0.49,
     "source": 0.68,
     "quality": 0.75,
     "feedback": 0.02,
@@ -5122,7 +5122,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.6,
+    "recency": 0.59,
     "source": 0.85,
     "quality": 0.5,
     "feedback": -0.06,
@@ -6212,100 +6212,6 @@
    }
   },
   {
-   "id": "e71d04b4347b",
-   "title": "Introducing a model router for Claude Enterprise",
-   "url": "https://claude.com/resources/articles/auto-model-router",
-   "source_id": "claude_blog",
-   "published_at": "2026-12-14T00:00:00Z",
-   "fetched_at": "2026-12-15T20:54:41.053119Z",
-   "summary": "Met de nieuwe modelrouter (bèta) leest Claude Enterprise de eerste vraag van een gesprek en kiest dan Haiku, Sonnet of Opus, plus hoeveel denkwerk nodig is.",
-   "personal_relevance": "Als jouw organisatie Claude Enterprise inzet, bepaalt deze instelling welk model collega's krijgen; dat het in een zorgomgeving met HIPAA-inrichting nog niet werkt, is daarbij een belangrijke beperking.",
-   "experiment": "Leg in een eigen Claude-gesprek dezelfde eenvoudige en dezelfde lastige vraag voor aan Haiku, Sonnet en Opus, zonder werkdata, en noteer per vraag of het duurdere model een merkbaar beter antwoord geeft.",
-   "limitations": [
-    "Bèta en alleen voor Claude Enterprise.",
-    "De kostencijfers komen uit tests van Anthropic zelf en verschillen per organisatie.",
-    "Hoe de router precies een taak inschat, beschrijft het artikel niet."
-   ],
-   "availability_status": "preview",
-   "official_docs": [
-    {
-     "label": "Introducing a model router for Claude Enterprise",
-     "url": "https://claude.com/resources/articles/auto-model-router"
-    },
-    {
-     "label": "Model router in unified Claude (beta)",
-     "url": "https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta"
-    }
-   ],
-   "topics": [
-    "claude_ai_development",
-    "general_ai_trends"
-   ],
-   "groups": [
-    "claude",
-    "overig"
-   ],
-   "relevance_score": 85,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.81,
-    "source": 0.51,
-    "quality": 0.55,
-    "feedback": 0.01,
-    "fit": 0.0
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-16T04:10:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Claude Enterprise kiest per gesprek zelf het model en de denkinspanning",
-   "story": [
-    "Anthropic bracht op 14 december een modelrouter uit voor Claude Enterprise, als bèta. Zet een beheerder hem aan, dan staat 'Auto' standaard in de modelkiezer. Claude leest dan het eerste bericht van elk nieuw gesprek. Op basis daarvan kiest het een model en hoeveel denkinspanning (effort) dat model krijgt.",
-    "De verdeling is ongeveer zo. Haiku 5.5 krijgt korte, eenvoudige taken, zoals een mailwisseling samenvatten. Sonnet 5.5 doet het dagelijkse werk, zoals documenten opstellen. Opus 5.5 krijgt werk met meerdere stappen of veel op het spel, zoals data-analyse. Een groet of algemene vraag begint meestal op Sonnet, tot er een echte taak komt.",
-    "Interessant is waarom de router daarna niet meer wisselt. Elk model heeft zijn eigen geheugen van wat al gelezen is (prompt cache). Dat hergebruiken kost volgens Anthropic ongeveer 5 tot 10 procent van de normale prijs. Wissel je halverwege van model, dan moet het hele gesprek opnieuw worden ingelezen, tegen de volle prijs. Vergelijk het met een collega die halverwege een overleg binnenkomt: je moet alles nog eens vertellen.",
-    "Goedkoper wordt het niet vanzelf. In de tests van Anthropic bleef de prijs gemiddeld ongeveer gelijk. Organisaties die eerst standaard Sonnet of Haiku gebruikten, betaalden zelfs iets meer. Het doel is dat het dure model terechtkomt bij het werk dat er echt beter van wordt. Let op: Auto werkt nog niet bij organisaties met een HIPAA-klare inrichting, zero data retention of eigen encryptiesleutels."
-   ],
-   "key_facts": [
-    "Modelrouter 'Auto' voor Claude Enterprise, in bèta, gepubliceerd op 14 december 2026.",
-    "Auto kiest per nieuw gesprek op basis van het eerste bericht een model (Haiku 5.5, Sonnet 5.5 of Opus 5.5) en een effort-niveau.",
-    "Na de keuze blijft een gesprek meestal op hetzelfde model om de prompt cache te behouden; hergebruik van de cache kost ongeveer 5 tot 10 procent van de normale inputprijs.",
-    "Geen extra kosten voor de router; in de tests van Anthropic was Auto ongeveer kostenneutraal, maar organisaties die standaard Sonnet of Haiku gebruikten betaalden iets meer.",
-    "Opt-in per organisatie of per rol; een Analytics-pagina toont gebruik en kosten. Auto heft de limieten op Haiku 5.5, Sonnet 5.5 en Opus 5.5 op voor wie Auto gebruikt.",
-    "Nog niet beschikbaar bij zero data retention, een HIPAA-klare inrichting of door de klant beheerde encryptiesleutels; niet voor leden in Efficient mode."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "effort",
-     "explanation": "Hoeveel denkwerk een Claude-model aan een antwoord besteedt. Meer effort geeft vaak een beter antwoord, maar kost meer tijd en tokens."
-    },
-    {
-     "term": "prompt cache",
-     "explanation": "Een tijdelijk geheugen van tekst die het model al heeft gelezen. Hergebruik is veel goedkoper dan alles opnieuw inlezen."
-    },
-    {
-     "term": "zero data retention",
-     "explanation": "Een afspraak waarbij de aanbieder je vragen en antwoorden na verwerking niet bewaart."
-    }
-   ],
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.5,
-    "why": "Claude-nieuws zoals je Fable 5.2-duim, maar vooral beheer en geen datawerk."
-   },
-   "labels": [
-    "claude-enterprise-beheer",
-    "claude-modellen"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "claude_ai_development",
-    "pts": 1
-   }
-  },
-  {
    "id": "412d4b1345c3",
    "title": "How to put generative AI directly into a dbt pipeline with plain SQL",
    "url": "https://www.getdbt.com/blog/bigquery-generative-ai-dbt-sql-functions",
@@ -6521,6 +6427,100 @@
     "by": "kind",
     "name": "achtergrond",
     "pts": -3
+   }
+  },
+  {
+   "id": "e71d04b4347b",
+   "title": "Introducing a model router for Claude Enterprise",
+   "url": "https://claude.com/resources/articles/auto-model-router",
+   "source_id": "claude_blog",
+   "published_at": "2026-12-14T00:00:00Z",
+   "fetched_at": "2026-12-15T20:54:41.053119Z",
+   "summary": "Met de nieuwe modelrouter (bèta) leest Claude Enterprise de eerste vraag van een gesprek en kiest dan Haiku, Sonnet of Opus, plus hoeveel denkwerk nodig is.",
+   "personal_relevance": "Als jouw organisatie Claude Enterprise inzet, bepaalt deze instelling welk model collega's krijgen; dat het in een zorgomgeving met HIPAA-inrichting nog niet werkt, is daarbij een belangrijke beperking.",
+   "experiment": "Leg in een eigen Claude-gesprek dezelfde eenvoudige en dezelfde lastige vraag voor aan Haiku, Sonnet en Opus, zonder werkdata, en noteer per vraag of het duurdere model een merkbaar beter antwoord geeft.",
+   "limitations": [
+    "Bèta en alleen voor Claude Enterprise.",
+    "De kostencijfers komen uit tests van Anthropic zelf en verschillen per organisatie.",
+    "Hoe de router precies een taak inschat, beschrijft het artikel niet."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "Introducing a model router for Claude Enterprise",
+     "url": "https://claude.com/resources/articles/auto-model-router"
+    },
+    {
+     "label": "Model router in unified Claude (beta)",
+     "url": "https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta"
+    }
+   ],
+   "topics": [
+    "claude_ai_development",
+    "general_ai_trends"
+   ],
+   "groups": [
+    "claude",
+    "overig"
+   ],
+   "relevance_score": 84,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.81,
+    "source": 0.51,
+    "quality": 0.55,
+    "feedback": 0.01,
+    "fit": 0.0
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-16T04:10:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Claude Enterprise kiest per gesprek zelf het model en de denkinspanning",
+   "story": [
+    "Anthropic bracht op 14 december een modelrouter uit voor Claude Enterprise, als bèta. Zet een beheerder hem aan, dan staat 'Auto' standaard in de modelkiezer. Claude leest dan het eerste bericht van elk nieuw gesprek. Op basis daarvan kiest het een model en hoeveel denkinspanning (effort) dat model krijgt.",
+    "De verdeling is ongeveer zo. Haiku 5.5 krijgt korte, eenvoudige taken, zoals een mailwisseling samenvatten. Sonnet 5.5 doet het dagelijkse werk, zoals documenten opstellen. Opus 5.5 krijgt werk met meerdere stappen of veel op het spel, zoals data-analyse. Een groet of algemene vraag begint meestal op Sonnet, tot er een echte taak komt.",
+    "Interessant is waarom de router daarna niet meer wisselt. Elk model heeft zijn eigen geheugen van wat al gelezen is (prompt cache). Dat hergebruiken kost volgens Anthropic ongeveer 5 tot 10 procent van de normale prijs. Wissel je halverwege van model, dan moet het hele gesprek opnieuw worden ingelezen, tegen de volle prijs. Vergelijk het met een collega die halverwege een overleg binnenkomt: je moet alles nog eens vertellen.",
+    "Goedkoper wordt het niet vanzelf. In de tests van Anthropic bleef de prijs gemiddeld ongeveer gelijk. Organisaties die eerst standaard Sonnet of Haiku gebruikten, betaalden zelfs iets meer. Het doel is dat het dure model terechtkomt bij het werk dat er echt beter van wordt. Let op: Auto werkt nog niet bij organisaties met een HIPAA-klare inrichting, zero data retention of eigen encryptiesleutels."
+   ],
+   "key_facts": [
+    "Modelrouter 'Auto' voor Claude Enterprise, in bèta, gepubliceerd op 14 december 2026.",
+    "Auto kiest per nieuw gesprek op basis van het eerste bericht een model (Haiku 5.5, Sonnet 5.5 of Opus 5.5) en een effort-niveau.",
+    "Na de keuze blijft een gesprek meestal op hetzelfde model om de prompt cache te behouden; hergebruik van de cache kost ongeveer 5 tot 10 procent van de normale inputprijs.",
+    "Geen extra kosten voor de router; in de tests van Anthropic was Auto ongeveer kostenneutraal, maar organisaties die standaard Sonnet of Haiku gebruikten betaalden iets meer.",
+    "Opt-in per organisatie of per rol; een Analytics-pagina toont gebruik en kosten. Auto heft de limieten op Haiku 5.5, Sonnet 5.5 en Opus 5.5 op voor wie Auto gebruikt.",
+    "Nog niet beschikbaar bij zero data retention, een HIPAA-klare inrichting of door de klant beheerde encryptiesleutels; niet voor leden in Efficient mode."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "effort",
+     "explanation": "Hoeveel denkwerk een Claude-model aan een antwoord besteedt. Meer effort geeft vaak een beter antwoord, maar kost meer tijd en tokens."
+    },
+    {
+     "term": "prompt cache",
+     "explanation": "Een tijdelijk geheugen van tekst die het model al heeft gelezen. Hergebruik is veel goedkoper dan alles opnieuw inlezen."
+    },
+    {
+     "term": "zero data retention",
+     "explanation": "Een afspraak waarbij de aanbieder je vragen en antwoorden na verwerking niet bewaart."
+    }
+   ],
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.5,
+    "why": "Claude-nieuws zoals je Fable 5.2-duim, maar vooral beheer en geen datawerk."
+   },
+   "labels": [
+    "claude-enterprise-beheer",
+    "claude-modellen"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "claude_ai_development",
+    "pts": 1
    }
   },
   {
@@ -6953,7 +6953,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.89,
+    "recency": 0.88,
     "source": 0.6,
     "quality": 0.57,
     "feedback": -0.04,
@@ -13665,13 +13665,14 @@
   {
    "id": "grenzen-rond-coding-agents",
    "title": "Agents krijgen vaste controles: grenzen, tests en goedkeuring",
-   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er Deny-regels, hooks en een sandbox omheen te zetten, en zijn engineers brengen een agent pas naar productie met vaste criteria en een golden dataset. LangChain test elke wijziging aan zijn LangSmith-agent eerst in een sandbox en laat de agent werken met de rechten van wie de vraag stelt. Nieuw deze week: de nieuwe best practices voor Claude Code zetten de regels in de opzet in plaats van in de prompt, met een Stop-hook die Claude laat doorwerken tot de checks slagen.",
+   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er Deny-regels, hooks en een sandbox omheen te zetten; zijn engineers brengen een agent pas naar productie met vaste criteria en een golden dataset. LangChain test elke wijziging aan zijn LangSmith-agent eerst in een sandbox en laat de agent werken met de rechten van wie de vraag stelt. Nieuw: de best practices voor Claude Code zetten de regels in de opzet in plaats van in de prompt, en Data Engineering Weekly verwacht budgetten per agent, noodstops voor query's en vangrails rond beslissingen van modellen.",
    "topics": [
     "claude_ai_development",
     "veilige_agents",
     "ai_evaluation_observability"
    ],
    "article_ids": [
+    "ce49af6e60ca",
     "85e47d5fa0c8",
     "df7c71f16e22",
     "dc48ea67632a",
@@ -13680,17 +13681,17 @@
     "c93038010010",
     "afb70233a3ed"
    ],
-   "generated_at": "2026-12-17T05:13:11Z",
+   "generated_at": "2026-12-18T05:13:21Z",
    "since": "2026-11-29",
-   "last": "2026-12-16",
-   "week": 3,
+   "last": "2026-12-18",
+   "week": 4,
    "prev_week": 2,
    "status": "groeit"
   },
   {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
-   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities en metrics in Unity Catalog, werkwijzen als skill en een medische ontologie als tabellen, zodat een Genie Agent ook alle subtypes van een ziekte vindt. Ook Microsoft zegt nu dat het Power BI-model de plek is waar AI-antwoorden goed of fout gaan. Nieuw deze week: maak het model eerst AI-klaar met een sterschema, duidelijke namen, beschrijvingen en synoniemen, en zet pas daarna Copilot, een Fabric data agent of de Fabric IQ MCP-server erop.",
+   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities en metrics in Unity Catalog, werkwijzen als skill en een ontologie als tabellen. Microsoft zegt dat het Power BI-model AI-klaar moet zijn voordat je Copilot of een Fabric data agent erop zet. Nieuw deze week: Databricks liet zien dat een agent documenten beter begrijpt met context per blok en vaste instructies over het domein, en Data Engineering Weekly voorspelt dat in 2027 de semantische laag en de ontologie zelf het product worden.",
    "topics": [
     "ai_context_engineering",
     "ai_on_data_platform",
@@ -13698,6 +13699,8 @@
     "powerbi_semantic_models"
    ],
    "article_ids": [
+    "ce49af6e60ca",
+    "038fb1c26b17",
     "c7337bb0445a",
     "ed66d2fa0950",
     "c69f8967bc35",
@@ -13712,10 +13715,10 @@
     "32dcf119bfc3",
     "afb70233a3ed"
    ],
-   "generated_at": "2026-12-17T05:13:11Z",
+   "generated_at": "2026-12-18T05:13:21Z",
    "since": "2026-11-29",
-   "last": "2026-12-16",
-   "week": 4,
+   "last": "2026-12-18",
+   "week": 6,
    "prev_week": 6,
    "status": "speelt"
   },
@@ -13734,7 +13737,7 @@
     "99c9ff9d2194",
     "f4ce43f9b4bd"
    ],
-   "generated_at": "2026-12-17T05:13:11Z",
+   "generated_at": "2026-12-18T05:13:21Z",
    "since": "2026-11-29",
    "last": "2026-12-10",
    "week": 0,
