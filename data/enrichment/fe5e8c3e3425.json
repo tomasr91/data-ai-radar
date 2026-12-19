@@ -1,0 +1,115 @@
+{
+ "format_version": 2,
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-19T03:36:20Z",
+ "prompt_version": "taak-v2",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "article_id": "fe5e8c3e3425",
+ "url": "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms",
+ "headline": "Beslismodel van Databricks is nu algemeen beschikbaar, ook vanuit SQL",
+ "summary": "De Decisions API van Databricks is GA en kan nu ook met beeld werken. Je laat een beslismodel kiezen, scoren of ja/nee zeggen, via een REST-API of met ai_decide in SQL op je eigen tabellen.",
+ "story": [
+  "Databricks heeft de Decisions API algemeen beschikbaar gemaakt. Dat is een beslismodel: het schrijft geen tekst, maar kiest uit opties die jij vastlegt. Nieuw bij deze stap is dat het ook met beeld overweg kan (multimodaal). Databricks noemt een mediane wachttijd van 70 milliseconden.",
+  "Hoe werkt het? Je geeft een stuk tekst of JSON (de 'state') en een of meer vragen. Een vraag is van drie soorten. Ja/nee geeft een kans terug. Een keuzevraag kiest één label uit hooguit 255, met per label een kans en een zekerheid. Een scorevraag plaatst de invoer op een schaal van 2 tot 10 stappen. Je kunt die soorten in één aanroep mengen. Het lijkt op een accepted_values-test in dbt, maar dan voor vrije tekst: het antwoord valt altijd binnen jouw lijst.",
+  "Er zijn twee manieren om het aan te roepen. Voor een app gebruik je de REST-API. Voor batchwerk op tabellen in Unity Catalog gebruik je de SQL-functie ai_decide. Zo kun je bijvoorbeeld een Silver-tabel met vrije tekst in één query van een categorie voorzien, en die kolom in Gold gebruiken. Volgens Databricks blijft de invoer binnen de beveiligde omgeving van Databricks en wordt hij niet bewaard.",
+  "De kop belooft 28 keer sneller en 10 keer goedkoper dan grote taalmodellen. Dat is een gemiddelde van Databricks zelf, op een eigen test met 1.200 vragen, tegen Gemini 3.8 Flash, Claude Haiku 5.5 en GPT-6 Luna. Cijfers per model staan er niet bij. Een onafhankelijke test van Advancing Analytics vond eerder dat ai_decide goed is bij grove keuzes, maar achterblijft bij fijne keuzes.",
+  "Voor jou telt vooral dat dit binnen Databricks draait. AI binnen Databricks mag met werkdata, binnen de toegangsrechten. Let wel op: de officiële SQL-documentatie die we konden openen, noemde ai_decide nog Beta en niet beschikbaar op SQL Classic. Kijk dus eerst of het in jouw Azure-regio werkt."
+ ],
+ "key_facts": [
+  "Blog van Databricks van 17 december 2026: de Decisions API is algemeen beschikbaar (GA), met nieuwe ondersteuning voor meerdere soorten invoer (multimodaal).",
+  "Drie soorten vragen: ja/nee (kans), keuze uit 1 tot 255 labels (kansen per label plus zekerheid) en score op een schaal van 2 tot 10 criteria; mengen in één aanroep kan.",
+  "Aanroepen via de REST-API (interactief) of via de SQL-functie ai_decide (batch op tabellen in Databricks).",
+  "Databricks claimt een mediane wachttijd van 70 ms en gemiddeld 28 keer sneller en 10 keer goedkoper dan Gemini 3.8 Flash, Claude Haiku 5.5 en GPT-6 Luna, op een eigen benchmark van 1.200 vragen.",
+  "Invoer wordt binnen de beveiligde omgeving van Databricks verwerkt en niet opgeslagen; alleen metadata van de run wordt bewaard.",
+  "Beschikbaarheid verschilt per regio; prijzen en regio's staan niet in het artikel. De Azure-documentatie die we openden noemde ai_decide nog Beta, Runtime 15.4 LTS of hoger, niet op SQL Classic."
+ ],
+ "personal_relevance": "Vrije tekst in Silver indelen in vaste categorieën kan hiermee binnen Databricks, dus in principe ook met werkdata.",
+ "experiment": "Laat ai_decide op een openbare dataset (bijv. productrecensies) een keuzevraag en een scorevraag beantwoorden, en vergelijk 50 uitkomsten met je eigen oordeel.",
+ "limitations": [
+  "De snelheids- en kostencijfers komen van Databricks zelf, op een eigen benchmark zonder cijfers per model.",
+  "Wat er precies veranderde ten opzichte van de bèta, behalve beeld als invoer, staat niet in het artikel.",
+  "Beschikbaarheid per regio en de prijs staan er niet bij; controleer Azure zelf."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "ai_decide (Azure Databricks)",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/functions/ai_decide"
+  },
+  {
+   "label": "Artikel",
+   "url": "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms"
+  }
+ ],
+ "topics": [
+  "ai_on_data_platform",
+  "databricks_data_engineering",
+  "sql_spark_sql"
+ ],
+ "quality": {
+  "depth": 0.55,
+  "practicality": 0.75,
+  "novelty": 0.55
+ },
+ "development_key": "open-jev-beslismodellen-databricks",
+ "soort": "aankondiging",
+ "fit": {
+  "score": 0.75,
+  "why": "AI-functie in SQL op je eigen tabellen, zoals je duimen voor AI-functies in SQL en Genie."
+ },
+ "labels": [
+  "beslismodellen",
+  "ai-functies-in-sql"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "beslismodel",
+   "explanation": "Een AI-model dat geen tekst schrijft maar kiest uit vaste opties die jij geeft, met per optie een kans. Handig om tekst snel en goedkoop in te delen."
+  },
+  {
+   "term": "multimodaal",
+   "explanation": "Een model dat niet alleen tekst begrijpt, maar ook andere soorten invoer zoals afbeeldingen."
+  },
+  {
+   "term": "REST-API",
+   "explanation": "Een manier waarop programma's via internetverzoeken met een dienst praten, bijvoorbeeld om een opdracht te starten of een status op te vragen."
+  }
+ ],
+ "showcase": {
+  "caption": "Eén aanroep met drie soorten vragen: een keuze, een ja/nee en een score. Je krijgt per vraag het antwoord met kansen terug.",
+  "language": "sql",
+  "code": "SELECT ai_decide(\n  '{\"name\": \"TrailShell jacket\", \"description\": \"Lightweight waterproof hiking jacket made from recycled polyester.\"}',\n  '{\n    \"category\": {\"type\": \"choice\",\n      \"instructions\": \"Which product category best fits this item?\",\n      \"criteria\": {\"outerwear\": \"Jackets, coats, and other protective outer layers\",\n                   \"footwear\": \"Shoes, boots, and sandals\",\n                   \"accessories\": \"Bags, hats, and other accessories\"}},\n    \"recycled_materials\": {\"type\": \"noul\",\n      \"instructions\": \"Does the listing state that the product uses recycled materials?\"},\n    \"hiking_suitability\": {\"type\": \"score\",\n      \"instructions\": \"How suitable is this product for hiking in rainy weather?\",\n      \"criteria\": [\"Not suitable for outdoor use in rain\",\n                   \"Offers some protection from rain\",\n                   \"Designed for hiking with waterproof protection\"]}\n  }',\n  map('version', '1.0')\n) AS decision;",
+  "result": {
+   "columns": [
+    "vraag",
+    "soort",
+    "antwoord",
+    "zekerheid"
+   ],
+   "rows": [
+    [
+     "category",
+     "choice",
+     "outerwear (0,95)",
+     "0,95"
+    ],
+    [
+     "recycled_materials",
+     "noul",
+     "kans 0,98",
+     ""
+    ],
+    [
+     "hiking_suitability",
+     "score",
+     "1,8 op schaal 0-2",
+     "0,9"
+    ]
+   ]
+  },
+  "note": "Ingekort voorbeeld en uitkomst uit de officiële documentatie, niet zelf gedraaid; het echte antwoord is één VARIANT. 'noul' is de ja/nee-vraag. De blog noemt voor de GA-versie map('version', '2.0'); de documentatie die we zagen toonde nog '1.0'."
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "format_version": 2,
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-19T03:36:20Z",
+ "prompt_version": "taak-v2",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "article_id": "7f9f28fb63d6",
+ "url": "https://www.advancinganalytics.co.uk/blog/system-one-prompt-it-or-fine-tune-it",
+ "headline": "Klein beslismodel bijtrainen wint van voorbeelden in de prompt",
+ "summary": "Advancing Analytics trainde een open beslismodel van 2 miljard parameters bij op 500 gelabelde gesprekken. Dat haalde dezelfde of betere scores dan Jev met voorbeelden, en veel beter dan ai_decide.",
+ "story": [
+  "In deel 1 vergeleek Bev Manz van Advancing Analytics drie gehoste beslismodellen. Nu stelt ze de volgende vraag: gebruik je zo'n model zoals het is, geef je voorbeelden mee in de vraag, of train je een eigen model bij (fine-tunen)? Ze gebruikte weer dezelfde openbare dataset met nagespeelde klantenservicegesprekken.",
+  "Ze testte twee modellen. Jev van TypeSafe AI draait in de cloud. decider-2b is een open model van 2 miljard parameters, gebouwd op Qwen 3.5, en draaide op een laptop. Voorbeelden meegeven deed ze door per gesprek de 5 meest gelijkende gelabelde gesprekken op te zoeken. Bijtrainen deed ze met LoRA: je laat het grote model zelf staan en traint alleen een klein extra laagje. Dat laagje (adapter) was 67 MB en het trainen op 500 gesprekken duurde ongeveer 35 minuten op een laptop-GPU.",
+  "De uitkomst is duidelijk bij de moeilijkste taak: de volgende stap kiezen uit 30. Het bijgetrainde decider-2b haalde 0,73. Jev met voorbeelden 0,71, OpenAI 0,63 en ai_decide van Databricks 0,43. Voorbeelden in de vraag hielpen Jev flink, maar maakten decider-2b juist slechter. Meer trainingsdata hielp maar tot een punt: 100 gesprekken was genoeg om Jev zonder voorbeelden bij te houden, 500 was het beste, 2.000 voegde niets toe.",
+  "Haar conclusie: met een paar honderd gelabelde rijen is nauwkeurigheid niet meer het probleem. Dan kies je op kosten, volume en waar de data mag staan. Zonder labels: Jev met goede criteria. Moet de data binnen blijven, of draai je veel en vaak: een eigen klein model met een adapter. Zelf hosten loont volgens haar pas bij ongeveer 2 tot 5 aanvragen per seconde, de hele dag door.",
+  "Voor jou is dat laatste punt de kern. Met werkdata valt Jev af, omdat de data dan naar buiten gaat. Dit stuk laat zien dat een klein eigen model met een paar honderd labels ai_decide ruim kan verslaan. De code staat open op GitHub, dus je kunt de proef zelf herhalen op openbare data."
+ ],
+ "key_facts": [
+  "Blog van Bev Manz (Advancing Analytics), 18 december 2026; deel 2 na de vergelijking van Jev, ai_decide en OpenAI Decisions.",
+  "Dataset ABCD (ongeveer 10.000 nagespeelde gesprekken): 500 gelabelde, 150 ontwikkel- en 300 testgesprekken.",
+  "decider-2b: open model op Qwen 3.5 2B; LoRA-adapter (QLoRA 4-bit, rang 16, alpha 32), 67 MB, ongeveer 35 minuten trainen op een laptop-GPU van 6 GB voor 500 gesprekken.",
+  "Volgende stap (30 opties): decider-2b bijgetraind 0,73; Jev met voorbeelden 0,71; OpenAI Decisions met voorbeelden 0,63; ai_decide met voorbeelden 0,43. Fijne keuze (54): 0,85 tegen 0,87, 0,86 en 0,73.",
+  "100 gelabelde gesprekken evenaarde Jev zonder voorbeelden; 500 was het beste; 2.000 gaf niets extra (0,72).",
+  "Kosten per 1.000 aanroepen: Jev $0,06-0,10 ($0,09-0,15 met voorbeelden); decider-2b zelf gehost geschat $0,02-0,10; zelf hosten loont pas bij ongeveer 2 tot 5 aanvragen per seconde."
+ ],
+ "personal_relevance": "Laat zien wanneer een klein eigen model binnen je eigen omgeving beter is dan een gehost beslismodel, en hoeveel labels je daarvoor nodig hebt.",
+ "experiment": "Clone de repository decision-model-bench en draai de vergelijking op een klein openbaar deel van de ABCD-dataset, of op openbare recensies die je zelf in 5 categorieën labelt.",
+ "limitations": [
+  "Eén nagespeelde dataset met wat rommelige labels; de vragen zijn bijgesteld op fouten van Jev.",
+  "Verschillen tussen de sterke methodes zijn ongeveer even groot als de ruis tussen trainingsrondes (tot 2 punten).",
+  "Snelheden zijn niet eerlijk te vergelijken: Jev via internet, decider-2b op een laptop."
+ ],
+ "availability_status": "experimenteel",
+ "official_docs": [
+  {
+   "label": "Code en resultaten (GitHub)",
+   "url": "https://github.com/manz49b/decision-model-bench"
+  },
+  {
+   "label": "Artikel",
+   "url": "https://www.advancinganalytics.co.uk/blog/system-one-prompt-it-or-fine-tune-it"
+  },
+  {
+   "label": "Deel 1",
+   "url": "https://www.advancinganalytics.co.uk/blog/system-one-jev-ai_decide-or-decisions-api"
+  }
+ ],
+ "topics": [
+  "ai_evaluation_observability",
+  "ai_on_data_platform"
+ ],
+ "quality": {
+  "depth": 0.85,
+  "practicality": 0.55,
+  "novelty": 0.65
+ },
+ "development_key": "open-jev-beslismodellen-databricks",
+ "soort": "praktisch",
+ "fit": {
+  "score": 0.6,
+  "why": "Grondige test met cijfers en code over beslismodellen, vervolg op het deel 1 dat je al las."
+ },
+ "labels": [
+  "beslismodellen",
+  "fine-tunen",
+  "agent-evals"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "fine-tunen",
+   "explanation": "Een bestaand AI-model verder trainen op je eigen voorbeelden, zodat het beter wordt in jouw specifieke taak."
+  },
+  {
+   "term": "LoRA",
+   "explanation": "Een zuinige manier van bijtrainen: het grote model blijft gelijk en je traint alleen een klein extra laagje (adapter) erbovenop."
+  },
+  {
+   "term": "adapter",
+   "explanation": "Het kleine, los opgeslagen extra laagje dat LoRA traint. Je kunt verschillende adapters op hetzelfde basismodel wisselen."
+  },
+  {
+   "term": "beslismodellen",
+   "explanation": "AI-modellen die geen tekst schrijven maar kiezen uit vaste opties die jij geeft, met per optie een kans. Handig om tekst snel en goedkoop in te delen."
+  }
+ ],
+ "showcase": {
+  "caption": "De instellingen voor het bijtrainen, zoals het artikel ze noemt: het model in 4-bit laden en een LoRA-adapter op alle lineaire lagen zetten.",
+  "language": "python",
+  "code": "from transformers import BitsAndBytesConfig\nfrom peft import LoraConfig, get_peft_model\n\n# basismodel in 4-bit (QLoRA, NF4) laden\nbnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type=\"nf4\")\n\n# kleine adapter op alle lineaire lagen\nlora = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05,\n                  target_modules=\"all-linear\", task_type=\"CAUSAL_LM\")\nlm = get_peft_model(lm, lora)\n\n# training: leersnelheid 2e-4, batch 8, één ronde (epoch)",
+  "note": "Nagebouwd met de instellingen uit het artikel; het volledige script (train.py) staat in de repository. De loss telt in het origineel alleen de letter van de gekozen optie."
+ }
+}

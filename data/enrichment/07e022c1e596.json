@@ -1,0 +1,90 @@
+{
+ "format_version": 2,
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-19T03:36:20Z",
+ "prompt_version": "taak-v2",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "article_id": "07e022c1e596",
+ "url": "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization",
+ "headline": "Zoeken in tekstkolommen gaat sneller met Search Optimization",
+ "summary": "Databricks maakt Search Optimization algemeen beschikbaar. Je zet het per tekstkolom aan, en zoeken op een stukje tekst of een woord leest dan alleen de bestanden waar een treffer in kan zitten.",
+ "story": [
+  "Databricks heeft Search Optimization algemeen beschikbaar gemaakt, vanaf Runtime 19. Het versnelt zoeken naar een stukje tekst of een woord in een tekstkolom. Denk aan foutmeldingen in een logtabel, of een ID dat ergens in een vrije tekst staat. Volgens Databricks kan zo'n query op tabellen boven 1 TB meer dan 20 keer sneller.",
+  "Hoe werkt het? Je zet het met één ALTER TABLE-opdracht aan op een kolom. Daarna bouwt Predictive Optimization op de achtergrond een zoekindex. Die werkt als het register achter in een boek: Databricks ziet zo welke stukken van de tabel het woord kunnen bevatten, en slaat de rest over. Rijen die na het laatste onderhoud zijn geschreven, worden gewoon doorzocht. De uitkomst blijft dus compleet.",
+  "Er zijn twee standen. SUBSTRING (standaard) versnelt zoeken naar een stuk tekst, met search_substring, LIKE, ILIKE, contains, startswith en endswith; het zoekpatroon moet minstens 5 tekens zijn. WORD versnelt search_word, dat hele woorden zoekt van minstens 3 tekens. Hoe minder rijen een treffer hebben, hoe meer winst.",
+  "De voorwaarden zijn streng. Het werkt alleen op managed tabellen in Unity Catalog, met row tracking en Predictive Optimization aan, en de tabel moet gepartitioneerd of geclusterd zijn. Tabellen met rijfilters of kolommaskers, ook via ABAC, doen niet mee. Streaming tables en materialized views ook niet.",
+  "Voor jou is dit vooral handig bij Bronze- of logtabellen waarin je vaak naar een stukje tekst zoekt. Heb je de eerdere preview (CREATE SEARCH INDEX) geprobeerd: die notatie werkt niet meer. Je moet die indexen weggooien en Search Optimization opnieuw aanzetten. Let op de kosten: het onderhoud draait op serverless compute en dat betaal je zelf."
+ ],
+ "key_facts": [
+  "Blog van Databricks van 17 december 2026: Search Optimization is algemeen beschikbaar (GA) op Databricks Runtime 19 en hoger.",
+  "Aanzetten per kolom: ALTER TABLE ... ALTER COLUMN ... ENABLE SEARCH OPTIMIZATION [SUBSTRING | WORD]; SUBSTRING is de standaard.",
+  "SUBSTRING versnelt search_substring, contains, startswith, endswith, LIKE en ILIKE (patroon minstens 5 tekens); WORD versnelt search_word (woorden minstens 3 tekens).",
+  "Databricks claimt op tabellen boven 1 TB meer dan 20 keer snellere queries, of tot 95% minder wachttijd, afhankelijk van hoe selectief de zoekopdracht is.",
+  "Voorwaarden: managed Delta- of Iceberg-tabel in Unity Catalog, gepartitioneerd of geclusterd, row tracking en Predictive Optimization aan; zonder datum- of tijdsleutel hooguit 1 TB; hooguit 10 per tabel.",
+  "Niet voor tabellen met rijfilters of kolommaskers (ook ABAC), streaming tables en materialized views; de preview-notatie CREATE SEARCH INDEX wordt niet meer ondersteund."
+ ],
+ "personal_relevance": "Zoeken in vrije tekst of logs in het lakehouse wordt veel goedkoper, zolang je tabellen aan de voorwaarden voldoen.",
+ "experiment": "Maak in een testcatalogus een geclusterde managed tabel met openbare logregels, zet Search Optimization aan en vergelijk de duur van een LIKE-query voor en na.",
+ "limitations": [
+  "Werkt niet op tabellen met rijfilters of kolommaskers, juist waar gevoelige data vaak zit.",
+  "De versnelling is een claim van Databricks en hangt sterk af van hoe zeldzaam de zoekterm is.",
+  "Het artikel noemt geen Azure-specifieke beschikbaarheid; de Azure-pagina die we vonden beschreef nog de oude preview."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Search optimization (documentatie)",
+   "url": "https://docs.databricks.com/aws/en/optimizations/search-optimization"
+  },
+  {
+   "label": "Artikel",
+   "url": "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+  }
+ ],
+ "topics": [
+  "databricks_data_engineering",
+  "sql_spark_sql"
+ ],
+ "quality": {
+  "depth": 0.75,
+  "practicality": 0.6,
+  "novelty": 0.6
+ },
+ "development_key": "search-optimization-lakehouse",
+ "soort": "aankondiging",
+ "fit": {
+  "score": 0.5,
+  "why": "Nuttige Databricks-functie met SQL, maar geen AI of dbt; je duimen geven weinig houvast."
+ },
+ "labels": [
+  "search-optimization",
+  "query-optimalisatie"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "Predictive Optimization",
+   "explanation": "Een Databricks-functie die onderhoud van tabellen, zoals opschonen en indexen bijwerken, zelf op de achtergrond uitvoert."
+  },
+  {
+   "term": "zoekindex",
+   "explanation": "Een hulpbestand dat bijhoudt waar welke woorden of tekststukjes staan, zodat een zoekopdracht niet de hele tabel hoeft te lezen."
+  },
+  {
+   "term": "row tracking",
+   "explanation": "Een functie van Delta-tabellen die per rij bijhoudt wanneer hij is toegevoegd of gewijzigd. Databricks gebruikt dat om alleen de wijzigingen te verwerken."
+  },
+  {
+   "term": "ABAC",
+   "explanation": "Toegang op basis van kenmerken (attribute-based access control): regels kijken naar tags op data en gebruikers in plaats van rechten per tabel."
+  }
+ ],
+ "showcase": {
+  "caption": "Zoeken in een logtabel versnellen: één opdracht om het aan te zetten, daarna zoek je met search_substring of search_word.",
+  "language": "sql",
+  "code": "-- tabel moet managed, geclusterd en met row tracking zijn\nALTER TABLE logs SET TBLPROPERTIES ('delta.enableRowTracking' = 'true');\n\n-- stand SUBSTRING (standaard) en WORD op dezelfde kolom\nALTER TABLE logs ALTER COLUMN message ENABLE SEARCH OPTIMIZATION;\nALTER TABLE logs ALTER COLUMN message ENABLE SEARCH OPTIMIZATION WORD;\n\n-- zoeken naar een stukje tekst, zonder hoofdlettergevoeligheid\nSELECT * FROM logs\nWHERE search_substring(message, 'connection refused', case => 'insensitive');\n\n-- zoeken naar hele woorden\nSELECT * FROM logs\nWHERE search_word(message, 'admin', 'login');",
+  "note": "Notatie uit de blog en de documentatie van Databricks; werkt vanaf Runtime 19, niet zelf gedraaid. Predictive Optimization moet ook aan staan."
+ }
+}
