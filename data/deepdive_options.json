@@ -1,64 +1,65 @@
 {
   "format_version": 1,
-  "generated_at": "2026-12-18T04:13:28Z",
+  "generated_at": "2026-12-19T04:13:40Z",
   "options": [
     {
-      "id": "power-bi-model-ai-klaar",
-      "title": "Je Power BI-model AI-klaar maken voordat je Copilot aanzet",
-      "question": "Welke stappen maken een semantisch model klaar voor vragen in gewone taal, en hoe controleer je of de antwoorden kloppen?",
-      "why": "Past bij de trend 'Context voor AI-agents komt in het dataplatform zelf'; deze week verschenen twee stukken over AI-klare semantische modellen.",
+      "id": "genie-storingen-laten-uitzoeken",
+      "title": "Een AI-agent pipelinestoringen laten uitzoeken: wat laat je over, wat niet?",
+      "question": "Hoe zet je een agent in om pipelines te bewaken en storingen te onderzoeken, en welke grenzen (leesrechten, eerst gewone controles) horen daarbij?",
+      "why": "Trend van deze weken: Databricks laat Genie steeds meer pipelinewerk doen, van impactanalyse in Unity Catalog tot meldingen uitzoeken in Lakeflow Jobs.",
       "topics": [
-        "powerbi_semantic_models",
         "ai_on_data_platform",
-        "ai_context_engineering"
+        "databricks_data_engineering",
+        "data_quality_observability"
       ],
       "area": "ai_op_data"
     },
     {
-      "id": "ontbrekende-sleutels-in-sterschema",
-      "title": "Lege rijen en ontbrekende sleutels: feiten zonder dimensie",
-      "question": "Wat gebeurt er als een feitentabel sleutels heeft die niet in de dimensie staan, en hoe vang je dat af in dbt en in Power BI?",
-      "why": "SQLBI liet op 14 december zien dat Direct Lake foute sleutels pas bij de eerste query opmerkt, en raadt aan de sleutels na elke load te controleren.",
+      "id": "documenten-laten-redeneren",
+      "title": "Verder dan zoeken: een agent laten rekenen en redeneren met documenten",
+      "question": "Waarom gaat gewoon tekst ophalen mis bij tabellen en herziene cijfers in documenten, en wat helpen context per blok en rekenen in code?",
+      "why": "Databricks en NVIDIA lieten op 17 december zien dat Genie veel beter scoort op rekenvragen over documenten met context per blok en rekenen in Python.",
       "topics": [
-        "data_architecture_modeling",
-        "data_quality_observability",
-        "powerbi_semantic_models"
+        "ai_agents_rag",
+        "ai_on_data_platform",
+        "ai_context_engineering"
       ],
-      "area": "powerbi"
+      "area": "context_agents"
     },
     {
-      "id": "datakwaliteit-monitoren",
-      "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
-      "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, en wat biedt Databricks daar zelf voor?",
-      "why": "Past bij de trend 'AI-agents nemen pipelinewerk over': bewaken en storingen uitzoeken begint bij goede signalen over je data.",
+      "id": "architectuur-voor-agentverkeer",
+      "title": "Als agents je warehouse bevragen: caching, budgetten en noodstops",
+      "question": "Wat verandert er aan je data-architectuur als AI-agents de grootste gebruikers van je tabellen worden, en hoe houd je hun query-verkeer in de hand?",
+      "why": "Packkildurai voorspelt voor 2027 dat noodoplossingen als een MCP-server op het warehouse niet volhouden; je gaf dat stuk een duim omhoog.",
       "topics": [
-        "data_quality_observability",
-        "databricks_data_engineering"
+        "data_architecture_modeling",
+        "sql_spark_sql",
+        "veilige_agents"
       ],
       "area": "data_engineering"
     },
     {
-      "id": "claude-code-grenzen-in-plaats-van-regels",
-      "title": "Claude Code sturen met grenzen in plaats van lange instructies",
-      "question": "Waarom raadt Anthropic nu minder tekst in CLAUDE.md en meer harde grenzen aan (deny-regels, sandbox, Stop-hook, CI), en hoe richt je dat in voor een dbt-project?",
-      "why": "Anthropic herschreef op 16 december de best practices voor Claude Code; dat raakt direct hoe je Claude in je eigen repo's laat werken.",
+      "id": "agent-harnas-opruimen",
+      "title": "Je agent-harnas opruimen: welke instructies nieuwe modellen afremmen",
+      "question": "Wat is een harness rond een model, welke oude trucs in instructies en tools kosten bij nieuwe Claude-modellen vooral geld, en hoe toets je wat je kunt weghalen?",
+      "why": "Lance Martin van Anthropic beschreef op 8 december hoe extra controles in een harness Claude duurder maken zonder betere antwoorden.",
       "topics": [
         "claude_ai_development",
-        "veilige_agents",
-        "cicd_data_deployment"
+        "ai_context_engineering"
       ],
       "area": "claude"
     },
     {
-      "id": "benchmarks-kritisch-lezen",
-      "title": "AI-benchmarks kritisch lezen: waarom je zelf moet meten",
-      "question": "Waarom zeggen publieke benchmarkscores weinig over hoe een model op jouw taak werkt, en hoe toets je dat zelf met een kleine eigen testset?",
-      "why": "Hamel Husain en Antaripa Saha vonden op 17 december foute antwoordsleutels en valsspelende agents achter bekende benchmarks.",
+      "id": "toegang-op-attributen",
+      "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
+      "question": "Hoe regel je toegang tot gevoelige kolommen op basis van classificatie in plaats van per tabel?",
+      "why": "Staat op je ideeënlijst en wordt belangrijker nu agents en Genie zelf je tabellen en documenten doorzoeken; eerder aangeboden en nog niet geschreven.",
       "topics": [
-        "ai_evaluation_observability",
-        "general_ai_trends"
+        "data_governance_privacy",
+        "metadata_lineage_catalogs",
+        "ai_in_healthcare"
       ],
-      "area": "context_agents"
+      "area": "data_engineering"
     }
   ],
   "history": [
@@ -179,18 +180,6 @@
         "metadata_lineage_catalogs"
       ],
       "area": "context_agents"
-    },
-    {
-      "id": "ai-verrijking-als-incrementeel-dbt-model",
-      "title": "AI-verrijking als incrementeel dbt-model: alleen nieuwe rijen naar het taalmodel",
-      "question": "Hoe roep je een AI-functie aan vanuit een dbt-model op je Silver- of Gold-laag, waarom moet dat incrementeel, en hoe test je de antwoorden met gewone dbt-tests?",
-      "why": "Op dbt Summit liet Google zien waarom je AI-stappen nooit in een full refresh draait, en vanaf januari 2027 werken AI Functions in SQL alleen nog op Runtime 17.3 LTS en hoger.",
-      "topics": [
-        "ai_on_data_platform",
-        "dbt_analytics_engineering",
-        "data_quality_observability"
-      ],
-      "area": "ai_op_data"
     },
     {
       "id": "agent-harness-uitgelegd",
@@ -547,17 +536,6 @@
       "area": "data_engineering"
     },
     {
-      "id": "datakwaliteit-monitoren",
-      "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
-      "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, en wat biedt Databricks daar zelf voor?",
-      "why": "Je dbt-tests vangen alleen wat je vooraf bedacht; monitoring en afwijkingsdetectie vullen dat aan en passen bij de trend dat agents storingen helpen uitzoeken.",
-      "topics": [
-        "data_quality_observability",
-        "databricks_data_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
       "id": "klein-zoekmodel-naast-grote-agent",
       "title": "Een klein zoekmodel als hulpje van een grote agent",
       "question": "Waarom laat je het zoeken in tabellen, documenten en apps over aan een apart, klein zoekmodel, en wat betekent dat voor hoe je je eigen context vindbaar maakt?",
@@ -640,29 +618,6 @@
       "area": "claude"
     },
     {
-      "id": "medische-ontologie-als-context",
-      "title": "Een medische ontologie als tabellen: zo snapt een agent ziektebegrippen",
-      "question": "Hoe werkt een ontologie zoals SNOMED CT als tabellen in Unity Catalog, en hoe helpt die hiërarchie een agent om bijvoorbeeld alle subtypes van een ziekte mee te nemen?",
-      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': op 10 december liet Databricks zien hoe Genie met SNOMED CT in Unity Catalog ook subtypes van een ziekte vindt.",
-      "topics": [
-        "ai_on_data_platform",
-        "ai_in_healthcare",
-        "ai_context_engineering"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "zoeken-op-betekenis-op-delta",
-      "title": "Zoeken op betekenis met een index op je Delta-tabel",
-      "question": "Hoe werkt een zoekindex op betekenis (embeddings) direct op een Delta-tabel, en wanneer kies je dat voor een agent in plaats van gewone SQL-filters?",
-      "why": "Op 7 december verscheen dat zoeken op betekenis nu met een index gewoon op je Delta-tabel kan; dat is een bouwsteen om Silver- en Gold-tekstvelden voor AI te ontsluiten.",
-      "topics": [
-        "ai_agents_rag",
-        "ai_on_data_platform"
-      ],
-      "area": "context_agents"
-    },
-    {
       "id": "datacontracten",
       "title": "Datacontracten tussen bron en model: meer dan een dbt-contract",
       "question": "Wat zijn datacontracten, welk probleem lossen ze op, en hoe verschillen ze van dbt model contracts en tests?",
@@ -696,18 +651,6 @@
         "ai_evaluation_observability"
       ],
       "area": "claude"
-    },
-    {
-      "id": "power-bi-model-ai-klaar",
-      "title": "Je Power BI-model AI-klaar maken voordat je Copilot aanzet",
-      "question": "Wat moet er in een semantisch model op orde zijn (structuur, namen, beschrijvingen, AI-instellingen) voordat Copilot of een data agent er goede antwoorden op geeft, en hoe toets je dat?",
-      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': deze week schreven Microsoft en een vakblogger dat het model boven je Gold-laag bepaalt of AI-antwoorden kloppen.",
-      "topics": [
-        "powerbi_semantic_models",
-        "ai_on_data_platform",
-        "ai_context_engineering"
-      ],
-      "area": "ai_op_data"
     },
     {
       "id": "medische-ontologie-als-context",
@@ -752,6 +695,64 @@
         "claude_ai_development"
       ],
       "area": "claude"
+    },
+    {
+      "id": "power-bi-model-ai-klaar",
+      "title": "Je Power BI-model AI-klaar maken voordat je Copilot aanzet",
+      "question": "Welke stappen maken een semantisch model klaar voor vragen in gewone taal, en hoe controleer je of de antwoorden kloppen?",
+      "why": "Past bij de trend 'Context voor AI-agents komt in het dataplatform zelf'; deze week verschenen twee stukken over AI-klare semantische modellen.",
+      "topics": [
+        "powerbi_semantic_models",
+        "ai_on_data_platform",
+        "ai_context_engineering"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "ontbrekende-sleutels-in-sterschema",
+      "title": "Lege rijen en ontbrekende sleutels: feiten zonder dimensie",
+      "question": "Wat gebeurt er als een feitentabel sleutels heeft die niet in de dimensie staan, en hoe vang je dat af in dbt en in Power BI?",
+      "why": "SQLBI liet op 14 december zien dat Direct Lake foute sleutels pas bij de eerste query opmerkt, en raadt aan de sleutels na elke load te controleren.",
+      "topics": [
+        "data_architecture_modeling",
+        "data_quality_observability",
+        "powerbi_semantic_models"
+      ],
+      "area": "powerbi"
+    },
+    {
+      "id": "datakwaliteit-monitoren",
+      "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
+      "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, en wat biedt Databricks daar zelf voor?",
+      "why": "Past bij de trend 'AI-agents nemen pipelinewerk over': bewaken en storingen uitzoeken begint bij goede signalen over je data.",
+      "topics": [
+        "data_quality_observability",
+        "databricks_data_engineering"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "claude-code-grenzen-in-plaats-van-regels",
+      "title": "Claude Code sturen met grenzen in plaats van lange instructies",
+      "question": "Waarom raadt Anthropic nu minder tekst in CLAUDE.md en meer harde grenzen aan (deny-regels, sandbox, Stop-hook, CI), en hoe richt je dat in voor een dbt-project?",
+      "why": "Anthropic herschreef op 16 december de best practices voor Claude Code; dat raakt direct hoe je Claude in je eigen repo's laat werken.",
+      "topics": [
+        "claude_ai_development",
+        "veilige_agents",
+        "cicd_data_deployment"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "benchmarks-kritisch-lezen",
+      "title": "AI-benchmarks kritisch lezen: waarom je zelf moet meten",
+      "question": "Waarom zeggen publieke benchmarkscores weinig over hoe een model op jouw taak werkt, en hoe toets je dat zelf met een kleine eigen testset?",
+      "why": "Hamel Husain en Antaripa Saha vonden op 17 december foute antwoordsleutels en valsspelende agents achter bekende benchmarks.",
+      "topics": [
+        "ai_evaluation_observability",
+        "general_ai_trends"
+      ],
+      "area": "context_agents"
     }
   ]
 }
