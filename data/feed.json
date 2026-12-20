@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-20T05:13:37.223958Z",
+ "generated_at": "2026-12-20T05:14:36.286202Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-19T06:45:00Z",
@@ -13919,31 +13919,35 @@
   }
  ],
  "weekly": {
-  "week": "2026-W50",
-  "generated_at": "2026-12-13T05:30:00Z",
-  "intro": "Een week waarin agents op eigen data volwassener worden: met vaste kennis in Unity Catalog, met eigen reviewregels, en met metric views die nu ook naar Power BI gaan.",
-  "focus": "Zet in je oefenproject een REVIEW.md met je dbt-afspraken (naamgeving, tests per model) en laat /code-review er een pull request mee nalopen; zie 'Claude Code: /code-review volgt REVIEW.md, en --allowedTools verandert'.",
+  "week": "2026-W51",
+  "generated_at": "2026-12-20T05:25:00Z",
+  "intro": "Een week waarin de laag onder de AI centraal stond: het semantische model, tekst als gewoon dbt-model en vaste grenzen rond Claude Code.",
+  "focus": "Loop één model in je oefenproject (met verzonnen data) langs de checklist uit 'Maak je Power BI-model eerst AI-klaar, en zet dan pas Copilot aan': duidelijke namen, beschrijvingen en expliciete maatstaven, en kijk welke vragen daarna beter gaan.",
   "highlights": [
    {
-    "title": "Agents op eigen data werken beter met vaste kennis en bron bij elk antwoord",
-    "why": "Een Genie Agent vond met de medische terminologie SNOMED CT als tabellen in Unity Catalog veel vaker de juiste patiënten, Verana laat bij elk antwoord de SQL en bronnen zien, en Traackr legde één laag met vaste definities onder app, API, MCP-server en agents. Voor jou betekent het: de kwaliteit zit in wat je naast je Gold-tabellen vastlegt (definities, voorbeeld-SQL, rechten), niet in de agent zelf.",
+    "title": "Je semantische model wordt de ingang voor AI-vragen, in Power BI en Databricks",
+    "why": "Microsoft zet vier manieren op een rij om AI vragen te laten stellen aan een Power BI-model, en een checklist zegt: eerst sterschema, namen en beschrijvingen, pas daarna Copilot aan. Publiceren van metric views naar Power BI is sinds 8 december GA, dus een definitie die je één keer in Unity Catalog vastlegt, kan straks ook de basis zijn voor AI-antwoorden in Power BI.",
     "article_ids": [
-     "424fb6d4e281",
-     "0c3423d88ec9"
+     "c7337bb0445a",
+     "ed66d2fa0950",
+     "c69f8967bc35"
     ]
    },
    {
-    "title": "Code laten reviewen door Claude, met je eigen regels en een mens waar het telt",
-    "why": "/code-review in Claude Code volgt nu een REVIEW.md met je eigen reviewregels, en Anthropic laat een classifier per wijziging bepalen of er nog een mens moet kijken; gevoelige code gaat altijd langs een mens. Ook nieuw: losse waarden bij --allowedTools kunnen scripts breken, dus kijk je CI-aanroepen na vóór je bijwerkt.",
+    "title": "Tekst en documenten horen in je pipeline, met bron en context per stuk",
+    "why": "dbt Labs zet klantgesprekken en tickets als gewone modellen in de DAG, in stukken geknipt met macro's en met tests op de bron. Databricks liet zien dat Genie beter rekent op documenten als elk blok context en vaste domeininstructies krijgt; voor jou betekent het dat tekst dezelfde lineage, tests en rechten kan krijgen als je Gold-tabellen.",
     "article_ids": [
-     "ae3a7df9447a"
+     "c0f95ab559a2",
+     "038fb1c26b17",
+     "ce49af6e60ca"
     ]
    },
    {
-    "title": "Metric views als Power BI-model (bèta), en strengere Delta-schrijfacties",
-    "why": "Een metric view kun je in bèta publiceren als semantisch model in Power BI: dimensies worden kolommen en maatstaven DAX-measures, met de rechten uit Unity Catalog bij DirectQuery. Daarnaast koppelen MERGE en UPDATE geneste velden (structs) vanaf 10 december op naam, op Runtime 19 en hoger en serverless; test dat als je geneste JSON in Bronze of Silver wegschrijft.",
+    "title": "Claude Code: regels in je opzet, niet in een lange CLAUDE.md",
+    "why": "Anthropic raadt nu aan CLAUDE.md te snoeien en harde regels om te zetten in deny-regels, hooks, een sandbox en CI. Daarbij kiest plan mode zelf wanneer het plant en hervat je een mislukte workflow zonder afgeronde agents opnieuw te draaien, net als een dbt-run vanaf de fout.",
     "article_ids": [
-     "6fe732895cb9"
+     "85e47d5fa0c8",
+     "dc48ea67632a"
     ]
    }
   ]
@@ -18783,16 +18787,16 @@
    "id": "kosten-ai-en-compute",
    "kind": "nieuw",
    "name": "Kosten van AI-functies en compute",
-   "description": "Hoe je de rekening van AI-functies, taalmodellen en compute laag houdt: alleen nieuwe rijen verwerken, steekproeven buiten productie, slimmer herbouwen, apps die uit gaan als niemand ze gebruikt en agentinstructies die niet onnodig duur zijn. Praktische vangrails, geen prijsnieuws.",
-   "why": "Kwam de laatste vier weken terug in o.a. de vangrails voor AI-functies in dbt, dbt State invoeren, een Databricks App die niet dag en nacht aanstaat en oude trucs in agentinstructies die Claude duurder maken; het stuk over dbt State gaf je een 👍 met 'praktisch'.",
-   "generated_at": "2026-12-13T05:30:00Z"
+   "description": "Hoe je de rekening van AI-functies, taalmodellen en compute laag houdt: alleen nieuwe rijen verwerken, slimmer herbouwen, apps die uit gaan als niemand ze gebruikt en agentinstructies die niet onnodig duur zijn. Praktische vangrails, geen prijsnieuws.",
+   "why": "Je gaf de laatste vier weken een 👍 aan 'dbt State invoeren in acht stappen' en 'AI-functies in dbt: vier vangrails tegen een onverwacht hoge rekening', en ook de stukken over een Databricks App die niet dag en nacht aanstaat en dure agentinstructies gingen over kosten.",
+   "generated_at": "2026-12-20T05:25:00Z"
   },
   {
    "id": "veilige-agents-belangrijker",
    "kind": "belangrijker",
    "topic": "veilige_agents",
-   "why": "Grenzen en controles rond agents is sinds 22 november een trend met 9 artikelen (harde grenzen, lokvogels, agents die samen ontsporen, begrensde agents bij Databricks), terwijl het onderwerp nog op 'interessant' staat.",
-   "generated_at": "2026-12-13T05:30:00Z"
+   "why": "Grenzen en controles rond agents is een groeiende trend met 8 artikelen in de laatste drie weken (o.a. deny-regels en sandbox in Claude Code, lokvogels, een agent die handelt met de rechten van de vrager), terwijl het onderwerp nog op 'interessant' staat.",
+   "generated_at": "2026-12-20T05:25:00Z"
   }
  ],
  "interest_log": [
@@ -18828,6 +18832,17 @@
  "runs": {
   "date": "2026-12-20",
   "tasks": {
+   "uitleggen": {
+    "status": "ok",
+    "summary": "Niets te verwerken: na vers ophalen stonden er geen nieuwe artikelen op de werklijst. Dataflow: fase 5 bezig.",
+    "finished_at": "2026-12-20T03:14:05Z",
+    "problems": [],
+    "counts": {
+     "uitgelegd": 0,
+     "overgeslagen": 0,
+     "aangevuld": 0
+    }
+   },
    "verdiepen": {
     "status": "ok",
     "summary": "Geen verdieping (niets gekozen), 5 nieuwe keuzes klaargezet; inspiratie overgeslagen (weekend).",
@@ -18839,15 +18854,20 @@
      "inspiratie": 0
     }
    },
-   "uitleggen": {
+   "overzicht": {
     "status": "ok",
-    "summary": "Niets te verwerken: na vers ophalen stonden er geen nieuwe artikelen op de werklijst. Dataflow: fase 5 bezig.",
-    "finished_at": "2026-12-20T03:14:05Z",
-    "problems": [],
+    "summary": "3 trends bijgewerkt (dbt Labs' tekst-als-model toegevoegd aan de context-trend), geen verzoeken voor interesses, geen nieuwe leerregels, geen begrippen aangevuld; Jouw week voor week 51 geschreven met 3 hoogtepunten en 2 voorstellen voor je interesses.",
+    "finished_at": "2026-12-20T05:14:06Z",
+    "problems": [
+     "Eén artikel zonder begrippen (5673f63258aa) is een kort stuk zonder verhaaltekst; daar kunnen geen begrippen bij."
+    ],
     "counts": {
-     "uitgelegd": 0,
-     "overgeslagen": 0,
-     "aangevuld": 0
+     "trends": 3,
+     "interesses_verwerkt": 0,
+     "leerregels": 0,
+     "begrippen_aangevuld": 0,
+     "hoogtepunten": 3,
+     "voorstellen": 2
     }
    }
   }
