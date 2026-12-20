@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-20T03:14:57.572268Z",
+ "generated_at": "2026-12-20T04:14:14.784093Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-19T06:45:00Z",
@@ -1490,7 +1490,7 @@
    "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.45,
+    "recency": 0.44,
     "source": 0.85,
     "quality": 0.67,
     "feedback": -0.03,
@@ -3992,7 +3992,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.77,
+    "recency": 0.76,
     "source": 0.51,
     "quality": 0.68,
     "feedback": -0.04,
@@ -13774,19 +13774,43 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-19T04:13:40Z",
+  "generated_at": "2026-12-20T04:13:36Z",
   "options": [
    {
-    "id": "genie-storingen-laten-uitzoeken",
-    "title": "Een AI-agent pipelinestoringen laten uitzoeken: wat laat je over, wat niet?",
-    "question": "Hoe zet je een agent in om pipelines te bewaken en storingen te onderzoeken, en welke grenzen (leesrechten, eerst gewone controles) horen daarbij?",
-    "why": "Trend van deze weken: Databricks laat Genie steeds meer pipelinewerk doen, van impactanalyse in Unity Catalog tot meldingen uitzoeken in Lakeflow Jobs.",
+    "id": "dbt-state-alleen-bouwen-wat-veranderd-is",
+    "title": "dbt State: alleen opnieuw bouwen wat echt veranderd is",
+    "question": "Hoe bepaalt dbt State welke modellen het kan overslaan of klonen, en hoe voer je dat stap voor stap in als je dbt vanuit een Databricks-job draait?",
+    "why": "Je gaf de checklist van Joel Labes over dbt State een duim omhoog als praktisch, en het past bij de eerste DAB-job in fase 5 van Dataflow.",
+    "topics": [
+     "dbt_analytics_engineering",
+     "cicd_data_deployment",
+     "databricks_data_engineering"
+    ],
+    "area": "data_engineering"
+   },
+   {
+    "id": "metric-views-koppelen-voor-agents",
+    "title": "Kleine metric views met relaties: een agent schrijft zelf de juiste join",
+    "question": "Hoe voorkomen query-time joins en relaties tussen metric views dubbeltellingen, en wanneer kies je dat in plaats van één groot semantisch model?",
+    "why": "Past bij de trend dat het semantische model de basis wordt voor AI-vragen: Databricks maakt metric views koppelbaar (Beta) en publiceren naar Power BI is sinds 8 december GA.",
     "topics": [
      "ai_on_data_platform",
-     "databricks_data_engineering",
-     "data_quality_observability"
+     "powerbi_semantic_models",
+     "data_architecture_modeling"
     ],
     "area": "ai_op_data"
+   },
+   {
+    "id": "agent-laat-eigen-werk-controleren",
+    "title": "Een coding agent zijn eigen werk laten controleren, ook bij dbt",
+    "question": "Welke soorten controles (end-to-end, property en differential tests, een verify-skill) laten een agent zelf zijn werk nakijken, en hoe vertaal je dat naar een dbt-project?",
+    "why": "Het Claude Code-team laat Claude ongeveer 90% van de code schrijven dankzij vaste controles, en dat sluit aan bij de trend dat agents vaste grenzen, tests en goedkeuring krijgen.",
+    "topics": [
+     "claude_ai_development",
+     "ai_evaluation_observability",
+     "dbt_analytics_engineering"
+    ],
+    "area": "claude"
    },
    {
     "id": "documenten-laten-redeneren",
@@ -13801,39 +13825,16 @@
     "area": "context_agents"
    },
    {
-    "id": "architectuur-voor-agentverkeer",
-    "title": "Als agents je warehouse bevragen: caching, budgetten en noodstops",
-    "question": "Wat verandert er aan je data-architectuur als AI-agents de grootste gebruikers van je tabellen worden, en hoe houd je hun query-verkeer in de hand?",
-    "why": "Packkildurai voorspelt voor 2027 dat noodoplossingen als een MCP-server op het warehouse niet volhouden; je gaf dat stuk een duim omhoog.",
-    "topics": [
-     "data_architecture_modeling",
-     "sql_spark_sql",
-     "veilige_agents"
-    ],
-    "area": "data_engineering"
-   },
-   {
-    "id": "agent-harnas-opruimen",
-    "title": "Je agent-harnas opruimen: welke instructies nieuwe modellen afremmen",
-    "question": "Wat is een harness rond een model, welke oude trucs in instructies en tools kosten bij nieuwe Claude-modellen vooral geld, en hoe toets je wat je kunt weghalen?",
-    "why": "Lance Martin van Anthropic beschreef op 8 december hoe extra controles in een harness Claude duurder maken zonder betere antwoorden.",
-    "topics": [
-     "claude_ai_development",
-     "ai_context_engineering"
-    ],
-    "area": "claude"
-   },
-   {
-    "id": "toegang-op-attributen",
-    "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
-    "question": "Hoe regel je toegang tot gevoelige kolommen op basis van classificatie in plaats van per tabel?",
-    "why": "Staat op je ideeënlijst en wordt belangrijker nu agents en Genie zelf je tabellen en documenten doorzoeken; eerder aangeboden en nog niet geschreven.",
+    "id": "synthetische-data-voor-experimenten",
+    "title": "Synthetische data om veilig te experimenteren met AI",
+    "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en waar zitten de valkuilen zoals het lekken van echte gegevens?",
+    "why": "Staat al lang op je ideeënlijst en is nodig voor elke proef in de zorg, omdat je nooit met echte patiëntdata mag experimenteren.",
     "topics": [
      "data_governance_privacy",
-     "metadata_lineage_catalogs",
-     "ai_in_healthcare"
+     "ai_in_healthcare",
+     "ai_research_data"
     ],
-    "area": "data_engineering"
+    "area": "new_tech"
    }
   ]
  },
@@ -18836,6 +18837,17 @@
      "overgeslagen": 0,
      "aangevuld": 0
     }
+   },
+   "verdiepen": {
+    "status": "ok",
+    "summary": "Geen verdieping (niets gekozen), 5 nieuwe keuzes klaargezet; inspiratie overgeslagen (weekend).",
+    "finished_at": "2026-12-20T04:13:55Z",
+    "problems": [],
+    "counts": {
+     "verdiepingen": 0,
+     "keuzes": 5,
+     "inspiratie": 0
+    }
    }
   }
  },
@@ -19124,16 +19136,6 @@
   "max_per_source": 12,
   "not_shown": [
    {
-    "title": "Use Unity Ontology from any agent with MCP tools",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#use-unity-ontology-from-any-agent-with-mcp-tools",
-    "relevance_score": 86,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Code execution in Genie One (GA)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#code-execution-in-genie-one-ga",
@@ -19168,6 +19170,16 @@
     "title": "GPT, Gemini, GLM, Kimi, and DeepSeek models support the Anthropic Messages API",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#gpt-gemini-glm-kimi-and-deepseek-models-support-the-anthropic-messages-api",
+    "relevance_score": 85,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Use Unity Ontology from any agent with MCP tools",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#use-unity-ontology-from-any-agent-with-mcp-tools",
     "relevance_score": 85,
     "decision": "excluded",
     "excluded_by": [
