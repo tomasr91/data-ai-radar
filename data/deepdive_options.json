@@ -1,18 +1,42 @@
 {
   "format_version": 1,
-  "generated_at": "2026-12-19T04:13:40Z",
+  "generated_at": "2026-12-20T04:13:36Z",
   "options": [
     {
-      "id": "genie-storingen-laten-uitzoeken",
-      "title": "Een AI-agent pipelinestoringen laten uitzoeken: wat laat je over, wat niet?",
-      "question": "Hoe zet je een agent in om pipelines te bewaken en storingen te onderzoeken, en welke grenzen (leesrechten, eerst gewone controles) horen daarbij?",
-      "why": "Trend van deze weken: Databricks laat Genie steeds meer pipelinewerk doen, van impactanalyse in Unity Catalog tot meldingen uitzoeken in Lakeflow Jobs.",
+      "id": "dbt-state-alleen-bouwen-wat-veranderd-is",
+      "title": "dbt State: alleen opnieuw bouwen wat echt veranderd is",
+      "question": "Hoe bepaalt dbt State welke modellen het kan overslaan of klonen, en hoe voer je dat stap voor stap in als je dbt vanuit een Databricks-job draait?",
+      "why": "Je gaf de checklist van Joel Labes over dbt State een duim omhoog als praktisch, en het past bij de eerste DAB-job in fase 5 van Dataflow.",
+      "topics": [
+        "dbt_analytics_engineering",
+        "cicd_data_deployment",
+        "databricks_data_engineering"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "metric-views-koppelen-voor-agents",
+      "title": "Kleine metric views met relaties: een agent schrijft zelf de juiste join",
+      "question": "Hoe voorkomen query-time joins en relaties tussen metric views dubbeltellingen, en wanneer kies je dat in plaats van één groot semantisch model?",
+      "why": "Past bij de trend dat het semantische model de basis wordt voor AI-vragen: Databricks maakt metric views koppelbaar (Beta) en publiceren naar Power BI is sinds 8 december GA.",
       "topics": [
         "ai_on_data_platform",
-        "databricks_data_engineering",
-        "data_quality_observability"
+        "powerbi_semantic_models",
+        "data_architecture_modeling"
       ],
       "area": "ai_op_data"
+    },
+    {
+      "id": "agent-laat-eigen-werk-controleren",
+      "title": "Een coding agent zijn eigen werk laten controleren, ook bij dbt",
+      "question": "Welke soorten controles (end-to-end, property en differential tests, een verify-skill) laten een agent zelf zijn werk nakijken, en hoe vertaal je dat naar een dbt-project?",
+      "why": "Het Claude Code-team laat Claude ongeveer 90% van de code schrijven dankzij vaste controles, en dat sluit aan bij de trend dat agents vaste grenzen, tests en goedkeuring krijgen.",
+      "topics": [
+        "claude_ai_development",
+        "ai_evaluation_observability",
+        "dbt_analytics_engineering"
+      ],
+      "area": "claude"
     },
     {
       "id": "documenten-laten-redeneren",
@@ -27,39 +51,16 @@
       "area": "context_agents"
     },
     {
-      "id": "architectuur-voor-agentverkeer",
-      "title": "Als agents je warehouse bevragen: caching, budgetten en noodstops",
-      "question": "Wat verandert er aan je data-architectuur als AI-agents de grootste gebruikers van je tabellen worden, en hoe houd je hun query-verkeer in de hand?",
-      "why": "Packkildurai voorspelt voor 2027 dat noodoplossingen als een MCP-server op het warehouse niet volhouden; je gaf dat stuk een duim omhoog.",
-      "topics": [
-        "data_architecture_modeling",
-        "sql_spark_sql",
-        "veilige_agents"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "agent-harnas-opruimen",
-      "title": "Je agent-harnas opruimen: welke instructies nieuwe modellen afremmen",
-      "question": "Wat is een harness rond een model, welke oude trucs in instructies en tools kosten bij nieuwe Claude-modellen vooral geld, en hoe toets je wat je kunt weghalen?",
-      "why": "Lance Martin van Anthropic beschreef op 8 december hoe extra controles in een harness Claude duurder maken zonder betere antwoorden.",
-      "topics": [
-        "claude_ai_development",
-        "ai_context_engineering"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "toegang-op-attributen",
-      "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
-      "question": "Hoe regel je toegang tot gevoelige kolommen op basis van classificatie in plaats van per tabel?",
-      "why": "Staat op je ideeënlijst en wordt belangrijker nu agents en Genie zelf je tabellen en documenten doorzoeken; eerder aangeboden en nog niet geschreven.",
+      "id": "synthetische-data-voor-experimenten",
+      "title": "Synthetische data om veilig te experimenteren met AI",
+      "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en waar zitten de valkuilen zoals het lekken van echte gegevens?",
+      "why": "Staat al lang op je ideeënlijst en is nodig voor elke proef in de zorg, omdat je nooit met echte patiëntdata mag experimenteren.",
       "topics": [
         "data_governance_privacy",
-        "metadata_lineage_catalogs",
-        "ai_in_healthcare"
+        "ai_in_healthcare",
+        "ai_research_data"
       ],
-      "area": "data_engineering"
+      "area": "new_tech"
     }
   ],
   "history": [
@@ -182,53 +183,6 @@
       "area": "context_agents"
     },
     {
-      "id": "agent-harness-uitgelegd",
-      "title": "Wat zit er in een agent-harness? Lessen uit Stripe's Kai",
-      "question": "Wat doet een harness rond een taalmodel (plannen, sandbox voor code, bestanden tussen beurten bewaren, tools koppelen), en welke onderdelen heb je nodig voor een eigen data-agent?",
-      "why": "Stripe bouwde Kai in ongeveer een week op Deep Agents van LangChain, met code in een sandbox en een virtueel bestandssysteem; dat past bij je plan voor een eigen agent.",
-      "topics": [
-        "ai_agents_rag",
-        "veilige_agents",
-        "ai_context_engineering"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "chaos-loop-met-claude",
-      "title": "Claude laten zoeken waar je systeem breekt: de chaos loop",
-      "question": "Hoe werkt een chaos loop waarin Claude een testomgeving onder druk zet, de metingen leest en fixes voorstelt, welke vaste regels en goedkeuringen heb je nodig, en hoe zou dat er voor een datapijplijn uitzien?",
-      "why": "Past bij de trend 'Agents worden beter door controles en metingen': Anthropic beschreef op 17 november hoe Claude Code Claude Docs twee weken expres liet stukgaan vóór de lancering.",
-      "topics": [
-        "claude_ai_development",
-        "ai_evaluation_observability",
-        "veilige_agents"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "kennisfabriek-voor-agents",
-      "title": "Een kennisfabriek: wie houdt de context van je data-agent bij?",
-      "question": "Hoe zorg je dat de definities, werkinstructies en toegangsregels die een data-agent gebruikt actueel blijven, en wat doet een curator-agent die die kennis bijhoudt?",
-      "why": "Past bij de trend 'Context voor AI-agents komt in het dataplatform zelf'; Harrison Chase beschreef op 21 november een kennisfabriek waarin agents ontbrekende kennis melden en een curator-agent die 's nachts bijwerkt.",
-      "topics": [
-        "ai_context_engineering",
-        "ai_agents_rag"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "pipelines-laten-repareren-door-agent",
-      "title": "Een agent die je pipelines bewaakt en repareert: hoe werkt Genie ZeroOps?",
-      "question": "Hoe vindt een agent als Genie ZeroOps de oorzaak van een kapotte job of een stille fout, hoe test hij een reparatie, en welke eigen kennis en grenzen moet je hem meegeven?",
-      "why": "Genie ZeroOps is sinds 19 november publieke bèta; volgens Databricks vroeg meer dan de helft van 80.000 klantproblemen kennis die alleen het eigen bedrijf heeft.",
-      "topics": [
-        "ai_on_data_platform",
-        "data_quality_observability",
-        "databricks_data_engineering"
-      ],
-      "area": "ai_op_data"
-    },
-    {
       "id": "ai-functies-op-grote-batches",
       "title": "AI-functies in SQL op grote batches documenten: wat verandert er met asynchroon?",
       "question": "Wanneer draai je AI-functies in Databricks SQL synchroon en wanneer asynchroon, hoe verwerk je zo een grote batch documenten, en waar let je op bij kosten en runtimeversies?",
@@ -238,17 +192,6 @@
         "databricks_data_engineering"
       ],
       "area": "ai_op_data"
-    },
-    {
-      "id": "coding-agent-vastzetten",
-      "title": "Claude Code vastzetten met regels, hooks en een sandbox",
-      "question": "Hoe zet je een coding agent als Claude Code vast met toestemmingsregels, hooks, een sandbox en centrale instellingen, en welke vragen stel je voordat een team hem gebruikt?",
-      "why": "Past bij de trend 'Agents veilig laten werken: eigen sandbox, strakke rechten en één gateway'; Anthropic publiceerde op 23 november een gids voor beveiligers over precies deze grenzen.",
-      "topics": [
-        "veilige_agents",
-        "claude_ai_development"
-      ],
-      "area": "context_agents"
     },
     {
       "id": "tags-delen-via-iceberg",
@@ -753,6 +696,65 @@
         "general_ai_trends"
       ],
       "area": "context_agents"
+    },
+    {
+      "id": "genie-storingen-laten-uitzoeken",
+      "title": "Een AI-agent pipelinestoringen laten uitzoeken: wat laat je over, wat niet?",
+      "question": "Hoe zet je een agent in om pipelines te bewaken en storingen te onderzoeken, en welke grenzen (leesrechten, eerst gewone controles) horen daarbij?",
+      "why": "Trend van deze weken: Databricks laat Genie steeds meer pipelinewerk doen, van impactanalyse in Unity Catalog tot meldingen uitzoeken in Lakeflow Jobs.",
+      "topics": [
+        "ai_on_data_platform",
+        "databricks_data_engineering",
+        "data_quality_observability"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "documenten-laten-redeneren",
+      "title": "Verder dan zoeken: een agent laten rekenen en redeneren met documenten",
+      "question": "Waarom gaat gewoon tekst ophalen mis bij tabellen en herziene cijfers in documenten, en wat helpen context per blok en rekenen in code?",
+      "why": "Databricks en NVIDIA lieten op 17 december zien dat Genie veel beter scoort op rekenvragen over documenten met context per blok en rekenen in Python.",
+      "topics": [
+        "ai_agents_rag",
+        "ai_on_data_platform",
+        "ai_context_engineering"
+      ],
+      "area": "context_agents"
+    },
+    {
+      "id": "architectuur-voor-agentverkeer",
+      "title": "Als agents je warehouse bevragen: caching, budgetten en noodstops",
+      "question": "Wat verandert er aan je data-architectuur als AI-agents de grootste gebruikers van je tabellen worden, en hoe houd je hun query-verkeer in de hand?",
+      "why": "Packkildurai voorspelt voor 2027 dat noodoplossingen als een MCP-server op het warehouse niet volhouden; je gaf dat stuk een duim omhoog.",
+      "topics": [
+        "data_architecture_modeling",
+        "sql_spark_sql",
+        "veilige_agents"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "agent-harnas-opruimen",
+      "title": "Je agent-harnas opruimen: welke instructies nieuwe modellen afremmen",
+      "question": "Wat is een harness rond een model, welke oude trucs in instructies en tools kosten bij nieuwe Claude-modellen vooral geld, en hoe toets je wat je kunt weghalen?",
+      "why": "Lance Martin van Anthropic beschreef op 8 december hoe extra controles in een harness Claude duurder maken zonder betere antwoorden.",
+      "topics": [
+        "claude_ai_development",
+        "ai_context_engineering"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "toegang-op-attributen",
+      "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
+      "question": "Hoe regel je toegang tot gevoelige kolommen op basis van classificatie in plaats van per tabel?",
+      "why": "Staat op je ideeënlijst en wordt belangrijker nu agents en Genie zelf je tabellen en documenten doorzoeken; eerder aangeboden en nog niet geschreven.",
+      "topics": [
+        "data_governance_privacy",
+        "metadata_lineage_catalogs",
+        "ai_in_healthcare"
+      ],
+      "area": "data_engineering"
     }
   ]
 }
