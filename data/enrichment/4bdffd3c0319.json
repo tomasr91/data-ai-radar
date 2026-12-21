@@ -1,0 +1,117 @@
+{
+ "format_version": 2,
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "release",
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-21T03:31:30Z",
+ "prompt_version": "taak-v2",
+ "article_id": "4bdffd3c0319",
+ "url": "https://github.com/anthropics/claude-code/releases?week=2026-W51",
+ "headline": "Claude Code: skills uit MCP-servers zijn klaar voor dagelijks gebruik",
+ "summary": "Skills uit MCP-servers zijn algemeen beschikbaar. Claude kan ook wachten op een seintje van een server (bèta), en je kunt één MCP-tool per waarde blokkeren. Let op: een paar instellingen werken sinds deze week anders.",
+ "story": [
+  "Een MCP-server kan Claude Code niet alleen tools geven, maar ook werkinstructies: skills. Die functie was bèta en is sinds versie 2.1.353 algemeen beschikbaar (GA). Je roept zo'n skill aan met de naam van de server ervoor, of je vraagt Claude erom. Wil Claude er zelf één laden, dan vraagt het in de handmatige modus eerst om akkoord. Je kunt dat akkoord geven voor één versie, zodat je na een wijziging opnieuw een vraag krijgt.",
+  "Nieuw in bèta is dat Claude zich kan abonneren op gebeurtenissen van een MCP-server (2.1.349). Denk aan een deurbel: Claude hoeft niet steeds te kijken of een build klaar is, maar begint zodra de server aanbelt. Je zet het zelf aan en keurt elk abonnement goed. Een bericht van buiten kan wel misleidende tekst bevatten, dus doe dit alleen met servers die je vertrouwt.",
+  "Je kunt nu ook preciezer afspreken wat Claude met een MCP-tool mag (2.1.352). Een regel in je instellingen kan kijken naar één waarde die Claude meegeeft. Zo blokkeer je een pull request naar bepaalde repositories, terwijl de rest gewoon mag. Voor Dataflow helpt dit in fase 6: je kunt Claude een MCP-server geven en toch per schema of omgeving om akkoord laten vragen, als de tool dat als los veld heeft.",
+  "Dezelfde versie maakt /code-review handig voor gestapelde branches, waarbij de ene branch op de andere voortbouwt. Met --stack bekijkt Claude ze in één keer en groepeert het de opmerkingen per branch. Dat past bij een grote dbt-wijziging die je opknipt in Silver eerst en Gold daarna.",
+  "Controleer na het bijwerken twee dingen, want 2.1.347 verandert bestaand gedrag. Gebruik je CLAUDE_CONFIG_DIR, dan leest Claude je instructies in ~/.claude niet meer vanzelf. En een regel die een commando als rm toestaat, geldt niet meer als xargs dat commando uitvoert. Claude vraagt het dan eerst, en in een script met claude -p wordt het geweigerd."
+ ],
+ "key_facts": [
+  "v2.1.353: skills uit MCP-servers zijn GA. Volgens de documentatie staan ze aan voor Pro, Max en Ultra; voor Team en Enterprise gaan ze standaard aan op 21 januari 2027.",
+  "v2.1.349: abonneren op gebeurtenissen van MCP-servers, als opt-in bèta op Pro, Max en Ultra. Aanzetten met CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1.",
+  "v2.1.352: deny- en ask-regels op één parameter van een MCP-tool in instellingenbestanden, zoals mcp__github__create_pull_request(repo:acme*).",
+  "v2.1.352: /code-review --stack bekijkt een branch en de branches eronder in één keer; met --comment komt elke opmerking bij de pull request van de eigen branch.",
+  "v2.1.347 (brekend): met CLAUDE_CONFIG_DIR gezet laden de instructies in ~/.claude niet meer.",
+  "v2.1.347 (brekend): regels zoals Bash(rm *) en Bash(sed *) gelden niet meer als xargs het commando uitvoert; Claude vraagt dan om akkoord, en claude -p weigert."
+ ],
+ "personal_relevance": "Je kunt Claude Code veiliger aan je datatools koppelen, en moet misschien je eigen instellingen nalopen.",
+ "experiment": "Voeg in een testproject een MCP-server toe en zet een ask-regel op één parameter van een tool. Vraag Claude om die tool met een passende en een andere waarde te gebruiken, en kijk wanneer je de vraag krijgt.",
+ "limitations": [
+  "Skills uit MCP-servers werken volgens de documentatie niet in claude -p, GitHub Actions en de Agent SDK.",
+  "Een parameterregel kijkt alleen naar een los veld op het hoogste niveau. Laat Claude dat veld weg, dan geldt de regel niet.",
+  "De documentatie over rechten zei nog dat zulke MCP-regels in instellingen worden overgeslagen; de release notes van 2.1.352 zeggen dat ze nu werken."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Release v2.1.347",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+  },
+  {
+   "label": "Release v2.1.349",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
+  },
+  {
+   "label": "Release v2.1.352",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+  },
+  {
+   "label": "Release v2.1.353",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+  },
+  {
+   "label": "MCP in Claude Code (skills en gebeurtenissen)",
+   "url": "https://code.claude.com/docs/en/mcp"
+  },
+  {
+   "label": "Rechten instellen in Claude Code",
+   "url": "https://code.claude.com/docs/en/permissions"
+  }
+ ],
+ "topics": [
+  "claude_ai_development",
+  "ai_context_engineering",
+  "veilige_agents"
+ ],
+ "quality": {
+  "depth": 0.6,
+  "practicality": 0.8,
+  "novelty": 0.65
+ },
+ "development_key": "claude-code-weekoverzicht-2026-w51",
+ "date_note": "Weekoverzicht van 14 tot en met 20 december 2026.",
+ "fit": {
+  "score": 0.7,
+  "why": "Je gaf een duim aan een eerdere Claude Code-release over veiligheid en las het stuk over skills uit MCP-servers."
+ },
+ "labels": [
+  "agent-skills",
+  "claude-code-permissies",
+  "claude-code-mcp-events",
+  "ai-code-review"
+ ],
+ "project_ref": {
+  "fase": 6,
+  "quote": "Voor Dataflow helpt dit in fase 6: je kunt Claude een MCP-server geven en toch per schema of omgeving om akkoord laten vragen",
+  "why": "In fase 6 zoek je uit hoe je Claude Code via MCP veilig aan Databricks koppelt."
+ },
+ "terms": [
+  {
+   "term": "MCP-server",
+   "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+  },
+  {
+   "term": "skills",
+   "explanation": "Mappen met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
+  },
+  {
+   "term": "pull request",
+   "explanation": "Een voorstel om je wijzigingen in de hoofdversie op te nemen. Anderen kunnen ze eerst bekijken en opmerkingen geven."
+  },
+  {
+   "term": "CLAUDE_CONFIG_DIR",
+   "explanation": "Een omgevingsvariabele waarmee je Claude Code een andere map laat gebruiken voor instellingen dan de standaardmap ~/.claude."
+  },
+  {
+   "term": "xargs",
+   "explanation": "Een commando in de terminal dat een lijst inleest en voor de regels daaruit een ander commando uitvoert, bijvoorbeeld om veel bestanden tegelijk te verwerken."
+  }
+ ],
+ "showcase": {
+  "caption": "Claude vraagt nu eerst om akkoord bij elke pull request naar een repository die met acme begint. De tweede regel blokkeert alle skills van de server docs.",
+  "language": "json",
+  "code": "{\n  \"permissions\": {\n    \"ask\": [\n      \"mcp__github__create_pull_request(repo:acme*)\"\n    ],\n    \"deny\": [\n      \"Skill(mcp__docs__*)\"\n    ]\n  }\n}",
+  "note": "De eerste regel komt uit de release notes van 2.1.352, de tweede uit de documentatie. docs is een voorbeeldnaam voor een server."
+ }
+}

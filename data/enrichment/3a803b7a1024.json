@@ -1,0 +1,114 @@
+{
+ "format_version": 2,
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "release",
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-21T03:31:30Z",
+ "prompt_version": "taak-v2",
+ "article_id": "3a803b7a1024",
+ "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W51",
+ "headline": "Elke AI-agent kan nu je bedrijfsbegrippen opzoeken in Databricks",
+ "summary": "Agents zoals Claude kunnen via MCP begrippen uit Unity Ontology ophalen en nieuwe kennis als concept voorstellen. Ook deze week: bundels uitrollen naar een vaste kopie (preview), en de Power BI-taak voor jobs is GA.",
+ "story": [
+  "Wat betekent 'actieve klant' precies, en in welke tabel staat dat? Dat soort kennis legt Databricks vast in Unity Ontology. Zo heet Genie Ontology sinds 17 december. Nieuw is dat ook agents buiten Databricks erbij kunnen, zoals Claude of een agent die je zelf bouwt. Dat loopt via MCP, op dezelfde server als de tools van Genie One.",
+  "De agent zoekt eerst op een vraag en krijgt de best passende stukjes uitleg terug. Daarna kan hij de details van een tabel of begrip opvragen. Leert hij iets nieuws, dan kan hij dat als concept opslaan. Een mens moet dat eerst nakijken en publiceren voordat anderen het zien. Elke aanroep gebruikt de rechten van de gebruiker zelf.",
+  "Voor bundels kwam er een veiligere manier van uitrollen (Public Preview). Normaal overschrijft een nieuwe uitrol de bestanden van de vorige. Met de stand immutable zet Declarative Automation Bundles elke uitrol in een eigen, alleen-lezen map. Vergelijk het met een foto: een job die al draait, blijft naar zijn eigen foto kijken. Voor Dataflow is dit een nuttige keuze in fase 5: een nieuwe uitrol kan dan de code van een lopende ingestion-job niet meer veranderen.",
+  "Ook het verversen van rapporten kan nu als stap in je job. De Power BI-taak is sinds 15 december algemeen beschikbaar (GA). Hij werkt een semantisch model bij, en ondersteunt nu ook incrementeel verversen bij Import-modellen. Zo kan het rapport meteen volgen als je Gold-laag klaar is.",
+  "Tot slot twee dingen voor grote groepen gebruikers en voor beheerders. Lakehouse Real-Time is nu in Public Preview: een SQL warehouse dat leesvragen binnen een seconde wil beantwoorden, voor apps en drukke dashboards. En vanaf 20 januari 2027 slaat Databricks de uitkomsten van AI/BI-dashboards standaard vooraf op. Dat heet materialization, en het moet dashboards sneller maken met minder query's."
+ ],
+ "key_facts": [
+  "17 december 2026: Genie Ontology heet nu Unity Ontology; agents op elk platform kunnen het via MCP-tools gebruiken (release note noemt ChatGPT, Claude en eigen agents).",
+  "De tools staan op de Genie One MCP-server: zoeken, details van een asset opvragen, domeinen tonen, een conceptpagina maken en feedback geven. Aanroepen draaien met de rechten van de aanroeper; concepten moeten eerst worden nagekeken en gepubliceerd.",
+  "16 december 2026: immutable deployments voor Declarative Automation Bundles in Public Preview, met workspace.sync_mode: immutable (Databricks CLI 1.23.0 of hoger, direct deployment engine, hooguit 10 MB en 1000 bestanden).",
+  "15 december 2026: Power BI-taak voor jobs is GA en ondersteunt incrementeel verversen voor Import-modellen.",
+  "16 december 2026: Lakehouse Real-Time (Lakehouse//RT) in Public Preview, een serverless SQL warehouse voor leesquery's binnen een seconde en honderden tot duizenden gelijktijdige gebruikers.",
+  "Vanaf 20 januari 2027 staat materialization voor AI/BI-dashboards standaard aan: resultaten van datasets worden vooraf berekend en opgeslagen."
+ ],
+ "personal_relevance": "Je begrippen in Unity Catalog worden bruikbaar voor elke agent, en je eigen bundel kun je veiliger uitrollen.",
+ "experiment": "Zet in een kleine testbundel sync_mode op immutable en rol hem uit. Start een job die een paar minuten wacht, rol een gewijzigde versie uit en kijk welke code de lopende job gebruikt.",
+ "limitations": [
+  "De release notes zeggen niet of deze functies in Databricks Free Edition werken.",
+  "Immutable uitrollen werkt niet met een bundel die nog op Terraform draait; die moet je eerst omzetten naar de direct deployment engine. Beheerders kunnen de bestanden in de vaste map nog wel wijzigen.",
+  "Databricks kondigde ook aan dat API-toegang straks onder netwerkregels moet vallen. We vonden daar geen datum of details bij."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Release notes december 2026",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/december"
+  },
+  {
+   "label": "MCP-tools van Unity Ontology",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/agents/mcp-tools/unity-ontology"
+  },
+  {
+   "label": "Bundels: sync_mode en immutable deployments",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/dev-tools/bundles/reference#immutable-folder"
+  },
+  {
+   "label": "Power BI-taak voor jobs",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/jobs/tasks/powerbi"
+  },
+  {
+   "label": "Lakehouse Real-Time",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/compute/sql-warehouse/real-time"
+  }
+ ],
+ "topics": [
+  "ai_on_data_platform",
+  "ai_context_engineering",
+  "databricks_data_engineering",
+  "cicd_data_deployment"
+ ],
+ "quality": {
+  "depth": 0.55,
+  "practicality": 0.75,
+  "novelty": 0.7
+ },
+ "development_key": "databricks-weekoverzicht-2026-w51",
+ "date_note": "Weekoverzicht van 14 tot en met 20 december 2026.",
+ "fit": {
+  "score": 0.8,
+  "why": "Lijkt op je duim bij het Databricks-weekoverzicht van week 45 en bij metric views naar Power BI."
+ },
+ "labels": [
+  "databricks-weekoverzicht",
+  "genie-ontology",
+  "bundle-deployments",
+  "genie-mcp"
+ ],
+ "project_ref": {
+  "fase": 5,
+  "quote": "Voor Dataflow is dit een nuttige keuze in fase 5: een nieuwe uitrol kan dan de code van een lopende ingestion-job niet meer veranderen.",
+  "why": "In fase 5 rol je je eerste ingestion-job als bundel uit; dit bepaalt hoe de bestanden op Databricks komen."
+ },
+ "terms": [
+  {
+   "term": "Unity Ontology",
+   "explanation": "De contextlaag van Databricks die bedrijfsbegrippen koppelt aan tabellen, maatstaven en dashboards, zodat Genie en andere agents snappen wat termen betekenen. Heette eerst Genie Ontology."
+  },
+  {
+   "term": "MCP",
+   "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
+  },
+  {
+   "term": "Declarative Automation Bundles",
+   "explanation": "De nieuwe naam van Databricks Asset Bundles: een Databricks-project, zoals jobs en pipelines, als code beschrijven en naar meerdere omgevingen uitrollen."
+  },
+  {
+   "term": "immutable",
+   "explanation": "Onveranderlijk: na het uitrollen kan de inhoud niet meer worden aangepast. Een wijziging komt in een nieuwe versie naast de oude."
+  },
+  {
+   "term": "materialization",
+   "explanation": "De uitkomst van een query vooraf berekenen en opslaan, zodat een dashboard hem kan ophalen in plaats van steeds opnieuw te rekenen."
+  }
+ ],
+ "showcase": {
+  "caption": "Met deze instelling in databricks.yml krijgt elke uitrol een eigen, alleen-lezen map. Jobs verwijzen dan naar een pad met het nummer van die uitrol.",
+  "language": "yaml",
+  "code": "workspace:\n  sync_mode: immutable\n\n# Jobs lezen hun code daarna uit een pad als dit:\n# /Workspace/Users/<asp-id>/.snapshots/<bundle-id>/<deployment-id>/files/src/notebook",
+  "note": "De notatie en het pad komen uit de Databricks-documentatie. Zonder deze instelling is de standaard overwrite."
+ }
+}
