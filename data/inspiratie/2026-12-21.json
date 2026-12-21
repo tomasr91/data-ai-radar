@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-21",
+ "written_at": "2026-12-21T04:13:51Z",
+ "processed_by": "claude",
+ "ideas": [
+  {
+   "cat": "zelf",
+   "kort": "Veilige kopie voor agent",
+   "naam": "Een agent laten werken op een eigen branch van je data",
+   "wat": "Net als bij code krijgt de agent een aparte branch van de tabellen. Daar mag hij bouwen en testen; pas na jouw akkoord gaat het samen met de echte data.",
+   "waarom": "Een fout van de agent raakt nooit de tabellen die anderen gebruiken. Je gooit de branch gewoon weg en begint opnieuw.",
+   "tech": "lakeFS (branches voor data), coding agent",
+   "link": "https://lakefs.io/blog/agentic-data-sandbox/"
+  },
+  {
+   "cat": "zelf",
+   "kort": "Zie wat je data doet",
+   "naam": "Bij een dbt-wijziging ook de data vergelijken, met Recce",
+   "wat": "Recce is een open-source tool die de uitkomst van je dbt-modellen vóór en na een wijziging naast elkaar zet. Denk aan verschillen in aantallen rijen, waarden en lineage.",
+   "waarom": "Code van een AI kan er goed uitzien en toch andere cijfers geven. Zo beoordeel je het resultaat en niet alleen de SQL.",
+   "tech": "Recce, dbt, pull requests",
+   "link": "https://medium.com/inthepipeline/data-modeling-validation-toolkit-better-pr-review-open-source-recce-b6e207b6c1f2"
+  },
+  {
+   "cat": "product",
+   "kort": "Labels als dataproduct",
+   "naam": "Rommelige transacties laten labelen, zoals Kard met Databricks",
+   "wat": "Kard gebruikt AI-functies van Databricks om transacties in categorieën in te delen. Zelf kun je zo op silver een kolom met vaste labels toevoegen, voor analisten en andere teams.",
+   "waarom": "Vrije omschrijvingen worden bruikbaar om op te filteren en te tellen, zonder lange lijst met regels.",
+   "tech": "AI-functies in SQL, silver-model",
+   "link": "https://databricks.com/blog/labels-loyalty-how-kard-using-databricks-ai-functions-power-personalized-rewards"
+  },
+  {
+   "cat": "product",
+   "kort": "Cijfers als podcast",
+   "naam": "Een korte dagelijkse podcast over de cijfers van je team",
+   "wat": "Een taalmodel schrijft uit gold-KPI's een kort script en een stem leest het voor. Het voorbeeld is een n8n-workflow die zo'n briefing maakt uit bedrijfsapps als HubSpot en Zendesk; een gold-model als bron is een eigen variant.",
+   "waarom": "Managers en teams die geen dashboard openen, horen onderweg toch wat er veranderde. Laat de cijfers in SQL uitrekenen en het model alleen vertellen.",
+   "tech": "gold-model, taalmodel, tekst-naar-spraak",
+   "link": "https://n8n.io/workflows/14977-generate-daily-business-briefing-podcasts-with-openai-azure-tts-hubspot-zendesk-pipedrive-discord-twilio-and-confluence/"
+  }
+ ]
+}
