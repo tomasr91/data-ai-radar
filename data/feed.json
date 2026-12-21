@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-21T03:13:22.739519Z",
+ "generated_at": "2026-12-21T03:32:03.266695Z",
  "mode": "live",
- "mode_note": "Alle feeds zijn opgehaald.",
- "last_article_added_at": "2026-12-19T06:45:00Z",
+ "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
+ "last_article_added_at": "2026-12-21T03:31:30Z",
  "last_successful_update": "2026-12-21T03:13:22.739519Z",
  "groups": [
   {
@@ -463,10 +463,10 @@
  ],
  "daily_top": [
   "85e47d5fa0c8",
+  "3a803b7a1024",
+  "4bdffd3c0319",
   "cdd3a17ed9ed",
-  "fae2b7666b01",
-  "c69f8967bc35",
-  "ce49af6e60ca"
+  "c69f8967bc35"
  ],
  "articles": [
   {
@@ -601,6 +601,278 @@
     "fase": 6,
     "quote": "Voor Dataflow past dit bij fase 6: daar onderzoek je hoe je Claude Code veilig inzet",
     "why": "Fase 6 gaat over Claude Code veilig inzetten; dit artikel geeft de concrete instellingen."
+   }
+  },
+  {
+   "id": "3a803b7a1024",
+   "title": "Azure Databricks: wat is er nieuw in week 51",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W51",
+   "source_id": "azure_databricks_release_notes",
+   "published_at": "2026-12-20T23:59:59Z",
+   "date_note": "Weekoverzicht van 14 tot en met 20 december 2026.",
+   "fetched_at": "2026-12-19T03:13:08.088948Z",
+   "summary": "Agents zoals Claude kunnen via MCP begrippen uit Unity Ontology ophalen en nieuwe kennis als concept voorstellen. Ook deze week: bundels uitrollen naar een vaste kopie (preview), en de Power BI-taak voor jobs is GA.",
+   "personal_relevance": "Je begrippen in Unity Catalog worden bruikbaar voor elke agent, en je eigen bundel kun je veiliger uitrollen.",
+   "experiment": "Zet in een kleine testbundel sync_mode op immutable en rol hem uit. Start een job die een paar minuten wacht, rol een gewijzigde versie uit en kijk welke code de lopende job gebruikt.",
+   "limitations": [
+    "De release notes zeggen niet of deze functies in Databricks Free Edition werken.",
+    "Immutable uitrollen werkt niet met een bundel die nog op Terraform draait; die moet je eerst omzetten naar de direct deployment engine. Beheerders kunnen de bestanden in de vaste map nog wel wijzigen.",
+    "Databricks kondigde ook aan dat API-toegang straks onder netwerkregels moet vallen. We vonden daar geen datum of details bij."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Release notes december 2026",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/december"
+    },
+    {
+     "label": "MCP-tools van Unity Ontology",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/agents/mcp-tools/unity-ontology"
+    },
+    {
+     "label": "Bundels: sync_mode en immutable deployments",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/dev-tools/bundles/reference#immutable-folder"
+    },
+    {
+     "label": "Power BI-taak voor jobs",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/jobs/tasks/powerbi"
+    },
+    {
+     "label": "Lakehouse Real-Time",
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/compute/sql-warehouse/real-time"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "ai_context_engineering",
+    "databricks_data_engineering",
+    "cicd_data_deployment"
+   ],
+   "groups": [
+    "ai_context",
+    "databricks",
+    "overig"
+   ],
+   "relevance_score": 100,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.99,
+    "source": 1.0,
+    "quality": 0.67,
+    "feedback": 0.02,
+    "fit": 0.3,
+    "project": 0.08
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-21T03:31:30Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Elke AI-agent kan nu je bedrijfsbegrippen opzoeken in Databricks",
+   "story": [
+    "Wat betekent 'actieve klant' precies, en in welke tabel staat dat? Dat soort kennis legt Databricks vast in Unity Ontology. Zo heet Genie Ontology sinds 17 december. Nieuw is dat ook agents buiten Databricks erbij kunnen, zoals Claude of een agent die je zelf bouwt. Dat loopt via MCP, op dezelfde server als de tools van Genie One.",
+    "De agent zoekt eerst op een vraag en krijgt de best passende stukjes uitleg terug. Daarna kan hij de details van een tabel of begrip opvragen. Leert hij iets nieuws, dan kan hij dat als concept opslaan. Een mens moet dat eerst nakijken en publiceren voordat anderen het zien. Elke aanroep gebruikt de rechten van de gebruiker zelf.",
+    "Voor bundels kwam er een veiligere manier van uitrollen (Public Preview). Normaal overschrijft een nieuwe uitrol de bestanden van de vorige. Met de stand immutable zet Declarative Automation Bundles elke uitrol in een eigen, alleen-lezen map. Vergelijk het met een foto: een job die al draait, blijft naar zijn eigen foto kijken. Voor Dataflow is dit een nuttige keuze in fase 5: een nieuwe uitrol kan dan de code van een lopende ingestion-job niet meer veranderen.",
+    "Ook het verversen van rapporten kan nu als stap in je job. De Power BI-taak is sinds 15 december algemeen beschikbaar (GA). Hij werkt een semantisch model bij, en ondersteunt nu ook incrementeel verversen bij Import-modellen. Zo kan het rapport meteen volgen als je Gold-laag klaar is.",
+    "Tot slot twee dingen voor grote groepen gebruikers en voor beheerders. Lakehouse Real-Time is nu in Public Preview: een SQL warehouse dat leesvragen binnen een seconde wil beantwoorden, voor apps en drukke dashboards. En vanaf 20 januari 2027 slaat Databricks de uitkomsten van AI/BI-dashboards standaard vooraf op. Dat heet materialization, en het moet dashboards sneller maken met minder query's."
+   ],
+   "key_facts": [
+    "17 december 2026: Genie Ontology heet nu Unity Ontology; agents op elk platform kunnen het via MCP-tools gebruiken (release note noemt ChatGPT, Claude en eigen agents).",
+    "De tools staan op de Genie One MCP-server: zoeken, details van een asset opvragen, domeinen tonen, een conceptpagina maken en feedback geven. Aanroepen draaien met de rechten van de aanroeper; concepten moeten eerst worden nagekeken en gepubliceerd.",
+    "16 december 2026: immutable deployments voor Declarative Automation Bundles in Public Preview, met workspace.sync_mode: immutable (Databricks CLI 1.23.0 of hoger, direct deployment engine, hooguit 10 MB en 1000 bestanden).",
+    "15 december 2026: Power BI-taak voor jobs is GA en ondersteunt incrementeel verversen voor Import-modellen.",
+    "16 december 2026: Lakehouse Real-Time (Lakehouse//RT) in Public Preview, een serverless SQL warehouse voor leesquery's binnen een seconde en honderden tot duizenden gelijktijdige gebruikers.",
+    "Vanaf 20 januari 2027 staat materialization voor AI/BI-dashboards standaard aan: resultaten van datasets worden vooraf berekend en opgeslagen."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Met deze instelling in databricks.yml krijgt elke uitrol een eigen, alleen-lezen map. Jobs verwijzen dan naar een pad met het nummer van die uitrol.",
+    "language": "yaml",
+    "code": "workspace:\n  sync_mode: immutable\n\n# Jobs lezen hun code daarna uit een pad als dit:\n# /Workspace/Users/<asp-id>/.snapshots/<bundle-id>/<deployment-id>/files/src/notebook",
+    "note": "De notatie en het pad komen uit de Databricks-documentatie. Zonder deze instelling is de standaard overwrite."
+   },
+   "terms": [
+    {
+     "term": "Unity Ontology",
+     "explanation": "De contextlaag van Databricks die bedrijfsbegrippen koppelt aan tabellen, maatstaven en dashboards, zodat Genie en andere agents snappen wat termen betekenen. Heette eerst Genie Ontology."
+    },
+    {
+     "term": "MCP",
+     "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
+    },
+    {
+     "term": "Declarative Automation Bundles",
+     "explanation": "De nieuwe naam van Databricks Asset Bundles: een Databricks-project, zoals jobs en pipelines, als code beschrijven en naar meerdere omgevingen uitrollen."
+    },
+    {
+     "term": "immutable",
+     "explanation": "Onveranderlijk: na het uitrollen kan de inhoud niet meer worden aangepast. Een wijziging komt in een nieuwe versie naast de oude."
+    },
+    {
+     "term": "materialization",
+     "explanation": "De uitkomst van een query vooraf berekenen en opslaan, zodat een dashboard hem kan ophalen in plaats van steeds opnieuw te rekenen."
+    }
+   ],
+   "soort": "release",
+   "fit": {
+    "score": 0.8,
+    "why": "Lijkt op je duim bij het Databricks-weekoverzicht van week 45 en bij metric views naar Power BI."
+   },
+   "labels": [
+    "databricks-weekoverzicht",
+    "genie-ontology",
+    "bundle-deployments",
+    "genie-mcp"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "ai_context_engineering",
+    "pts": 2
+   },
+   "project_ref": {
+    "fase": 5,
+    "quote": "Voor Dataflow is dit een nuttige keuze in fase 5: een nieuwe uitrol kan dan de code van een lopende ingestion-job niet meer veranderen.",
+    "why": "In fase 5 rol je je eerste ingestion-job als bundel uit; dit bepaalt hoe de bestanden op Databricks komen."
+   }
+  },
+  {
+   "id": "4bdffd3c0319",
+   "title": "Claude Code: wat is er nieuw in week 51 (v2.1.347 t/m v2.1.353)",
+   "url": "https://github.com/anthropics/claude-code/releases?week=2026-W51",
+   "source_id": "claude_code_releases",
+   "published_at": "2026-12-20T23:59:59Z",
+   "date_note": "Weekoverzicht van 14 tot en met 20 december 2026.",
+   "fetched_at": "2026-12-19T03:13:08.973049Z",
+   "summary": "Skills uit MCP-servers zijn algemeen beschikbaar. Claude kan ook wachten op een seintje van een server (bèta), en je kunt één MCP-tool per waarde blokkeren. Let op: een paar instellingen werken sinds deze week anders.",
+   "personal_relevance": "Je kunt Claude Code veiliger aan je datatools koppelen, en moet misschien je eigen instellingen nalopen.",
+   "experiment": "Voeg in een testproject een MCP-server toe en zet een ask-regel op één parameter van een tool. Vraag Claude om die tool met een passende en een andere waarde te gebruiken, en kijk wanneer je de vraag krijgt.",
+   "limitations": [
+    "Skills uit MCP-servers werken volgens de documentatie niet in claude -p, GitHub Actions en de Agent SDK.",
+    "Een parameterregel kijkt alleen naar een los veld op het hoogste niveau. Laat Claude dat veld weg, dan geldt de regel niet.",
+    "De documentatie over rechten zei nog dat zulke MCP-regels in instellingen worden overgeslagen; de release notes van 2.1.352 zeggen dat ze nu werken."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Release v2.1.347",
+     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+    },
+    {
+     "label": "Release v2.1.349",
+     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
+    },
+    {
+     "label": "Release v2.1.352",
+     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+    },
+    {
+     "label": "Release v2.1.353",
+     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+    },
+    {
+     "label": "MCP in Claude Code (skills en gebeurtenissen)",
+     "url": "https://code.claude.com/docs/en/mcp"
+    },
+    {
+     "label": "Rechten instellen in Claude Code",
+     "url": "https://code.claude.com/docs/en/permissions"
+    }
+   ],
+   "topics": [
+    "claude_ai_development",
+    "ai_context_engineering",
+    "veilige_agents"
+   ],
+   "groups": [
+    "claude",
+    "ai_context",
+    "agents"
+   ],
+   "relevance_score": 100,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.99,
+    "source": 0.8,
+    "quality": 0.68,
+    "feedback": 0.05,
+    "fit": 0.2,
+    "project": 0.06
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-21T03:31:30Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Claude Code: skills uit MCP-servers zijn klaar voor dagelijks gebruik",
+   "story": [
+    "Een MCP-server kan Claude Code niet alleen tools geven, maar ook werkinstructies: skills. Die functie was bèta en is sinds versie 2.1.353 algemeen beschikbaar (GA). Je roept zo'n skill aan met de naam van de server ervoor, of je vraagt Claude erom. Wil Claude er zelf één laden, dan vraagt het in de handmatige modus eerst om akkoord. Je kunt dat akkoord geven voor één versie, zodat je na een wijziging opnieuw een vraag krijgt.",
+    "Nieuw in bèta is dat Claude zich kan abonneren op gebeurtenissen van een MCP-server (2.1.349). Denk aan een deurbel: Claude hoeft niet steeds te kijken of een build klaar is, maar begint zodra de server aanbelt. Je zet het zelf aan en keurt elk abonnement goed. Een bericht van buiten kan wel misleidende tekst bevatten, dus doe dit alleen met servers die je vertrouwt.",
+    "Je kunt nu ook preciezer afspreken wat Claude met een MCP-tool mag (2.1.352). Een regel in je instellingen kan kijken naar één waarde die Claude meegeeft. Zo blokkeer je een pull request naar bepaalde repositories, terwijl de rest gewoon mag. Voor Dataflow helpt dit in fase 6: je kunt Claude een MCP-server geven en toch per schema of omgeving om akkoord laten vragen, als de tool dat als los veld heeft.",
+    "Dezelfde versie maakt /code-review handig voor gestapelde branches, waarbij de ene branch op de andere voortbouwt. Met --stack bekijkt Claude ze in één keer en groepeert het de opmerkingen per branch. Dat past bij een grote dbt-wijziging die je opknipt in Silver eerst en Gold daarna.",
+    "Controleer na het bijwerken twee dingen, want 2.1.347 verandert bestaand gedrag. Gebruik je CLAUDE_CONFIG_DIR, dan leest Claude je instructies in ~/.claude niet meer vanzelf. En een regel die een commando als rm toestaat, geldt niet meer als xargs dat commando uitvoert. Claude vraagt het dan eerst, en in een script met claude -p wordt het geweigerd."
+   ],
+   "key_facts": [
+    "v2.1.353: skills uit MCP-servers zijn GA. Volgens de documentatie staan ze aan voor Pro, Max en Ultra; voor Team en Enterprise gaan ze standaard aan op 21 januari 2027.",
+    "v2.1.349: abonneren op gebeurtenissen van MCP-servers, als opt-in bèta op Pro, Max en Ultra. Aanzetten met CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1.",
+    "v2.1.352: deny- en ask-regels op één parameter van een MCP-tool in instellingenbestanden, zoals mcp__github__create_pull_request(repo:acme*).",
+    "v2.1.352: /code-review --stack bekijkt een branch en de branches eronder in één keer; met --comment komt elke opmerking bij de pull request van de eigen branch.",
+    "v2.1.347 (brekend): met CLAUDE_CONFIG_DIR gezet laden de instructies in ~/.claude niet meer.",
+    "v2.1.347 (brekend): regels zoals Bash(rm *) en Bash(sed *) gelden niet meer als xargs het commando uitvoert; Claude vraagt dan om akkoord, en claude -p weigert."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Claude vraagt nu eerst om akkoord bij elke pull request naar een repository die met acme begint. De tweede regel blokkeert alle skills van de server docs.",
+    "language": "json",
+    "code": "{\n  \"permissions\": {\n    \"ask\": [\n      \"mcp__github__create_pull_request(repo:acme*)\"\n    ],\n    \"deny\": [\n      \"Skill(mcp__docs__*)\"\n    ]\n  }\n}",
+    "note": "De eerste regel komt uit de release notes van 2.1.352, de tweede uit de documentatie. docs is een voorbeeldnaam voor een server."
+   },
+   "terms": [
+    {
+     "term": "MCP-server",
+     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    },
+    {
+     "term": "skills",
+     "explanation": "Mappen met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
+    },
+    {
+     "term": "pull request",
+     "explanation": "Een voorstel om je wijzigingen in de hoofdversie op te nemen. Anderen kunnen ze eerst bekijken en opmerkingen geven."
+    },
+    {
+     "term": "CLAUDE_CONFIG_DIR",
+     "explanation": "Een omgevingsvariabele waarmee je Claude Code een andere map laat gebruiken voor instellingen dan de standaardmap ~/.claude."
+    },
+    {
+     "term": "xargs",
+     "explanation": "Een commando in de terminal dat een lijst inleest en voor de regels daaruit een ander commando uitvoert, bijvoorbeeld om veel bestanden tegelijk te verwerken."
+    }
+   ],
+   "soort": "release",
+   "fit": {
+    "score": 0.7,
+    "why": "Je gaf een duim aan een eerdere Claude Code-release over veiligheid en las het stuk over skills uit MCP-servers."
+   },
+   "labels": [
+    "agent-skills",
+    "claude-code-permissies",
+    "claude-code-mcp-events",
+    "ai-code-review"
+   ],
+   "fb_why": {
+    "by": "similar",
+    "title": "Claude Code kan nu nergens meer schrijven buiten je projectmap",
+    "id": "6df581b9d8ed",
+    "v": 1,
+    "s": 70,
+    "pts": 5
+   },
+   "project_ref": {
+    "fase": 6,
+    "quote": "Voor Dataflow helpt dit in fase 6: je kunt Claude een MCP-server geven en toch per schema of omgeving om akkoord laten vragen",
+    "why": "In fase 6 zoek je uit hoe je Claude Code via MCP veilig aan Databricks koppelt."
    }
   },
   {
@@ -6280,115 +6552,6 @@
    }
   },
   {
-   "id": "75254ffbb50b",
-   "title": "Instructed-Retriever-2: frontier-quality search across enterprise data",
-   "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data",
-   "source_id": "databricks_blog",
-   "published_at": "2026-12-11T16:00:00Z",
-   "fetched_at": "2026-12-11T17:10:46.162383Z",
-   "summary": "Databricks heeft Instructed-Retriever-2 gemaakt: een klein zoekmodel dat voor een agent zoekvragen schrijft en de beste stukken bewijs teruggeeft. Het zit al in Genie Agents en Genie One.",
-   "personal_relevance": "Laat zien wat er achter het zoeken van Genie zit, en waarom goede metadata en documenten in Unity Catalog bepalen of een agent het juiste vindt.",
-   "experiment": "Zet in een testwerkruimte een paar openbare pdf's (bijvoorbeeld KNMI-rapporten) in een volume en stel Genie One vragen die alleen met die documenten te beantwoorden zijn. Noteer welke bron het noemt en of die klopt.",
-   "limitations": [
-    "Alle cijfers zijn eigen metingen van Databricks, deels op interne benchmarks.",
-    "Status, prijs en beschikbaarheid in Free Edition staan niet in het artikel.",
-    "Je kunt het model niet los aanroepen; het werkt binnen Genie."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Genie Agents: concepten",
-     "url": "https://docs.databricks.com/aws/en/genie-agents/concepts"
-    },
-    {
-     "label": "Genie One: externe bronnen",
-     "url": "https://docs.databricks.com/aws/en/genie-one/external-sources"
-    },
-    {
-     "label": "Genie Agents: zoeken in volumes",
-     "url": "https://docs.databricks.com/aws/en/genie-agents/volumes"
-    },
-    {
-     "label": "ai_prep_search",
-     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_prep_search"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "ai_agents_rag",
-    "ai_context_engineering"
-   ],
-   "groups": [
-    "ai_context",
-    "agents"
-   ],
-   "relevance_score": 84,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.63,
-    "source": 0.85,
-    "quality": 0.53,
-    "feedback": -0.03,
-    "fit": 0.15
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-12T03:40:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Klein zoekmodel zoekt voor Genie in tabellen, volumes en Slack",
-   "story": [
-    "Databricks heeft een nieuw zoekmodel gemaakt: Instructed-Retriever-2. Het is een klein model dat maar één ding doet: zoeken in de data van een bedrijf. Een grote agent roept het aan als hulpje en krijgt alleen de best passende stukken terug. Het model werkt volgens Databricks al achter de zoekfunctie van Genie Agents en Genie One.",
-    "Het zoekt op drie plekken. In de werkruimte zoekt het naar tabellen, dashboards en Genie Agents. Het zoekt ook in documenten, zoals bestanden in volumes van Unity Catalog. En via MCP zoekt het in apps als Slack, Jira, Confluence en Google Drive. Het model schrijft zelf de zoekvragen en zet de resultaten daarna op volgorde (reranking).",
-    "Hoe grondig het zoekt, kun je instellen met 'wide' en 'deep'. Wide is breed zoeken: meerdere zoekvragen tegelijk, wat ongeveer een halve seconde extra kost. Deep is doorvragen: het model bedenkt nieuwe zoekvragen op basis van wat het al vond, en elke extra ronde kost zo'n 4 seconden. Vergelijk het met een bibliothecaris die eerst in vijf kasten tegelijk kijkt en daarna gericht verder zoekt.",
-    "Databricks meldt dat het model in de zwaarste stand op de eigen zoekindex het best scoort van alle geteste modellen. Het zou dan sneller zijn dan Claude Opus 5.5 en GPT-6.2 Sol, tegen een fractie van de kosten. Bij zoeken in de inhoud van documenten loopt het wel net achter. Het gaat om eigen metingen van Databricks, deels op interne benchmarks.",
-    "Voor jou is dit vooral achtergrond bij Genie: hoe beter het zoekdeel, hoe vaker een agent de juiste tabel of het juiste document vindt. Goede beschrijvingen bij je tabellen en documenten in Unity Catalog blijven daarbij de basis. Een status (preview of GA) of een losse API noemt het artikel niet."
-   ],
-   "key_facts": [
-    "Blog van het Databricks AI Research Team, 11 december 2026.",
-    "Instructed-Retriever-2 zoekt in werkruimte-onderdelen (tabellen, dashboards, Genie Agents), documenten (zoals bestanden in Unity Catalog-volumes) en apps via MCP (Slack, Jira, Confluence, Google Drive).",
-    "Het model zit volgens het artikel in de zoekfunctie van Genie Agents en Genie One en verwerkt sinds de lancering miljarden tokens per dag.",
-    "Wide-zoeken kost ongeveer 0,5 seconde extra; elke extra deep-ronde ongeveer 4 seconden. Getest in de standen 10×1 en 5×2.",
-    "In stand 5×2 heeft het de hoogste score op Databricks' IR Search Index van alle geteste modellen; bij zoeken in inhoud scoort het 58,8, 1,1 punt achter Gemini 4 Neon.",
-    "Elke aanroep is 1,5 keer sneller dan bij Instructed-Retriever-1. Het artikel noemt geen status en geen code of API."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "Genie Agents",
-     "explanation": "AI-agents in Databricks die vragen in gewone taal beantwoorden op je tabellen en metric views in Unity Catalog."
-    },
-    {
-     "term": "Genie One",
-     "explanation": "De algemene Genie-assistent van Databricks die over al je data heen werkt, in plaats van over één afgebakende verzameling tabellen."
-    },
-    {
-     "term": "MCP",
-     "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
-    },
-    {
-     "term": "reranking",
-     "explanation": "Gevonden zoekresultaten opnieuw op volgorde zetten, zodat de best passende bovenaan komen voordat een agent ze leest."
-    }
-   ],
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.65,
-    "why": "Genie dat zoekt in documenten en tabellen, zoals je duim bij Genie Agents die pdf's uit volumes lezen."
-   },
-   "labels": [
-    "genie-agents",
-    "rag-op-delta",
-    "agentisch-zoeken"
-   ],
-   "fb_why": {
-    "by": "source",
-    "name": "databricks_blog",
-    "pts": -3
-   }
-  },
-  {
    "id": "450468c3f304",
    "title": "Built for Agents: The Case for Spark Declarative Pipelines",
    "url": "https://www.databricks.com/blog/built-agents-case-spark-declarative-pipelines",
@@ -6651,6 +6814,113 @@
     "by": "kind",
     "name": "praktijk",
     "pts": -4
+   }
+  },
+  {
+   "id": "408df9c189db",
+   "title": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
+   "url": "https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer",
+   "source_id": "databricks_blog",
+   "published_at": "2026-11-19T21:30:00Z",
+   "fetched_at": "2026-11-20T03:13:44.690161Z",
+   "summary": "De agent van Databricks die pipelines bewaakt en reparaties voorstelt, is publieke bèta. Nieuw: een gedeelde inbox, eigen instructies en een pull request met één klik.",
+   "personal_relevance": "Het laat zien welke informatie een agent nodig heeft om pipelinefouten te diagnosticeren: precies de bouwstenen voor je eigen platformagent later.",
+   "experiment": "Kijk in de Previews-pagina van je Free Edition-workspace of Genie ZeroOps erbij staat. Zo ja: laat je KNMI-job bewust falen (bijvoorbeeld een verkeerde kolomnaam) en bekijk welke oorzaak en welk voorstel ZeroOps geeft.",
+   "limitations": [
+    "De cijfers en de werkwijze komen van Databricks zelf; onafhankelijke metingen ontbreken.",
+    "Beschikbaarheid op Azure en in Free Edition is niet bevestigd.",
+    "De les over 80.000 problemen wordt niet verder onderbouwd met een verdeling of voorbeelden."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "Genie ZeroOps: aan de slag",
+     "url": "https://docs.databricks.com/aws/en/zeroops/get-started"
+    },
+    {
+     "label": "Gegevensverwerking door ZeroOps",
+     "url": "https://docs.databricks.com/aws/en/zeroops/#data-processing"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "databricks_data_engineering",
+    "data_quality_observability"
+   ],
+   "groups": [
+    "ai_context",
+    "databricks",
+    "kwaliteit"
+   ],
+   "relevance_score": 83,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.21,
+    "source": 0.85,
+    "quality": 0.6,
+    "feedback": -0.04,
+    "fit": 0.15,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-24T03:28:34Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta",
+   "story": [
+    "Databricks zette Genie ZeroOps open als publieke bèta. Het is een agent die jobs, pipelines en tabellen bewaakt en bij een probleem zelf de oorzaak zoekt. Volgens Databricks is hij verbeterd op basis van meer dan 80.000 problemen bij klanten in de besloten testfase. De belangrijkste les: meer dan de helft van die problemen vroeg kennis die alleen het eigen bedrijf heeft.",
+    "De agent werkt in vijf stappen. Hij ziet harde fouten in jobs en stille problemen, zoals een tabel die te laat of te leeg is. Dan onderzoekt hij logs, code, metadata van tabellen en herkomst (lineage), en draait SQL-query's om de oorzaak te vinden. Een voorgestelde oplossing test hij eerst in een sandbox met unittests en een proefrun (dry run). Daarna stuurt hij een melding naar Slack, Teams of PagerDuty.",
+    "Nieuw in deze bèta is dat een team samenwerkt in één gedeelde inbox. Je geeft de agent eigen instructies mee, zoals 'deze bron valt vaak even uit' of 'gebruik deze naamgeving'. Bij jobs die in Git staan maakt hij met één klik een pull request. ZeroOps wijzigt nooit zelf code of data zonder jouw goedkeuring, en houdt zich aan de rechten in Unity Catalog.",
+    "Voor Dataflow past dit bij fase 8, waar je monitoring en foutdiagnose van je jobs regelt. Nu je in fase 5 je eerste DAB-job bouwt, is het goed om te weten dat zo'n agent bestaat. Of ZeroOps in Free Edition of op Azure werkt, staat niet in het artikel. De documentatie die het noemt is die voor AWS."
+   ],
+   "key_facts": [
+    "Genie ZeroOps is sinds 19 november 2026 publieke bèta; een workspacebeheerder zet het aan via de Previews-pagina.",
+    "Gebaseerd op meer dan 80.000 echte problemen bij honderden klanten in de besloten testfase; meer dan de helft vroeg organisatie-specifieke kennis.",
+    "Vijf stappen: detecteren, onderzoeken (logs, code, tabelmetadata, lineage, SQL), verifiëren (unittests en dry runs in een sandbox), melden (Slack, Teams, PagerDuty) en herstellen (voorstel, of automatisch een pull request bij Git-jobs).",
+    "Nieuw in de bèta: gedeelde inbox, meldingen met filters, eigen agentinstructies en pull requests met één klik.",
+    "Volgens Databricks wijzigt ZeroOps nooit code of data zonder directe goedkeuring, volgt het de rechten in Unity Catalog en worden persoonsgegevens (PII) uit meldingen gehaald.",
+    "Het artikel noemt geen prijs en zegt niets over Azure of Free Edition; de gelinkte documentatie is die voor AWS."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "Genie ZeroOps",
+     "explanation": "Een Genie-functie in Beta die jobs, pipelines en tabellen bewaakt, bij fouten of kwaliteitsproblemen de oorzaak zoekt en een oplossing voorstelt."
+    },
+    {
+     "term": "dry run",
+     "explanation": "Een proefrun: je laat iets draaien zonder het echt toe te passen, om te zien of het zou werken."
+    },
+    {
+     "term": "sandbox",
+     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
+    },
+    {
+     "term": "lineage",
+     "explanation": "De herkomst van data: uit welke tabellen en stappen een tabel of kolom is ontstaan, en waar hij weer naartoe gaat."
+    }
+   ],
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.65,
+    "why": "Een Genie-agent die zelf werk doet met goedkeuring, zoals je duim omhoog bij Genie als agent voor lange taken."
+   },
+   "labels": [
+    "genie-zeroops",
+    "foutanalyse",
+    "human-in-the-loop"
+   ],
+   "fb_why": {
+    "by": "source",
+    "name": "databricks_blog",
+    "pts": -4
+   },
+   "project_ref": {
+    "fase": 8,
+    "quote": "Voor Dataflow past dit bij fase 8, waar je monitoring en foutdiagnose van je jobs regelt",
+    "why": "Fase 8 gaat over monitoring en foutdiagnose met een agent."
    }
   },
   {
@@ -13744,7 +14014,6 @@
     "c0f95ab559a2",
     "ce49af6e60ca",
     "038fb1c26b17",
-    "75254ffbb50b",
     "424fb6d4e281",
     "707a85863df8",
     "0c3423d88ec9",
@@ -13755,7 +14024,7 @@
    "since": "2026-12-01",
    "last": "2026-12-18",
    "week": 3,
-   "prev_week": 5,
+   "prev_week": 4,
    "status": "speelt"
   },
   {
@@ -14687,6 +14956,17 @@
    ]
   },
   {
+   "term": "CLAUDE_CONFIG_DIR",
+   "explanation": "Een omgevingsvariabele waarmee je Claude Code een andere map laat gebruiken voor instellingen dan de standaardmap ~/.claude.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "4bdffd3c0319",
+     "title": "Claude Code: skills uit MCP-servers zijn klaar voor dagelijks gebruik"
+    }
+   ]
+  },
+  {
    "term": "Code Mode",
    "explanation": "Een experimentele modus in Claude Code waarin Claude een stukje JavaScript schrijft dat zijn tools aanroept, in plaats van elke tool apart aan te roepen.",
    "refs": [
@@ -15137,6 +15417,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "3a803b7a1024",
+     "title": "Elke AI-agent kan nu je bedrijfsbegrippen opzoeken in Databricks"
+    },
+    {
+     "kind": "a",
      "id": "0c3423d88ec9",
      "title": "Een agent op klinische registerdata, met SQL en bron bij elk antwoord"
     },
@@ -15154,11 +15439,6 @@
      "kind": "v",
      "id": "eigen-wat-houdt-lakeflow-in",
      "title": "Lakeflow uitgelegd: ophalen, bewerken en plannen onder één naam"
-    },
-    {
-     "kind": "v",
-     "id": "asset-bundles-basis",
-     "title": "Bundels: je Databricks-project als code naar dev, test en prod"
     }
    ]
   },
@@ -15300,6 +15580,17 @@
      "kind": "a",
      "id": "d8887a09bc5e",
      "title": "Anthropic laat agents 's nachts hun geheugen opruimen: 'dreaming'"
+    }
+   ]
+  },
+  {
+   "term": "dry run",
+   "explanation": "Een proefrun: je laat iets draaien zonder het echt toe te passen, om te zien of het zou werken.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "408df9c189db",
+     "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
     }
    ]
   },
@@ -15737,17 +16028,6 @@
    ]
   },
   {
-   "term": "Genie Agents",
-   "explanation": "AI-agents in Databricks die vragen in gewone taal beantwoorden op je tabellen en metric views in Unity Catalog.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "75254ffbb50b",
-     "title": "Klein zoekmodel zoekt voor Genie in tabellen, volumes en Slack"
-    }
-   ]
-  },
-  {
    "term": "Genie Code",
    "explanation": "De AI-assistent in Databricks die in notebooks, dashboards en de editor code en objecten voor je maakt en aanpast.",
    "refs": [
@@ -15790,11 +16070,6 @@
    "explanation": "De algemene Genie-assistent van Databricks die over al je data heen werkt, in plaats van over één afgebakende verzameling tabellen.",
    "refs": [
     {
-     "kind": "a",
-     "id": "75254ffbb50b",
-     "title": "Klein zoekmodel zoekt voor Genie in tabellen, volumes en Slack"
-    },
-    {
      "kind": "v",
      "id": "vakkennis-bij-analyse-door-agent",
      "title": "Een agent schrijft de SQL, vakkennis in je gold-laag vangt de fouten"
@@ -15824,6 +16099,17 @@
      "kind": "a",
      "id": "ad991551648f",
      "title": "Genie wordt een agent die zelf lange taken uitvoert, met jouw goedkeuring"
+    }
+   ]
+  },
+  {
+   "term": "Genie ZeroOps",
+   "explanation": "Een Genie-functie in Beta die jobs, pipelines en tabellen bewaakt, bij fouten of kwaliteitsproblemen de oorzaak zoekt en een oplossing voorstelt.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "408df9c189db",
+     "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
     }
    ]
   },
@@ -16067,6 +16353,17 @@
      "kind": "v",
      "id": "cdc-en-incrementeel-laden",
      "title": "Alleen de wijzigingen ophalen: incrementeel laden en CDC"
+    }
+   ]
+  },
+  {
+   "term": "immutable",
+   "explanation": "Onveranderlijk: na het uitrollen kan de inhoud niet meer worden aangepast. Een wijziging komt in een nieuwe versie naast de oude.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "3a803b7a1024",
+     "title": "Elke AI-agent kan nu je bedrijfsbegrippen opzoeken in Databricks"
     }
    ]
   },
@@ -16325,6 +16622,11 @@
      "title": "dbt Labs: zet gesprekken en tickets als modellen in je DAG"
     },
     {
+     "kind": "a",
+     "id": "408df9c189db",
+     "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
+    },
+    {
      "kind": "v",
      "id": "agents-uitrollen-als-code",
      "title": "Een AI-agent uitrollen zoals een dbt-model"
@@ -16420,8 +16722,13 @@
   },
   {
    "term": "materialization",
-   "explanation": "De manier waarop dbt een model in het warehouse bouwt, zoals view, table of incremental. Je kunt ook eigen materializations schrijven.",
+   "explanation": "De uitkomst van een query vooraf berekenen en opslaan, zodat een dashboard hem kan ophalen in plaats van steeds opnieuw te rekenen.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "3a803b7a1024",
+     "title": "Elke AI-agent kan nu je bedrijfsbegrippen opzoeken in Databricks"
+    },
     {
      "kind": "v",
      "id": "agents-uitrollen-als-code",
@@ -16446,13 +16753,13 @@
    "refs": [
     {
      "kind": "a",
-     "id": "c69f8967bc35",
-     "title": "Vanaf half december mag elke gebruiker de MCP's van Databricks aanroepen"
+     "id": "3a803b7a1024",
+     "title": "Elke AI-agent kan nu je bedrijfsbegrippen opzoeken in Databricks"
     },
     {
      "kind": "a",
-     "id": "75254ffbb50b",
-     "title": "Klein zoekmodel zoekt voor Genie in tabellen, volumes en Slack"
+     "id": "c69f8967bc35",
+     "title": "Vanaf half december mag elke gebruiker de MCP's van Databricks aanroepen"
     },
     {
      "kind": "a",
@@ -16477,6 +16784,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "4bdffd3c0319",
+     "title": "Claude Code: skills uit MCP-servers zijn klaar voor dagelijks gebruik"
+    },
+    {
+     "kind": "a",
      "id": "c0f95ab559a2",
      "title": "dbt Labs: zet gesprekken en tickets als modellen in je DAG"
     },
@@ -16494,11 +16806,6 @@
      "kind": "v",
      "id": "mcp-voor-data",
      "title": "MCP: één stekker voor AI-tools, maar wie heeft de sleutel?"
-    },
-    {
-     "kind": "a",
-     "id": "df7c71f16e22",
-     "title": "Een agent die altijd handelt als de vrager, en zwijgt als het niet hoeft"
     }
    ]
   },
@@ -17158,6 +17465,17 @@
    ]
   },
   {
+   "term": "pull request",
+   "explanation": "Een voorstel om je wijzigingen in de hoofdversie op te nemen. Anderen kunnen ze eerst bekijken en opmerkingen geven.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "4bdffd3c0319",
+     "title": "Claude Code: skills uit MCP-servers zijn klaar voor dagelijks gebruik"
+    }
+   ]
+  },
+  {
    "term": "query profile",
    "explanation": "Een schema in Databricks van alle stappen van één query, met per stap de tijd, het geheugen en het aantal rijen.",
    "refs": [
@@ -17290,17 +17608,6 @@
    ]
   },
   {
-   "term": "reranking",
-   "explanation": "Gevonden zoekresultaten opnieuw op volgorde zetten, zodat de best passende bovenaan komen voordat een agent ze leest.",
-   "refs": [
-    {
-     "kind": "a",
-     "id": "75254ffbb50b",
-     "title": "Klein zoekmodel zoekt voor Genie in tabellen, volumes en Slack"
-    }
-   ]
-  },
-  {
    "term": "REST-API",
    "explanation": "Een manier waarop programma's via internetverzoeken met een dienst praten, bijvoorbeeld om een opdracht te starten of een status op te vragen.",
    "refs": [
@@ -17413,8 +17720,8 @@
     },
     {
      "kind": "a",
-     "id": "89fabf4c9972",
-     "title": "Anthropic: beveilig een coding agent met harde grenzen, niet met vertrouwen"
+     "id": "408df9c189db",
+     "title": "Genie ZeroOps zoekt zelf de oorzaak van kapotte pipelines, nu in bèta"
     }
    ]
   },
@@ -17671,6 +17978,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "4bdffd3c0319",
+     "title": "Claude Code: skills uit MCP-servers zijn klaar voor dagelijks gebruik"
+    },
+    {
+     "kind": "a",
      "id": "707a85863df8",
      "title": "Databricks' eigen coding agent werkt nu ook in je terminal"
     },
@@ -17688,11 +18000,6 @@
      "kind": "v",
      "id": "begrippen-door-eigenaren",
      "title": "Wie bepaalt wat 'omzet' betekent? Begrippen voor AI laten beheren"
-    },
-    {
-     "kind": "a",
-     "id": "0b6411ed8e60",
-     "title": "Stripe bouwde in een week een agent voor iedereen, met 1.000 skills"
     }
    ]
   },
@@ -18125,6 +18432,17 @@
    ]
   },
   {
+   "term": "Unity Ontology",
+   "explanation": "De contextlaag van Databricks die bedrijfsbegrippen koppelt aan tabellen, maatstaven en dashboards, zodat Genie en andere agents snappen wat termen betekenen. Heette eerst Genie Ontology.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "3a803b7a1024",
+     "title": "Elke AI-agent kan nu je bedrijfsbegrippen opzoeken in Databricks"
+    }
+   ]
+  },
+  {
    "term": "Unknown-lid",
    "explanation": "Een vaste rij in een dimensie, vaak met sleutel -1, waar je feiten zonder geldige sleutel aan koppelt. Zo tellen ze mee zonder lege groep.",
    "refs": [
@@ -18307,6 +18625,17 @@
      "kind": "v",
      "id": "release-pipeline-basis",
      "title": "Van je laptop naar productie: zo werkt een release pipeline"
+    }
+   ]
+  },
+  {
+   "term": "xargs",
+   "explanation": "Een commando in de terminal dat een lijst inleest en voor de regels daaruit een ander commando uitvoert, bijvoorbeeld om veel bestanden tegelijk te verwerken.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "4bdffd3c0319",
+     "title": "Claude Code: skills uit MCP-servers zijn klaar voor dagelijks gebruik"
     }
    ]
   },
@@ -18665,53 +18994,19 @@
   }
  ],
  "runs": {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "tasks": {
    "uitleggen": {
     "status": "ok",
-    "summary": "Niets te verwerken: na vers ophalen stonden er geen nieuwe artikelen op de werklijst. Dataflow: fase 5 bezig.",
-    "finished_at": "2026-12-20T03:14:05Z",
-    "problems": [],
-    "counts": {
-     "uitgelegd": 0,
-     "overgeslagen": 0,
-     "aangevuld": 0
-    }
-   },
-   "verdiepen": {
-    "status": "ok",
-    "summary": "Geen verdieping (niets gekozen), 5 nieuwe keuzes klaargezet; inspiratie overgeslagen (weekend).",
-    "finished_at": "2026-12-20T04:13:55Z",
-    "problems": [],
-    "counts": {
-     "verdiepingen": 0,
-     "keuzes": 5,
-     "inspiratie": 0
-    }
-   },
-   "inhalen": {
-    "status": "ok",
-    "summary": "niets in te halen",
-    "finished_at": "2026-12-20T06:27:54Z",
-    "problems": [],
-    "counts": {
-     "ingehaald": 0
-    }
-   },
-   "overzicht": {
-    "status": "ok",
-    "summary": "3 trends bijgewerkt (dbt Labs' tekst-als-model toegevoegd aan de context-trend), geen verzoeken voor interesses, geen nieuwe leerregels, geen begrippen aangevuld; Jouw week voor week 51 geschreven met 3 hoogtepunten en 2 voorstellen voor je interesses.",
-    "finished_at": "2026-12-20T05:14:06Z",
+    "summary": "2 artikelen uitgelegd (beide met voorbeeld), 1 overgeslagen; daarmee was de werklijst leeg. Dataflow: fase 5 bezig.",
+    "finished_at": "2026-12-21T03:31:38Z",
     "problems": [
-     "Eén artikel zonder begrippen (5673f63258aa) is een kort stuk zonder verhaaltekst; daar kunnen geen begrippen bij."
+     "De aankondiging van Databricks over netwerkregels voor alle API-toegang stond afgekapt in de werklijst; datum en details waren niet te vinden."
     ],
     "counts": {
-     "trends": 3,
-     "interesses_verwerkt": 0,
-     "leerregels": 0,
-     "begrippen_aangevuld": 0,
-     "hoogtepunten": 3,
-     "voorstellen": 2
+     "uitgelegd": 2,
+     "overgeslagen": 1,
+     "aangevuld": 0
     }
    }
   }
@@ -18892,10 +19187,10 @@
  },
  "repo": "tomasr91/data-ai-radar",
  "quality_report": {
-  "fetched_items": 480,
+  "fetched_items": 1121,
   "unique_after_dedupe": 1045,
   "merged_duplicates": 76,
-  "shown": 81,
+  "shown": 83,
   "decisions": {
    "excluded": 442,
    "included": 143,
@@ -18906,25 +19201,25 @@
    "source_cap": 48
   },
   "processing": {
-   "enriched": 81
+   "enriched": 83
   },
   "without_date": 0,
   "per_group": {
-   "claude": 17,
+   "claude": 18,
+   "ai_context": 35,
    "dbt": 7,
    "overig": 8,
    "architectuur": 5,
-   "ai_context": 34,
    "agents": 9,
    "kwaliteit": 1
   },
   "per_source": {
    "claude_blog": 13,
+   "azure_databricks_release_notes": 4,
+   "claude_code_releases": 4,
    "dbt_developer_blog": 5,
-   "azure_databricks_release_notes": 3,
    "data_engineering_weekly": 1,
    "databricks_blog": 18,
-   "claude_code_releases": 3,
    "dbt_labs_blog": 11,
    "sqlbi": 1,
    "fabric_blog": 4,
@@ -18987,9 +19282,9 @@
    "api_key_present": false,
    "processed": 0,
    "failed": [],
-   "skipped_no_key": 215
+   "skipped_no_key": 213
   },
-  "queue_size": 3,
+  "queue_size": 0,
   "invalid_enrichment": [],
   "invalid_deepdives": [],
   "invalid_inspiratie": [],
@@ -19000,22 +19295,6 @@
   "threshold": 60,
   "max_per_source": 12,
   "not_shown": [
-   {
-    "title": "Claude Code: wat is er nieuw in week 51 (v2.1.347 t/m v2.1.353)",
-    "source_id": "claude_code_releases",
-    "url": "https://github.com/anthropics/claude-code/releases?week=2026-W51",
-    "relevance_score": 90,
-    "decision": "included",
-    "excluded_by": []
-   },
-   {
-    "title": "Azure Databricks: wat is er nieuw in week 51",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W51",
-    "relevance_score": 88,
-    "decision": "included",
-    "excluded_by": []
-   },
    {
     "title": "GPT, Gemini, GLM, Kimi, and DeepSeek models support the Anthropic Messages API",
     "source_id": "azure_databricks_release_notes",
@@ -19131,17 +19410,17 @@
     ]
    },
    {
-    "title": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
+    "title": "Sharing catalog metadata across data platforms, engines, and agents",
     "source_id": "databricks_blog",
-    "url": "https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer",
+    "url": "https://www.databricks.com/blog/sharing-catalog-metadata-across-data-platforms-engines-and-agents",
     "relevance_score": 83,
     "decision": "source_cap",
     "excluded_by": []
    },
    {
-    "title": "Sharing catalog metadata across data platforms, engines, and agents",
+    "title": "Instructed-Retriever-2: frontier-quality search across enterprise data",
     "source_id": "databricks_blog",
-    "url": "https://www.databricks.com/blog/sharing-catalog-metadata-across-data-platforms-engines-and-agents",
+    "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data",
     "relevance_score": 83,
     "decision": "source_cap",
     "excluded_by": []
@@ -19429,16 +19708,6 @@
     "excluded_by": []
    },
    {
-    "title": "Power BI and Tableau Cloud connectors for BI imports (Public Preview)",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#power-bi-and-tableau-cloud-connectors-for-bi-imports-public-preview",
-    "relevance_score": 78,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Publish metric views to Power BI (Beta)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#publish-metric-views-to-power-bi-beta",
@@ -19560,6 +19829,32 @@
     "relevance_score": 78,
     "decision": "included",
     "excluded_by": []
+   },
+   {
+    "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+    "source_id": "claude_blog",
+    "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+    "relevance_score": 78,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
+    "title": "Understanding the business value of Claude Code",
+    "source_id": "claude_blog",
+    "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
+    "relevance_score": 78,
+    "decision": "included",
+    "excluded_by": []
+   },
+   {
+    "title": "Default OAuth apps for external AI agents are now generally available",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#default-oauth-apps-for-external-ai-agents-are-now-generally-available",
+    "relevance_score": 77,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
    }
   ],
   "topics_without_source": [
