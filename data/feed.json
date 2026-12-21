@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-21T03:32:03.266695Z",
+ "generated_at": "2026-12-21T04:14:12.069452Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-21T03:31:30Z",
@@ -520,7 +520,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.78,
+    "recency": 0.77,
     "source": 0.51,
     "quality": 0.82,
     "feedback": 0.05,
@@ -4362,7 +4362,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.43,
+    "recency": 0.42,
     "source": 0.85,
     "quality": 0.73,
     "feedback": -0.03,
@@ -4772,7 +4772,7 @@
    "relevance_score": 86,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.78,
+    "recency": 0.77,
     "source": 0.51,
     "quality": 0.57,
     "feedback": 0.02,
@@ -7262,7 +7262,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.77,
+    "recency": 0.76,
     "source": 0.6,
     "quality": 0.57,
     "feedback": -0.04,
@@ -13911,13 +13911,24 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-20T04:13:36Z",
+  "generated_at": "2026-12-21T04:13:34Z",
   "options": [
+   {
+    "id": "bundels-uitrollen-naar-vaste-kopie",
+    "title": "Bundels veilig uitrollen: elke versie in een eigen, vaste kopie",
+    "question": "Wat gaat er mis als een nieuwe uitrol de bestanden van een lopende job overschrijft, en hoe lost de stand immutable van Declarative Automation Bundles dat op?",
+    "why": "Databricks bracht deze week immutable uitrollen in Public Preview, en in fase 5 van Dataflow rol je zelf je eerste job met een bundel uit.",
+    "topics": [
+     "cicd_data_deployment",
+     "databricks_data_engineering"
+    ],
+    "area": "data_engineering"
+   },
    {
     "id": "dbt-state-alleen-bouwen-wat-veranderd-is",
     "title": "dbt State: alleen opnieuw bouwen wat echt veranderd is",
     "question": "Hoe bepaalt dbt State welke modellen het kan overslaan of klonen, en hoe voer je dat stap voor stap in als je dbt vanuit een Databricks-job draait?",
-    "why": "Je gaf de checklist van Joel Labes over dbt State een duim omhoog als praktisch, en het past bij de eerste DAB-job in fase 5 van Dataflow.",
+    "why": "Je gaf de checklist van Joel Labes over dbt State een duim omhoog als praktisch, en het past bij de eerste DAB-job in fase 5 van Dataflow; gisteren aangeboden en nog niet geschreven.",
     "topics": [
      "dbt_analytics_engineering",
      "cicd_data_deployment",
@@ -13926,52 +13937,39 @@
     "area": "data_engineering"
    },
    {
-    "id": "metric-views-koppelen-voor-agents",
-    "title": "Kleine metric views met relaties: een agent schrijft zelf de juiste join",
-    "question": "Hoe voorkomen query-time joins en relaties tussen metric views dubbeltellingen, en wanneer kies je dat in plaats van één groot semantisch model?",
-    "why": "Past bij de trend dat het semantische model de basis wordt voor AI-vragen: Databricks maakt metric views koppelbaar (Beta) en publiceren naar Power BI is sinds 8 december GA.",
+    "id": "unity-ontology-voor-agents",
+    "title": "Unity Ontology: agents je bedrijfsbegrippen laten opzoeken en aanvullen",
+    "question": "Hoe leg je begrippen vast in Unity Ontology, hoe haalt een agent ze via MCP op, en hoe houdt een mens grip op wat de agent zelf voorstelt?",
+    "why": "Past bij de trend dat context voor AI-agents in het dataplatform zelf komt: sinds deze week kunnen ook agents buiten Databricks de ontologie lezen en concepten voorstellen.",
     "topics": [
+     "ai_context_engineering",
      "ai_on_data_platform",
-     "powerbi_semantic_models",
-     "data_architecture_modeling"
+     "metadata_lineage_catalogs"
     ],
     "area": "ai_op_data"
    },
    {
-    "id": "agent-laat-eigen-werk-controleren",
-    "title": "Een coding agent zijn eigen werk laten controleren, ook bij dbt",
-    "question": "Welke soorten controles (end-to-end, property en differential tests, een verify-skill) laten een agent zelf zijn werk nakijken, en hoe vertaal je dat naar een dbt-project?",
-    "why": "Het Claude Code-team laat Claude ongeveer 90% van de code schrijven dankzij vaste controles, en dat sluit aan bij de trend dat agents vaste grenzen, tests en goedkeuring krijgen.",
-    "topics": [
-     "claude_ai_development",
-     "ai_evaluation_observability",
-     "dbt_analytics_engineering"
-    ],
-    "area": "claude"
-   },
-   {
-    "id": "documenten-laten-redeneren",
-    "title": "Verder dan zoeken: een agent laten rekenen en redeneren met documenten",
-    "question": "Waarom gaat gewoon tekst ophalen mis bij tabellen en herziene cijfers in documenten, en wat helpen context per blok en rekenen in code?",
-    "why": "Databricks en NVIDIA lieten op 17 december zien dat Genie veel beter scoort op rekenvragen over documenten met context per blok en rekenen in Python.",
+    "id": "tekst-als-modellen-in-dbt",
+    "title": "Tekst voor AI klaarmaken: in je dbt-DAG of in een aparte vectorstore?",
+    "question": "Hoe knip, label en doorzoek je tekst als gewone dbt-modellen, en wanneer is een aparte zoekoplossing toch de betere keuze?",
+    "why": "dbt Labs liet op 18 december zien dat labelen vóór het zoeken veel uitmaakt, en dat tekst in de DAG lineage, tests en dezelfde rechten krijgt.",
     "topics": [
      "ai_agents_rag",
-     "ai_on_data_platform",
-     "ai_context_engineering"
+     "ai_context_engineering",
+     "dbt_analytics_engineering"
     ],
     "area": "context_agents"
    },
    {
-    "id": "synthetische-data-voor-experimenten",
-    "title": "Synthetische data om veilig te experimenteren met AI",
-    "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en waar zitten de valkuilen zoals het lekken van echte gegevens?",
-    "why": "Staat al lang op je ideeënlijst en is nodig voor elke proef in de zorg, omdat je nooit met echte patiëntdata mag experimenteren.",
+    "id": "claude-rechten-per-mcp-waarde",
+    "title": "Claude Code en MCP: precies afbakenen wat een tool mag",
+    "question": "Hoe stel je rechten in per MCP-tool en per meegegeven waarde, zodat Claude in dev vrij kan werken maar voor productie altijd om akkoord vraagt?",
+    "why": "Past bij de trend dat agents vaste grenzen krijgen: Claude Code kan sinds versie 2.1.352 een MCP-aanroep blokkeren op één waarde, handig voor fase 6 van Dataflow.",
     "topics": [
-     "data_governance_privacy",
-     "ai_in_healthcare",
-     "ai_research_data"
+     "claude_ai_development",
+     "veilige_agents"
     ],
-    "area": "new_tech"
+    "area": "claude"
    }
   ]
  },
@@ -14087,6 +14085,48 @@
   ]
  },
  "inspiratie": [
+  {
+   "date": "2026-12-21",
+   "written_at": "2026-12-21T04:13:51Z",
+   "ideas": [
+    {
+     "cat": "zelf",
+     "kort": "Veilige kopie voor agent",
+     "naam": "Een agent laten werken op een eigen branch van je data",
+     "wat": "Net als bij code krijgt de agent een aparte branch van de tabellen. Daar mag hij bouwen en testen; pas na jouw akkoord gaat het samen met de echte data.",
+     "waarom": "Een fout van de agent raakt nooit de tabellen die anderen gebruiken. Je gooit de branch gewoon weg en begint opnieuw.",
+     "tech": "lakeFS (branches voor data), coding agent",
+     "link": "https://lakefs.io/blog/agentic-data-sandbox/"
+    },
+    {
+     "cat": "zelf",
+     "kort": "Zie wat je data doet",
+     "naam": "Bij een dbt-wijziging ook de data vergelijken, met Recce",
+     "wat": "Recce is een open-source tool die de uitkomst van je dbt-modellen vóór en na een wijziging naast elkaar zet. Denk aan verschillen in aantallen rijen, waarden en lineage.",
+     "waarom": "Code van een AI kan er goed uitzien en toch andere cijfers geven. Zo beoordeel je het resultaat en niet alleen de SQL.",
+     "tech": "Recce, dbt, pull requests",
+     "link": "https://medium.com/inthepipeline/data-modeling-validation-toolkit-better-pr-review-open-source-recce-b6e207b6c1f2"
+    },
+    {
+     "cat": "product",
+     "kort": "Labels als dataproduct",
+     "naam": "Rommelige transacties laten labelen, zoals Kard met Databricks",
+     "wat": "Kard gebruikt AI-functies van Databricks om transacties in categorieën in te delen. Zelf kun je zo op silver een kolom met vaste labels toevoegen, voor analisten en andere teams.",
+     "waarom": "Vrije omschrijvingen worden bruikbaar om op te filteren en te tellen, zonder lange lijst met regels.",
+     "tech": "AI-functies in SQL, silver-model",
+     "link": "https://databricks.com/blog/labels-loyalty-how-kard-using-databricks-ai-functions-power-personalized-rewards"
+    },
+    {
+     "cat": "product",
+     "kort": "Cijfers als podcast",
+     "naam": "Een korte dagelijkse podcast over de cijfers van je team",
+     "wat": "Een taalmodel schrijft uit gold-KPI's een kort script en een stem leest het voor. Het voorbeeld is een n8n-workflow die zo'n briefing maakt uit bedrijfsapps als HubSpot en Zendesk; een gold-model als bron is een eigen variant.",
+     "waarom": "Managers en teams die geen dashboard openen, horen onderweg toch wat er veranderde. Laat de cijfers in SQL uitrekenen en het model alleen vertellen.",
+     "tech": "gold-model, taalmodel, tekst-naar-spraak",
+     "link": "https://n8n.io/workflows/14977-generate-daily-business-briefing-podcasts-with-openai-azure-tts-hubspot-zendesk-pipedrive-discord-twilio-and-confluence/"
+    }
+   ]
+  },
   {
    "date": "2026-12-18",
    "written_at": "2026-12-18T04:14:15Z",
@@ -19008,6 +19048,17 @@
      "overgeslagen": 1,
      "aangevuld": 0
     }
+   },
+   "verdiepen": {
+    "status": "ok",
+    "summary": "Geen verdieping (er was niets gekozen); 5 nieuwe keuzes klaargezet en een inspiratiekaart met 4 ideeën gemaakt.",
+    "finished_at": "2026-12-21T04:13:54Z",
+    "problems": [],
+    "counts": {
+     "verdiepingen": 0,
+     "keuzes": 5,
+     "inspiratie": 1
+    }
    }
   }
  },
@@ -19462,16 +19513,6 @@
     "excluded_by": []
    },
    {
-    "title": "Publishing metric views to Power BI is generally available",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#publishing-metric-views-to-power-bi-is-generally-available",
-    "relevance_score": 81,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Upcoming charges for Unity Gateway trace writes",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-charges-for-unity-gateway-trace-writes",
@@ -19522,14 +19563,6 @@
     "excluded_by": []
    },
    {
-    "title": "How Databricks runs 700+ software factories on Omnigent",
-    "source_id": "databricks_blog",
-    "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
-    "relevance_score": 81,
-    "decision": "source_cap",
-    "excluded_by": []
-   },
-   {
     "title": "Use GitHub Copilot subscriptions and the Copilot app with Unity Gateway",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#use-github-copilot-subscriptions-and-the-copilot-app-with-unity-gateway",
@@ -19553,6 +19586,16 @@
     "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
+    "relevance_score": 80,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Publishing metric views to Power BI is generally available",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#publishing-metric-views-to-power-bi-is-generally-available",
     "relevance_score": 80,
     "decision": "excluded",
     "excluded_by": [
@@ -19611,6 +19654,14 @@
     "title": "One attempt isn't enough: Letting coding agents try again changes the leaderboard",
     "source_id": "databricks_blog",
     "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+    "relevance_score": 80,
+    "decision": "source_cap",
+    "excluded_by": []
+   },
+   {
+    "title": "How Databricks runs 700+ software factories on Omnigent",
+    "source_id": "databricks_blog",
+    "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
     "relevance_score": 80,
     "decision": "source_cap",
     "excluded_by": []
