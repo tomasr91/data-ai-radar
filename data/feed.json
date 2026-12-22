@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-22T03:21:44.542163Z",
+ "generated_at": "2026-12-22T04:14:41.223360Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-21T03:31:30Z",
@@ -656,7 +656,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.95,
+    "recency": 0.94,
     "source": 1.0,
     "quality": 0.67,
     "feedback": 0.02,
@@ -792,7 +792,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.95,
+    "recency": 0.94,
     "source": 0.8,
     "quality": 0.68,
     "feedback": 0.05,
@@ -2956,7 +2956,7 @@
    "relevance_score": 90,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.86,
+    "recency": 0.85,
     "source": 0.85,
     "quality": 0.6,
     "feedback": -0.03,
@@ -3999,7 +3999,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.41,
+    "recency": 0.4,
     "source": 0.85,
     "quality": 0.73,
     "feedback": -0.03,
@@ -6502,7 +6502,7 @@
    "relevance_score": 84,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.6,
+    "recency": 0.59,
     "source": 0.85,
     "quality": 0.53,
     "feedback": -0.02,
@@ -13817,63 +13817,65 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-21T04:13:34Z",
+  "generated_at": "2026-12-22T04:13:57Z",
   "options": [
    {
-    "id": "bundels-uitrollen-naar-vaste-kopie",
-    "title": "Bundels veilig uitrollen: elke versie in een eigen, vaste kopie",
-    "question": "Wat gaat er mis als een nieuwe uitrol de bestanden van een lopende job overschrijft, en hoe lost de stand immutable van Declarative Automation Bundles dat op?",
-    "why": "Databricks bracht deze week immutable uitrollen in Public Preview, en in fase 5 van Dataflow rol je zelf je eerste job met een bundel uit.",
+    "id": "power-bi-verversen-als-jobtaak",
+    "title": "Power BI verversen als stap in je job, zodra Gold klaar is",
+    "question": "Hoe laat je een Lakeflow Job je Power BI-semantisch model verversen direct na de Gold-laag, en wanneer kies je voor incrementeel verversen bij een Import-model?",
+    "why": "De Power BI-taak in Databricks-jobs is sinds 15 december algemeen beschikbaar en kan nu ook incrementeel verversen bij Import-modellen.",
     "topics": [
+     "powerbi_semantic_models",
      "cicd_data_deployment",
      "databricks_data_engineering"
+    ],
+    "area": "powerbi"
+   },
+   {
+    "id": "tabellen-als-wachtrij",
+    "title": "Tabellen als wachtrij: pipelinestappen die veilig opnieuw mogen draaien",
+    "question": "Hoe bouw je een pipeline waarin elke stap rijen oppakt uit een Delta-tabel in plaats van uit een wachtrij, en waarom maakt een idempotente MERGE dubbel werk onschadelijk?",
+    "why": "Het beveiligingsteam van Databricks verving in Malware Aquarium wachtrijen door Delta-tabellen met idempotente MERGE-stappen (artikel van 8 december).",
+    "topics": [
+     "data_architecture_modeling",
+     "databricks_data_engineering",
+     "sql_spark_sql"
     ],
     "area": "data_engineering"
    },
    {
-    "id": "dbt-state-alleen-bouwen-wat-veranderd-is",
-    "title": "dbt State: alleen opnieuw bouwen wat echt veranderd is",
-    "question": "Hoe bepaalt dbt State welke modellen het kan overslaan of klonen, en hoe voer je dat stap voor stap in als je dbt vanuit een Databricks-job draait?",
-    "why": "Je gaf de checklist van Joel Labes over dbt State een duim omhoog als praktisch, en het past bij de eerste DAB-job in fase 5 van Dataflow; gisteren aangeboden en nog niet geschreven.",
+    "id": "eerst-sql-dan-het-model",
+    "title": "Eerst SQL, dan pas het model: AI alleen inzetten waar een regel faalt",
+    "question": "Hoe combineer je vaste SQL-controles en een taalmodel zo dat het model alleen draait waar de regels niets beslissen, en wat levert dat op aan kosten en betrouwbaarheid?",
+    "why": "Databricks laat agents pas in actie komen als een SQL-controle faalt, en dbt Labs betaalt AI-verwerking van tekst maar één keer door uitkomsten als modellen te bewaren.",
     "topics": [
-     "dbt_analytics_engineering",
-     "cicd_data_deployment",
-     "databricks_data_engineering"
-    ],
-    "area": "data_engineering"
-   },
-   {
-    "id": "unity-ontology-voor-agents",
-    "title": "Unity Ontology: agents je bedrijfsbegrippen laten opzoeken en aanvullen",
-    "question": "Hoe leg je begrippen vast in Unity Ontology, hoe haalt een agent ze via MCP op, en hoe houdt een mens grip op wat de agent zelf voorstelt?",
-    "why": "Past bij de trend dat context voor AI-agents in het dataplatform zelf komt: sinds deze week kunnen ook agents buiten Databricks de ontologie lezen en concepten voorstellen.",
-    "topics": [
-     "ai_context_engineering",
      "ai_on_data_platform",
-     "metadata_lineage_catalogs"
+     "sql_spark_sql",
+     "ai_agents_rag"
     ],
     "area": "ai_op_data"
    },
    {
-    "id": "tekst-als-modellen-in-dbt",
-    "title": "Tekst voor AI klaarmaken: in je dbt-DAG of in een aparte vectorstore?",
-    "question": "Hoe knip, label en doorzoek je tekst als gewone dbt-modellen, en wanneer is een aparte zoekoplossing toch de betere keuze?",
-    "why": "dbt Labs liet op 18 december zien dat labelen vóór het zoeken veel uitmaakt, en dat tekst in de DAG lineage, tests en dezelfde rechten krijgt.",
+    "id": "agentrechten-gebruiker-of-service-principal",
+    "title": "Agentrechten: de rechten van de gebruiker of een eigen service principal?",
+    "question": "Wanneer laat je een AI-agent werken met de rechten van wie de vraag stelt, en wanneer geef je hem een eigen service principal met alleen leesrechten?",
+    "why": "Trend 'Agents krijgen vaste controles': LangChain en Unity Ontology gebruiken de rechten van de gebruiker, terwijl Databricks zijn onderzoeksagent een eigen read-only service principal geeft.",
     "topics": [
-     "ai_agents_rag",
-     "ai_context_engineering",
-     "dbt_analytics_engineering"
+     "veilige_agents",
+     "data_governance_privacy",
+     "ai_agents_rag"
     ],
     "area": "context_agents"
    },
    {
-    "id": "claude-rechten-per-mcp-waarde",
-    "title": "Claude Code en MCP: precies afbakenen wat een tool mag",
-    "question": "Hoe stel je rechten in per MCP-tool en per meegegeven waarde, zodat Claude in dev vrij kan werken maar voor productie altijd om akkoord vraagt?",
-    "why": "Past bij de trend dat agents vaste grenzen krijgen: Claude Code kan sinds versie 2.1.352 een MCP-aanroep blokkeren op één waarde, handig voor fase 6 van Dataflow.",
+    "id": "mcp-gebeurtenissen-voor-claude",
+    "title": "Claude laten reageren op gebeurtenissen: MCP-abonnementen en hun risico's",
+    "question": "Hoe werkt het abonneren op gebeurtenissen van een MCP-server in Claude Code, waarvoor gebruik je het (bijv. een klaar dbt-build), en hoe beperk je het risico van misleidende berichten van buiten?",
+    "why": "Sinds Claude Code 2.1.349 kan Claude zich in bèta abonneren op gebeurtenissen van een MCP-server, en sinds 2.1.353 zijn skills via MCP algemeen beschikbaar.",
     "topics": [
      "claude_ai_development",
-     "veilige_agents"
+     "veilige_agents",
+     "ai_context_engineering"
     ],
     "area": "claude"
    }
