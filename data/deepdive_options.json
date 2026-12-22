@@ -65,6 +65,64 @@
   ],
   "history": [
     {
+      "id": "claude-code-skills-hooks-subagents",
+      "title": "Skills, hooks en subagents in Claude Code: wanneer gebruik je wat?",
+      "question": "Hoe breid je Claude Code uit met skills, hooks en subagents, en welke past bij welk soort werk in een dbt-project?",
+      "why": "Agent Skills worden ondergebracht bij de Agentic AI Foundation, zo schreef Simon Willison deze week.",
+      "topics": [
+        "claude_ai_development",
+        "ai_agents_rag"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "agents-uitrollen-als-code",
+      "title": "Een AI-agent uitrollen zoals een dbt-model: versiebeheer, CI en lineage",
+      "question": "Hoe breng je AI-agents en hun semantische definities onder dezelfde pull requests, tests en omgevingen als je dbt-modellen, en hoe kan dat op Databricks?",
+      "why": "Under Armour beheert zijn Snowflake-agents nu als dbt-modellen; een kolomwijziging breekt dan de CI in plaats van het antwoord aan een gebruiker.",
+      "topics": [
+        "cicd_data_deployment",
+        "ai_agents_rag",
+        "dbt_analytics_engineering"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "teamafspraken-voor-claude-bij-dbt",
+      "title": "Wat Claude écht helpt bij dbt-werk: teamafspraken in CLAUDE.md en skills",
+      "question": "Welke instructies, skills en controles maken Claude Code betrouwbaar in een dbt-project, nu de modellen dbt zelf al kennen?",
+      "why": "Een proef van dbt Labs liet deze week zien dat skills over dbt weinig toevoegen, maar dat werkwijze en teamafspraken het verschil maken.",
+      "topics": [
+        "claude_ai_development",
+        "dbt_analytics_engineering"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "asset-bundles-basis",
+      "title": "Bundles: je Databricks-project als code uitrollen, vanaf de basis",
+      "question": "Wat is een bundle, wat staat er in databricks.yml, en hoe rol je hetzelfde project uit naar dev, test en prod?",
+      "why": "Deze week kregen bundles een gedeelde Python-omgeving via pyproject.toml, en de documentatie noemt ze nu Declarative Automation Bundles; tijd voor de basis.",
+      "topics": [
+        "cicd_data_deployment",
+        "databricks_data_engineering"
+      ],
+      "area": "data_engineering",
+      "level": "beginner"
+    },
+    {
+      "id": "release-pipeline-basis",
+      "title": "Van ontwikkeling naar productie: een release pipeline uitgelegd",
+      "question": "Wat is een release pipeline, welke stappen zitten erin, en hoe ziet dat eruit voor een dbt- en Databricks-project in Azure DevOps?",
+      "why": "Het artikel over Lakebase liet een pipeline zien die per pull request een eigen testomgeving maakt; eerst de basis van stages, omgevingen en goedkeuringen.",
+      "topics": [
+        "cicd_data_deployment",
+        "dbt_analytics_engineering"
+      ],
+      "area": "data_engineering",
+      "level": "beginner"
+    },
+    {
       "id": "cdc-en-incrementeel-laden",
       "title": "Alleen de wijzigingen ophalen: incrementeel laden en CDC",
       "question": "Hoe laad je alleen wat er in de bron veranderd is, welke manieren zijn er (tijdstempel, change data feed, CDC, MERGE), en hoe ga je om met updates en verwijderingen?",
@@ -146,62 +204,6 @@
         "data_quality_observability"
       ],
       "area": "ai_op_data"
-    },
-    {
-      "id": "unique-constraints-en-rely",
-      "title": "Sleutels in Databricks: wat UNIQUE en RELY wel en niet afdwingen",
-      "question": "Wat betekenen primaire sleutels en UNIQUE-constraints in Unity Catalog als Databricks ze niet controleert bij het schrijven, wanneer zet je RELY aan, en hoe zorg je met dbt-tests dat die belofte ook echt klopt?",
-      "why": "Databricks voegde UNIQUE-constraints toe (Public Preview); met RELY slaat de optimizer volgens Databricks joins en DISTINCT over, maar een foute belofte geeft dan foute uitkomsten.",
-      "topics": [
-        "databricks_data_engineering",
-        "data_architecture_modeling",
-        "dbt_analytics_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "agent-eval-onderhouden",
-      "title": "Een agent-test die eerlijk blijft: verifiers, valsspelen en pass^k",
-      "question": "Hoe bouw je een test voor een agent die de eindtoestand controleert in plaats van wat de agent zegt, hoe vang je valsspelen af, en wanneer kijk je naar pass@k en wanneer naar pass^k?",
-      "why": "Past bij de trend 'Agents worden beter door controles en metingen, niet door meer uitleg'; Hugging Face publiceerde op 23 november een stappenplan voor het bouwen en onderhouden van agent-evals.",
-      "topics": [
-        "ai_evaluation_observability",
-        "ai_agents_rag"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "code-mode-voor-tools",
-      "title": "Code Mode: waarom een agent tools via een stukje code aanroept",
-      "question": "Wat is het verschil tussen een agent die tools één voor één aanroept en een agent die code schrijft die de tools aanroept, wat levert dat op en waar zitten de risico's?",
-      "why": "Claude Code kreeg half november een experimentele Code Mode waarin Claude zijn tools via JavaScript aanroept.",
-      "topics": [
-        "claude_ai_development",
-        "ai_agents_rag"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "fabric-semantic-views-stapelen",
-      "title": "Fabric semantic views: modellen stapelen zonder iets te kopiëren",
-      "question": "Wat zijn Fabric semantic views, hoe combineer je er twee tot één Power BI-model met een nieuwe maatstaf, en hoe verhoudt dat zich tot metric views in Unity Catalog?",
-      "why": "Chris Webb liet op 22 november zien hoe je semantic views in YAML op elkaar stapelt; een nieuwe manier om maatstaven één keer vast te leggen.",
-      "topics": [
-        "powerbi_semantic_models",
-        "data_architecture_modeling"
-      ],
-      "area": "powerbi"
-    },
-    {
-      "id": "toegang-op-attributen",
-      "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
-      "question": "Hoe regel je toegang tot gevoelige kolommen op basis van tags en classificatie in plaats van per tabel, en wat moet je daarvoor vooraf goed inrichten?",
-      "why": "Tags in Unity Catalog worden steeds belangrijker: ze reizen nu via Tag Exchange mee naar andere tools en dienen als context voor agents.",
-      "topics": [
-        "data_governance_privacy",
-        "metadata_lineage_catalogs"
-      ],
-      "area": "data_engineering"
     },
     {
       "id": "alerts-laten-onderzoeken-door-agent",
