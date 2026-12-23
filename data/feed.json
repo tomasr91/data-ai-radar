@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T05:14:26.961890Z",
+ "generated_at": "2026-12-23T06:33:20.019656Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-22T06:34:03Z",
@@ -466,7 +466,7 @@
   "3a803b7a1024",
   "4bdffd3c0319",
   "cdd3a17ed9ed",
-  "9adcbf8bc0d0"
+  "6fe732895cb9"
  ],
  "articles": [
   {
@@ -656,7 +656,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.9,
+    "recency": 0.89,
     "source": 1.0,
     "quality": 0.67,
     "feedback": 0.02,
@@ -792,7 +792,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.9,
+    "recency": 0.89,
     "source": 0.8,
     "quality": 0.68,
     "feedback": 0.05,
@@ -1146,131 +1146,6 @@
    }
   },
   {
-   "id": "9adcbf8bc0d0",
-   "title": "Scaling oncology data extraction with Databricks",
-   "url": "https://www.databricks.com/blog/scaling-oncology-data-extraction-databricks",
-   "source_id": "databricks_blog",
-   "published_at": "2026-12-02T17:00:00Z",
-   "fetched_at": "2026-12-02T19:37:18.331750Z",
-   "summary": "Flatiron Health haalt met taalmodellen onderzoeksvariabelen uit vrije tekst van bijna 2,5 miljoen patiënten. Elke pipeline regelt zijn eigen rekenkracht als code op Databricks, en de uitkomst wordt getoetst aan menselijke labels.",
-   "personal_relevance": "Een concreet voorbeeld van AI op zorgdocumenten met controle tegen menselijke labels, precies het soort toepassing dat je verantwoord wilt verkennen.",
-   "experiment": "Schrijf tien korte, verzonnen pathologie-achtige verslagen en label zelf één veld (bijv. 'tumorgrootte in mm'). Laat een AI-functie binnen Databricks, zoals ai_query, dat veld eruit halen en tel hoe vaak het klopt met jouw labels.",
-   "limitations": [
-    "Het artikel noemt geen modellen en geen nauwkeurigheidscijfers.",
-    "Flatiron gebruikt Bedrock buiten Databricks; dat past niet bij jullie regel voor zorgdata.",
-    "Klantverhaal op de blog van Databricks: de leverancier vertelt het verhaal."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "VALID-raamwerk van Flatiron",
-     "url": "https://resources.flatiron.com/publications/ensuring-reliability-of-curated-ehr-derived-data-the-validation-of-accuracy-for-llm/ml-extracted-information-and-data-valid-framework"
-    }
-   ],
-   "topics": [
-    "ai_on_data_platform",
-    "ai_evaluation_observability",
-    "ai_in_healthcare"
-   ],
-   "groups": [
-    "ai_context",
-    "agents",
-    "zorg"
-   ],
-   "relevance_score": 94,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.36,
-    "source": 0.85,
-    "quality": 0.6,
-    "feedback": -0.06,
-    "fit": 0.15,
-    "regel": 0.07,
-    "project": 0.08
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-03T03:32:21Z",
-   "reading_minutes": 3,
-   "also_reported_by": [
-    {
-     "source_id": "databricks_engineering_blog",
-     "title": "Scaling oncology data extraction with Databricks",
-     "url": "https://www.databricks.com/blog/scaling-oncology-data-extraction-databricks",
-     "published_at": "2026-12-02T17:00:00Z",
-     "reason": "zelfde URL"
-    }
-   ],
-   "format_version": 2,
-   "headline": "Flatiron haalt met taalmodellen kankergegevens uit artsenverslagen",
-   "story": [
-    "Flatiron Health haalt met taalmodellen (LLM's) onderzoeksgegevens uit vrije tekst. Het gaat om pathologieverslagen, notities van artsen, radiologieverslagen en ontslagbrieven. Uit die teksten halen ze bijvoorbeeld de diagnose, de reden voor een behandeling en of de ziekte verder ging. In 2026 deden ze dat voor bijna 2,5 miljoen patiënten.",
-    "Elke pipeline is Python-code die zelf beschrijft welke rekenkracht hij nodig heeft. Bij de start komt er een tijdelijk cluster (ephemeral cluster) op, en na de job gaat het weer uit. Met Ray verdelen ze het werk over veel machines. Die sturen de prompts naar modellen in Bedrock. Eén variabele kan tot een miljoen prompts vragen, van gemiddeld zo'n 20.000 tokens.",
-    "Hoe weten ze of het klopt? Ze vergelijken de uitkomst met labels van ervaren medisch codeurs (abstractors). Dat meten ze met hun eigen, gepubliceerde VALID-raamwerk. Voor een nieuwe variabele maakt een aparte taak eerst gelabelde voorbeelden en test die verschillende versies van de prompt. Pas daarna gaat de variabele naar productie.",
-    "De instellingen van clusters en pipelines staan in code, met de Databricks SDK en Declarative Automation Bundles. Een Databricks-job dient als wachtrij. Voor Dataflow laat dit zien waar bundels uit fase 5 naartoe kunnen: elke pipeline legt zijn eigen rekenkracht vast als code. Zo draait dezelfde code eerst op een paar duizend dossiers en daarna op een hele groep patiënten.",
-    "Voor een zorginstelling is het patroon herkenbaar: documenten als invoer, een taalmodel dat er vaste velden uit haalt, en controle tegen menselijke labels. Let wel op het verschil: Flatiron stuurt de prompts naar Bedrock, buiten Databricks. Bij jou mag zorgdata alleen naar AI binnen Databricks. Het artikel noemt ook geen modellen en geen nauwkeurigheidscijfers."
-   ],
-   "key_facts": [
-    "Blog van Databricks, 2 december 2026, met Flatiron Health, Vlad Marin en Javier Poveda Panter.",
-    "Gebruikte tools: Ray on Databricks, tijdelijke clusters per job, de Databricks SDK, Declarative Automation Bundles, een Databricks-job als wachtrij en Amazon Bedrock voor de modellen.",
-    "Eén variabele kan tot 1 miljoen prompts van gemiddeld ongeveer 20.000 tokens kosten; een run kan dagen duren.",
-    "Vóór de overstap waren projecten beperkt tot groepen van ongeveer 100.000 patiënten; in 2026 dekt LLM-extractie bijna 2,5 miljoen patiënten in vier Panoramic-groepen (borst, prostaat, NSCLC, hematologie).",
-    "Kwaliteit wordt getoetst aan labels van klinische abstractors, volgens het VALID-raamwerk van Flatiron.",
-    "Het team bestond uit drie tot vijf engineers; het artikel noemt niet welke taalmodellen ze gebruiken."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "ephemeral cluster",
-     "explanation": "Een cluster dat alleen voor één job opstart en daarna weer verdwijnt. Je betaalt dus niet voor een cluster dat stilstaat."
-    },
-    {
-     "term": "Ray",
-     "explanation": "Een open-source framework om Python-werk over veel machines tegelijk te verdelen, bijvoorbeeld een miljoen aanroepen van een taalmodel."
-    },
-    {
-     "term": "Bedrock",
-     "explanation": "De dienst van Amazon (AWS) waarmee je taalmodellen zoals Claude in je eigen cloudomgeving gebruikt."
-    },
-    {
-     "term": "abstractors",
-     "explanation": "Medisch geschoolde mensen die gegevens met de hand uit dossiers halen. Hun labels gelden als maatstaf voor wat een model eruit haalt."
-    },
-    {
-     "term": "Declarative Automation Bundles",
-     "explanation": "De nieuwe naam van Databricks Asset Bundles: een Databricks-project, zoals jobs en pipelines, als code beschrijven en naar meerdere omgevingen uitrollen."
-    }
-   ],
-   "soort": "praktijk",
-   "fit": {
-    "score": 0.65,
-    "why": "Zorg en AI zoals je 👍 voor zorgkennis bij AI-assistenten, en concreter dan het klantverhaal dat je te vaag vond."
-   },
-   "labels": [
-    "ai-in-de-zorg",
-    "ai-documentextractie",
-    "ray-op-databricks"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "praktijk",
-    "pts": -6
-   },
-   "rule_why": [
-    {
-     "id": "vooruitblik-op-het-vak",
-     "text": "Vooruitblikken op waar data en AI heen gaan, ook als het een mening is",
-     "pts": 8
-    }
-   ],
-   "project_ref": {
-    "fase": 5,
-    "quote": "Voor Dataflow laat dit zien waar bundels uit fase 5 naartoe kunnen",
-    "why": "Je bouwt nu je eerste bundel-job; Flatiron laat zien hoe ver je rekenkracht als code kunt doortrekken."
-   }
-  },
-  {
    "id": "6fe732895cb9",
    "title": "Azure Databricks: wat is er nieuw in week 49",
    "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W49",
@@ -1389,122 +1264,6 @@
    }
   },
   {
-   "id": "c69f8967bc35",
-   "title": "Azure Databricks: wat is er nieuw in week 50",
-   "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W50",
-   "source_id": "azure_databricks_release_notes",
-   "published_at": "2026-12-13T23:59:59Z",
-   "date_note": "Weekoverzicht van 7 tot en met 13 december 2026.",
-   "fetched_at": "2026-12-15T20:54:39.419992Z",
-   "summary": "Databricks geeft alle accountgebruikers via een beheerd ABAC-beleid toegang tot zijn eigen MCP-servers. Verder deze week: metric views naar Power BI is GA, ABAC werkt nu ook op views, en Key Vault-geheimen en UDF-lineage zitten in Unity Catalog.",
-   "personal_relevance": "Metric views naar Power BI en ABAC op views raken direct de koppeling tussen je Gold-laag en je rapporten, en het MCP-beleid bepaalt wie AI-tools op je data mag loslaten.",
-   "experiment": "Publiceer een metric view op een openbare dataset naar Power BI en kijk welke maatstaven als DAX overkomen en welke niet.",
-   "limitations": [
-    "Wat het MCP-beleid precies opent hangt af van welke Databricks-MCP's in jullie account actief zijn; dat staat niet in de release note.",
-    "ABAC op views werkt pas vanaf Runtime 19; op oudere clusters niet.",
-    "Welke maatstaven niet naar DAX kunnen, noemt de release note niet."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "Release notes december 2026",
-     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december"
-    },
-    {
-     "label": "Managed ABAC policy voor Databricks-MCP's (What's coming)",
-     "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#a-managed-abac-policy-will-grant-default-access-to-azure-databricks-provided-mcps"
-    },
-    {
-     "label": "Publishing metric views to Power BI is GA",
-     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#publishing-metric-views-to-power-bi-is-generally-available"
-    },
-    {
-     "label": "ABAC on views is GA",
-     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#abac-on-views-is-generally-available"
-    }
-   ],
-   "topics": [
-    "powerbi_semantic_models",
-    "metadata_lineage_catalogs",
-    "databricks_data_engineering",
-    "data_governance_privacy"
-   ],
-   "groups": [
-    "overig",
-    "kwaliteit",
-    "databricks"
-   ],
-   "relevance_score": 94,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.63,
-    "source": 1.0,
-    "quality": 0.63,
-    "feedback": 0.01,
-    "fit": 0.25
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-16T03:45:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Vanaf half december mag elke gebruiker de MCP's van Databricks aanroepen",
-   "story": [
-    "Eerst iets waar een beheerder iets mee moet. Vanaf half december maakt Databricks zelf een ABAC-beleid aan met de naam default_mcp_access. Dat geeft alle accountgebruikers het recht EXECUTE op alle MCP-servers die Databricks levert in de system-catalogus. Wil je een MCP-dienst daarvan uitsluiten, dan zet je er de systeemtag system.block_default_access met de waarde mcp op. Wie eerder de oude tag block_default_mcp_access gebruikte, moet de nieuwe tag erbij zetten.",
-    "Het belangrijkste nieuws voor rapportages: het publiceren van metric views naar Power BI is sinds 8 december algemeen beschikbaar (GA). Je maakt van een metric view een semantisch model in Power BI. Dat model vraagt de metric view direct op, en geschikte maatstaven worden omgezet naar DAX. Zo leg je een definitie één keer vast in Unity Catalog in plaats van twee keer.",
-    "Ook de rechten op views zijn strakker te regelen. ABAC met rijfilters en kolommaskers werkt nu ook op views, en dat is GA. Het vraagt Databricks Runtime 19 of hoger. Databricks raadt aan ook de preview aan te zetten waarmee CREATE OR REPLACE VIEW de tags en het beleid op een view bewaart. Anders raak je die kwijt bij elke nieuwe versie van de view.",
-    "Voor geheimen en impactanalyse kwamen er twee nuttige dingen bij. Unity Catalog kan nu geheimen uit Azure Key Vault gebruiken in connecties, notebooks en jobs (GA). De catalogus bewaart alleen de naam en leest de waarde pas bij het draaien. Daarnaast laat lineage nu ook zien waar een gebruikersfunctie (UDF) in SQL, Python of Scala wordt gebruikt. Zo zie je vooraf welke jobs en tabellen raken als je een gedeelde functie aanpast."
-   ],
-   "key_facts": [
-    "Vanaf half december 2026 maakt Azure Databricks het beheerde ABAC-beleid default_mcp_access aan: account users krijgen EXECUTE op alle door Databricks geleverde MCP's in de system-catalogus.",
-    "Uitsluiten van een MCP-dienst: systeemtag system.block_default_access met waarde mcp; de oude tag block_default_mcp_access alleen is niet genoeg.",
-    "Nieuwe MCP-connectoren voor externe apps komen in system.connectors; de bestaande in system.ai worden later verplaatst.",
-    "Metric views publiceren naar Power BI is GA sinds 8 december 2026; geschikte maatstaven worden omgezet naar DAX.",
-    "ABAC-rijfilters en kolommaskers op views zijn GA sinds 8 december 2026 en vragen Databricks Runtime 19 of hoger.",
-    "Azure Key Vault-geheimen in Unity Catalog (GA, 7 december 2026) en lineage voor SQL-, Python- en Scala-UDF's (GA, 7 december 2026)."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "ABAC",
-     "explanation": "Toegang op basis van kenmerken (attribute-based access control): rechten volgen uit tags op data of gebruikers, in plaats van per object te worden toegekend."
-    },
-    {
-     "term": "MCP",
-     "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
-    },
-    {
-     "term": "metric view",
-     "explanation": "Een object in Unity Catalog waarin je maatstaven en dimensies één keer definieert, zodat elk rapport en elke AI hetzelfde getal krijgt."
-    },
-    {
-     "term": "Azure Key Vault",
-     "explanation": "De kluis van Microsoft Azure voor wachtwoorden, sleutels en andere geheimen. Programma's halen het geheim op als ze het nodig hebben, zodat het nergens in code staat."
-    },
-    {
-     "term": "UDF",
-     "explanation": "Een gebruikersfunctie (user-defined function): een eigen functie in SQL, Python of Scala die je in query's gebruikt zoals een ingebouwde functie."
-    }
-   ],
-   "soort": "release",
-   "fit": {
-    "score": 0.75,
-    "why": "Lijkt op je duim bij het vorige Databricks-weekoverzicht en bij metric views naar Power BI."
-   },
-   "labels": [
-    "databricks-weekoverzicht",
-    "metric-views",
-    "unity-catalog-abac",
-    "genie-mcp"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "release",
-    "pts": 1
-   }
-  },
-  {
    "id": "ce49af6e60ca",
    "title": "DEW 2027 Predictions — The Year the Data Architecture Changes",
    "url": "https://www.dataengineeringweekly.com/p/dew-2027-predictions-the-year-the",
@@ -1602,6 +1361,131 @@
      "pts": 8
     }
    ]
+  },
+  {
+   "id": "9adcbf8bc0d0",
+   "title": "Scaling oncology data extraction with Databricks",
+   "url": "https://www.databricks.com/blog/scaling-oncology-data-extraction-databricks",
+   "source_id": "databricks_blog",
+   "published_at": "2026-12-02T17:00:00Z",
+   "fetched_at": "2026-12-02T19:37:18.331750Z",
+   "summary": "Flatiron Health haalt met taalmodellen onderzoeksvariabelen uit vrije tekst van bijna 2,5 miljoen patiënten. Elke pipeline regelt zijn eigen rekenkracht als code op Databricks, en de uitkomst wordt getoetst aan menselijke labels.",
+   "personal_relevance": "Een concreet voorbeeld van AI op zorgdocumenten met controle tegen menselijke labels, precies het soort toepassing dat je verantwoord wilt verkennen.",
+   "experiment": "Schrijf tien korte, verzonnen pathologie-achtige verslagen en label zelf één veld (bijv. 'tumorgrootte in mm'). Laat een AI-functie binnen Databricks, zoals ai_query, dat veld eruit halen en tel hoe vaak het klopt met jouw labels.",
+   "limitations": [
+    "Het artikel noemt geen modellen en geen nauwkeurigheidscijfers.",
+    "Flatiron gebruikt Bedrock buiten Databricks; dat past niet bij jullie regel voor zorgdata.",
+    "Klantverhaal op de blog van Databricks: de leverancier vertelt het verhaal."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "VALID-raamwerk van Flatiron",
+     "url": "https://resources.flatiron.com/publications/ensuring-reliability-of-curated-ehr-derived-data-the-validation-of-accuracy-for-llm/ml-extracted-information-and-data-valid-framework"
+    }
+   ],
+   "topics": [
+    "ai_on_data_platform",
+    "ai_evaluation_observability",
+    "ai_in_healthcare"
+   ],
+   "groups": [
+    "ai_context",
+    "agents",
+    "zorg"
+   ],
+   "relevance_score": 93,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.36,
+    "source": 0.85,
+    "quality": 0.6,
+    "feedback": -0.06,
+    "fit": 0.15,
+    "regel": 0.07,
+    "project": 0.08
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-03T03:32:21Z",
+   "reading_minutes": 3,
+   "also_reported_by": [
+    {
+     "source_id": "databricks_engineering_blog",
+     "title": "Scaling oncology data extraction with Databricks",
+     "url": "https://www.databricks.com/blog/scaling-oncology-data-extraction-databricks",
+     "published_at": "2026-12-02T17:00:00Z",
+     "reason": "zelfde URL"
+    }
+   ],
+   "format_version": 2,
+   "headline": "Flatiron haalt met taalmodellen kankergegevens uit artsenverslagen",
+   "story": [
+    "Flatiron Health haalt met taalmodellen (LLM's) onderzoeksgegevens uit vrije tekst. Het gaat om pathologieverslagen, notities van artsen, radiologieverslagen en ontslagbrieven. Uit die teksten halen ze bijvoorbeeld de diagnose, de reden voor een behandeling en of de ziekte verder ging. In 2026 deden ze dat voor bijna 2,5 miljoen patiënten.",
+    "Elke pipeline is Python-code die zelf beschrijft welke rekenkracht hij nodig heeft. Bij de start komt er een tijdelijk cluster (ephemeral cluster) op, en na de job gaat het weer uit. Met Ray verdelen ze het werk over veel machines. Die sturen de prompts naar modellen in Bedrock. Eén variabele kan tot een miljoen prompts vragen, van gemiddeld zo'n 20.000 tokens.",
+    "Hoe weten ze of het klopt? Ze vergelijken de uitkomst met labels van ervaren medisch codeurs (abstractors). Dat meten ze met hun eigen, gepubliceerde VALID-raamwerk. Voor een nieuwe variabele maakt een aparte taak eerst gelabelde voorbeelden en test die verschillende versies van de prompt. Pas daarna gaat de variabele naar productie.",
+    "De instellingen van clusters en pipelines staan in code, met de Databricks SDK en Declarative Automation Bundles. Een Databricks-job dient als wachtrij. Voor Dataflow laat dit zien waar bundels uit fase 5 naartoe kunnen: elke pipeline legt zijn eigen rekenkracht vast als code. Zo draait dezelfde code eerst op een paar duizend dossiers en daarna op een hele groep patiënten.",
+    "Voor een zorginstelling is het patroon herkenbaar: documenten als invoer, een taalmodel dat er vaste velden uit haalt, en controle tegen menselijke labels. Let wel op het verschil: Flatiron stuurt de prompts naar Bedrock, buiten Databricks. Bij jou mag zorgdata alleen naar AI binnen Databricks. Het artikel noemt ook geen modellen en geen nauwkeurigheidscijfers."
+   ],
+   "key_facts": [
+    "Blog van Databricks, 2 december 2026, met Flatiron Health, Vlad Marin en Javier Poveda Panter.",
+    "Gebruikte tools: Ray on Databricks, tijdelijke clusters per job, de Databricks SDK, Declarative Automation Bundles, een Databricks-job als wachtrij en Amazon Bedrock voor de modellen.",
+    "Eén variabele kan tot 1 miljoen prompts van gemiddeld ongeveer 20.000 tokens kosten; een run kan dagen duren.",
+    "Vóór de overstap waren projecten beperkt tot groepen van ongeveer 100.000 patiënten; in 2026 dekt LLM-extractie bijna 2,5 miljoen patiënten in vier Panoramic-groepen (borst, prostaat, NSCLC, hematologie).",
+    "Kwaliteit wordt getoetst aan labels van klinische abstractors, volgens het VALID-raamwerk van Flatiron.",
+    "Het team bestond uit drie tot vijf engineers; het artikel noemt niet welke taalmodellen ze gebruiken."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "ephemeral cluster",
+     "explanation": "Een cluster dat alleen voor één job opstart en daarna weer verdwijnt. Je betaalt dus niet voor een cluster dat stilstaat."
+    },
+    {
+     "term": "Ray",
+     "explanation": "Een open-source framework om Python-werk over veel machines tegelijk te verdelen, bijvoorbeeld een miljoen aanroepen van een taalmodel."
+    },
+    {
+     "term": "Bedrock",
+     "explanation": "De dienst van Amazon (AWS) waarmee je taalmodellen zoals Claude in je eigen cloudomgeving gebruikt."
+    },
+    {
+     "term": "abstractors",
+     "explanation": "Medisch geschoolde mensen die gegevens met de hand uit dossiers halen. Hun labels gelden als maatstaf voor wat een model eruit haalt."
+    },
+    {
+     "term": "Declarative Automation Bundles",
+     "explanation": "De nieuwe naam van Databricks Asset Bundles: een Databricks-project, zoals jobs en pipelines, als code beschrijven en naar meerdere omgevingen uitrollen."
+    }
+   ],
+   "soort": "praktijk",
+   "fit": {
+    "score": 0.65,
+    "why": "Zorg en AI zoals je 👍 voor zorgkennis bij AI-assistenten, en concreter dan het klantverhaal dat je te vaag vond."
+   },
+   "labels": [
+    "ai-in-de-zorg",
+    "ai-documentextractie",
+    "ray-op-databricks"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "praktijk",
+    "pts": -6
+   },
+   "rule_why": [
+    {
+     "id": "vooruitblik-op-het-vak",
+     "text": "Vooruitblikken op waar data en AI heen gaan, ook als het een mening is",
+     "pts": 8
+    }
+   ],
+   "project_ref": {
+    "fase": 5,
+    "quote": "Voor Dataflow laat dit zien waar bundels uit fase 5 naartoe kunnen",
+    "why": "Je bouwt nu je eerste bundel-job; Flatiron laat zien hoe ver je rekenkracht als code kunt doortrekken."
+   }
   },
   {
    "id": "99c9ff9d2194",
@@ -1740,114 +1624,119 @@
    }
   },
   {
-   "id": "ae3a7df9447a",
-   "title": "Claude Code: wat is er nieuw in week 49 (v2.1.333 t/m v2.1.337)",
-   "url": "https://github.com/anthropics/claude-code/releases?week=2026-W49",
-   "source_id": "claude_code_releases",
-   "published_at": "2026-12-06T23:59:59Z",
-   "fetched_at": "2026-12-05T03:13:24.455006Z",
-   "summary": "Lokale code-reviews in Claude Code volgen nu de REVIEW.md van je hoofdbranch. Een lijst bij --allowedTools geef je voortaan als één waarde met komma's, en claude -p stopt met een foutcode als auto mode een actie niet kon controleren.",
-   "personal_relevance": "Met een REVIEW.md leg je je dbt-reviewregels één keer vast, en je scripts met --allowedTools moet je misschien aanpassen.",
-   "experiment": "Zet in een testrepository met een paar dbt-modellen een REVIEW.md op de hoofdbranch met drie regels (bijv. elk model heeft een unique-test). Maak een werkbranch met een model zonder test en draai /code-review.",
+   "id": "c69f8967bc35",
+   "title": "Azure Databricks: wat is er nieuw in week 50",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W50",
+   "source_id": "azure_databricks_release_notes",
+   "published_at": "2026-12-13T23:59:59Z",
+   "date_note": "Weekoverzicht van 7 tot en met 13 december 2026.",
+   "fetched_at": "2026-12-15T20:54:39.419992Z",
+   "summary": "Databricks geeft alle accountgebruikers via een beheerd ABAC-beleid toegang tot zijn eigen MCP-servers. Verder deze week: metric views naar Power BI is GA, ABAC werkt nu ook op views, en Key Vault-geheimen en UDF-lineage zitten in Unity Catalog.",
+   "personal_relevance": "Metric views naar Power BI en ABAC op views raken direct de koppeling tussen je Gold-laag en je rapporten, en het MCP-beleid bepaalt wie AI-tools op je data mag loslaten.",
+   "experiment": "Publiceer een metric view op een openbare dataset naar Power BI en kijk welke maatstaven als DAX overkomen en welke niet.",
    "limitations": [
-    "De officiële documentatie zei op 1 december nog dat /code-review geen REVIEW.md leest; de release notes en een test van Classmethod zeggen van wel.",
-    "Volgens die test moet origin/HEAD bekend zijn om de standaardbranch te vinden; dat is een vermoeden van de auteur.",
-    "De release-pagina's op GitHub konden we niet openen; de wijzigingen komen uit de officiële changelog en een samenvatting van v2.1.333."
+    "Wat het MCP-beleid precies opent hangt af van welke Databricks-MCP's in jullie account actief zijn; dat staat niet in de release note.",
+    "ABAC op views werkt pas vanaf Runtime 19; op oudere clusters niet.",
+    "Welke maatstaven niet naar DAX kunnen, noemt de release note niet."
    ],
    "availability_status": "beschikbaar",
    "official_docs": [
     {
-     "label": "Claude Code changelog",
-     "url": "https://code.claude.com/docs/en/changelog.md"
+     "label": "Release notes december 2026",
+     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december"
     },
     {
-     "label": "Claude Code v2.1.333 (Classmethod)",
-     "url": "https://dev.classmethod.jp/en/articles/20261201-cc-updates-v2-1-333/"
+     "label": "Managed ABAC policy voor Databricks-MCP's (What's coming)",
+     "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#a-managed-abac-policy-will-grant-default-access-to-azure-databricks-provided-mcps"
     },
     {
-     "label": "Claude Code releases",
-     "url": "https://github.com/anthropics/claude-code/releases"
+     "label": "Publishing metric views to Power BI is GA",
+     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#publishing-metric-views-to-power-bi-is-generally-available"
+    },
+    {
+     "label": "ABAC on views is GA",
+     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#abac-on-views-is-generally-available"
     }
    ],
    "topics": [
-    "claude_ai_development",
-    "ai_context_engineering"
+    "powerbi_semantic_models",
+    "metadata_lineage_catalogs",
+    "databricks_data_engineering",
+    "data_governance_privacy"
    ],
    "groups": [
-    "claude",
-    "ai_context"
+    "overig",
+    "kwaliteit",
+    "databricks"
    ],
-   "relevance_score": 92,
+   "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.45,
-    "source": 0.8,
-    "quality": 0.62,
-    "feedback": 0.05,
-    "fit": 0.2
+    "recency": 0.63,
+    "source": 1.0,
+    "quality": 0.63,
+    "feedback": 0.01,
+    "fit": 0.25
    },
    "decision": "included",
    "processing_status": "enriched",
    "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-07T04:00:00Z",
+   "processed_at": "2026-12-16T03:45:00Z",
    "reading_minutes": 3,
    "format_version": 2,
-   "headline": "Claude Code: /code-review volgt REVIEW.md, en --allowedTools verandert",
+   "headline": "Vanaf half december mag elke gebruiker de MCP's van Databricks aanroepen",
    "story": [
-    "De belangrijkste nieuwe functie van deze week zit in v2.1.333. Het commando /code-review volgt nu een REVIEW.md in de hoofdmap van je repository. Dat is een bestand met je eigen reviewregels, zoals een checklist die een collega bij elke pull request langsloopt. Claude leest daarbij de REVIEW.md van de standaardbranch, niet die van je werkbranch. Zo kan niemand in een eigen branch de regels ongemerkt soepeler maken.",
-    "Dezelfde versie brengt een wijziging die scripts kan breken. Geef je bij --allowedTools of --tools meerdere losse waarden mee, dan kan Claude Code nu weigeren te starten. De oplossing is één waarde met komma's ertussen. Gebruik je Claude Code in een CI-pipeline of een shellscript, pas dat dan aan vóór je bijwerkt.",
-    "Ook voor automatisering verandert iets in v2.1.337. Kan auto mode een actie niet controleren, dan eindigen claude -p en SDK-runs nu met een fout (exitcode 1). Een geplande taak meldt dan dus een mislukking, in plaats van stil door te gaan. Met de omgevingsvariabele CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1 zet je dat uit.",
-    "Kleiner, maar handig: met claude mcp add --web (v2.1.335) voeg je vanuit de terminal een MCP-server op afstand toe als connector in claude.ai, op betaalde abonnementen. Verder kwam er een Interrupt-hook die afgaat als je een beurt onderbreekt, en installeert /plugin install een plugin rechtstreeks uit een git-adres. Een REVIEW.md met je dbt-afspraken (naamgeving, tests per model) is een eenvoudige manier om reviews van dbt-wijzigingen consistenter te maken."
+    "Eerst iets waar een beheerder iets mee moet. Vanaf half december maakt Databricks zelf een ABAC-beleid aan met de naam default_mcp_access. Dat geeft alle accountgebruikers het recht EXECUTE op alle MCP-servers die Databricks levert in de system-catalogus. Wil je een MCP-dienst daarvan uitsluiten, dan zet je er de systeemtag system.block_default_access met de waarde mcp op. Wie eerder de oude tag block_default_mcp_access gebruikte, moet de nieuwe tag erbij zetten.",
+    "Het belangrijkste nieuws voor rapportages: het publiceren van metric views naar Power BI is sinds 8 december algemeen beschikbaar (GA). Je maakt van een metric view een semantisch model in Power BI. Dat model vraagt de metric view direct op, en geschikte maatstaven worden omgezet naar DAX. Zo leg je een definitie één keer vast in Unity Catalog in plaats van twee keer.",
+    "Ook de rechten op views zijn strakker te regelen. ABAC met rijfilters en kolommaskers werkt nu ook op views, en dat is GA. Het vraagt Databricks Runtime 19 of hoger. Databricks raadt aan ook de preview aan te zetten waarmee CREATE OR REPLACE VIEW de tags en het beleid op een view bewaart. Anders raak je die kwijt bij elke nieuwe versie van de view.",
+    "Voor geheimen en impactanalyse kwamen er twee nuttige dingen bij. Unity Catalog kan nu geheimen uit Azure Key Vault gebruiken in connecties, notebooks en jobs (GA). De catalogus bewaart alleen de naam en leest de waarde pas bij het draaien. Daarnaast laat lineage nu ook zien waar een gebruikersfunctie (UDF) in SQL, Python of Scala wordt gebruikt. Zo zie je vooraf welke jobs en tabellen raken als je een gedeelde functie aanpast."
    ],
    "key_facts": [
-    "v2.1.333 (30 november 2026): /code-review ondersteunt REVIEW.md; een lokale review gebruikt de REVIEW.md in de root van de standaardbranch.",
-    "v2.1.333: bij --allowedTools en --tools kunnen meerdere losse waarden het starten stoppen; geef één kommagescheiden waarde, bijv. --allowedTools \"Read,Edit,Write\".",
-    "v2.1.335 (3 december 2026): claude mcp add --web voegt een remote MCP-server toe als claude.ai-connector (betaalde abonnementen); nieuw Interrupt-hookevent.",
-    "v2.1.336 (3 december 2026): hooks en een statusregel in instellingen uit de Enterprise Admin Console; WebFetch stopt na 30 seconden zonder data (CLAUDE_CODE_WEBFETCH_SILENCE_MS).",
-    "v2.1.337 (4 december 2026): claude -p en SDK-runs eindigen met is_error: true en exitcode 1 als auto mode een actie niet kon controleren (uit te zetten met CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1); /plugin install <git-adres>."
+    "Vanaf half december 2026 maakt Azure Databricks het beheerde ABAC-beleid default_mcp_access aan: account users krijgen EXECUTE op alle door Databricks geleverde MCP's in de system-catalogus.",
+    "Uitsluiten van een MCP-dienst: systeemtag system.block_default_access met waarde mcp; de oude tag block_default_mcp_access alleen is niet genoeg.",
+    "Nieuwe MCP-connectoren voor externe apps komen in system.connectors; de bestaande in system.ai worden later verplaatst.",
+    "Metric views publiceren naar Power BI is GA sinds 8 december 2026; geschikte maatstaven worden omgezet naar DAX.",
+    "ABAC-rijfilters en kolommaskers op views zijn GA sinds 8 december 2026 en vragen Databricks Runtime 19 of hoger.",
+    "Azure Key Vault-geheimen in Unity Catalog (GA, 7 december 2026) en lineage voor SQL-, Python- en Scala-UDF's (GA, 7 december 2026)."
    ],
    "article_type": "nieuws",
-   "showcase": {
-    "caption": "Sinds v2.1.333 geef je de lijst met toegestane tools als één waarde met komma's. Losse waarden achter elkaar kunnen het starten stoppen.",
-    "language": "bash",
-    "code": "# zo werkt het\nclaude --allowedTools \"Read,Edit,Write\"",
-    "note": "Het voorbeeld komt uit de toelichting van Classmethod op v2.1.333, niet uit de release notes zelf."
-   },
    "terms": [
     {
-     "term": "REVIEW.md",
-     "explanation": "Een bestand in de hoofdmap van een repository met regels waar een code-review door Claude op moet letten, zoals een vaste checklist."
+     "term": "ABAC",
+     "explanation": "Toegang op basis van kenmerken (attribute-based access control): rechten volgen uit tags op data of gebruikers, in plaats van per object te worden toegekend."
     },
     {
-     "term": "auto mode",
-     "explanation": "Een modus in Claude Code waarin Claude zelf doorwerkt en een controle per actie beslist of iets mag, zonder dat jij elke stap goedkeurt."
+     "term": "MCP",
+     "explanation": "Model Context Protocol: een open standaard waarmee een AI-assistent tools en databronnen kan aanroepen, zoals een stekker die op veel apparaten past."
     },
     {
-     "term": "exitcode",
-     "explanation": "Het getal dat een programma teruggeeft als het stopt. 0 betekent gelukt; een ander getal betekent dat er iets misging, zodat een script of pipeline kan stoppen."
+     "term": "metric view",
+     "explanation": "Een object in Unity Catalog waarin je maatstaven en dimensies één keer definieert, zodat elk rapport en elke AI hetzelfde getal krijgt."
     },
     {
-     "term": "Interrupt-hook",
-     "explanation": "Een hook in Claude Code die draait op het moment dat je een beurt van Claude onderbreekt."
+     "term": "Azure Key Vault",
+     "explanation": "De kluis van Microsoft Azure voor wachtwoorden, sleutels en andere geheimen. Programma's halen het geheim op als ze het nodig hebben, zodat het nergens in code staat."
+    },
+    {
+     "term": "UDF",
+     "explanation": "Een gebruikersfunctie (user-defined function): een eigen functie in SQL, Python of Scala die je in query's gebruikt zoals een ingebouwde functie."
     }
    ],
    "soort": "release",
    "fit": {
-    "score": 0.7,
-    "why": "Praktische Claude Code-wijziging, zoals je duim bij 'Claude Code kan nu nergens meer schrijven buiten je projectmap'."
+    "score": 0.75,
+    "why": "Lijkt op je duim bij het vorige Databricks-weekoverzicht en bij metric views naar Power BI."
    },
    "labels": [
-    "ai-code-review",
-    "claude-code-permissies",
-    "claude-code-hooks"
+    "databricks-weekoverzicht",
+    "metric-views",
+    "unity-catalog-abac",
+    "genie-mcp"
    ],
    "fb_why": {
-    "by": "similar",
-    "title": "Claude Code kan nu nergens meer schrijven buiten je projectmap",
-    "id": "6df581b9d8ed",
-    "v": 1,
-    "s": 70,
-    "pts": 5
+    "by": "kind",
+    "name": "release",
+    "pts": 1
    }
   },
   {
@@ -2085,6 +1974,117 @@
     "by": "topic",
     "name": "dbt_analytics_engineering",
     "pts": 2
+   }
+  },
+  {
+   "id": "ae3a7df9447a",
+   "title": "Claude Code: wat is er nieuw in week 49 (v2.1.333 t/m v2.1.337)",
+   "url": "https://github.com/anthropics/claude-code/releases?week=2026-W49",
+   "source_id": "claude_code_releases",
+   "published_at": "2026-12-06T23:59:59Z",
+   "fetched_at": "2026-12-05T03:13:24.455006Z",
+   "summary": "Lokale code-reviews in Claude Code volgen nu de REVIEW.md van je hoofdbranch. Een lijst bij --allowedTools geef je voortaan als één waarde met komma's, en claude -p stopt met een foutcode als auto mode een actie niet kon controleren.",
+   "personal_relevance": "Met een REVIEW.md leg je je dbt-reviewregels één keer vast, en je scripts met --allowedTools moet je misschien aanpassen.",
+   "experiment": "Zet in een testrepository met een paar dbt-modellen een REVIEW.md op de hoofdbranch met drie regels (bijv. elk model heeft een unique-test). Maak een werkbranch met een model zonder test en draai /code-review.",
+   "limitations": [
+    "De officiële documentatie zei op 1 december nog dat /code-review geen REVIEW.md leest; de release notes en een test van Classmethod zeggen van wel.",
+    "Volgens die test moet origin/HEAD bekend zijn om de standaardbranch te vinden; dat is een vermoeden van de auteur.",
+    "De release-pagina's op GitHub konden we niet openen; de wijzigingen komen uit de officiële changelog en een samenvatting van v2.1.333."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Claude Code changelog",
+     "url": "https://code.claude.com/docs/en/changelog.md"
+    },
+    {
+     "label": "Claude Code v2.1.333 (Classmethod)",
+     "url": "https://dev.classmethod.jp/en/articles/20261201-cc-updates-v2-1-333/"
+    },
+    {
+     "label": "Claude Code releases",
+     "url": "https://github.com/anthropics/claude-code/releases"
+    }
+   ],
+   "topics": [
+    "claude_ai_development",
+    "ai_context_engineering"
+   ],
+   "groups": [
+    "claude",
+    "ai_context"
+   ],
+   "relevance_score": 91,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.45,
+    "source": 0.8,
+    "quality": 0.62,
+    "feedback": 0.05,
+    "fit": 0.2
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-07T04:00:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Claude Code: /code-review volgt REVIEW.md, en --allowedTools verandert",
+   "story": [
+    "De belangrijkste nieuwe functie van deze week zit in v2.1.333. Het commando /code-review volgt nu een REVIEW.md in de hoofdmap van je repository. Dat is een bestand met je eigen reviewregels, zoals een checklist die een collega bij elke pull request langsloopt. Claude leest daarbij de REVIEW.md van de standaardbranch, niet die van je werkbranch. Zo kan niemand in een eigen branch de regels ongemerkt soepeler maken.",
+    "Dezelfde versie brengt een wijziging die scripts kan breken. Geef je bij --allowedTools of --tools meerdere losse waarden mee, dan kan Claude Code nu weigeren te starten. De oplossing is één waarde met komma's ertussen. Gebruik je Claude Code in een CI-pipeline of een shellscript, pas dat dan aan vóór je bijwerkt.",
+    "Ook voor automatisering verandert iets in v2.1.337. Kan auto mode een actie niet controleren, dan eindigen claude -p en SDK-runs nu met een fout (exitcode 1). Een geplande taak meldt dan dus een mislukking, in plaats van stil door te gaan. Met de omgevingsvariabele CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1 zet je dat uit.",
+    "Kleiner, maar handig: met claude mcp add --web (v2.1.335) voeg je vanuit de terminal een MCP-server op afstand toe als connector in claude.ai, op betaalde abonnementen. Verder kwam er een Interrupt-hook die afgaat als je een beurt onderbreekt, en installeert /plugin install een plugin rechtstreeks uit een git-adres. Een REVIEW.md met je dbt-afspraken (naamgeving, tests per model) is een eenvoudige manier om reviews van dbt-wijzigingen consistenter te maken."
+   ],
+   "key_facts": [
+    "v2.1.333 (30 november 2026): /code-review ondersteunt REVIEW.md; een lokale review gebruikt de REVIEW.md in de root van de standaardbranch.",
+    "v2.1.333: bij --allowedTools en --tools kunnen meerdere losse waarden het starten stoppen; geef één kommagescheiden waarde, bijv. --allowedTools \"Read,Edit,Write\".",
+    "v2.1.335 (3 december 2026): claude mcp add --web voegt een remote MCP-server toe als claude.ai-connector (betaalde abonnementen); nieuw Interrupt-hookevent.",
+    "v2.1.336 (3 december 2026): hooks en een statusregel in instellingen uit de Enterprise Admin Console; WebFetch stopt na 30 seconden zonder data (CLAUDE_CODE_WEBFETCH_SILENCE_MS).",
+    "v2.1.337 (4 december 2026): claude -p en SDK-runs eindigen met is_error: true en exitcode 1 als auto mode een actie niet kon controleren (uit te zetten met CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1); /plugin install <git-adres>."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Sinds v2.1.333 geef je de lijst met toegestane tools als één waarde met komma's. Losse waarden achter elkaar kunnen het starten stoppen.",
+    "language": "bash",
+    "code": "# zo werkt het\nclaude --allowedTools \"Read,Edit,Write\"",
+    "note": "Het voorbeeld komt uit de toelichting van Classmethod op v2.1.333, niet uit de release notes zelf."
+   },
+   "terms": [
+    {
+     "term": "REVIEW.md",
+     "explanation": "Een bestand in de hoofdmap van een repository met regels waar een code-review door Claude op moet letten, zoals een vaste checklist."
+    },
+    {
+     "term": "auto mode",
+     "explanation": "Een modus in Claude Code waarin Claude zelf doorwerkt en een controle per actie beslist of iets mag, zonder dat jij elke stap goedkeurt."
+    },
+    {
+     "term": "exitcode",
+     "explanation": "Het getal dat een programma teruggeeft als het stopt. 0 betekent gelukt; een ander getal betekent dat er iets misging, zodat een script of pipeline kan stoppen."
+    },
+    {
+     "term": "Interrupt-hook",
+     "explanation": "Een hook in Claude Code die draait op het moment dat je een beurt van Claude onderbreekt."
+    }
+   ],
+   "soort": "release",
+   "fit": {
+    "score": 0.7,
+    "why": "Praktische Claude Code-wijziging, zoals je duim bij 'Claude Code kan nu nergens meer schrijven buiten je projectmap'."
+   },
+   "labels": [
+    "ai-code-review",
+    "claude-code-permissies",
+    "claude-code-hooks"
+   ],
+   "fb_why": {
+    "by": "similar",
+    "title": "Claude Code kan nu nergens meer schrijven buiten je projectmap",
+    "id": "6df581b9d8ed",
+    "v": 1,
+    "s": 70,
+    "pts": 5
    }
   },
   {
@@ -2592,7 +2592,7 @@
    "relevance_score": 90,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.24,
+    "recency": 0.23,
     "source": 0.51,
     "quality": 0.63,
     "feedback": 0.04,
@@ -3430,7 +3430,7 @@
    "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.77,
+    "recency": 0.76,
     "source": 0.85,
     "quality": 0.72,
     "feedback": -0.04,
@@ -6545,7 +6545,7 @@
    "relevance_score": 84,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.63,
+    "recency": 0.62,
     "source": 0.68,
     "quality": 0.6,
     "feedback": 0.01,
@@ -9168,7 +9168,7 @@
     "recency": 0.75,
     "source": 0.85,
     "quality": 0.67,
-    "feedback": -0.03,
+    "feedback": -0.04,
     "fit": 0.1
    },
    "decision": "included",
@@ -9249,7 +9249,7 @@
    "fb_why": {
     "by": "kind",
     "name": "achtergrond",
-    "pts": -3
+    "pts": -4
    }
   },
   {
@@ -18924,19 +18924,34 @@
  "runs": {
   "date": "2026-12-23",
   "tasks": {
+   "inhalen": {
+    "status": "deels",
+    "summary": "Uitleggen opnieuw geprobeerd: het enige artikel op de werklijst (Claude Opus 5.6 en Sonnet 5.6) was nog steeds niet bereikbaar en blijft staan.",
+    "finished_at": "2026-12-23T06:33:30Z",
+    "problems": [
+     "Claude Opus 5.6 en Sonnet 5.6 (4600b918ad26): WebFetch weigerde de url (PROVENANCE_REQUIRED) en WebSearch vond geen link naar hetzelfde artikel op anthropic.com."
+    ],
+    "counts": {
+     "ingehaald_taken": 0,
+     "uitgelegd": 0,
+     "overgeslagen": 0,
+     "niet_bereikbaar": 1
+    }
+   },
    "uitleggen": {
     "status": "deels",
-    "summary": "Vers opgehaald; 0 artikelen uitgelegd, 1 overgeslagen (dbt Charts, dubbel); de Claude 5.6-aankondiging was niet bereikbaar en blijft op de werklijst.",
-    "finished_at": "2026-12-23T03:20:20Z",
+    "summary": "Vers opgehaald; 0 artikelen uitgelegd, 1 overgeslagen (dbt Charts, dubbel); de Claude 5.6-aankondiging was ook bij het inhalen niet bereikbaar en blijft op de werklijst.",
+    "finished_at": "2026-12-23T06:33:00Z",
     "problems": [
      "add_repo was niet beschikbaar in deze sessie (ToolSearch vond de tool niet); personal-data-platform stond al gecloned en is daarvan gebruikt voor de Dataflow-voortgang.",
-     "Claude Opus 5.6 en Sonnet 5.6 (4600b918ad26): WebFetch weigerde de url (PROVENANCE_REQUIRED) en WebSearch gaf geen link naar hetzelfde artikel op anthropic.com; blijft op de werklijst."
+     "Claude Opus 5.6 en Sonnet 5.6 (4600b918ad26): WebFetch weigerde de url (PROVENANCE_REQUIRED) en WebSearch gaf geen link naar hetzelfde artikel op anthropic.com; blijft op de werklijst.",
+     "Inhalen 07:27: Claude Opus 5.6 en Sonnet 5.6 (4600b918ad26) opnieuw geprobeerd; WebFetch weigerde weer (PROVENANCE_REQUIRED) en WebSearch gaf alleen artikelen van andere sites, geen link naar het artikel op anthropic.com."
     ],
     "counts": {
      "uitgelegd": 0,
      "overgeslagen": 1,
      "met_voorbeeld": 0,
-     "via_websearch": 1,
+     "via_websearch": 2,
      "overgeslagen_zonder_openen": 0,
      "niet_bereikbaar": 1
     }
@@ -19125,7 +19140,7 @@
     "praktijk": -5,
     "aankondiging": -1,
     "release": 1,
-    "achtergrond": -3
+    "achtergrond": -4
    }
   },
   "deviation": {
@@ -19174,8 +19189,8 @@
    "azure_databricks_release_notes": 4,
    "claude_code_releases": 4,
    "dbt_developer_blog": 5,
-   "databricks_blog": 17,
    "data_engineering_weekly": 1,
+   "databricks_blog": 17,
    "dbt_labs_blog": 11,
    "simon_willison": 2,
    "simon_spati": 3,
@@ -19478,17 +19493,6 @@
     ]
    },
    {
-    "title": "v2.1.345",
-    "source_id": "claude_code_releases",
-    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
-    "relevance_score": 81,
-    "decision": "excluded",
-    "excluded_by": [
-     "minor_builds",
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Claude Platform now supports native OpenTelemetry observability in Databricks MLflow",
     "source_id": "databricks_blog",
     "url": "https://www.databricks.com/blog/claude-platform-now-supports-native-opentelemetry-observability-databricks-mlflow",
@@ -19538,6 +19542,17 @@
     "title": "v2.1.340",
     "source_id": "claude_code_releases",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+    "relevance_score": 80,
+    "decision": "excluded",
+    "excluded_by": [
+     "minor_builds",
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "v2.1.345",
+    "source_id": "claude_code_releases",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
     "relevance_score": 80,
     "decision": "excluded",
     "excluded_by": [
