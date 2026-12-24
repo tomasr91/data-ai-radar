@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T03:28:45.205096Z",
+ "generated_at": "2026-12-24T04:14:49.875715Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-22T06:34:03Z",
@@ -656,7 +656,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.86,
+    "recency": 0.85,
     "source": 1.0,
     "quality": 0.67,
     "feedback": 0.02,
@@ -792,7 +792,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.86,
+    "recency": 0.85,
     "source": 0.8,
     "quality": 0.68,
     "feedback": 0.05,
@@ -1435,7 +1435,7 @@
    "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.37,
+    "recency": 0.36,
     "source": 0.85,
     "quality": 0.67,
     "feedback": -0.02,
@@ -1573,7 +1573,7 @@
    "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.61,
+    "recency": 0.6,
     "source": 1.0,
     "quality": 0.63,
     "feedback": 0.01,
@@ -2597,7 +2597,7 @@
    "relevance_score": 90,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.61,
+    "recency": 0.6,
     "source": 0.8,
     "quality": 0.62,
     "feedback": 0.03,
@@ -7545,7 +7545,7 @@
    "relevance_score": 81,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.61,
+    "recency": 0.6,
     "source": 0.51,
     "quality": 0.55,
     "feedback": 0.01,
@@ -13820,48 +13820,25 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-23T04:14:05Z",
+  "generated_at": "2026-12-24T04:13:54Z",
   "options": [
    {
-    "id": "lakeflow-expectations-of-dbt-tests",
-    "title": "Kwaliteit bij het inladen: expectations in Lakeflow naast dbt-tests",
-    "question": "Wat zijn expectations in Lakeflow Spark Declarative Pipelines, wat gebeurt er met rijen die een regel breken, en wanneer controleer je bij het inladen in plaats van later met een dbt-test?",
-    "why": "Na de verdiepingen over ingestion en Lakeflow is dit de volgende stap: fouten al in bronze en silver tegenhouden, vóór je dbt-modellen ze zien.",
+    "id": "ontbrekende-sleutels-in-sterschema",
+    "title": "Lege rijen en ontbrekende sleutels: feiten zonder dimensie",
+    "question": "Wat gebeurt er als een feitentabel sleutels heeft die niet in de dimensie staan, en hoe vang je dat af in dbt en in Power BI?",
+    "why": "SQLBI liet op 14 december zien dat Direct Lake foute sleutels pas bij de eerste query opmerkt, en raadt aan de sleutels na elke load te controleren.",
     "topics": [
+     "data_architecture_modeling",
      "data_quality_observability",
-     "data_ingestion",
-     "dbt_analytics_engineering"
+     "powerbi_semantic_models"
     ],
-    "area": "data_engineering"
-   },
-   {
-    "id": "liquid-clustering-in-plaats-van-partities",
-    "title": "Grote tabellen snel houden: liquid clustering in plaats van partities",
-    "question": "Wat is liquid clustering, waarom raadt Databricks het aan boven partitioneren, en hoe stel je het in voor een dbt-model op Databricks?",
-    "why": "Je las al hoe je de prestaties van dbt-modellen meet; dit gaat over de knop die je daarna het vaakst omzet.",
-    "topics": [
-     "databricks_data_engineering",
-     "sql_spark_sql",
-     "dbt_analytics_engineering"
-    ],
-    "area": "data_engineering"
-   },
-   {
-    "id": "ai-forecast-op-gold",
-    "title": "Een voorspelling naast je gold-cijfers met ai_forecast in SQL",
-    "question": "Hoe werkt de SQL-functie ai_forecast op een tijdreeks uit de gold-laag, wat moet je data ervoor kunnen, en hoe betrouwbaar is de uitkomst?",
-    "why": "Past bij je kerninteresse: gold-data als invoer voor AI, met alleen SQL en zonder eigen model te trainen.",
-    "topics": [
-     "ai_on_data_platform",
-     "sql_spark_sql"
-    ],
-    "area": "ai_op_data"
+    "area": "powerbi"
    },
    {
     "id": "agent-tracing-met-mlflow",
     "title": "Zien wat je data-agent deed: tracing met MLflow",
     "question": "Hoe leg je met MLflow Tracing vast welke stappen, tools en queries een agent nam, en hoe gebruik je die traces om fouten te vinden en evals te bouwen?",
-    "why": "De trend 'Agents krijgen vaste controles' laat zien dat teams agents strakker controleren; tracing is daarvoor de basis, en volgt logisch op je verdieping over evals.",
+    "why": "Hamel Husain liet op 17 december zien dat je pas echt weet wat een agent deed als je zijn sporen (traces) leest; tracing is daarvoor de basis en past bij de trend 'Agents krijgen vaste controles'.",
     "topics": [
      "ai_evaluation_observability",
      "ai_agents_rag",
@@ -13870,14 +13847,37 @@
     "area": "context_agents"
    },
    {
-    "id": "skills-meeleveren-via-mcp-server",
-    "title": "Skills meeleveren via een MCP-server: wat kan dat voor je data?",
-    "question": "Hoe werkt het dat een MCP-server Claude skills, achtergrondtaken en toestemmingsvragen kan geven, en wat betekent dat voor een MCP-server op je eigen dbt-project of Databricks?",
-    "why": "Deze week werden skills uit MCP-servers algemeen beschikbaar in Claude Code; dat past bij de trend 'Context voor AI-agents komt in het dataplatform zelf'.",
+    "id": "query-templates-voor-data-agents",
+    "title": "Vaste vragen, vaste query's: templates met parameters voor data-agents",
+    "question": "Wanneer laat je een data-agent een geteste query met parameters invullen in plaats van zelf SQL of DAX te schrijven, en hoe ziet dat idee eruit bij Genie en Fabric data agents?",
+    "why": "Microsoft bracht op 9 december query templates voor Fabric data agents uit; dat past bij de trend 'Het semantische model wordt de basis voor AI-vragen'.",
+    "topics": [
+     "ai_on_data_platform",
+     "ai_context_engineering",
+     "powerbi_semantic_models"
+    ],
+    "area": "ai_op_data"
+   },
+   {
+    "id": "agentverkeer-op-je-warehouse",
+    "title": "Als agents je warehouse bestoken: grenzen aan query's en kosten",
+    "question": "Wat gebeurt er met een SQL warehouse als een AI-agent in korte tijd honderden query's afvuurt, en welke instellingen in Databricks houden kosten en belasting binnen de perken?",
+    "why": "Ananth Packkildurai voorspelt in zijn DEW 2027-vooruitblik 'botverkeer' op warehouses en budgetten per agent; dat raakt direct je AI-contextlaag op Databricks.",
+    "topics": [
+     "databricks_data_engineering",
+     "veilige_agents",
+     "ai_on_data_platform"
+    ],
+    "area": "data_engineering"
+   },
+   {
+    "id": "claude-model-kiezen-per-taak",
+    "title": "Welk Claude-model voor welke klus? Groot, klein en een router",
+    "question": "Hoe kies je tussen een groter en een kleiner Claude-model voor data-werk zoals dbt-modellen schrijven, reviewen of documenteren, en wat doet een model router voor je?",
+    "why": "Anthropic bracht deze maand Claude 5.6 Sonnet en Opus uit en een model router voor Claude Enterprise; de keuze per taak bepaalt snelheid en kosten.",
     "topics": [
      "claude_ai_development",
-     "ai_context_engineering",
-     "ai_agents_rag"
+     "general_ai_trends"
     ],
     "area": "claude"
    }
