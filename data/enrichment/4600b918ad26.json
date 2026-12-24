@@ -1,0 +1,101 @@
+{
+ "format_version": 2,
+ "article_id": "4600b918ad26",
+ "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+ "headline": "Claude 5.6: denken staat altijd aan, en oude API-code breekt",
+ "summary": "Anthropic bracht Opus 5.6 en Sonnet 5.6 uit voor dezelfde prijs per token. Wie de API zelf aanroept, moet code aanpassen: denken uitzetten, temperature en prefill geven nu een foutmelding.",
+ "story": [
+  "Anthropic bracht op 21 december Claude Opus 5.6 en Sonnet 5.6 uit. Opus 5.6 leest bronnen zorgvuldiger en controleert vaker zijn eigen werk. Sonnet 5.6 is betrouwbaarder bij veel herhaald werk en is nu het standaardmodel in de gratis Claude-app. De prijs per token blijft gelijk aan die van de 5.5-modellen.",
+  "De grootste verandering zit in hoe je het model aanroept. Denken staat nu altijd aan: alleen adaptive thinking is toegestaan, waarbij het model zelf bepaalt hoeveel het nadenkt. Je stuurt dat bij met effort, de knop voor hoeveel denkwerk het model in een antwoord steekt. Bij Sonnet 5.6 staat die standaard op medium in plaats van high. Wil je zo weinig mogelijk denkwerk, dan zet je effort op low en verhoog je max_tokens, omdat het denken ook tokens kost.",
+  "Ook andere oude gewoontes geven nu een foutmelding. Temperature en top_p mag je niet meer meesturen, ook niet op de standaardwaarde. Een prefill, waarbij je het begin van het antwoord alvast invult, werkt niet meer; voor een vast formaat gebruik je structured outputs. Verder telt de nieuwe tokenizer dezelfde tekst als ongeveer 30 procent meer tokens. Een script dat met een krappe limiet werkte, kan daardoor halverwege stoppen.",
+  "Voor je werk met Claude Code merk je vooral de modellen zelf. Volgens Anthropic gebruikt Sonnet 5.6 in Claude Code bij de standaardinstelling ongeveer 10 procent meer, omdat het meer tools in de context haalt. Op lage effort is Sonnet 5.6 volgens Anthropic juist goedkoper dan Sonnet 5.5 en scoort het toch hoger.",
+  "De benchmarks komen van Anthropic zelf en vergelijken met GPT-6.3 Astra en de Gemini-modellen. Opus 5.6 scoort daarin het hoogst op de meeste programmeertests, maar niet op alle: bij AutomationBench 1.5 staat Gemini 4 Neon voor. Daarnaast stuurt Anthropic sommige vragen, bijvoorbeeld over biologie of cryptografie, door naar een ouder model."
+ ],
+ "key_facts": [
+  "Anthropic kondigde Claude Opus 5.6 en Claude Sonnet 5.6 aan op 21 december 2026; model-id's claude-opus-5-6 en claude-sonnet-5-6.",
+  "Prijs: Opus 5.6 $4 per miljoen invoertokens en $20 per miljoen uitvoertokens; Sonnet 5.6 $2 en $10, gelijk aan de voorgangers per token.",
+  "Beschikbaar op de Claude Platform, AWS, Google Cloud en Microsoft Foundry, en in alle betaalde Claude-abonnementen; Sonnet 5.6 is het standaardmodel in het gratis abonnement.",
+  "Denken kan niet meer uit: alleen thinking type adaptive; disabled, between_tools en vaste thinking-budgetten geven een 400-fout (migratiegids Sonnet 5.6).",
+  "Standaard-effort van Sonnet 5.6 is medium in plaats van high; temperature, top_p en top_k en assistant-prefill geven een fout; tokenizer geeft ongeveer 30% meer tokens voor dezelfde tekst (migratiegids).",
+  "In Claude Code gebruikt Sonnet 5.6 bij standaardinstellingen ongeveer 10% meer, omdat het meer tools in de context laadt (Anthropic).",
+  "Benchmarks van Anthropic: Opus 5.6 haalt 57,6% op FrontierCode 2.0 en 73,0% op Terminal-Bench 4.1; Gemini 4 Neon scoort hoger op AutomationBench 1.5 (71,0% tegen 63,0%).",
+  "Fast mode voor Opus 5.6: tot 2,5 keer sneller voor $8 en $40 per miljoen tokens, eerst op Google Cloud."
+ ],
+ "personal_relevance": "Gebruik je Claude via de API in een script of agent, dan moet je je aanroep aanpassen voordat je overstapt.",
+ "experiment": "Roep Sonnet 5.6 aan met dezelfde vraag over een verzonnen of openbare tabel, één keer met effort low en één keer met medium, en vergelijk tokens (usage) en antwoord. Gebruik geen werkdata.",
+ "limitations": [
+  "Alle benchmarks en kostenvergelijkingen komen van Anthropic zelf.",
+  "De API-wijzigingen komen uit de migratiegids van Sonnet 5.6; voor Opus 5.6 is er een aparte gids die hier niet is gelezen.",
+  "Fast mode is nog niet op de eigen Claude Platform, alleen op Google Cloud."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Anthropic: Claude Opus 5.6 en Sonnet 5.6",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+  },
+  {
+   "label": "Claude Platform: migratiegids Sonnet 5.6",
+   "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide"
+  },
+  {
+   "label": "System card Opus 5.6 en Sonnet 5.6",
+   "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card"
+  }
+ ],
+ "topics": [
+  "claude_ai_development",
+  "ai_agents_rag"
+ ],
+ "quality": {
+  "depth": 0.7,
+  "practicality": 0.6,
+  "novelty": 0.7
+ },
+ "development_key": "claude-5-6-dec-2026",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "aankondiging",
+ "fit": {
+  "score": 0.6,
+  "why": "Nieuw Claude-model met concrete API-wijzigingen, zoals je duim bij het Fable 5.2-artikel."
+ },
+ "labels": [
+  "claude-modellen",
+  "claude-effort",
+  "claude-api-migratie"
+ ],
+ "project_ref": null,
+ "showcase": {
+  "caption": "Zo roep je Sonnet 5.6 aan als je zo weinig mogelijk denkwerk wilt: denken op adaptive, effort op low en een ruimere max_tokens.",
+  "language": "python",
+  "code": "# Voorheen (Sonnet 5.5): denken tussen tools, effort high\nclient.messages.create(\n    model=\"claude-sonnet-5-5\",\n    max_tokens=4096,\n    thinking={\"type\": \"between_tools\"},\n    output_config={\"effort\": \"high\"},\n    messages=[{\"role\": \"user\", \"content\": \"...\"}],\n)\n\n# Nu (Sonnet 5.6): alleen adaptive, effort low, meer max_tokens\nclient.messages.create(\n    model=\"claude-sonnet-5-6\",\n    max_tokens=20000,\n    thinking={\"type\": \"adaptive\"},\n    output_config={\"effort\": \"low\"},\n    messages=[{\"role\": \"user\", \"content\": \"...\"}],\n)",
+  "note": "De code komt uit de migratiegids van Sonnet 5.6. Boven 21.333 max_tokens vraagt de SDK om streaming."
+ },
+ "terms": [
+  {
+   "term": "adaptive thinking",
+   "explanation": "Een manier van denken waarbij het model zelf kiest hoeveel het nadenkt voor het antwoordt. Bij de 5.6-modellen is dit de enige toegestane vorm."
+  },
+  {
+   "term": "effort",
+   "explanation": "Hoeveel denkwerk een Claude-model aan een antwoord besteedt. Meer effort geeft vaak een beter antwoord, maar kost meer tijd en tokens."
+  },
+  {
+   "term": "prefill",
+   "explanation": "Je vult zelf het begin van het antwoord van het model alvast in, zodat het in een bepaalde vorm verdergaat. De 5.6-modellen staan dat niet meer toe."
+  },
+  {
+   "term": "structured outputs",
+   "explanation": "Het taalmodel antwoordt in een vast formaat, zoals JSON met vaste velden, zodat je het antwoord direct in een tabel kunt gebruiken."
+  },
+  {
+   "term": "tokenizer",
+   "explanation": "Het onderdeel dat tekst in tokens knipt, de stukjes waarmee een model rekent. Een andere tokenizer kan dezelfde tekst als meer tokens tellen, en dus duurder maken."
+  }
+ ],
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-24T03:27:06Z",
+ "prompt_version": "taak-v2"
+}
