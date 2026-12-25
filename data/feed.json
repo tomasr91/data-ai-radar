@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T03:14:43.633933Z",
+ "generated_at": "2026-12-25T04:14:44.598328Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-22T06:34:03Z",
@@ -520,7 +520,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.64,
+    "recency": 0.63,
     "source": 0.51,
     "quality": 0.82,
     "feedback": 0.04,
@@ -2960,7 +2960,7 @@
    "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.86,
+    "recency": 0.85,
     "source": 0.68,
     "quality": 0.55,
     "feedback": 0.01,
@@ -3318,7 +3318,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.67,
+    "recency": 0.66,
     "source": 0.6,
     "quality": 0.7,
     "feedback": -0.02,
@@ -6225,7 +6225,7 @@
    "relevance_score": 84,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.64,
+    "recency": 0.63,
     "source": 0.51,
     "quality": 0.57,
     "feedback": 0.02,
@@ -13820,55 +13820,53 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-24T04:13:54Z",
+  "generated_at": "2026-12-25T04:13:53Z",
   "options": [
    {
-    "id": "ontbrekende-sleutels-in-sterschema",
-    "title": "Lege rijen en ontbrekende sleutels: feiten zonder dimensie",
-    "question": "Wat gebeurt er als een feitentabel sleutels heeft die niet in de dimensie staan, en hoe vang je dat af in dbt en in Power BI?",
-    "why": "SQLBI liet op 14 december zien dat Direct Lake foute sleutels pas bij de eerste query opmerkt, en raadt aan de sleutels na elke load te controleren.",
-    "topics": [
-     "data_architecture_modeling",
-     "data_quality_observability",
-     "powerbi_semantic_models"
-    ],
-    "area": "powerbi"
-   },
-   {
-    "id": "agent-tracing-met-mlflow",
-    "title": "Zien wat je data-agent deed: tracing met MLflow",
-    "question": "Hoe leg je met MLflow Tracing vast welke stappen, tools en queries een agent nam, en hoe gebruik je die traces om fouten te vinden en evals te bouwen?",
-    "why": "Hamel Husain liet op 17 december zien dat je pas echt weet wat een agent deed als je zijn sporen (traces) leest; tracing is daarvoor de basis en past bij de trend 'Agents krijgen vaste controles'.",
-    "topics": [
-     "ai_evaluation_observability",
-     "ai_agents_rag",
-     "databricks_data_engineering"
-    ],
-    "area": "context_agents"
-   },
-   {
-    "id": "query-templates-voor-data-agents",
-    "title": "Vaste vragen, vaste query's: templates met parameters voor data-agents",
-    "question": "Wanneer laat je een data-agent een geteste query met parameters invullen in plaats van zelf SQL of DAX te schrijven, en hoe ziet dat idee eruit bij Genie en Fabric data agents?",
-    "why": "Microsoft bracht op 9 december query templates voor Fabric data agents uit; dat past bij de trend 'Het semantische model wordt de basis voor AI-vragen'.",
+    "id": "genie-code-cli-of-claude-code",
+    "title": "Genie Code CLI naast Claude Code: welke coding agent voor je dataproject?",
+    "question": "Wat doet Genie Code CLI anders dan Claude Code bij werk aan een dbt- en Databricks-project, en wanneer kies je welke (of beide)?",
+    "why": "Genie Code CLI is deze maand algemeen beschikbaar geworden en past in de trend dat context voor agents in het dataplatform zelf komt (skills, Genie Ontology).",
     "topics": [
      "ai_on_data_platform",
-     "ai_context_engineering",
-     "powerbi_semantic_models"
+     "claude_ai_development",
+     "ai_context_engineering"
     ],
     "area": "ai_op_data"
    },
    {
-    "id": "agentverkeer-op-je-warehouse",
-    "title": "Als agents je warehouse bestoken: grenzen aan query's en kosten",
-    "question": "Wat gebeurt er met een SQL warehouse als een AI-agent in korte tijd honderden query's afvuurt, en welke instellingen in Databricks houden kosten en belasting binnen de perken?",
-    "why": "Ananth Packkildurai voorspelt in zijn DEW 2027-vooruitblik 'botverkeer' op warehouses en budgetten per agent; dat raakt direct je AI-contextlaag op Databricks.",
+    "id": "lekken-in-voorspelmodellen",
+    "title": "Een model dat spiekt: lekken (leakage) herkennen als een agent ML bouwt",
+    "question": "Wat is lekken (leakage) in een voorspelmodel, hoe ontstaat het in gold-data, en hoe controleer je of een agent als Genie Code het goed heeft afgevangen?",
+    "why": "Databricks liet Genie Code een compleet ML-traject bouwen, waarbij het weghalen van verraderlijke kolommen een sleutelstap was; dat is de valkuil als gold-data invoer voor AI wordt.",
     "topics": [
-     "databricks_data_engineering",
-     "veilige_agents",
-     "ai_on_data_platform"
+     "ai_on_data_platform",
+     "ai_evaluation_observability"
+    ],
+    "area": "ai_op_data"
+   },
+   {
+    "id": "sql-linten-met-dbt-lint",
+    "title": "SQL-afspraken automatisch bewaken met dbt lint in dbt v2",
+    "question": "Wat doet een linter, hoe werkt dbt lint met je bestaande .sqlfluff-regels, en hoe zet je het in een pull request of release pipeline?",
+    "why": "dbt Labs bracht dbt lint uit als ingebouwde, veel snellere opvolger van SQLFluff met de dbt-templater; een praktische bouwsteen voor je eigen dbt-project.",
+    "topics": [
+     "dbt_analytics_engineering",
+     "cicd_data_deployment",
+     "sql_spark_sql"
     ],
     "area": "data_engineering"
+   },
+   {
+    "id": "rag-op-documentatie",
+    "title": "Zoeken in eigen documentatie met RAG: waar gaat het mis?",
+    "question": "Hoe bouw je een betrouwbare zoek- en antwoordfunctie op interne documentatie, en wanneer is RAG niet de juiste keuze?",
+    "why": "Staat al lang op je ideeënlijst, en het recente stuk van Databricks en NVIDIA over redeneren over documenten laat zien waar gewoon ophalen tekortschiet.",
+    "topics": [
+     "ai_agents_rag",
+     "ai_research_data"
+    ],
+    "area": "context_agents"
    },
    {
     "id": "claude-model-kiezen-per-taak",
