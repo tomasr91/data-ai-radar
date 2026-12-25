@@ -1,54 +1,52 @@
 {
   "format_version": 1,
-  "generated_at": "2026-12-24T04:13:54Z",
+  "generated_at": "2026-12-25T04:13:53Z",
   "options": [
     {
-      "id": "ontbrekende-sleutels-in-sterschema",
-      "title": "Lege rijen en ontbrekende sleutels: feiten zonder dimensie",
-      "question": "Wat gebeurt er als een feitentabel sleutels heeft die niet in de dimensie staan, en hoe vang je dat af in dbt en in Power BI?",
-      "why": "SQLBI liet op 14 december zien dat Direct Lake foute sleutels pas bij de eerste query opmerkt, en raadt aan de sleutels na elke load te controleren.",
-      "topics": [
-        "data_architecture_modeling",
-        "data_quality_observability",
-        "powerbi_semantic_models"
-      ],
-      "area": "powerbi"
-    },
-    {
-      "id": "agent-tracing-met-mlflow",
-      "title": "Zien wat je data-agent deed: tracing met MLflow",
-      "question": "Hoe leg je met MLflow Tracing vast welke stappen, tools en queries een agent nam, en hoe gebruik je die traces om fouten te vinden en evals te bouwen?",
-      "why": "Hamel Husain liet op 17 december zien dat je pas echt weet wat een agent deed als je zijn sporen (traces) leest; tracing is daarvoor de basis en past bij de trend 'Agents krijgen vaste controles'.",
-      "topics": [
-        "ai_evaluation_observability",
-        "ai_agents_rag",
-        "databricks_data_engineering"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "query-templates-voor-data-agents",
-      "title": "Vaste vragen, vaste query's: templates met parameters voor data-agents",
-      "question": "Wanneer laat je een data-agent een geteste query met parameters invullen in plaats van zelf SQL of DAX te schrijven, en hoe ziet dat idee eruit bij Genie en Fabric data agents?",
-      "why": "Microsoft bracht op 9 december query templates voor Fabric data agents uit; dat past bij de trend 'Het semantische model wordt de basis voor AI-vragen'.",
+      "id": "genie-code-cli-of-claude-code",
+      "title": "Genie Code CLI naast Claude Code: welke coding agent voor je dataproject?",
+      "question": "Wat doet Genie Code CLI anders dan Claude Code bij werk aan een dbt- en Databricks-project, en wanneer kies je welke (of beide)?",
+      "why": "Genie Code CLI is deze maand algemeen beschikbaar geworden en past in de trend dat context voor agents in het dataplatform zelf komt (skills, Genie Ontology).",
       "topics": [
         "ai_on_data_platform",
-        "ai_context_engineering",
-        "powerbi_semantic_models"
+        "claude_ai_development",
+        "ai_context_engineering"
       ],
       "area": "ai_op_data"
     },
     {
-      "id": "agentverkeer-op-je-warehouse",
-      "title": "Als agents je warehouse bestoken: grenzen aan query's en kosten",
-      "question": "Wat gebeurt er met een SQL warehouse als een AI-agent in korte tijd honderden query's afvuurt, en welke instellingen in Databricks houden kosten en belasting binnen de perken?",
-      "why": "Ananth Packkildurai voorspelt in zijn DEW 2027-vooruitblik 'botverkeer' op warehouses en budgetten per agent; dat raakt direct je AI-contextlaag op Databricks.",
+      "id": "lekken-in-voorspelmodellen",
+      "title": "Een model dat spiekt: lekken (leakage) herkennen als een agent ML bouwt",
+      "question": "Wat is lekken (leakage) in een voorspelmodel, hoe ontstaat het in gold-data, en hoe controleer je of een agent als Genie Code het goed heeft afgevangen?",
+      "why": "Databricks liet Genie Code een compleet ML-traject bouwen, waarbij het weghalen van verraderlijke kolommen een sleutelstap was; dat is de valkuil als gold-data invoer voor AI wordt.",
       "topics": [
-        "databricks_data_engineering",
-        "veilige_agents",
-        "ai_on_data_platform"
+        "ai_on_data_platform",
+        "ai_evaluation_observability"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "sql-linten-met-dbt-lint",
+      "title": "SQL-afspraken automatisch bewaken met dbt lint in dbt v2",
+      "question": "Wat doet een linter, hoe werkt dbt lint met je bestaande .sqlfluff-regels, en hoe zet je het in een pull request of release pipeline?",
+      "why": "dbt Labs bracht dbt lint uit als ingebouwde, veel snellere opvolger van SQLFluff met de dbt-templater; een praktische bouwsteen voor je eigen dbt-project.",
+      "topics": [
+        "dbt_analytics_engineering",
+        "cicd_data_deployment",
+        "sql_spark_sql"
       ],
       "area": "data_engineering"
+    },
+    {
+      "id": "rag-op-documentatie",
+      "title": "Zoeken in eigen documentatie met RAG: waar gaat het mis?",
+      "question": "Hoe bouw je een betrouwbare zoek- en antwoordfunctie op interne documentatie, en wanneer is RAG niet de juiste keuze?",
+      "why": "Staat al lang op je ideeënlijst, en het recente stuk van Databricks en NVIDIA over redeneren over documenten laat zien waar gewoon ophalen tekortschiet.",
+      "topics": [
+        "ai_agents_rag",
+        "ai_research_data"
+      ],
+      "area": "context_agents"
     },
     {
       "id": "claude-model-kiezen-per-taak",
@@ -203,64 +201,6 @@
         "data_quality_observability"
       ],
       "area": "ai_op_data"
-    },
-    {
-      "id": "gold-als-invoer-voor-ai-beslissingen",
-      "title": "Gold-tabellen ontwerpen als invoer voor een AI-agent",
-      "question": "Wat maakt een Gold-laag geschikt als invoer voor een agent die beslissingen neemt: welke soorten tabellen, welke sleutels en tags, en hoe zorg je dat een herhaalde run hetzelfde antwoord geeft?",
-      "why": "Een Databricks-stuk van 24 november beschrijft Gold als invoer voor agents, met vaste peildata en toestemming als gewone tabel; dat raakt je kerninteresse Silver/Gold als bron voor AI.",
-      "topics": [
-        "ai_on_data_platform",
-        "data_architecture_modeling"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "geheugen-van-een-agent",
-      "title": "Hoe een agent onthoudt: lagen van geheugen en opruimen achteraf",
-      "question": "Uit welke lagen bestaat het geheugen van een agent, hoe ruim je dat geheugen op zonder fouten mee te nemen, en wat betekent dat voor bestanden als CLAUDE.md?",
-      "why": "Anthropic beschreef deze maand de onderdelen van agentgeheugen en 'dreaming', met meetresultaten; past bij de trend dat context voor agents in het platform zelf komt.",
-      "topics": [
-        "ai_context_engineering",
-        "ai_agents_rag"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "coding-agent-op-data-beveiligen",
-      "title": "Een coding agent op je data beveiligen in lagen",
-      "question": "Welke lagen heb je nodig als een coding agent met je Databricks-omgeving werkt (sandbox, rechten, logboek, bewaking), en hoe herken je een aanval via verborgen instructies?",
-      "why": "Trend 'Coding agents krijgen harde grenzen': Databricks liet op 1 december met OpenShell en Lakewatch zien hoe je een agent stap voor stap afschermt.",
-      "topics": [
-        "veilige_agents",
-        "claude_ai_development",
-        "data_governance_privacy"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "datamodelleren-naast-lakebase",
-      "title": "Blijft datamodelleren nodig als je app-data vanzelf in Delta staat?",
-      "question": "Wat verandert er aan bronze, silver, gold en dbt-modellen als een app in Lakebase schrijft en de data direct als Delta-tabel beschikbaar is, en wat blijft mensenwerk?",
-      "why": "Ashley Warren (Advancing Analytics) schreef op 7 december dat datamodelleren ook met LTAP en Lakebase mensenwerk blijft, omdat het lastige deel in afspraken en definities zit.",
-      "topics": [
-        "data_architecture_modeling",
-        "dbt_analytics_engineering",
-        "databricks_data_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "klein-zoekmodel-naast-grote-agent",
-      "title": "Een klein zoekmodel als hulpje van een grote agent",
-      "question": "Waarom laat je het zoeken in tabellen, documenten en apps over aan een apart, klein zoekmodel, en wat betekent dat voor hoe je je eigen context vindbaar maakt?",
-      "why": "Databricks bracht op 11 december Instructed-Retriever-2 uit, een klein model dat voor Genie zelf zoekvragen schrijft en de resultaten herrangschikt over tabellen, volumes en apps via MCP.",
-      "topics": [
-        "ai_agents_rag",
-        "ai_context_engineering",
-        "ai_on_data_platform"
-      ],
-      "area": "context_agents"
     },
     {
       "id": "review-naar-risico-bij-agentcode",
@@ -762,6 +702,65 @@
         "claude_ai_development",
         "ai_context_engineering",
         "ai_agents_rag"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "ontbrekende-sleutels-in-sterschema",
+      "title": "Lege rijen en ontbrekende sleutels: feiten zonder dimensie",
+      "question": "Wat gebeurt er als een feitentabel sleutels heeft die niet in de dimensie staan, en hoe vang je dat af in dbt en in Power BI?",
+      "why": "SQLBI liet op 14 december zien dat Direct Lake foute sleutels pas bij de eerste query opmerkt, en raadt aan de sleutels na elke load te controleren.",
+      "topics": [
+        "data_architecture_modeling",
+        "data_quality_observability",
+        "powerbi_semantic_models"
+      ],
+      "area": "powerbi"
+    },
+    {
+      "id": "agent-tracing-met-mlflow",
+      "title": "Zien wat je data-agent deed: tracing met MLflow",
+      "question": "Hoe leg je met MLflow Tracing vast welke stappen, tools en queries een agent nam, en hoe gebruik je die traces om fouten te vinden en evals te bouwen?",
+      "why": "Hamel Husain liet op 17 december zien dat je pas echt weet wat een agent deed als je zijn sporen (traces) leest; tracing is daarvoor de basis en past bij de trend 'Agents krijgen vaste controles'.",
+      "topics": [
+        "ai_evaluation_observability",
+        "ai_agents_rag",
+        "databricks_data_engineering"
+      ],
+      "area": "context_agents"
+    },
+    {
+      "id": "query-templates-voor-data-agents",
+      "title": "Vaste vragen, vaste query's: templates met parameters voor data-agents",
+      "question": "Wanneer laat je een data-agent een geteste query met parameters invullen in plaats van zelf SQL of DAX te schrijven, en hoe ziet dat idee eruit bij Genie en Fabric data agents?",
+      "why": "Microsoft bracht op 9 december query templates voor Fabric data agents uit; dat past bij de trend 'Het semantische model wordt de basis voor AI-vragen'.",
+      "topics": [
+        "ai_on_data_platform",
+        "ai_context_engineering",
+        "powerbi_semantic_models"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "agentverkeer-op-je-warehouse",
+      "title": "Als agents je warehouse bestoken: grenzen aan query's en kosten",
+      "question": "Wat gebeurt er met een SQL warehouse als een AI-agent in korte tijd honderden query's afvuurt, en welke instellingen in Databricks houden kosten en belasting binnen de perken?",
+      "why": "Ananth Packkildurai voorspelt in zijn DEW 2027-vooruitblik 'botverkeer' op warehouses en budgetten per agent; dat raakt direct je AI-contextlaag op Databricks.",
+      "topics": [
+        "databricks_data_engineering",
+        "veilige_agents",
+        "ai_on_data_platform"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "claude-model-kiezen-per-taak",
+      "title": "Welk Claude-model voor welke klus? Groot, klein en een router",
+      "question": "Hoe kies je tussen een groter en een kleiner Claude-model voor data-werk zoals dbt-modellen schrijven, reviewen of documenteren, en wat doet een model router voor je?",
+      "why": "Anthropic bracht deze maand Claude 5.6 Sonnet en Opus uit en een model router voor Claude Enterprise; de keuze per taak bepaalt snelheid en kosten.",
+      "topics": [
+        "claude_ai_development",
+        "general_ai_trends"
       ],
       "area": "claude"
     }
