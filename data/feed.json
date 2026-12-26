@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T04:15:18.285495Z",
+ "generated_at": "2026-12-26T05:13:57.783293Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-22T06:34:03Z",
@@ -4736,111 +4736,6 @@
    }
   },
   {
-   "id": "df7c71f16e22",
-   "title": "How we rebuilt LangSmith Chat into a persistent agent",
-   "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
-   "source_id": "langchain_blog",
-   "published_at": "2026-12-14T18:19:22Z",
-   "fetched_at": "2026-12-15T20:54:45.492096Z",
-   "summary": "LangChain bouwde zijn chatbot om tot een agent die doorwerkt, ook in Slack. Het team legt uit hoe het evals, toegang via MCP, identiteit per gebruiker en geplande taken regelde.",
-   "personal_relevance": "Handelen met de rechten van de vrager is precies wat je nodig hebt als een AI-assistent straks Gold-tabellen met gevoelige data mag lezen.",
-   "experiment": "Zet in Databricks Free Edition twee gebruikers of groepen op met verschillende rechten op een openbare tabel, en controleer of een MCP-koppeling vanuit Claude Code alleen ziet wat de ingelogde gebruiker mag zien.",
-   "limitations": [
-    "Het artikel bevat geen code; de patronen zijn beschreven, niet als voorbeeld uitgewerkt.",
-    "Het gaat over LangChain's eigen product en infrastructuur (LangSmith, Managed Agents); hoe je dit met andere tools bouwt, staat er niet in.",
-    "Cijfers als de 24.700 weggegooide regels komen van het team zelf."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "How we rebuilt LangSmith Chat into a persistent agent",
-     "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent"
-    }
-   ],
-   "topics": [
-    "ai_agents_rag",
-    "ai_context_engineering",
-    "ai_evaluation_observability",
-    "veilige_agents"
-   ],
-   "groups": [
-    "agents",
-    "ai_context"
-   ],
-   "relevance_score": 86,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.57,
-    "source": 0.51,
-    "quality": 0.68,
-    "feedback": -0.04,
-    "fit": 0.1,
-    "project": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-16T04:10:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Een agent die altijd handelt als de vrager, en zwijgt als het niet hoeft",
-   "story": [
-    "LangChain bouwde LangSmith Chat om tot een agent die blijft doorwerken. Eerst beantwoordde hij alleen vragen over sporen (traces) van agents. Nu kun je hem doelen geven, zoekt hij zelf problemen en werkt hij ook in Slack. Vishnu Suresh en Tom Nguyen beschrijven hoe ze dat bouwden, met vijf patronen die je kunt hergebruiken.",
-    "Ze begonnen met de tests. Een set van 61 taken komt uit echt gebruik, uit fouten in productie en uit een paar bedachte gevallen. Elke wijziging draait in een afgeschermde omgeving (sandbox) met een vaste momentopname van de data. Een taalmodel en codecontroles beoordelen zowel de uitkomst als de stappen. Elke controle moet eerst bewijzen dat hij een goed antwoord goedkeurt en een geloofwaardig fout antwoord afkeurt.",
-    "Toegang tot tools loopt via een MCP-server. De agent kent zo'n 100 tools, maar zoekt pas een tool op als hij hem nodig heeft. Zo blijven ongeveer 20.000 tokens per aanroep uit de context. Het team kon zo rond de 24.700 regels zelfgeschreven toolcode weggooien.",
-    "Het sterkste idee gaat over identiteit. De agent heeft geen eigen rechten. Hij werkt elke beurt als de persoon die de vraag stelde, met kortlevende OAuth-tokens. In een gedeelde Slack-draad krijgt elke gebruiker een eigen gesprek, zodat niemand data ziet waar hij geen recht op heeft. Vergelijk het met een uitzendkracht die alleen deuren opent met de pas van wie hem op dat moment iets vraagt.",
-    "Voor een data-assistent op je eigen platform is dit een bruikbaar voorbeeld. Werkt de assistent als de vragende gebruiker, dan blijven de rechten in Unity Catalog gewoon gelden, ook voor rijfilters en maskers. Voor Dataflow is dit het patroon voor fase 7: een eigen agent die via een MCP-server read-only en met jouw rechten bij Databricks komt."
-   ],
-   "key_facts": [
-    "Geschreven door Vishnu Suresh en Tom Nguyen van LangChain, 14 december 2026.",
-    "Evalset van 61 taken uit echt gebruik, productiefouten en bedachte gevallen; elke run in een Harbor-sandbox met een vaste LangSmith-momentopname.",
-    "Tools via de LangSmith MCP Server; uitgestelde toolzoektocht houdt ongeveer 100 toolschema's (circa 20.000 tokens per aanroep) buiten elk verzoek; circa 24.700 regels toolcode verwijderd.",
-    "De agent heeft geen eigen toegang: hij werkt als de vrager, met kortlevende OAuth-tokens per werkruimte via Agent Auth, en slaat geen tokens op.",
-    "In Slack krijgt elke gebruiker een eigen gesprek binnen een gedeelde draad; de agent antwoordt alleen via een slack_reply-tool en kan ook bewust zwijgen.",
-    "Vijf patronen: eerst de evalset, beheerde infrastructuur, product via een MCP-server, handel als de gebruiker, alles tracen en een agent bugs laten vinden."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "MCP-server",
-     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
-    },
-    {
-     "term": "sandbox",
-     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
-    },
-    {
-     "term": "OAuth-tokens",
-     "explanation": "Tijdelijke digitale toegangspasjes waarmee een programma namens jou iets mag doen, zonder dat het je wachtwoord kent."
-    },
-    {
-     "term": "traces",
-     "explanation": "Sporen van wat een AI-agent stap voor stap deed: welke vragen, toolaanroepen en antwoorden. Je gebruikt ze om fouten te zoeken en het systeem te verbeteren."
-    }
-   ],
-   "soort": "praktijk",
-   "fit": {
-    "score": 0.6,
-    "why": "Praktijkverhaal over een data-agent met concrete keuzes, concreter dan het marketingagent-stuk dat je afwees."
-   },
-   "labels": [
-    "data-agent",
-    "agent-tooling",
-    "agent-evals",
-    "least-privilege"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "praktijk",
-    "pts": -4
-   },
-   "project_ref": {
-    "fase": 7,
-    "quote": "Voor Dataflow is dit het patroon voor fase 7",
-    "why": "Fase 7 is een eigen agent met een MCP-server en read-only toegang; dit artikel laat zien hoe je identiteit en rechten daarbij regelt."
-   }
-  },
-  {
    "id": "81204e04abb9",
    "title": "How LangChain grew self-serve analytics questions 40x by giving its AI agent layered context",
    "url": "https://www.getdbt.com/blog/langchain-self-serve-analytics-ai-agent-context",
@@ -5216,6 +5111,111 @@
     "by": "kind",
     "name": "achtergrond",
     "pts": -4
+   }
+  },
+  {
+   "id": "df7c71f16e22",
+   "title": "How we rebuilt LangSmith Chat into a persistent agent",
+   "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+   "source_id": "langchain_blog",
+   "published_at": "2026-12-14T18:19:22Z",
+   "fetched_at": "2026-12-15T20:54:45.492096Z",
+   "summary": "LangChain bouwde zijn chatbot om tot een agent die doorwerkt, ook in Slack. Het team legt uit hoe het evals, toegang via MCP, identiteit per gebruiker en geplande taken regelde.",
+   "personal_relevance": "Handelen met de rechten van de vrager is precies wat je nodig hebt als een AI-assistent straks Gold-tabellen met gevoelige data mag lezen.",
+   "experiment": "Zet in Databricks Free Edition twee gebruikers of groepen op met verschillende rechten op een openbare tabel, en controleer of een MCP-koppeling vanuit Claude Code alleen ziet wat de ingelogde gebruiker mag zien.",
+   "limitations": [
+    "Het artikel bevat geen code; de patronen zijn beschreven, niet als voorbeeld uitgewerkt.",
+    "Het gaat over LangChain's eigen product en infrastructuur (LangSmith, Managed Agents); hoe je dit met andere tools bouwt, staat er niet in.",
+    "Cijfers als de 24.700 weggegooide regels komen van het team zelf."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "How we rebuilt LangSmith Chat into a persistent agent",
+     "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "ai_context_engineering",
+    "ai_evaluation_observability",
+    "veilige_agents"
+   ],
+   "groups": [
+    "agents",
+    "ai_context"
+   ],
+   "relevance_score": 85,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.57,
+    "source": 0.51,
+    "quality": 0.68,
+    "feedback": -0.04,
+    "fit": 0.1,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-16T04:10:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Een agent die altijd handelt als de vrager, en zwijgt als het niet hoeft",
+   "story": [
+    "LangChain bouwde LangSmith Chat om tot een agent die blijft doorwerken. Eerst beantwoordde hij alleen vragen over sporen (traces) van agents. Nu kun je hem doelen geven, zoekt hij zelf problemen en werkt hij ook in Slack. Vishnu Suresh en Tom Nguyen beschrijven hoe ze dat bouwden, met vijf patronen die je kunt hergebruiken.",
+    "Ze begonnen met de tests. Een set van 61 taken komt uit echt gebruik, uit fouten in productie en uit een paar bedachte gevallen. Elke wijziging draait in een afgeschermde omgeving (sandbox) met een vaste momentopname van de data. Een taalmodel en codecontroles beoordelen zowel de uitkomst als de stappen. Elke controle moet eerst bewijzen dat hij een goed antwoord goedkeurt en een geloofwaardig fout antwoord afkeurt.",
+    "Toegang tot tools loopt via een MCP-server. De agent kent zo'n 100 tools, maar zoekt pas een tool op als hij hem nodig heeft. Zo blijven ongeveer 20.000 tokens per aanroep uit de context. Het team kon zo rond de 24.700 regels zelfgeschreven toolcode weggooien.",
+    "Het sterkste idee gaat over identiteit. De agent heeft geen eigen rechten. Hij werkt elke beurt als de persoon die de vraag stelde, met kortlevende OAuth-tokens. In een gedeelde Slack-draad krijgt elke gebruiker een eigen gesprek, zodat niemand data ziet waar hij geen recht op heeft. Vergelijk het met een uitzendkracht die alleen deuren opent met de pas van wie hem op dat moment iets vraagt.",
+    "Voor een data-assistent op je eigen platform is dit een bruikbaar voorbeeld. Werkt de assistent als de vragende gebruiker, dan blijven de rechten in Unity Catalog gewoon gelden, ook voor rijfilters en maskers. Voor Dataflow is dit het patroon voor fase 7: een eigen agent die via een MCP-server read-only en met jouw rechten bij Databricks komt."
+   ],
+   "key_facts": [
+    "Geschreven door Vishnu Suresh en Tom Nguyen van LangChain, 14 december 2026.",
+    "Evalset van 61 taken uit echt gebruik, productiefouten en bedachte gevallen; elke run in een Harbor-sandbox met een vaste LangSmith-momentopname.",
+    "Tools via de LangSmith MCP Server; uitgestelde toolzoektocht houdt ongeveer 100 toolschema's (circa 20.000 tokens per aanroep) buiten elk verzoek; circa 24.700 regels toolcode verwijderd.",
+    "De agent heeft geen eigen toegang: hij werkt als de vrager, met kortlevende OAuth-tokens per werkruimte via Agent Auth, en slaat geen tokens op.",
+    "In Slack krijgt elke gebruiker een eigen gesprek binnen een gedeelde draad; de agent antwoordt alleen via een slack_reply-tool en kan ook bewust zwijgen.",
+    "Vijf patronen: eerst de evalset, beheerde infrastructuur, product via een MCP-server, handel als de gebruiker, alles tracen en een agent bugs laten vinden."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "MCP-server",
+     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    },
+    {
+     "term": "sandbox",
+     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
+    },
+    {
+     "term": "OAuth-tokens",
+     "explanation": "Tijdelijke digitale toegangspasjes waarmee een programma namens jou iets mag doen, zonder dat het je wachtwoord kent."
+    },
+    {
+     "term": "traces",
+     "explanation": "Sporen van wat een AI-agent stap voor stap deed: welke vragen, toolaanroepen en antwoorden. Je gebruikt ze om fouten te zoeken en het systeem te verbeteren."
+    }
+   ],
+   "soort": "praktijk",
+   "fit": {
+    "score": 0.6,
+    "why": "Praktijkverhaal over een data-agent met concrete keuzes, concreter dan het marketingagent-stuk dat je afwees."
+   },
+   "labels": [
+    "data-agent",
+    "agent-tooling",
+    "agent-evals",
+    "least-privilege"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "praktijk",
+    "pts": -4
+   },
+   "project_ref": {
+    "fase": 7,
+    "quote": "Voor Dataflow is dit het patroon voor fase 7",
+    "why": "Fase 7 is een eigen agent met een MCP-server en read-only toegang; dit artikel laat zien hoe je identiteit en rechten daarbij regelt."
    }
   },
   {
@@ -9375,7 +9375,7 @@
    "relevance_score": 74,
    "score_parts": {
     "topic": 0.8,
-    "recency": 0.65,
+    "recency": 0.64,
     "source": 0.85,
     "quality": 0.67,
     "feedback": -0.03,
@@ -13876,6 +13876,26 @@
  },
  "trends": [
   {
+   "id": "model-en-effort-per-taak",
+   "title": "Per taak kiezen welk Claude-model en hoeveel denkwerk (effort)",
+   "summary": "Bij Claude kies je steeds vaker niet alleen een model, maar ook hoeveel denkwerk het krijgt. Anthropic raadt aan oude trucs als IMPORTANT en MUST weg te laten en de effort-instelling te gebruiken, en de nieuwe modelrouter in Claude Enterprise kiest per gesprek zelf model en effort. Nieuw (21 december): Simon Willison testte Sonnet 5.6 en Opus 5.6 op vijf effort-niveaus; op max werkte Opus 5.6 zo'n 50 minuten zelf aan één opdracht.",
+   "topics": [
+    "claude_ai_development",
+    "ai_agents_rag"
+   ],
+   "article_ids": [
+    "7f261ffd7950",
+    "e71d04b4347b",
+    "fae2b7666b01"
+   ],
+   "generated_at": "2026-12-26T05:20:00Z",
+   "since": "2026-12-08",
+   "last": "2026-12-21",
+   "week": 1,
+   "prev_week": 1,
+   "status": "speelt"
+  },
+  {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
    "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities in Unity Catalog, werkwijzen als skill in je eigen catalogus en een ontologie als SNOMED CT als tabellen. dbt Labs zet ook klantgesprekken en tickets als gewone modellen in de DAG, met tests en bronverwijzing. Nieuw: agents buiten Databricks, zoals Claude, kunnen via MCP begrippen opzoeken in Unity Ontology en nieuwe kennis als concept voorstellen, die een mens eerst nakijkt.",
@@ -13894,7 +13914,7 @@
     "0c3423d88ec9",
     "eb5623fa2d99"
    ],
-   "generated_at": "2026-12-25T05:13:29Z",
+   "generated_at": "2026-12-26T05:20:00Z",
    "since": "2026-12-07",
    "last": "2026-12-20",
    "week": 1,
@@ -13906,8 +13926,8 @@
    "title": "Agents krijgen vaste controles: grenzen, tests en goedkeuring",
    "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er Deny-regels, hooks en een sandbox omheen te zetten; de best practices voor Claude Code zetten regels in de opzet in plaats van in de prompt. LangChain test elke wijziging aan zijn LangSmith-agent eerst in een sandbox en laat de agent werken met de rechten van wie de vraag stelt. Nieuw: in Claude Code kun je een MCP-tool blokkeren op één waarde, bijvoorbeeld een pull request naar bepaalde repositories, en een toegestaan commando als rm geldt niet meer vanzelf als xargs het uitvoert.",
    "topics": [
-    "claude_ai_development",
     "veilige_agents",
+    "claude_ai_development",
     "ai_evaluation_observability"
    ],
    "article_ids": [
@@ -13919,35 +13939,12 @@
     "411c59930323",
     "ae3a7df9447a"
    ],
-   "generated_at": "2026-12-25T05:13:29Z",
+   "generated_at": "2026-12-26T05:20:00Z",
    "since": "2026-12-06",
    "last": "2026-12-20",
    "week": 1,
    "prev_week": 4,
    "status": "speelt"
-  },
-  {
-   "id": "semantisch-model-als-basis-voor-ai",
-   "title": "Het semantische model wordt de basis voor AI-vragen, in Power BI en Databricks",
-   "summary": "Microsoft schrijft dat het Power BI-model al de kennis bevat die een AI nodig heeft, en zet vier manieren op een rij om er vragen op te stellen, van Copilot tot een Fabric data agent en de Fabric IQ MCP-server. Databricks maakt metric views koppelbaar: publiceren naar Power BI is sinds 8 december algemeen beschikbaar, en relaties tussen metric views laten een agent zelf de join schrijven. Het nieuwste artikel (16 december) geeft een stappenplan om je Power BI-model eerst AI-klaar te maken (sterschema, duidelijke namen, AI-instructies) voordat je Copilot aanzet.",
-   "topics": [
-    "powerbi_semantic_models",
-    "ai_on_data_platform",
-    "metadata_lineage_catalogs"
-   ],
-   "article_ids": [
-    "c7337bb0445a",
-    "ed66d2fa0950",
-    "c69f8967bc35",
-    "fc0437947a9c",
-    "6fe732895cb9"
-   ],
-   "generated_at": "2026-12-25T05:13:29Z",
-   "since": "2026-12-06",
-   "last": "2026-12-16",
-   "week": 0,
-   "prev_week": 3,
-   "status": "zakt af"
   }
  ],
  "weekly": {
@@ -19456,17 +19453,6 @@
     ]
    },
    {
-    "title": "v2.1.340",
-    "source_id": "claude_code_releases",
-    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
-    "relevance_score": 79,
-    "decision": "excluded",
-    "excluded_by": [
-     "minor_builds",
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "v2.1.345",
     "source_id": "claude_code_releases",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
@@ -19549,6 +19535,17 @@
     "title": "v2.1.339",
     "source_id": "claude_code_releases",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+    "relevance_score": 78,
+    "decision": "excluded",
+    "excluded_by": [
+     "minor_builds",
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "v2.1.340",
+    "source_id": "claude_code_releases",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
     "relevance_score": 78,
     "decision": "excluded",
     "excluded_by": [
