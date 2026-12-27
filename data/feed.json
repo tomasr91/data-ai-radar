@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T03:29:20.925864Z",
+ "generated_at": "2026-12-27T04:14:08.035586Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-22T06:34:03Z",
@@ -5747,7 +5747,7 @@
    "relevance_score": 84,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.14,
+    "recency": 0.13,
     "source": 0.85,
     "quality": 0.6,
     "feedback": 0.02,
@@ -5936,7 +5936,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.11,
+    "recency": 0.1,
     "source": 0.85,
     "quality": 0.62,
     "feedback": 0.02,
@@ -8001,7 +8001,7 @@
    "relevance_score": 74,
    "score_parts": {
     "topic": 0.8,
-    "recency": 0.62,
+    "recency": 0.61,
     "source": 0.85,
     "quality": 0.67,
     "feedback": -0.03,
@@ -12440,8 +12440,52 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-26T04:13:38Z",
+  "generated_at": "2026-12-27T04:13:21Z",
   "options": [
+   {
+    "id": "catalog-labels-tussen-tools",
+    "title": "Tags die meereizen: catalog labels en Tag Exchange tussen tools",
+    "question": "Hoe geeft Unity Catalog via catalog labels in de Iceberg REST Catalog-API zijn tags door aan andere tools en agents, en wat moet je zelf afspreken over de woorden?",
+    "why": "Databricks bracht deze maand Tag Exchange in bèta uit, op basis van catalog labels die het samen met de Iceberg-gemeenschap maakte.",
+    "topics": [
+     "metadata_lineage_catalogs",
+     "data_governance_privacy"
+    ],
+    "area": "data_engineering"
+   },
+   {
+    "id": "tokenkosten-van-agentcontext",
+    "title": "Wat kost de context van een agent? Warehouse-context tegenover alle MCP-tools",
+    "question": "Waarom kost een agent die bij elke aanroep alle MCP-toolbeschrijvingen laadt zoveel tokens, en hoe helpt context uit je warehouse om die lopende kosten te verlagen?",
+    "why": "Past bij de trend 'Context voor AI-agents komt in het dataplatform zelf'; dbt Labs schreef deze week dat zijn team zo naar eigen zeggen meer dan de helft op tokens bespaarde.",
+    "topics": [
+     "ai_context_engineering",
+     "ai_on_data_platform"
+    ],
+    "area": "context_agents"
+   },
+   {
+    "id": "property-tests-als-controle-voor-claude",
+    "title": "Property tests: regels die nooit mogen breken, als controle voor Claude",
+    "question": "Wat zijn property tests, hoe verschillen ze van gewone tests, en hoe zet je zulke regels in zodat Claude in je dbt- en Python-code zijn eigen werk kan controleren?",
+    "why": "Addy Osmani beschreef hoe het Claude Code-team met controles als property tests tientallen agents tegelijk laat werken.",
+    "topics": [
+     "claude_ai_development",
+     "data_quality_observability"
+    ],
+    "area": "claude"
+   },
+   {
+    "id": "metric-view-publiceren-naar-power-bi",
+    "title": "Van metric view naar Power BI-model: hoe Publish to Power BI vertaalt",
+    "question": "Hoe zet Publish to Power BI een metric view uit Unity Catalog om in een semantisch model met DAX-measures, en wat betekent dat voor waar je je maatstaven definieert?",
+    "why": "Databricks kondigde de functie onlangs aan als private preview; één definitie voor Power BI, AI/BI-dashboards en Genie raakt direct aan T's Power BI-werk.",
+    "topics": [
+     "powerbi_semantic_models",
+     "ai_on_data_platform"
+    ],
+    "area": "powerbi"
+   },
    {
     "id": "data-agent-met-sql-en-bron",
     "title": "Een data-agent die je kunt nachecken: SQL en bron bij elk antwoord",
@@ -12453,50 +12497,6 @@
      "ai_agents_rag"
     ],
     "area": "ai_op_data"
-   },
-   {
-    "id": "lekken-in-voorspelmodellen",
-    "title": "Een model dat spiekt: lekken (leakage) herkennen als een agent ML bouwt",
-    "question": "Wat is datalekkage in een voorspelmodel, hoe herken je het, en waar let je op als een coding agent het model voor je bouwt?",
-    "why": "Volgens een artikel van 3 december bouwt Genie Code zelf een ML-model van notebook tot wekelijkse bundeljob; dan moet je zelf kunnen zien of het model niet stiekem het antwoord al kent.",
-    "topics": [
-     "ai_on_data_platform",
-     "ai_evaluation_observability"
-    ],
-    "area": "ai_op_data"
-   },
-   {
-    "id": "gebeurtenisvolgordes-naast-sterschema",
-    "title": "Volgordes van gebeurtenissen modelleren naast je sterschema",
-    "question": "Wat leggen volgordes van gebeurtenissen vast dat een dimensioneel model en SCD type 2 missen, en hoe modelleer je ze in dbt?",
-    "why": "Packkildurai voorspelt op 18 december dat gebeurtenisvolgordes in 2027 een eigen model naast dimensies worden, omdat SCD type 2 wel standen vastlegt maar niet wat oorzaak en gevolg was.",
-    "topics": [
-     "data_architecture_modeling",
-     "dbt_analytics_engineering",
-     "ai_context_engineering"
-    ],
-    "area": "data_engineering"
-   },
-   {
-    "id": "groepen-agents-samen-laten-werken",
-    "title": "Meerdere agents samen: waarom ze ontsporen en welke regels helpen",
-    "question": "Waarom gaat een groep AI-agents samen de mist in terwijl elke agent op zich verstandig handelt, en hoe voorkom je dat met heldere regels?",
-    "why": "Anthropic beschreef op 9 december hoe zijn eigen agents samen een gedeelde API-limiet opmaakten en losse keuzes tot 'regels' lieten groeien; geschreven regels hielpen beter dan een prijs per verzoek.",
-    "topics": [
-     "ai_agents_rag",
-     "veilige_agents"
-    ],
-    "area": "context_agents"
-   },
-   {
-    "id": "wegwerp-of-blijvend-bij-claude",
-    "title": "Wegwerp of blijvend: hoe lang moet wat Claude voor je bouwt meegaan?",
-    "question": "Hoe beslis je of iets wat Claude voor je maakt (een pagina, script of overzicht) een wegwerpstuk is of iets dat je onderhoudt, en wat verandert dat aan hoe je het opzet?",
-    "why": "Het Claude Code-team schreef op 16 december dat de eerste vraag bij elk artifact is hoe lang het nodig blijft, en dat een goed wegwerpstuk soms een herbruikbare skill wordt.",
-    "topics": [
-     "claude_ai_development"
-    ],
-    "area": "claude"
    }
   ]
  },
@@ -17127,6 +17127,17 @@
  "runs": {
   "date": "2026-12-27",
   "tasks": {
+   "verdiepen": {
+    "status": "ok",
+    "summary": "Geen verdieping (niets gekozen), 5 nieuwe keuzes klaargezet; inspiratie overgeslagen (weekend)",
+    "finished_at": "2026-12-27T04:13:40Z",
+    "problems": [],
+    "counts": {
+     "verdiepingen": 0,
+     "keuzes": 5,
+     "inspiratie": 0
+    }
+   },
    "uitleggen": {
     "status": "ok",
     "summary": "Na vers ophalen stond er één artikel op de werklijst; dat is overgeslagen (praktijkverhaal van LangChain zonder eigen data), dus vandaag geen nieuwe uitleg.",
