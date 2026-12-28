@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T04:16:03.359077Z",
+ "generated_at": "2026-12-28T05:13:50.989959Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-28T03:31:16Z",
@@ -1297,7 +1297,7 @@
     "overig",
     "databricks"
    ],
-   "relevance_score": 95,
+   "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
     "recency": 0.3,
@@ -1797,7 +1797,7 @@
    "relevance_score": 93,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.43,
+    "recency": 0.42,
     "source": 0.85,
     "quality": 0.75,
     "feedback": 0.02,
@@ -2668,7 +2668,7 @@
    "relevance_score": 91,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.5,
+    "recency": 0.49,
     "source": 1.0,
     "quality": 0.63,
     "feedback": 0.01,
@@ -2733,366 +2733,6 @@
     "by": "kind",
     "name": "release",
     "pts": 1
-   }
-  },
-  {
-   "id": "df7c71f16e22",
-   "title": "How we rebuilt LangSmith Chat into a persistent agent",
-   "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
-   "source_id": "langchain_blog",
-   "published_at": "2026-12-14T18:19:22Z",
-   "fetched_at": "2026-12-15T20:54:45.492096Z",
-   "summary": "LangChain bouwde zijn chatbot om tot een agent die doorwerkt, ook in Slack. Het team legt uit hoe het evals, toegang via MCP, identiteit per gebruiker en geplande taken regelde.",
-   "personal_relevance": "Handelen met de rechten van de vrager is precies wat je nodig hebt als een AI-assistent straks Gold-tabellen met gevoelige data mag lezen.",
-   "experiment": "Zet in Databricks Free Edition twee gebruikers of groepen op met verschillende rechten op een openbare tabel, en controleer of een MCP-koppeling vanuit Claude Code alleen ziet wat de ingelogde gebruiker mag zien.",
-   "limitations": [
-    "Het artikel bevat geen code; de patronen zijn beschreven, niet als voorbeeld uitgewerkt.",
-    "Het gaat over LangChain's eigen product en infrastructuur (LangSmith, Managed Agents); hoe je dit met andere tools bouwt, staat er niet in.",
-    "Cijfers als de 24.700 weggegooide regels komen van het team zelf."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "How we rebuilt LangSmith Chat into a persistent agent",
-     "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent"
-    }
-   ],
-   "topics": [
-    "ai_agents_rag",
-    "ai_context_engineering",
-    "ai_evaluation_observability",
-    "veilige_agents"
-   ],
-   "groups": [
-    "agents",
-    "ai_context"
-   ],
-   "relevance_score": 91,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.51,
-    "source": 0.51,
-    "quality": 0.68,
-    "feedback": 0.02,
-    "fit": 0.1,
-    "project": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-16T04:10:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Een agent die altijd handelt als de vrager, en zwijgt als het niet hoeft",
-   "story": [
-    "LangChain bouwde LangSmith Chat om tot een agent die blijft doorwerken. Eerst beantwoordde hij alleen vragen over sporen (traces) van agents. Nu kun je hem doelen geven, zoekt hij zelf problemen en werkt hij ook in Slack. Vishnu Suresh en Tom Nguyen beschrijven hoe ze dat bouwden, met vijf patronen die je kunt hergebruiken.",
-    "Ze begonnen met de tests. Een set van 61 taken komt uit echt gebruik, uit fouten in productie en uit een paar bedachte gevallen. Elke wijziging draait in een afgeschermde omgeving (sandbox) met een vaste momentopname van de data. Een taalmodel en codecontroles beoordelen zowel de uitkomst als de stappen. Elke controle moet eerst bewijzen dat hij een goed antwoord goedkeurt en een geloofwaardig fout antwoord afkeurt.",
-    "Toegang tot tools loopt via een MCP-server. De agent kent zo'n 100 tools, maar zoekt pas een tool op als hij hem nodig heeft. Zo blijven ongeveer 20.000 tokens per aanroep uit de context. Het team kon zo rond de 24.700 regels zelfgeschreven toolcode weggooien.",
-    "Het sterkste idee gaat over identiteit. De agent heeft geen eigen rechten. Hij werkt elke beurt als de persoon die de vraag stelde, met kortlevende OAuth-tokens. In een gedeelde Slack-draad krijgt elke gebruiker een eigen gesprek, zodat niemand data ziet waar hij geen recht op heeft. Vergelijk het met een uitzendkracht die alleen deuren opent met de pas van wie hem op dat moment iets vraagt.",
-    "Voor een data-assistent op je eigen platform is dit een bruikbaar voorbeeld. Werkt de assistent als de vragende gebruiker, dan blijven de rechten in Unity Catalog gewoon gelden, ook voor rijfilters en maskers. Voor Dataflow is dit het patroon voor fase 7: een eigen agent die via een MCP-server read-only en met jouw rechten bij Databricks komt."
-   ],
-   "key_facts": [
-    "Geschreven door Vishnu Suresh en Tom Nguyen van LangChain, 14 december 2026.",
-    "Evalset van 61 taken uit echt gebruik, productiefouten en bedachte gevallen; elke run in een Harbor-sandbox met een vaste LangSmith-momentopname.",
-    "Tools via de LangSmith MCP Server; uitgestelde toolzoektocht houdt ongeveer 100 toolschema's (circa 20.000 tokens per aanroep) buiten elk verzoek; circa 24.700 regels toolcode verwijderd.",
-    "De agent heeft geen eigen toegang: hij werkt als de vrager, met kortlevende OAuth-tokens per werkruimte via Agent Auth, en slaat geen tokens op.",
-    "In Slack krijgt elke gebruiker een eigen gesprek binnen een gedeelde draad; de agent antwoordt alleen via een slack_reply-tool en kan ook bewust zwijgen.",
-    "Vijf patronen: eerst de evalset, beheerde infrastructuur, product via een MCP-server, handel als de gebruiker, alles tracen en een agent bugs laten vinden."
-   ],
-   "article_type": "nieuws",
-   "terms": [
-    {
-     "term": "MCP-server",
-     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
-    },
-    {
-     "term": "sandbox",
-     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
-    },
-    {
-     "term": "OAuth-tokens",
-     "explanation": "Tijdelijke digitale toegangspasjes waarmee een programma namens jou iets mag doen, zonder dat het je wachtwoord kent."
-    },
-    {
-     "term": "traces",
-     "explanation": "Sporen van wat een AI-agent stap voor stap deed: welke vragen, toolaanroepen en antwoorden. Je gebruikt ze om fouten te zoeken en het systeem te verbeteren."
-    }
-   ],
-   "soort": "praktijk",
-   "fit": {
-    "score": 0.6,
-    "why": "Praktijkverhaal over een data-agent met concrete keuzes, concreter dan het marketingagent-stuk dat je afwees."
-   },
-   "labels": [
-    "data-agent",
-    "agent-tooling",
-    "agent-evals",
-    "least-privilege"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "ai_context_engineering",
-    "pts": 2
-   },
-   "project_ref": {
-    "fase": 7,
-    "quote": "Voor Dataflow is dit het patroon voor fase 7",
-    "why": "Fase 7 is een eigen agent met een MCP-server en read-only toegang; dit artikel laat zien hoe je identiteit en rechten daarbij regelt."
-   }
-  },
-  {
-   "id": "9fa51654bab7",
-   "title": "Business Knowledge Is Still King: Agentic Data Analysis Without a Data Team",
-   "url": "https://www.ssp.sh/blog/business-knowledge-still-king/",
-   "source_id": "simon_spati",
-   "published_at": "2026-11-20T04:40:08Z",
-   "date_note": "Ook verschenen op het MotherDuck-blog op 13 november 2026.",
-   "fetched_at": "2026-11-23T03:13:10.530143Z",
-   "summary": "Simon Späti laat zien hoe iemand zonder datateam met Claude en MCP een hele analyse bouwt, van ophalen tot dashboard. Zijn punt: de agent verlaagt de drempel, maar alleen kennis van het vak vangt de fouten.",
-   "personal_relevance": "Het laat concreet zien waar een data-assistent voor collega's fout kan gaan en waarom controle en definities bij het datateam blijven.",
-   "experiment": "Laat Claude Code met de DuckDB-CLI een openbaar KNMI-bestand verkennen en vraag hem expliciet om controles: hoeveel rijen, hoeveel datums konden niet worden gelezen, welke waarden zijn vreemd. Vergelijk zijn bevindingen met wat je zelf ziet.",
-   "limitations": [
-    "Het stuk verscheen ook op het blog van MotherDuck en laat vooral producten van MotherDuck zien.",
-    "Het voorbeeld is één analyse op openbare data; rechten, persoonsgegevens en beheer op schaal noemt Späti zelf als onopgelost.",
-    "Agents geven per run andere uitkomsten, dus de fouten die hier gevonden werden, worden niet altijd gevonden."
-   ],
-   "availability_status": "onbekend",
-   "official_docs": [
-    {
-     "label": "Artikel op het MotherDuck-blog",
-     "url": "https://motherduck.com/blog/business-knowledge-agentic-data-analysis-without-data-team/"
-    },
-    {
-     "label": "MotherDuck MCP-server instellen",
-     "url": "https://motherduck.com/docs/key-tasks/ai-and-motherduck/mcp-setup/"
-    },
-    {
-     "label": "MotherDuck Dives",
-     "url": "https://motherduck.com/docs/key-tasks/dives/"
-    }
-   ],
-   "topics": [
-    "ai_agents_rag",
-    "ai_context_engineering",
-    "claude_ai_development",
-    "data_quality_observability"
-   ],
-   "groups": [
-    "agents",
-    "ai_context",
-    "claude",
-    "kwaliteit"
-   ],
-   "relevance_score": 90,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.15,
-    "source": 0.68,
-    "quality": 0.63,
-    "feedback": 0.04,
-    "fit": 0.15,
-    "project": 0.06
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-23T03:23:10Z",
-   "reading_minutes": 4,
-   "format_version": 2,
-   "headline": "Späti: een agent doet de SQL, maar jouw vakkennis bepaalt of het klopt",
-   "story": [
-    "Simon Späti vindt dat agents de drempel voor data-analyse flink verlagen. Iemand met weinig SQL kan volgens hem nu zelf een hele analyse maken, van het ophalen van data tot een gedeeld dashboard. Maar hij zegt er meteen bij: of de cijfers kloppen, hangt nog steeds af van iemand die het vak kent. Dat bewijst hij met een uitgewerkt voorbeeld.",
-    "In dat voorbeeld koppelt hij Claude via een MCP-server aan MotherDuck, een clouddienst rond DuckDB. Hij geeft Claude een vraag en drie openbare bronnen: Zwitserse weerdata, stroomverbruik per kwartier en de grenzen van de kantons. Claude verkent eerst de tabellen met INFORMATION_SCHEMA en een paar voorbeeldrijen, en vraagt de gebruiker wat kolommen betekenen. Daarna bouwt hij een Python-job die de data laadt, een uitleg van wat er is gebouwd en een interactief dashboard.",
-    "Het interessante zit in de controle. Späti verwachtte dat het verbruik vanaf ongeveer 12 graden gaat stijgen. De agent vond rond 13,5 graden en controleerde dat op het jaar ervoor. Bij die controle bleek dat het bestand van 2025 de tijdstippen als tekst bewaarde. Een eerste run las de datums verkeerd en raakte zo 61 procent van de rijen kwijt. De agent repareerde dat en schreef het op. Zonder iemand die vraagt 'klopt dit wel?' was die fout blijven zitten.",
-    "Späti verdeelt het werk van een analist in vijf stappen: data halen, inlezen, vragen stellen, laten zien en automatisch verversen. De eerste vier kan iemand uit het vak volgens hem nu zelf. Het laatste deel, met snelheid, schaal, rechten en beheer, blijft werk voor het datateam. Hij waarschuwt ook voor zware queries op productie, te ruime rechten en toegang tot persoonsgegevens. Agents zijn niet voorspelbaar: een nieuwe run kan andere fouten vinden. Daarom moet er volgens hem altijd een mens aan het stuur zitten.",
-    "Voor jou sluit dit aan bij wat de semantische laag-stukken ook zeggen: de agent is snel, maar de definities en de controle moeten ergens vandaan komen. Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata, zoals je KNMI-metingen."
-   ],
-   "key_facts": [
-    "Späti: agents verlagen de drempel zodat iemand uit het vak met weinig SQL een analyse van begin tot eind kan doen; zijn vakkennis bepaalt nog steeds of de cijfers kloppen.",
-    "Werkwijze in het voorbeeld: Claude via de MotherDuck MCP-server, met openbare data van MeteoSwiss (159 stations), Swissgrid (verbruik per 15 minuten) en een GeoJSON van 26 kantons; Claude bouwt een Flight (geplande Python-job), een Guide en een Dive (dashboard).",
-    "De agent verkent onbekende tabellen met INFORMATION_SCHEMA-queries en voorbeeldrijen en vraagt de gebruiker de betekenis te bevestigen.",
-    "Resultaat: verbruik stijgt in 2026 vanaf ongeveer 13,5 °C (95%-bereik 11,6 tot 15,2) bij station Bern, niet de aangenomen 12 °C; controle op januari–september 2025 gaf 14,2 °C.",
-    "Bij de controle bleek dat het 2025-bestand tijdstippen als tekst opsloeg; een eerste run las de datums verkeerd en verloor 61% van de rijen. De agent herstelde de parser en voegde controles toe.",
-    "Späti: stap 1 tot 4 (halen, inlezen, vragen, delen) kan iemand uit het vak zelf; stap 5 (automatiseren, prestaties, schaal) blijft bij het datateam. Runs zijn niet deterministisch; 'models are best used with a human in the driver's seat'."
-   ],
-   "article_type": "opinie",
-   "author": "Simon Späti, data-engineer en auteur van het vakblog ssp.sh",
-   "showcase": {
-    "caption": "Zo vang je de fout uit het artikel: tel hoeveel tijdstippen in een tekstkolom niet in het verwachte formaat te lezen zijn. Hier raken 2 van de 6 rijen stilletjes kwijt.",
-    "language": "sql",
-    "code": "CREATE TABLE verbruik AS SELECT * FROM (VALUES\n ('01.01.2025 00:15', 1520.4),\n ('01.01.2025 00:30', 1498.1),\n ('2025-01-01 00:45', 1475.9),\n ('13.01.2025 08:00', 1890.2),\n ('2025-01-13 08:15', 1902.7),\n ('13.01.2025 08:30', 1911.0)\n) t(tijdstip_tekst, kwh);\n\nSELECT\n  count(*) AS rijen,\n  count(try_strptime(tijdstip_tekst, '%d.%m.%Y %H:%M')) AS goed_gelezen,\n  count(*) - count(try_strptime(tijdstip_tekst, '%d.%m.%Y %H:%M')) AS kwijt\nFROM verbruik;",
-    "result": {
-     "columns": [
-      "rijen",
-      "goed_gelezen",
-      "kwijt"
-     ],
-     "rows": [
-      [
-       6,
-       4,
-       2
-      ]
-     ]
-    },
-    "note": "Nagebouwd idee in DuckDB-SQL; het artikel toont de code van de agent niet."
-   },
-   "terms": [
-    {
-     "term": "MCP-server",
-     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
-    },
-    {
-     "term": "MotherDuck",
-     "explanation": "Een clouddienst rond DuckDB: je bewaart en bevraagt daar data met DuckDB-SQL, zonder zelf een server te beheren."
-    },
-    {
-     "term": "INFORMATION_SCHEMA",
-     "explanation": "Een standaardset systeemtabellen in een database die beschrijft welke tabellen en kolommen er zijn. Handig om een onbekende database te verkennen."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.65,
-    "why": "Onderbouwde mening over AI-analisten met een uitgewerkt voorbeeld, zoals je duim bij het Noonan-stuk over de semantische laag."
-   },
-   "labels": [
-    "data-agent",
-    "human-in-the-loop",
-    "duckdb-mcp",
-    "agentic-analyse"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "ai_context_engineering",
-    "pts": 4
-   },
-   "project_ref": {
-    "fase": 6,
-    "quote": "Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata",
-    "why": "Fase 6 onderzoekt wat Claude met MCP op je eigen openbare data kan; dit stuk doet precies dat."
-   }
-  },
-  {
-   "id": "44f76c8bfa0f",
-   "title": "MCP servers can now ship skills, run tasks, and more with Claude",
-   "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
-   "source_id": "claude_blog",
-   "published_at": "2026-11-24T00:00:00Z",
-   "fetched_at": "2026-11-25T03:13:32.238226Z",
-   "summary": "Een MCP-server kan Claude nu skills meegeven (bèta), lange taken op de achtergrond draaien en midden in een actie om toestemming vragen (beide GA).",
-   "personal_relevance": "Je eigen MCP-server kan straks je werkwijze als skill meeleveren, en elicitation is een kant-en-klare manier om acties eerst te laten goedkeuren.",
-   "experiment": "Lees de MCP-extensie voor skills en zet in een klein test-MCP-servertje één skill die uitlegt hoe Claude een openbare dbt-manifest.json moet lezen; kijk in Claude Code of de skill pas laadt als je ernaar vraagt.",
-   "limitations": [
-    "Skills over MCP is nog bèta en voor Enterprise nog niet beschikbaar.",
-    "Het artikel noemt alleen Claude en Claude Code; ondersteuning in de API staat er niet in.",
-    "Een server die skills meelevert bepaalt mee hoe Claude werkt: kies alleen servers die je vertrouwt."
-   ],
-   "availability_status": "preview",
-   "official_docs": [
-    {
-     "label": "Skills over MCP (extensie)",
-     "url": "https://modelcontextprotocol.io/extensions/skills/overview"
-    },
-    {
-     "label": "Tasks (extensie)",
-     "url": "https://modelcontextprotocol.io/extensions/tasks/overview"
-    },
-    {
-     "label": "Elicitation (specificatie)",
-     "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation"
-    },
-    {
-     "label": "Skills van MCP-servers in Claude Code",
-     "url": "https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers"
-    },
-    {
-     "label": "MCP-taken voor serverbouwers",
-     "url": "https://code.claude.com/docs/en/mcp#mcp-tasks-for-server-authors"
-    }
-   ],
-   "topics": [
-    "claude_ai_development",
-    "ai_context_engineering",
-    "ai_agents_rag"
-   ],
-   "groups": [
-    "claude",
-    "ai_context",
-    "agents"
-   ],
-   "relevance_score": 90,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.18,
-    "source": 0.51,
-    "quality": 0.63,
-    "feedback": 0.04,
-    "fit": 0.25,
-    "project": 0.05
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-11-25T03:22:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "MCP-servers leveren nu zelf skills mee aan Claude, en vragen om akkoord",
-   "story": [
-    "Anthropic breidt uit wat een MCP-server met Claude kan. Tot nu toe bood zo'n server vooral tools: acties die Claude mag uitvoeren. Nu kan de server ook skills meeleveren, lange taken op de achtergrond draaien en de gebruiker midden in een actie iets vragen. Het doel is dat Claude een server meer gebruikt als een collega-agent.",
-    "Skills over MCP is de grootste verandering, en staat in publieke bèta. Een server publiceert naast zijn tools ook skills: werkinstructies en vaste werkwijzen, soms op maat van jouw organisatie. Claude leest een skill pas in als de taak erom vraagt, zodat de context klein blijft. De skill wordt bijgewerkt met de server, dus gebruikers hoeven niets apart te installeren. Shopify en HubSpot doen al mee.",
-    "Twee andere onderdelen zijn nu algemeen beschikbaar. Met taken (tasks) draait een server een lange klus op de achtergrond, terwijl Claude doorwerkt en later het resultaat ophaalt. Met elicitation pauzeert een server midden in een aanroep om de gebruiker via een formulier of link iets te vragen. Supabase vraagt zo om akkoord voordat het destructieve SQL uitvoert of een betaald project aanmaakt. Bestanden direct naar een server sturen, buiten het contextvenster om, komt binnenkort.",
-    "Voor Dataflow is dit interessant voor fase 7: je eigen MCP-server naar Databricks kan straks zelf een skill meeleveren met je werkwijze, bijvoorbeeld hoe Claude je dbt-artifacts moet lezen. En elicitation is precies het mechanisme om een agent eerst toestemming te laten vragen voordat hij iets wijzigt. Dat zijn allebei onderdelen van de open MCP-standaard, dus ze werken ook in andere clients die het ondersteunen.",
-    "Let op waar het geldt. Het artikel noemt Claude en Claude Code, voor Pro, Max en Ultra. Team-organisaties moeten skills over MCP eerst laten aanzetten door een beheerder, en voor Enterprise komt het nog. Over de API of andere producten zegt het artikel niets."
-   ],
-   "key_facts": [
-    "Gepubliceerd op 24 november 2026.",
-    "Skills over MCP: publieke bèta in Claude en Claude Code; standaard aan voor Pro, Max en Ultra, voor Team na inschakelen door een beheerder, voor Enterprise 'binnenkort'.",
-    "Tasks en Elicitation: algemeen beschikbaar in Claude en Claude Code voor Pro, Max en Ultra; uitrol naar Team en Enterprise loopt.",
-    "File Uploads (bestanden naar een MCP-server zonder het contextvenster) komt 'binnenkort'.",
-    "Voorbeelden: Shopify en HubSpot (skills), ZoomInfo (tasks), Supabase, Railway en GitHub (elicitation).",
-    "Volgens het artikel: meer dan 700 miljoen SDK-downloads per maand voor MCP en meer dan 10.000 MCP-connectoren voor Claude."
-   ],
-   "terms": [
-    {
-     "term": "MCP-server",
-     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
-    },
-    {
-     "term": "skills",
-     "explanation": "Mappen met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
-    },
-    {
-     "term": "elicitation",
-     "explanation": "Een MCP-functie waarmee een server midden in een actie de gebruiker iets vraagt, via een formulier of link, en daarna verdergaat. Handig voor akkoord vóór een risicovolle stap."
-    },
-    {
-     "term": "contextvenster",
-     "explanation": "De hoeveelheid tekst die een AI-model tegelijk kan 'zien'. Alles wat erin staat kost ruimte en geld."
-    }
-   ],
-   "soort": "aankondiging",
-   "fit": {
-    "score": 0.75,
-    "why": "Skills en MCP in Claude, zoals je duimen voor skills in Unity Catalog en Claude Code-wijzigingen."
-   },
-   "labels": [
-    "agent-skills",
-    "claude-code-mcp-taken",
-    "human-in-the-loop"
-   ],
-   "fb_why": {
-    "by": "similar",
-    "title": "Claude Code kan nu nergens meer schrijven buiten je projectmap",
-    "id": "6df581b9d8ed",
-    "v": 1,
-    "s": 70,
-    "pts": 4
-   },
-   "project_ref": {
-    "fase": 7,
-    "quote": "Voor Dataflow is dit interessant voor fase 7",
-    "why": "In fase 7 bouw je een eigen MCP-server; die kan nu skills meeleveren en om akkoord vragen."
    }
   },
   {
@@ -3318,6 +2958,366 @@
     "fase": 5,
     "quote": "laat dit zien dat ook een Genie-agent later als code in zo'n bundel kan",
     "why": "Je werkt nu aan je eerste bundel; dit toont wat er later nog in kan."
+   }
+  },
+  {
+   "id": "df7c71f16e22",
+   "title": "How we rebuilt LangSmith Chat into a persistent agent",
+   "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+   "source_id": "langchain_blog",
+   "published_at": "2026-12-14T18:19:22Z",
+   "fetched_at": "2026-12-15T20:54:45.492096Z",
+   "summary": "LangChain bouwde zijn chatbot om tot een agent die doorwerkt, ook in Slack. Het team legt uit hoe het evals, toegang via MCP, identiteit per gebruiker en geplande taken regelde.",
+   "personal_relevance": "Handelen met de rechten van de vrager is precies wat je nodig hebt als een AI-assistent straks Gold-tabellen met gevoelige data mag lezen.",
+   "experiment": "Zet in Databricks Free Edition twee gebruikers of groepen op met verschillende rechten op een openbare tabel, en controleer of een MCP-koppeling vanuit Claude Code alleen ziet wat de ingelogde gebruiker mag zien.",
+   "limitations": [
+    "Het artikel bevat geen code; de patronen zijn beschreven, niet als voorbeeld uitgewerkt.",
+    "Het gaat over LangChain's eigen product en infrastructuur (LangSmith, Managed Agents); hoe je dit met andere tools bouwt, staat er niet in.",
+    "Cijfers als de 24.700 weggegooide regels komen van het team zelf."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "How we rebuilt LangSmith Chat into a persistent agent",
+     "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "ai_context_engineering",
+    "ai_evaluation_observability",
+    "veilige_agents"
+   ],
+   "groups": [
+    "agents",
+    "ai_context"
+   ],
+   "relevance_score": 90,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.51,
+    "source": 0.51,
+    "quality": 0.68,
+    "feedback": 0.02,
+    "fit": 0.1,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-16T04:10:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Een agent die altijd handelt als de vrager, en zwijgt als het niet hoeft",
+   "story": [
+    "LangChain bouwde LangSmith Chat om tot een agent die blijft doorwerken. Eerst beantwoordde hij alleen vragen over sporen (traces) van agents. Nu kun je hem doelen geven, zoekt hij zelf problemen en werkt hij ook in Slack. Vishnu Suresh en Tom Nguyen beschrijven hoe ze dat bouwden, met vijf patronen die je kunt hergebruiken.",
+    "Ze begonnen met de tests. Een set van 61 taken komt uit echt gebruik, uit fouten in productie en uit een paar bedachte gevallen. Elke wijziging draait in een afgeschermde omgeving (sandbox) met een vaste momentopname van de data. Een taalmodel en codecontroles beoordelen zowel de uitkomst als de stappen. Elke controle moet eerst bewijzen dat hij een goed antwoord goedkeurt en een geloofwaardig fout antwoord afkeurt.",
+    "Toegang tot tools loopt via een MCP-server. De agent kent zo'n 100 tools, maar zoekt pas een tool op als hij hem nodig heeft. Zo blijven ongeveer 20.000 tokens per aanroep uit de context. Het team kon zo rond de 24.700 regels zelfgeschreven toolcode weggooien.",
+    "Het sterkste idee gaat over identiteit. De agent heeft geen eigen rechten. Hij werkt elke beurt als de persoon die de vraag stelde, met kortlevende OAuth-tokens. In een gedeelde Slack-draad krijgt elke gebruiker een eigen gesprek, zodat niemand data ziet waar hij geen recht op heeft. Vergelijk het met een uitzendkracht die alleen deuren opent met de pas van wie hem op dat moment iets vraagt.",
+    "Voor een data-assistent op je eigen platform is dit een bruikbaar voorbeeld. Werkt de assistent als de vragende gebruiker, dan blijven de rechten in Unity Catalog gewoon gelden, ook voor rijfilters en maskers. Voor Dataflow is dit het patroon voor fase 7: een eigen agent die via een MCP-server read-only en met jouw rechten bij Databricks komt."
+   ],
+   "key_facts": [
+    "Geschreven door Vishnu Suresh en Tom Nguyen van LangChain, 14 december 2026.",
+    "Evalset van 61 taken uit echt gebruik, productiefouten en bedachte gevallen; elke run in een Harbor-sandbox met een vaste LangSmith-momentopname.",
+    "Tools via de LangSmith MCP Server; uitgestelde toolzoektocht houdt ongeveer 100 toolschema's (circa 20.000 tokens per aanroep) buiten elk verzoek; circa 24.700 regels toolcode verwijderd.",
+    "De agent heeft geen eigen toegang: hij werkt als de vrager, met kortlevende OAuth-tokens per werkruimte via Agent Auth, en slaat geen tokens op.",
+    "In Slack krijgt elke gebruiker een eigen gesprek binnen een gedeelde draad; de agent antwoordt alleen via een slack_reply-tool en kan ook bewust zwijgen.",
+    "Vijf patronen: eerst de evalset, beheerde infrastructuur, product via een MCP-server, handel als de gebruiker, alles tracen en een agent bugs laten vinden."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "MCP-server",
+     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    },
+    {
+     "term": "sandbox",
+     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
+    },
+    {
+     "term": "OAuth-tokens",
+     "explanation": "Tijdelijke digitale toegangspasjes waarmee een programma namens jou iets mag doen, zonder dat het je wachtwoord kent."
+    },
+    {
+     "term": "traces",
+     "explanation": "Sporen van wat een AI-agent stap voor stap deed: welke vragen, toolaanroepen en antwoorden. Je gebruikt ze om fouten te zoeken en het systeem te verbeteren."
+    }
+   ],
+   "soort": "praktijk",
+   "fit": {
+    "score": 0.6,
+    "why": "Praktijkverhaal over een data-agent met concrete keuzes, concreter dan het marketingagent-stuk dat je afwees."
+   },
+   "labels": [
+    "data-agent",
+    "agent-tooling",
+    "agent-evals",
+    "least-privilege"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "ai_context_engineering",
+    "pts": 2
+   },
+   "project_ref": {
+    "fase": 7,
+    "quote": "Voor Dataflow is dit het patroon voor fase 7",
+    "why": "Fase 7 is een eigen agent met een MCP-server en read-only toegang; dit artikel laat zien hoe je identiteit en rechten daarbij regelt."
+   }
+  },
+  {
+   "id": "9fa51654bab7",
+   "title": "Business Knowledge Is Still King: Agentic Data Analysis Without a Data Team",
+   "url": "https://www.ssp.sh/blog/business-knowledge-still-king/",
+   "source_id": "simon_spati",
+   "published_at": "2026-11-20T04:40:08Z",
+   "date_note": "Ook verschenen op het MotherDuck-blog op 13 november 2026.",
+   "fetched_at": "2026-11-23T03:13:10.530143Z",
+   "summary": "Simon Späti laat zien hoe iemand zonder datateam met Claude en MCP een hele analyse bouwt, van ophalen tot dashboard. Zijn punt: de agent verlaagt de drempel, maar alleen kennis van het vak vangt de fouten.",
+   "personal_relevance": "Het laat concreet zien waar een data-assistent voor collega's fout kan gaan en waarom controle en definities bij het datateam blijven.",
+   "experiment": "Laat Claude Code met de DuckDB-CLI een openbaar KNMI-bestand verkennen en vraag hem expliciet om controles: hoeveel rijen, hoeveel datums konden niet worden gelezen, welke waarden zijn vreemd. Vergelijk zijn bevindingen met wat je zelf ziet.",
+   "limitations": [
+    "Het stuk verscheen ook op het blog van MotherDuck en laat vooral producten van MotherDuck zien.",
+    "Het voorbeeld is één analyse op openbare data; rechten, persoonsgegevens en beheer op schaal noemt Späti zelf als onopgelost.",
+    "Agents geven per run andere uitkomsten, dus de fouten die hier gevonden werden, worden niet altijd gevonden."
+   ],
+   "availability_status": "onbekend",
+   "official_docs": [
+    {
+     "label": "Artikel op het MotherDuck-blog",
+     "url": "https://motherduck.com/blog/business-knowledge-agentic-data-analysis-without-data-team/"
+    },
+    {
+     "label": "MotherDuck MCP-server instellen",
+     "url": "https://motherduck.com/docs/key-tasks/ai-and-motherduck/mcp-setup/"
+    },
+    {
+     "label": "MotherDuck Dives",
+     "url": "https://motherduck.com/docs/key-tasks/dives/"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "ai_context_engineering",
+    "claude_ai_development",
+    "data_quality_observability"
+   ],
+   "groups": [
+    "agents",
+    "ai_context",
+    "claude",
+    "kwaliteit"
+   ],
+   "relevance_score": 89,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.15,
+    "source": 0.68,
+    "quality": 0.63,
+    "feedback": 0.04,
+    "fit": 0.15,
+    "project": 0.06
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-23T03:23:10Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "Späti: een agent doet de SQL, maar jouw vakkennis bepaalt of het klopt",
+   "story": [
+    "Simon Späti vindt dat agents de drempel voor data-analyse flink verlagen. Iemand met weinig SQL kan volgens hem nu zelf een hele analyse maken, van het ophalen van data tot een gedeeld dashboard. Maar hij zegt er meteen bij: of de cijfers kloppen, hangt nog steeds af van iemand die het vak kent. Dat bewijst hij met een uitgewerkt voorbeeld.",
+    "In dat voorbeeld koppelt hij Claude via een MCP-server aan MotherDuck, een clouddienst rond DuckDB. Hij geeft Claude een vraag en drie openbare bronnen: Zwitserse weerdata, stroomverbruik per kwartier en de grenzen van de kantons. Claude verkent eerst de tabellen met INFORMATION_SCHEMA en een paar voorbeeldrijen, en vraagt de gebruiker wat kolommen betekenen. Daarna bouwt hij een Python-job die de data laadt, een uitleg van wat er is gebouwd en een interactief dashboard.",
+    "Het interessante zit in de controle. Späti verwachtte dat het verbruik vanaf ongeveer 12 graden gaat stijgen. De agent vond rond 13,5 graden en controleerde dat op het jaar ervoor. Bij die controle bleek dat het bestand van 2025 de tijdstippen als tekst bewaarde. Een eerste run las de datums verkeerd en raakte zo 61 procent van de rijen kwijt. De agent repareerde dat en schreef het op. Zonder iemand die vraagt 'klopt dit wel?' was die fout blijven zitten.",
+    "Späti verdeelt het werk van een analist in vijf stappen: data halen, inlezen, vragen stellen, laten zien en automatisch verversen. De eerste vier kan iemand uit het vak volgens hem nu zelf. Het laatste deel, met snelheid, schaal, rechten en beheer, blijft werk voor het datateam. Hij waarschuwt ook voor zware queries op productie, te ruime rechten en toegang tot persoonsgegevens. Agents zijn niet voorspelbaar: een nieuwe run kan andere fouten vinden. Daarom moet er volgens hem altijd een mens aan het stuur zitten.",
+    "Voor jou sluit dit aan bij wat de semantische laag-stukken ook zeggen: de agent is snel, maar de definities en de controle moeten ergens vandaan komen. Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata, zoals je KNMI-metingen."
+   ],
+   "key_facts": [
+    "Späti: agents verlagen de drempel zodat iemand uit het vak met weinig SQL een analyse van begin tot eind kan doen; zijn vakkennis bepaalt nog steeds of de cijfers kloppen.",
+    "Werkwijze in het voorbeeld: Claude via de MotherDuck MCP-server, met openbare data van MeteoSwiss (159 stations), Swissgrid (verbruik per 15 minuten) en een GeoJSON van 26 kantons; Claude bouwt een Flight (geplande Python-job), een Guide en een Dive (dashboard).",
+    "De agent verkent onbekende tabellen met INFORMATION_SCHEMA-queries en voorbeeldrijen en vraagt de gebruiker de betekenis te bevestigen.",
+    "Resultaat: verbruik stijgt in 2026 vanaf ongeveer 13,5 °C (95%-bereik 11,6 tot 15,2) bij station Bern, niet de aangenomen 12 °C; controle op januari–september 2025 gaf 14,2 °C.",
+    "Bij de controle bleek dat het 2025-bestand tijdstippen als tekst opsloeg; een eerste run las de datums verkeerd en verloor 61% van de rijen. De agent herstelde de parser en voegde controles toe.",
+    "Späti: stap 1 tot 4 (halen, inlezen, vragen, delen) kan iemand uit het vak zelf; stap 5 (automatiseren, prestaties, schaal) blijft bij het datateam. Runs zijn niet deterministisch; 'models are best used with a human in the driver's seat'."
+   ],
+   "article_type": "opinie",
+   "author": "Simon Späti, data-engineer en auteur van het vakblog ssp.sh",
+   "showcase": {
+    "caption": "Zo vang je de fout uit het artikel: tel hoeveel tijdstippen in een tekstkolom niet in het verwachte formaat te lezen zijn. Hier raken 2 van de 6 rijen stilletjes kwijt.",
+    "language": "sql",
+    "code": "CREATE TABLE verbruik AS SELECT * FROM (VALUES\n ('01.01.2025 00:15', 1520.4),\n ('01.01.2025 00:30', 1498.1),\n ('2025-01-01 00:45', 1475.9),\n ('13.01.2025 08:00', 1890.2),\n ('2025-01-13 08:15', 1902.7),\n ('13.01.2025 08:30', 1911.0)\n) t(tijdstip_tekst, kwh);\n\nSELECT\n  count(*) AS rijen,\n  count(try_strptime(tijdstip_tekst, '%d.%m.%Y %H:%M')) AS goed_gelezen,\n  count(*) - count(try_strptime(tijdstip_tekst, '%d.%m.%Y %H:%M')) AS kwijt\nFROM verbruik;",
+    "result": {
+     "columns": [
+      "rijen",
+      "goed_gelezen",
+      "kwijt"
+     ],
+     "rows": [
+      [
+       6,
+       4,
+       2
+      ]
+     ]
+    },
+    "note": "Nagebouwd idee in DuckDB-SQL; het artikel toont de code van de agent niet."
+   },
+   "terms": [
+    {
+     "term": "MCP-server",
+     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    },
+    {
+     "term": "MotherDuck",
+     "explanation": "Een clouddienst rond DuckDB: je bewaart en bevraagt daar data met DuckDB-SQL, zonder zelf een server te beheren."
+    },
+    {
+     "term": "INFORMATION_SCHEMA",
+     "explanation": "Een standaardset systeemtabellen in een database die beschrijft welke tabellen en kolommen er zijn. Handig om een onbekende database te verkennen."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.65,
+    "why": "Onderbouwde mening over AI-analisten met een uitgewerkt voorbeeld, zoals je duim bij het Noonan-stuk over de semantische laag."
+   },
+   "labels": [
+    "data-agent",
+    "human-in-the-loop",
+    "duckdb-mcp",
+    "agentic-analyse"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "ai_context_engineering",
+    "pts": 4
+   },
+   "project_ref": {
+    "fase": 6,
+    "quote": "Voor Dataflow is dit een goed voorbeeld voor fase 6: Claude via MCP laten werken op openbare weerdata",
+    "why": "Fase 6 onderzoekt wat Claude met MCP op je eigen openbare data kan; dit stuk doet precies dat."
+   }
+  },
+  {
+   "id": "44f76c8bfa0f",
+   "title": "MCP servers can now ship skills, run tasks, and more with Claude",
+   "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+   "source_id": "claude_blog",
+   "published_at": "2026-11-24T00:00:00Z",
+   "fetched_at": "2026-11-25T03:13:32.238226Z",
+   "summary": "Een MCP-server kan Claude nu skills meegeven (bèta), lange taken op de achtergrond draaien en midden in een actie om toestemming vragen (beide GA).",
+   "personal_relevance": "Je eigen MCP-server kan straks je werkwijze als skill meeleveren, en elicitation is een kant-en-klare manier om acties eerst te laten goedkeuren.",
+   "experiment": "Lees de MCP-extensie voor skills en zet in een klein test-MCP-servertje één skill die uitlegt hoe Claude een openbare dbt-manifest.json moet lezen; kijk in Claude Code of de skill pas laadt als je ernaar vraagt.",
+   "limitations": [
+    "Skills over MCP is nog bèta en voor Enterprise nog niet beschikbaar.",
+    "Het artikel noemt alleen Claude en Claude Code; ondersteuning in de API staat er niet in.",
+    "Een server die skills meelevert bepaalt mee hoe Claude werkt: kies alleen servers die je vertrouwt."
+   ],
+   "availability_status": "preview",
+   "official_docs": [
+    {
+     "label": "Skills over MCP (extensie)",
+     "url": "https://modelcontextprotocol.io/extensions/skills/overview"
+    },
+    {
+     "label": "Tasks (extensie)",
+     "url": "https://modelcontextprotocol.io/extensions/tasks/overview"
+    },
+    {
+     "label": "Elicitation (specificatie)",
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation"
+    },
+    {
+     "label": "Skills van MCP-servers in Claude Code",
+     "url": "https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers"
+    },
+    {
+     "label": "MCP-taken voor serverbouwers",
+     "url": "https://code.claude.com/docs/en/mcp#mcp-tasks-for-server-authors"
+    }
+   ],
+   "topics": [
+    "claude_ai_development",
+    "ai_context_engineering",
+    "ai_agents_rag"
+   ],
+   "groups": [
+    "claude",
+    "ai_context",
+    "agents"
+   ],
+   "relevance_score": 89,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.18,
+    "source": 0.51,
+    "quality": 0.63,
+    "feedback": 0.04,
+    "fit": 0.25,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-11-25T03:22:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "MCP-servers leveren nu zelf skills mee aan Claude, en vragen om akkoord",
+   "story": [
+    "Anthropic breidt uit wat een MCP-server met Claude kan. Tot nu toe bood zo'n server vooral tools: acties die Claude mag uitvoeren. Nu kan de server ook skills meeleveren, lange taken op de achtergrond draaien en de gebruiker midden in een actie iets vragen. Het doel is dat Claude een server meer gebruikt als een collega-agent.",
+    "Skills over MCP is de grootste verandering, en staat in publieke bèta. Een server publiceert naast zijn tools ook skills: werkinstructies en vaste werkwijzen, soms op maat van jouw organisatie. Claude leest een skill pas in als de taak erom vraagt, zodat de context klein blijft. De skill wordt bijgewerkt met de server, dus gebruikers hoeven niets apart te installeren. Shopify en HubSpot doen al mee.",
+    "Twee andere onderdelen zijn nu algemeen beschikbaar. Met taken (tasks) draait een server een lange klus op de achtergrond, terwijl Claude doorwerkt en later het resultaat ophaalt. Met elicitation pauzeert een server midden in een aanroep om de gebruiker via een formulier of link iets te vragen. Supabase vraagt zo om akkoord voordat het destructieve SQL uitvoert of een betaald project aanmaakt. Bestanden direct naar een server sturen, buiten het contextvenster om, komt binnenkort.",
+    "Voor Dataflow is dit interessant voor fase 7: je eigen MCP-server naar Databricks kan straks zelf een skill meeleveren met je werkwijze, bijvoorbeeld hoe Claude je dbt-artifacts moet lezen. En elicitation is precies het mechanisme om een agent eerst toestemming te laten vragen voordat hij iets wijzigt. Dat zijn allebei onderdelen van de open MCP-standaard, dus ze werken ook in andere clients die het ondersteunen.",
+    "Let op waar het geldt. Het artikel noemt Claude en Claude Code, voor Pro, Max en Ultra. Team-organisaties moeten skills over MCP eerst laten aanzetten door een beheerder, en voor Enterprise komt het nog. Over de API of andere producten zegt het artikel niets."
+   ],
+   "key_facts": [
+    "Gepubliceerd op 24 november 2026.",
+    "Skills over MCP: publieke bèta in Claude en Claude Code; standaard aan voor Pro, Max en Ultra, voor Team na inschakelen door een beheerder, voor Enterprise 'binnenkort'.",
+    "Tasks en Elicitation: algemeen beschikbaar in Claude en Claude Code voor Pro, Max en Ultra; uitrol naar Team en Enterprise loopt.",
+    "File Uploads (bestanden naar een MCP-server zonder het contextvenster) komt 'binnenkort'.",
+    "Voorbeelden: Shopify en HubSpot (skills), ZoomInfo (tasks), Supabase, Railway en GitHub (elicitation).",
+    "Volgens het artikel: meer dan 700 miljoen SDK-downloads per maand voor MCP en meer dan 10.000 MCP-connectoren voor Claude."
+   ],
+   "terms": [
+    {
+     "term": "MCP-server",
+     "explanation": "Een programmaatje dat tools aanbiedt via het Model Context Protocol, zodat een AI-assistent daarmee een databron of programma kan gebruiken."
+    },
+    {
+     "term": "skills",
+     "explanation": "Mappen met instructies (en soms scripts) die een AI-assistent pas inleest als een taak erom vraagt, zoals een werkinstructie voor één klus."
+    },
+    {
+     "term": "elicitation",
+     "explanation": "Een MCP-functie waarmee een server midden in een actie de gebruiker iets vraagt, via een formulier of link, en daarna verdergaat. Handig voor akkoord vóór een risicovolle stap."
+    },
+    {
+     "term": "contextvenster",
+     "explanation": "De hoeveelheid tekst die een AI-model tegelijk kan 'zien'. Alles wat erin staat kost ruimte en geld."
+    }
+   ],
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.75,
+    "why": "Skills en MCP in Claude, zoals je duimen voor skills in Unity Catalog en Claude Code-wijzigingen."
+   },
+   "labels": [
+    "agent-skills",
+    "claude-code-mcp-taken",
+    "human-in-the-loop"
+   ],
+   "fb_why": {
+    "by": "similar",
+    "title": "Claude Code kan nu nergens meer schrijven buiten je projectmap",
+    "id": "6df581b9d8ed",
+    "v": 1,
+    "s": 70,
+    "pts": 4
+   },
+   "project_ref": {
+    "fase": 7,
+    "quote": "Voor Dataflow is dit interessant voor fase 7",
+    "why": "In fase 7 bouw je een eigen MCP-server; die kan nu skills meeleveren en om akkoord vragen."
    }
   },
   {
@@ -3617,7 +3617,7 @@
    "relevance_score": 89,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.5,
+    "recency": 0.49,
     "source": 0.8,
     "quality": 0.62,
     "feedback": 0.03,
@@ -4518,7 +4518,7 @@
    "relevance_score": 87,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.74,
+    "recency": 0.73,
     "source": 0.68,
     "quality": 0.55,
     "feedback": 0.01,
@@ -6243,7 +6243,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.18,
+    "recency": 0.17,
     "source": 0.51,
     "quality": 0.67,
     "feedback": -0.02,
@@ -7138,7 +7138,7 @@
    "relevance_score": 78,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.18,
+    "recency": 0.17,
     "source": 0.51,
     "quality": 0.67,
     "feedback": 0.01,
@@ -12182,9 +12182,33 @@
  },
  "trends": [
   {
+   "id": "grenzen-rond-coding-agents",
+   "title": "Agents krijgen vaste controles: grenzen, tests en goedkeuring",
+   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er deny-regels, hooks en een sandbox omheen te zetten; regels horen in de opzet, niet in de prompt. LangChain laat zijn agent werken met de rechten van wie de vraag stelt, en Claude Code kan een MCP-tool blokkeren op één waarde. Nieuw (week 52): met sandbox.filesystem.ask wijs je paden aan die een commando pas mag openen als jij het toestaat.",
+   "topics": [
+    "veilige_agents",
+    "claude_ai_development",
+    "ai_evaluation_observability"
+   ],
+   "article_ids": [
+    "913d75401378",
+    "4bdffd3c0319",
+    "ce49af6e60ca",
+    "85e47d5fa0c8",
+    "df7c71f16e22",
+    "dc48ea67632a"
+   ],
+   "generated_at": "2026-12-28T05:20:00Z",
+   "since": "2026-12-13",
+   "last": "2026-12-27",
+   "week": 1,
+   "prev_week": 4,
+   "status": "speelt"
+  },
+  {
    "id": "context-voor-agents-in-dataplatform",
    "title": "Context voor AI-agents komt in het dataplatform zelf",
-   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities in Unity Catalog, werkwijzen als skill in je eigen catalogus en een ontologie als SNOMED CT als tabellen. dbt Labs zet ook klantgesprekken en tickets als gewone modellen in de DAG, met tests en bronverwijzing. Nieuw: agents buiten Databricks, zoals Claude, kunnen via MCP begrippen opzoeken in Unity Ontology en nieuwe kennis als concept voorstellen, die een mens eerst nakijkt.",
+   "summary": "Steeds meer teams leggen de kennis die een AI-agent nodig heeft vast naast de data: vaste definities in Unity Catalog, werkwijzen als skill in je eigen catalogus en een ontologie als SNOMED CT als tabellen. dbt Labs zet ook klantgesprekken en tickets als gewone modellen in de DAG, met tests en bronverwijzing. Het nieuwste stuk (20 december): agents buiten Databricks, zoals Claude, kunnen via MCP begrippen opzoeken in Unity Ontology en nieuwe kennis als concept voorstellen, die een mens eerst nakijkt.",
    "topics": [
     "ai_context_engineering",
     "ai_on_data_platform",
@@ -12196,34 +12220,10 @@
     "ce49af6e60ca",
     "038fb1c26b17",
     "424fb6d4e281",
-    "707a85863df8",
-    "eb5623fa2d99"
+    "707a85863df8"
    ],
-   "generated_at": "2026-12-27T05:20:00Z",
-   "since": "2026-12-07",
-   "last": "2026-12-20",
-   "week": 0,
-   "prev_week": 4,
-   "status": "zakt af"
-  },
-  {
-   "id": "grenzen-rond-coding-agents",
-   "title": "Agents krijgen vaste controles: grenzen, tests en goedkeuring",
-   "summary": "Anthropic raadt aan een coding agent niet alleen op zijn oordeel te vertrouwen, maar er Deny-regels, hooks en een sandbox omheen te zetten; de best practices voor Claude Code zetten regels in de opzet in plaats van in de prompt. LangChain test elke wijziging aan zijn LangSmith-agent eerst in een sandbox en laat de agent werken met de rechten van wie de vraag stelt. Nieuw: in Claude Code kun je een MCP-tool blokkeren op één waarde, bijvoorbeeld een pull request naar bepaalde repositories, en een toegestaan commando als rm geldt niet meer vanzelf als xargs het uitvoert.",
-   "topics": [
-    "veilige_agents",
-    "claude_ai_development",
-    "ai_evaluation_observability"
-   ],
-   "article_ids": [
-    "4bdffd3c0319",
-    "ce49af6e60ca",
-    "85e47d5fa0c8",
-    "df7c71f16e22",
-    "dc48ea67632a"
-   ],
-   "generated_at": "2026-12-27T05:20:00Z",
-   "since": "2026-12-13",
+   "generated_at": "2026-12-28T05:20:00Z",
+   "since": "2026-12-10",
    "last": "2026-12-20",
    "week": 0,
    "prev_week": 4,
@@ -12243,7 +12243,7 @@
     "c69f8967bc35",
     "fc0437947a9c"
    ],
-   "generated_at": "2026-12-27T05:20:00Z",
+   "generated_at": "2026-12-28T05:20:00Z",
    "since": "2026-12-09",
    "last": "2026-12-16",
    "week": 0,
@@ -16778,6 +16778,17 @@
  "runs": {
   "date": "2026-12-28",
   "tasks": {
+   "verdiepen": {
+    "status": "ok",
+    "summary": "Geen verdieping (T koos niets), 5 nieuwe keuzes klaargezet en een inspiratiekaart met 4 ideeën gemaakt.",
+    "finished_at": "2026-12-28T04:15:06Z",
+    "problems": [],
+    "counts": {
+     "verdiepingen": 0,
+     "keuzes": 5,
+     "inspiratie": 1
+    }
+   },
    "uitleggen": {
     "status": "ok",
     "summary": "2 artikelen vol uitgelegd (1 met voorbeeld, 2 via WebSearch geopend), 2 overgeslagen zonder openen; vers ophalen was nodig en lukte.",
@@ -16792,17 +16803,6 @@
      "met_voorbeeld": 1,
      "via_websearch": 2,
      "overgeslagen_zonder_openen": 2
-    }
-   },
-   "verdiepen": {
-    "status": "ok",
-    "summary": "Geen verdieping (T koos niets), 5 nieuwe keuzes klaargezet en een inspiratiekaart met 4 ideeën gemaakt.",
-    "finished_at": "2026-12-28T04:15:06Z",
-    "problems": [],
-    "counts": {
-     "verdiepingen": 0,
-     "keuzes": 5,
-     "inspiratie": 1
     }
    }
   }
