@@ -1,0 +1,83 @@
+{
+ "format_version": 2,
+ "article_id": "913d75401378",
+ "url": "https://github.com/anthropics/claude-code/releases?week=2026-W52",
+ "headline": "Claude Code stapt over op Opus 5.6 en Sonnet 5.6, met effort op medium",
+ "summary": "Versie 2.1.354 maakt Opus 5.6 en Sonnet 5.6 de standaard, zet effort voor die modellen terug op medium en laat Claude Code bestanden uitwisselen met connectoren.",
+ "story": [
+  "De grootste verandering van week 52 zit in versie 2.1.354 van 21 december. Claude Code gebruikt nu Opus 5.6 en Sonnet 5.6 als standaardmodellen op de meeste abonnementen en platforms. Beide hebben een contextvenster van 1 miljoen tokens. Opus 5.6 kost 4 dollar per miljoen invoertokens en 20 dollar per miljoen uitvoertokens, Sonnet 5.6 de helft. Had je Opus 5.5 of Sonnet 5.5 in je account gekozen, dan schuift die keuze mee naar 5.6. Terug kan met /model claude-opus-5-5.",
+  "Let op je instellingen. Voor de nieuwe modellen begint effort op medium. Een effort-niveau of auto-compact-venster dat je voor 5.5 had opgeslagen, gaat niet mee. Je zet het opnieuw met /effort of /autocompact. Effort wisselen kan nu ook snel met Shift en de pijltjestoetsen. Op Enterprise staan de 5.6-modellen eerst uit, tot een beheerder ze aanzet.",
+  "Nieuw is ook dat Claude Code bestanden kan uitwisselen met connectoren die dat ondersteunen. Het stuurt een lokaal bestand naar zo'n connector, en vraagt eerst toestemming bij de eerste keer. Bestanden die een connector aanbiedt, slaat het op in een map connector-downloads. Dat werkt in de terminal, VS Code en de desktop-app, maar niet met -p. Op Team en Enterprise moet een eigenaar File transfers aanzetten.",
+  "Voor wie hooks en een sandbox gebruikt zijn er kleinere wijzigingen. Met sandbox.filesystem.ask wijs je paden aan die een commando pas mag openen als jij het toestaat. mcp_tool-hooks proberen het nu opnieuw als hun server herstart, dus ze kunnen twee keer draaien. Verder waarschuwt Claude Code bij het starten als het geheugenbestand MEMORY.md groter is dan 200 regels of 25 KB, want dan wordt het niet helemaal geladen. De andere releases van de week waren bugfixes."
+ ],
+ "key_facts": [
+  "v2.1.354 (21 december 2026): Claude Opus 5.6 (claude-opus-5-6) en Sonnet 5.6 (claude-sonnet-5-6) zijn de standaard op de meeste abonnementen en providers; 1M context; $4/$20 en $2/$10 per miljoen tokens.",
+  "v2.1.354: opgeslagen keuzes voor Opus 5.5 en Sonnet 5.5 schuiven naar 5.6; terug met /model claude-opus-5-5. Op Enterprise staan de 5.6-modellen eerst uit tot een beheerder ze aanzet.",
+  "v2.1.354: effort begint op medium bij Opus 5.6 en Sonnet 5.6; opgeslagen effort en auto-compact-venster voor 5.5 gaan niet mee (opnieuw zetten met /effort of /autocompact); Shift+pijl omhoog/omlaag zet effort.",
+  "v2.1.354: lokale bestanden naar connectoren sturen en bestanden van connectoren opslaan in connector-downloads onder ~/.claude/projects (terminal, VS Code, desktop-app; niet -p); op Team en Enterprise moet een eigenaar File transfers aanzetten.",
+  "v2.1.354: nieuw sandbox.filesystem.ask; mcp_tool-hooks proberen opnieuw en kunnen twee keer draaien (\"onFailure\": \"block\" om te blokkeren); waarschuwing als MEMORY.md boven 200 regels of 25 KB komt.",
+  "v2.1.355 tot en met v2.1.357 (22 en 23 december): bugfixes; v2.1.358 (24 december): betere controle van rm in auto mode op Windows."
+ ],
+ "personal_relevance": "Als je Claude Code voor dbt-werk gebruikt, draai je nu op een ander model met een andere effort-stand; dat kan merkbaar anders werken dan vorige week.",
+ "experiment": "Laat Claude Code dezelfde kleine dbt-taak op een openbaar voorbeeldproject twee keer doen, met effort medium en high op Opus 5.6, en vergelijk resultaat en tokengebruik in /usage.",
+ "limitations": [
+  "De release notes zeggen niets over hoe goed Opus 5.6 is ten opzichte van 5.5; dat moet je zelf merken.",
+  "Op Amazon Bedrock, Google Cloud en via gateways gelden afwijkende regels voor welk model standaard is."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Claude Code changelog",
+   "url": "https://code.claude.com/docs/en/changelog"
+  }
+ ],
+ "topics": [
+  "claude_ai_development",
+  "ai_context_engineering"
+ ],
+ "quality": {
+  "depth": 0.55,
+  "practicality": 0.7,
+  "novelty": 0.65
+ },
+ "development_key": "claude-code-weekoverzicht-2026-w52",
+ "date_note": "Releases v2.1.354 tot en met v2.1.358, 21 tot en met 24 december 2026.",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "release",
+ "fit": {
+  "score": 0.65,
+  "why": "Lijkt op je duim bij Claude Fable 5.2: nieuws over welk Claude-model je gebruikt."
+ },
+ "labels": [
+  "claude-modellen",
+  "claude-effort",
+  "claude-code-hooks"
+ ],
+ "project_ref": null,
+ "terms": [
+  {
+   "term": "contextvenster",
+   "explanation": "De hoeveelheid tekst die een taalmodel in één keer kan meenemen. Wat er niet in past, ziet het model niet."
+  },
+  {
+   "term": "effort",
+   "explanation": "Een instelling die bepaalt hoe lang en grondig het model nadenkt: meer effort geeft vaak betere antwoorden, maar kost meer tokens en tijd."
+  },
+  {
+   "term": "connectoren",
+   "explanation": "Koppelingen waarmee Claude bij een andere app of dienst kan, zoals een opslagdienst of een projecttool."
+  },
+  {
+   "term": "sandbox",
+   "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
+  },
+  {
+   "term": "hooks",
+   "explanation": "Stukjes code die automatisch draaien op een vast moment, bijvoorbeeld voor of na een stap van een AI-assistent."
+  }
+ ],
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-28T03:31:16Z",
+ "prompt_version": "taak-v2"
+}

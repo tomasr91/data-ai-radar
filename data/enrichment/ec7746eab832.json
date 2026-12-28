@@ -1,0 +1,109 @@
+{
+ "format_version": 2,
+ "article_id": "ec7746eab832",
+ "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes?week=2026-W52",
+ "headline": "AI-functies in batch zijn algemeen beschikbaar, met een naamswijziging",
+ "summary": "In week 52 wordt de asynchrone API voor AI Functions algemeen beschikbaar, ook voor ai_decide. Vanaf 31 januari 2027 heet het invoerveld anders, en per 1 februari gelden regels voor wie e-mailmeldingen krijgt.",
+ "story": [
+  "Eerst twee dingen waar je zelf op moet letten. Stuur je batches naar de asynchrone API van AI Functions, dan moet je vóór 31 januari 2027 een veldnaam aanpassen. In elke regel van je JSONL-invoer heet het veld text (bij ai_classify en ai_extract) of path (bij ai_parse_document) dan content, net als het argument in SQL. Daarnaast gaan per 1 februari 2027 regels gelden voor wie e-mailmeldingen van jobs, pipelines en alerts mag krijgen. Vanaf 4 januari zie je die lijsten in de accountconsole, ook als de preview uit staat; Databricks vraagt je ze vóór die tijd na te lopen.",
+  "Die asynchrone API zelf is nu algemeen beschikbaar (GA) en ondersteunt ook ai_decide. Asynchroon betekent dat je een opdracht afgeeft en niet wacht tot hij klaar is. Je zet een JSONL-bestand met tot 50.000 verzoeken in een volume, start een batch en vraagt later de status op. De uitkomst komt als bestand terug in een volume, per regel een antwoord of een foutmelding. Zo kan een extern programma of een orkestratietool grote hoeveelheden tekst laten indelen of samenvatten, zonder een SQL-warehouse open te houden.",
+  "Voor governance is er een handige bèta. De scans van Data Classification, die gevoelige data in Unity Catalog opsporen en taggen, kun je nu laten overslaan. Je zet de systeemtag system.data_classification_scan_strategy op skip, op een kolom, tabel, schema of catalogus. Zet je hem op een schema, dan worden alle tabellen daarin overgeslagen. Dat is nuttig voor ruwe tabellen in Bronze, die je niet elke keer opnieuw wilt laten scannen. Wat al gevonden was, blijft wel staan.",
+  "Voor ingestion is er nog nieuws. Persistente streams voor Zerobus Ingest zijn in bèta. Ze verwerken elk bericht precies één keer (exactly-once) en laten je client na een storing verdergaan waar hij was. Verder kunnen Model Serving-endpoints hun gezondheidscijfers, zoals aantal verzoeken en wachttijd, rechtstreeks naar Datadog of New Relic sturen. De sleutel daarvoor bewaar je in een Unity Catalog-verbinding."
+ ],
+ "key_facts": [
+  "Actie: vanaf 31 januari 2027 accepteert de AI Functions Asynchronous API geen row key text meer voor ai_classify en ai_extract, en geen path meer voor ai_parse_document; hernoem naar content in de body van elke JSONL-regel. Batches van ai_parse_document op een volumemap hoeven niets te veranderen.",
+  "Actie: notification recipient controls (bèta sinds 21 december 2026) worden op 1 februari 2027 GA en gelden dan voor elk account; vanaf 4 januari 2027 staan 'Allowed email domains' en 'Email recipients' op het tabblad Notifications van de accountconsole, ook met de preview uit.",
+  "GA (22 december 2026): AI Functions Asynchronous API, nu ook voor ai_decide; ondersteunde functies ai_classify, ai_decide, ai_extract en ai_parse_document; tot 50.000 verzoeken en 200 MiB per batch; invoer en uitvoer als JSONL in een Unity Catalog-volume.",
+  "Bèta (21 december 2026): Data Classification-scans slaan tabellen en kolommen over met de systeemtag system.data_classification_scan_strategy = skip, te zetten op kolom, tabel, schema of catalogus; bestaande detecties blijven staan.",
+  "Bèta (23 december 2026): persistent streams voor Zerobus Ingest in Lakeflow Connect, met exactly-once semantiek en hervatten na een storing.",
+  "21 december 2026: Model Serving-endpoints sturen metrics zoals aantallen verzoeken en latency naar Datadog of New Relic; de sleutel staat in een Unity Catalog connection. 22 december: RestrictWorkspaceAdmins kan op accountniveau voor alle werkruimten."
+ ],
+ "personal_relevance": "Gebruik je AI-functies in batch of e-mailmeldingen van jobs, dan moet je vóór eind januari iets controleren; de skip-tag helpt je Bronze buiten classificatiescans te houden.",
+ "experiment": "Maak in een testschema een kleine verzonnen tabel, zet de skip-tag op één kolom en kijk na de volgende scan in Data Classification dat die kolom niet meer wordt meegenomen.",
+ "limitations": [
+  "De release notes zeggen niet wat er na 1 februari gebeurt met meldingen aan adressen die niet op de lijst staan; lees dat na in de documentatie voordat je het aanzet.",
+  "Data Classification, Zerobus-streams en de meldingsregels zijn nog bèta; gedrag kan veranderen.",
+  "De Oracle CDC-connector (GA), nieuwe connectoren en kleine Lakewatch- en regio-meldingen van deze week zijn hier weggelaten."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Release notes december 2026",
+   "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
+  },
+  {
+   "label": "Wat komt eraan (what's coming)",
+   "url": "https://docs.databricks.com/gcp/pt/release-notes/whats-coming"
+  },
+  {
+   "label": "AI Functions Batch API",
+   "url": "https://docs.databricks.com/api/ai-functions/v1/batch"
+  },
+  {
+   "label": "Data Classification: scans overslaan",
+   "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-classification#skip-scanning"
+  },
+  {
+   "label": "Zerobus Ingest persistent streams",
+   "url": "https://docs.databricks.com/aws/en/ingestion/zerobus-persistent-streams"
+  }
+ ],
+ "topics": [
+  "ai_on_data_platform",
+  "data_governance_privacy",
+  "databricks_data_engineering",
+  "data_ingestion"
+ ],
+ "quality": {
+  "depth": 0.6,
+  "practicality": 0.7,
+  "novelty": 0.55
+ },
+ "development_key": "azure-databricks-week-52-2026",
+ "date_note": "Release notes van 21 tot en met 27 december 2026.",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "release",
+ "fit": {
+  "score": 0.7,
+  "why": "Weekoverzicht met een actiepunt voor AI-functies, zoals je duim bij het overzicht over AI-functies in SQL."
+ },
+ "labels": [
+  "databricks-weekoverzicht",
+  "ai-functies-in-sql",
+  "ai-documentextractie",
+  "zerobus-ingest"
+ ],
+ "project_ref": null,
+ "showcase": {
+  "caption": "Zo houd je een tabel, een heel schema of één kolom buiten de classificatiescans, en zo zet je een tabel weer aan.",
+  "language": "sql",
+  "code": "-- Eén tabel overslaan\nALTER TABLE main.sales.raw_events SET TAGS ('system.data_classification_scan_strategy' = 'skip');\n\n-- Alle tabellen in een schema overslaan\nALTER SCHEMA main.sales SET TAGS ('system.data_classification_scan_strategy' = 'skip');\n\n-- Eén kolom overslaan\nALTER TABLE main.sales.customers ALTER COLUMN notes SET TAGS ('system.data_classification_scan_strategy' = 'skip');\n\n-- Weer laten scannen\nALTER TABLE main.sales.raw_events UNSET TAGS ('system.data_classification_scan_strategy');",
+  "note": "Deze notatie komt uit de Databricks-documentatie. Alleen de waarde 'skip' in kleine letters mag; je hebt ASSIGN op de governed tag nodig, standaard alleen voor account admins. Een tabel onder een overgeslagen schema kan zichzelf niet weer aanzetten."
+ },
+ "terms": [
+  {
+   "term": "asynchrone API",
+   "explanation": "Een API waar je een opdracht afgeeft zonder te wachten tot hij klaar is. Later vraag je de status op en haal je de uitkomst op."
+  },
+  {
+   "term": "JSONL",
+   "explanation": "Een tekstbestand met op elke regel één los JSON-object. Handig voor grote lijsten verzoeken die je regel voor regel verwerkt."
+  },
+  {
+   "term": "Data Classification",
+   "explanation": "Een functie in Unity Catalog die tabellen met hulp van een taalmodel scant op gevoelige gegevens en die kolommen automatisch een tag geeft."
+  },
+  {
+   "term": "Zerobus Ingest",
+   "explanation": "Een dienst van Databricks die veel kleine berichten snel aanneemt en direct in Unity Catalog-tabellen schrijft."
+  },
+  {
+   "term": "exactly-once",
+   "explanation": "Een garantie dat elk bericht precies één keer wordt verwerkt: niet kwijt na een storing, en ook niet dubbel."
+  }
+ ],
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2026-12-28T03:31:16Z",
+ "prompt_version": "taak-v2"
+}
