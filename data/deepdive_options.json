@@ -1,64 +1,63 @@
 {
   "format_version": 1,
-  "generated_at": "2026-12-29T04:14:30Z",
+  "generated_at": "2026-12-30T04:13:51Z",
   "options": [
     {
-      "id": "zoeken-op-betekenis-in-sql",
-      "title": "Zoeken op betekenis in SQL: NEAREST BY en een vectorindex op je Delta-tabel",
-      "question": "Hoe werkt zoeken op betekenis met NEAREST BY in gewone SQL, wanneer kies je EXACT of APPROX, en wat betekent dat voor embeddings in je Silver- en Gold-laag?",
-      "why": "Databricks bracht op 7 december Vector Optimization in bèta uit: je embeddings blijven in een gewone tabel, met dezelfde rechten en herkomst als de rest van je data.",
+      "id": "sandbox-rond-claude-code",
+      "title": "Een sandbox rond Claude Code: welke paden en commando's scherm je af?",
+      "question": "Hoe zet je met deny-regels, hooks en de sandbox vaste grenzen om Claude Code heen, en welke grenzen zijn zinvol bij een dbt- en Databricks-project?",
+      "why": "Trend 'Agents krijgen vaste controles': Anthropic zegt dat regels in de opzet horen en niet in de prompt, en in week 52 kwam sandbox.filesystem.ask erbij.",
       "topics": [
-        "ai_on_data_platform",
-        "sql_spark_sql",
-        "ai_agents_rag"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "metric-views-combineren-in-query",
-      "title": "Metric views combineren in je query, zonder dubbel tellen",
-      "question": "Wat is de chasm trap, hoe voorkomen query-time joins dat sommen verdubbelen, en wanneer kies je een vaste join, een relatie of een join in de query?",
-      "why": "Past bij de trend dat het semantische model de basis wordt voor AI-vragen: volgens Databricks (3 december, Beta) zijn kleine metric views per feit met relaties ertussen genoeg, in plaats van één groot model.",
-      "topics": [
-        "data_architecture_modeling",
-        "databricks_data_engineering",
-        "powerbi_semantic_models"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "unity-ontology-voor-agents",
-      "title": "Unity Ontology: agents je bedrijfsbegrippen laten opzoeken en aanvullen",
-      "question": "Hoe leg je begrippen vast in Unity Ontology, hoe haalt een agent ze via MCP op, en hoe houdt een mens grip op wat de agent zelf voorstelt?",
-      "why": "Past bij de trend dat context voor AI-agents in het dataplatform zelf komt: sinds 20 december kunnen ook agents buiten Databricks, zoals Claude, begrippen opzoeken en concepten voorstellen die een mens eerst nakijkt; eerder aangeboden en nog niet geschreven.",
-      "topics": [
-        "ai_context_engineering",
-        "ai_on_data_platform",
-        "metadata_lineage_catalogs"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "effort-kiezen-in-claude-code",
-      "title": "Effort in Claude Code: wanneer is medium genoeg en wanneer loont hoger?",
-      "question": "Wat verandert het effort-niveau aan hoe Claude werkt en wat het kost, en hoe kies je per soort taak (een dbt-model schrijven, code nakijken, iets uitzoeken) het juiste niveau?",
-      "why": "Sinds versie 2.1.354 (21 december) start effort voor Opus 5.6 en Sonnet 5.6 op medium, en een eerder opgeslagen niveau gaat niet mee.",
-      "topics": [
+        "veilige_agents",
         "claude_ai_development"
       ],
       "area": "claude"
     },
     {
-      "id": "lakebase-en-ltap-basis",
-      "title": "Lakebase en LTAP: wat als je app-database en lakehouse één worden?",
-      "question": "Wat is LTAP, hoe komt data uit Lakebase vanzelf als Delta-tabel beschikbaar, en wat verandert er daardoor wel en niet aan ingestion en datamodellering?",
-      "why": "Ashley Warren (Advancing Analytics, 7 december) stelt dat LTAP het kopiëren tussen systemen weghaalt, maar niet het werk om begrippen vast te leggen; ingestion is voor jou nog beginnersniveau, dus dit begint bij de basis.",
+      "id": "kolom-lineage-impactanalyse",
+      "title": "Kolom-lineage: vooraf zien wat breekt, en een agent dat laten nagaan",
+      "question": "Hoe zie je met lineage in Unity Catalog en dbt vooraf welke modellen en rapporten breken als je een kolom wijzigt, en hoe geef je die lineage als context aan een AI-agent?",
+      "why": "Steeds meer agentcontext komt in het dataplatform zelf te staan (trend van deze maand), en lineage is daar een stuk van dat je al hebt.",
       "topics": [
-        "data_ingestion",
-        "data_architecture_modeling",
-        "databricks_data_engineering"
+        "metadata_lineage_catalogs",
+        "ai_context_engineering"
+      ],
+      "area": "context_agents"
+    },
+    {
+      "id": "model-kiezen-met-eigen-testset",
+      "title": "Benchmark of eigen test: een model kiezen voor AI op je eigen data",
+      "question": "Waarom zegt een benchmarkscore weinig over hoe een model het doet op jouw tabellen, en hoe maak je een kleine eigen testset om een model te kiezen voor bijvoorbeeld een AI-functie op Gold-data?",
+      "why": "Husain liet deze maand zien hoe benchmarkscores misleiden, terwijl er net nieuwe Claude-modellen uitkwamen en AI-functies in batch algemeen beschikbaar werden.",
+      "topics": [
+        "ai_on_data_platform",
+        "ai_evaluation_observability"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "datacontracten",
+      "title": "Datacontracten tussen bron en model: afspraken die je kunt testen",
+      "question": "Wat zijn datacontracten, welk probleem lossen ze op, en hoe verschillen ze van dbt model contracts en tests?",
+      "why": "Uit de ideeënlijst en nog nooit aangeboden; past bij betrouwbare Silver- en Gold-data als invoer voor AI.",
+      "topics": [
+        "data_quality_observability",
+        "dbt_analytics_engineering",
+        "data_architecture_modeling"
       ],
       "area": "data_engineering"
+    },
+    {
+      "id": "open-tabelformaten",
+      "title": "Delta, Iceberg en het open lakehouse: waarom de catalogus het verschil maakt",
+      "question": "Wat is het verschil tussen Delta en Iceberg, en waarom telt de catalogus steeds meer dan het tabelformaat?",
+      "why": "Uit de ideeënlijst: open formaten bepalen of andere tools (zoals Fabric of een agent buiten Databricks) bij je Unity Catalog-tabellen kunnen.",
+      "topics": [
+        "open_source_tools",
+        "data_architecture_modeling",
+        "metadata_lineage_catalogs"
+      ],
+      "area": "new_tech"
     }
   ],
   "history": [
@@ -213,65 +212,6 @@
         "data_governance_privacy"
       ],
       "area": "context_agents"
-    },
-    {
-      "id": "agent-harnas-opruimen",
-      "title": "Je agent-harnas opruimen: welke instructies nieuwe modellen afremmen",
-      "question": "Wat is een harness rond een model, welke oude trucs in instructies en tools kosten bij nieuwe Claude-modellen vooral geld, en hoe toets je wat je kunt weghalen?",
-      "why": "Lance Martin van Anthropic beschreef op 8 december hoe extra controles in een harness Claude duurder maken zonder betere antwoorden.",
-      "topics": [
-        "claude_ai_development",
-        "ai_context_engineering"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "toegang-op-attributen",
-      "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
-      "question": "Hoe regel je toegang tot gevoelige kolommen op basis van classificatie in plaats van per tabel?",
-      "why": "Staat op je ideeënlijst en wordt belangrijker nu agents en Genie zelf je tabellen en documenten doorzoeken; eerder aangeboden en nog niet geschreven.",
-      "topics": [
-        "data_governance_privacy",
-        "metadata_lineage_catalogs",
-        "ai_in_healthcare"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "dbt-state-alleen-bouwen-wat-veranderd-is",
-      "title": "dbt State: alleen opnieuw bouwen wat echt veranderd is",
-      "question": "Hoe bepaalt dbt State welke modellen het kan overslaan of klonen, en hoe voer je dat stap voor stap in als je dbt vanuit een Databricks-job draait?",
-      "why": "Je gaf de checklist van Joel Labes over dbt State een duim omhoog als praktisch, en het past bij de eerste DAB-job in fase 5 van Dataflow.",
-      "topics": [
-        "dbt_analytics_engineering",
-        "cicd_data_deployment",
-        "databricks_data_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "metric-views-koppelen-voor-agents",
-      "title": "Kleine metric views met relaties: een agent schrijft zelf de juiste join",
-      "question": "Hoe voorkomen query-time joins en relaties tussen metric views dubbeltellingen, en wanneer kies je dat in plaats van één groot semantisch model?",
-      "why": "Past bij de trend dat het semantische model de basis wordt voor AI-vragen: Databricks maakt metric views koppelbaar (Beta) en publiceren naar Power BI is sinds 8 december GA.",
-      "topics": [
-        "ai_on_data_platform",
-        "powerbi_semantic_models",
-        "data_architecture_modeling"
-      ],
-      "area": "ai_op_data"
-    },
-    {
-      "id": "agent-laat-eigen-werk-controleren",
-      "title": "Een coding agent zijn eigen werk laten controleren, ook bij dbt",
-      "question": "Welke soorten controles (end-to-end, property en differential tests, een verify-skill) laten een agent zelf zijn werk nakijken, en hoe vertaal je dat naar een dbt-project?",
-      "why": "Het Claude Code-team laat Claude ongeveer 90% van de code schrijven dankzij vaste controles, en dat sluit aan bij de trend dat agents vaste grenzen, tests en goedkeuring krijgen.",
-      "topics": [
-        "claude_ai_development",
-        "ai_evaluation_observability",
-        "dbt_analytics_engineering"
-      ],
-      "area": "claude"
     },
     {
       "id": "documenten-laten-redeneren",
@@ -761,6 +701,64 @@
         "ai_context_engineering"
       ],
       "area": "ai_op_data"
+    },
+    {
+      "id": "zoeken-op-betekenis-in-sql",
+      "title": "Zoeken op betekenis in SQL: NEAREST BY en een vectorindex op je Delta-tabel",
+      "question": "Hoe werkt zoeken op betekenis met NEAREST BY in gewone SQL, wanneer kies je EXACT of APPROX, en wat betekent dat voor embeddings in je Silver- en Gold-laag?",
+      "why": "Databricks bracht op 7 december Vector Optimization in bèta uit: je embeddings blijven in een gewone tabel, met dezelfde rechten en herkomst als de rest van je data.",
+      "topics": [
+        "ai_on_data_platform",
+        "sql_spark_sql",
+        "ai_agents_rag"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "metric-views-combineren-in-query",
+      "title": "Metric views combineren in je query, zonder dubbel tellen",
+      "question": "Wat is de chasm trap, hoe voorkomen query-time joins dat sommen verdubbelen, en wanneer kies je een vaste join, een relatie of een join in de query?",
+      "why": "Past bij de trend dat het semantische model de basis wordt voor AI-vragen: volgens Databricks (3 december, Beta) zijn kleine metric views per feit met relaties ertussen genoeg, in plaats van één groot model.",
+      "topics": [
+        "data_architecture_modeling",
+        "databricks_data_engineering",
+        "powerbi_semantic_models"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "unity-ontology-voor-agents",
+      "title": "Unity Ontology: agents je bedrijfsbegrippen laten opzoeken en aanvullen",
+      "question": "Hoe leg je begrippen vast in Unity Ontology, hoe haalt een agent ze via MCP op, en hoe houdt een mens grip op wat de agent zelf voorstelt?",
+      "why": "Past bij de trend dat context voor AI-agents in het dataplatform zelf komt: sinds 20 december kunnen ook agents buiten Databricks, zoals Claude, begrippen opzoeken en concepten voorstellen die een mens eerst nakijkt; eerder aangeboden en nog niet geschreven.",
+      "topics": [
+        "ai_context_engineering",
+        "ai_on_data_platform",
+        "metadata_lineage_catalogs"
+      ],
+      "area": "context_agents"
+    },
+    {
+      "id": "effort-kiezen-in-claude-code",
+      "title": "Effort in Claude Code: wanneer is medium genoeg en wanneer loont hoger?",
+      "question": "Wat verandert het effort-niveau aan hoe Claude werkt en wat het kost, en hoe kies je per soort taak (een dbt-model schrijven, code nakijken, iets uitzoeken) het juiste niveau?",
+      "why": "Sinds versie 2.1.354 (21 december) start effort voor Opus 5.6 en Sonnet 5.6 op medium, en een eerder opgeslagen niveau gaat niet mee.",
+      "topics": [
+        "claude_ai_development"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "lakebase-en-ltap-basis",
+      "title": "Lakebase en LTAP: wat als je app-database en lakehouse één worden?",
+      "question": "Wat is LTAP, hoe komt data uit Lakebase vanzelf als Delta-tabel beschikbaar, en wat verandert er daardoor wel en niet aan ingestion en datamodellering?",
+      "why": "Ashley Warren (Advancing Analytics, 7 december) stelt dat LTAP het kopiëren tussen systemen weghaalt, maar niet het werk om begrippen vast te leggen; ingestion is voor jou nog beginnersniveau, dus dit begint bij de basis.",
+      "topics": [
+        "data_ingestion",
+        "data_architecture_modeling",
+        "databricks_data_engineering"
+      ],
+      "area": "data_engineering"
     }
   ]
 }
