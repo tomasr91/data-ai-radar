@@ -1,0 +1,63 @@
+{
+  "format_version": 2,
+  "article_id": "3cdffb2d679f",
+  "url": "https://www.databricks.com/blog/deconstructing-lakebase",
+  "headline": "Zo werkt Lakebase vanbinnen: Postgres met opslag in het lake",
+  "summary": "Een Databricks-engineer legt uit hoe Lakebase rekenkracht en opslag van Postgres scheidt. Daardoor zijn branches, replica's en schalen naar nul goedkoop, en laad je lakehouse-data in minuten in plaats van uren.",
+  "story": [
+    "Databricks-engineer David Wein beschrijft in een technisch blog, gebaseerd op zijn talk op PGConf.EU 2026, hoe Lakebase vanbinnen werkt. Lakebase is de beheerde Postgres-database van Databricks. Het stuk gaat niet over een nieuwe functie, maar over de architectuur, met cijfers uit benchmarks.",
+    "De kern: Postgres-rekenkracht en opslag zijn van elkaar losgemaakt, op basis van de architectuur van Neon. Elke wijziging gaat als logregel (WAL) naar zogenoemde Safekeepers in drie beschikbaarheidszones. Een transactie is pas bevestigd als Safekeepers in minstens twee zones hem hebben ontvangen. Pageservers spelen die log af tot databasepagina's en zetten die als bestanden in objectopslag zoals S3. Omdat de opslag gedeeld is, kost een extra leeskopie (read replica) alleen rekenkracht en geen extra opslag. Een branch is een kopie die alleen wijzigingen apart bewaart (copy-on-write), dus hij is direct klaar en deelt de historie met het origineel.",
+    "Een tweede deel gaat over geheugen. Postgres legt bij het opstarten vast hoeveel geheugen het als buffer gebruikt; meer of minder kan alleen na een herstart. Dat past slecht bij automatisch schalen. Databricks werkt daarom met de Postgres-gemeenschap aan buffers die tijdens het draaien kunnen groeien en krimpen. Die patches zijn ingediend en gericht op PostgreSQL 20; het is dus nog geen functie die je kunt gebruiken.",
+    "Het derde deel is voor jou het interessantst: data tussen lakehouse en Postgres zonder pipelines (LTAP). Bij synced tables bouwt Spark de Postgres-pagina's zelf en hangt ze via objectopslag aan de database, in plaats van rij voor rij in te voegen. Een interne test van 1 TB ging zo van 8 uur naar 4 minuten. Andersom leest Lakehouse//RT live Postgres-pagina's direct uit de opslag voor analyse. Wil je een Gold-tabel snel in een app tonen, dan is dit de route die Databricks bedoelt.",
+    "Een kanttekening: het is een blog van Databricks zelf, en de benchmarks zijn eigen metingen. Het stuk zegt niet welke onderdelen algemeen beschikbaar of preview zijn. Het omzetten van de opslag naar open kolomformaten staat alleen op de planning."
+  ],
+  "key_facts": [
+    "Blog 'Deconstructing Lakebase' van David Wein (Databricks), 28 december 2026, gebaseerd op een talk op PGConf.EU 2026.",
+    "Lakebase scheidt Postgres-rekenkracht van opslag en bouwt voort op de architectuur van Neon; een instance start in minder dan een seconde.",
+    "Safekeepers ontvangen de WAL in drie beschikbaarheidszones; een transactie is bevestigd na bevestiging door een meerderheid van Safekeepers, in minstens twee zones.",
+    "Pageservers zetten de WAL om in pagina's en slaan die op als bestanden in objectopslag zoals S3.",
+    "Read replica's delen de opslag van de primaire database en lopen asynchroon mee; branches werken met copy-on-write.",
+    "Postgres draait in microVM's met een in te stellen minimum en maximum, en schaalt naar nul als er niets gebeurt.",
+    "Patches voor dynamisch aanpasbare shared buffers zijn ingediend bij pgsql-hackers en gericht op PostgreSQL 20; ze zijn nog niet samengevoegd.",
+    "Synced tables: een interne benchmark van 1 TB ging van 8 uur (COPY) naar 4 minuten; een klant met ongeveer 1 miljard rijen van ruim 8 uur (JDBC) naar 10 minuten.",
+    "Lakehouse//RT leest live Postgres-pagina's in TPC-H SF10 3,3 keer langzamer dan op Delta; gewone Postgres-uitvoering was 33 keer langzamer.",
+    "Het omzetten van de opslag naar open kolomformaten staat op de planning en is nog niet uitgebracht."
+  ],
+  "personal_relevance": "Als je ooit een app of agent op Gold-tabellen bouwt, laat dit zien waarom synced tables en branches in Lakebase snel en goedkoop zijn.",
+  "experiment": "Lees de documentatie over synced tables en schets voor een openbare dataset (bijv. KNMI-daggegevens) welke Gold-tabel je naar Postgres zou synchroniseren voor een kleine app, en welke kolommen je daarvoor als sleutel nodig hebt.",
+  "limitations": [
+    "Blog van Databricks zelf; de benchmarks zijn eigen metingen.",
+    "Het stuk noemt niet per onderdeel of het algemeen beschikbaar of preview is.",
+    "De dynamische buffers zijn werk in de Postgres-gemeenschap en nog geen bruikbare functie."
+  ],
+  "availability_status": "onbekend",
+  "official_docs": [
+    {"label": "Lakebase-documentatie", "url": "https://docs.databricks.com/aws/en/oltp/"},
+    {"label": "Lakebase-architectuur", "url": "https://docs.databricks.com/aws/en/oltp/projects/architecture"},
+    {"label": "Branches", "url": "https://docs.databricks.com/aws/en/oltp/projects/branches"},
+    {"label": "Synced tables", "url": "https://docs.databricks.com/aws/en/oltp/projects/sync-tables"},
+    {"label": "Lakehouse//RT", "url": "https://docs.databricks.com/aws/en/oltp/projects/query-lakehouse-rt"},
+    {"label": "Postgres-patch voor shared buffers", "url": "https://commitfest.postgresql.org/patch/6652/"},
+    {"label": "Talk op PGConf.EU 2026", "url": "https://www.youtube.com/watch?v=jF2WMIU8m6M"}
+  ],
+  "topics": ["databricks_data_engineering", "data_architecture_modeling"],
+  "quality": {"depth": 0.85, "practicality": 0.4, "novelty": 0.6},
+  "development_key": "lakebase-ltap-2026",
+  "date_note": "",
+  "exceptional": false,
+  "article_type": "nieuws",
+  "soort": "achtergrond",
+  "fit": {"score": 0.5, "why": "Diepe architectuuruitleg over Lakebase; weinig duimen over dit soort Postgres-techniek om mee te vergelijken."},
+  "labels": ["lakebase", "ltap", "lakehouse-rt", "database-branching"],
+  "project_ref": null,
+  "terms": [
+    {"term": "Lakebase", "explanation": "Een beheerde Postgres-database binnen Databricks voor apps en transacties, waarvan de data ook als Delta-tabel voor analyse beschikbaar komt."},
+    {"term": "WAL", "explanation": "Write-ahead log: het logboek waarin een database elke wijziging eerst vastlegt. Met die log kun je de data herstellen of kopieën bijwerken."},
+    {"term": "copy-on-write", "explanation": "Een kopie die niets dupliceert tot je iets wijzigt; alleen de gewijzigde delen worden apart opgeslagen. Daardoor is een kopie direct klaar."},
+    {"term": "LTAP", "explanation": "Lake Transactional/Analytical Processing: een opzet van Databricks waarin één database zowel transacties van apps verwerkt als data voor analyse klaarzet."},
+    {"term": "synced tables", "explanation": "Tabellen in Lakebase die Databricks automatisch gelijk houdt met een tabel in het lakehouse, zodat een app de data snel via Postgres kan lezen."}
+  ],
+  "processed_by": "Claude (geplande taak)",
+  "processed_at": "2026-12-31T06:40:00Z",
+  "prompt_version": "taak-v2"
+}
