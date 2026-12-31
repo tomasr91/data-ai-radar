@@ -1,63 +1,62 @@
 {
   "format_version": 1,
-  "generated_at": "2026-12-30T04:13:51Z",
+  "generated_at": "2026-12-31T04:20:00Z",
   "options": [
     {
-      "id": "sandbox-rond-claude-code",
-      "title": "Een sandbox rond Claude Code: welke paden en commando's scherm je af?",
-      "question": "Hoe zet je met deny-regels, hooks en de sandbox vaste grenzen om Claude Code heen, en welke grenzen zijn zinvol bij een dbt- en Databricks-project?",
-      "why": "Trend 'Agents krijgen vaste controles': Anthropic zegt dat regels in de opzet horen en niet in de prompt, en in week 52 kwam sandbox.filesystem.ask erbij.",
-      "topics": [
-        "veilige_agents",
-        "claude_ai_development"
-      ],
-      "area": "claude"
-    },
-    {
-      "id": "kolom-lineage-impactanalyse",
-      "title": "Kolom-lineage: vooraf zien wat breekt, en een agent dat laten nagaan",
-      "question": "Hoe zie je met lineage in Unity Catalog en dbt vooraf welke modellen en rapporten breken als je een kolom wijzigt, en hoe geef je die lineage als context aan een AI-agent?",
-      "why": "Steeds meer agentcontext komt in het dataplatform zelf te staan (trend van deze maand), en lineage is daar een stuk van dat je al hebt.",
-      "topics": [
-        "metadata_lineage_catalogs",
-        "ai_context_engineering"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "model-kiezen-met-eigen-testset",
-      "title": "Benchmark of eigen test: een model kiezen voor AI op je eigen data",
-      "question": "Waarom zegt een benchmarkscore weinig over hoe een model het doet op jouw tabellen, en hoe maak je een kleine eigen testset om een model te kiezen voor bijvoorbeeld een AI-functie op Gold-data?",
-      "why": "Husain liet deze maand zien hoe benchmarkscores misleiden, terwijl er net nieuwe Claude-modellen uitkwamen en AI-functies in batch algemeen beschikbaar werden.",
+      "id": "genie-ruimte-op-gold-inrichten",
+      "title": "Een Genie-agent op je Gold-laag inrichten: instructies, voorbeelden en toetsen",
+      "question": "Welke context geef je een Genie-agent mee (metric views, SQL-expressies, voorbeeldquery's, instructies, benchmarks) zodat hij op Gold-tabellen betrouwbaar antwoordt, en hoe meet je dat?",
+      "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Databricks noemt deze onderdelen als bron van nauwkeurigheid, en Genie Agents lezen nu ook documenten uit volumes.",
       "topics": [
         "ai_on_data_platform",
-        "ai_evaluation_observability"
+        "ai_context_engineering"
       ],
       "area": "ai_op_data"
     },
     {
-      "id": "datacontracten",
-      "title": "Datacontracten tussen bron en model: afspraken die je kunt testen",
-      "question": "Wat zijn datacontracten, welk probleem lossen ze op, en hoe verschillen ze van dbt model contracts en tests?",
-      "why": "Uit de ideeënlijst en nog nooit aangeboden; past bij betrouwbare Silver- en Gold-data als invoer voor AI.",
+      "id": "datakwaliteit-monitoren",
+      "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
+      "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, en wat biedt Databricks zelf voor monitoring en afwijkingsdetectie?",
+      "why": "Uit je ideeënlijst en nog nooit aangeboden; past bij het stuk over Direct Lake dat ontbrekende sleutels niet zelf controleert.",
       "topics": [
         "data_quality_observability",
-        "dbt_analytics_engineering",
-        "data_architecture_modeling"
+        "databricks_data_engineering"
       ],
       "area": "data_engineering"
     },
     {
-      "id": "open-tabelformaten",
-      "title": "Delta, Iceberg en het open lakehouse: waarom de catalogus het verschil maakt",
-      "question": "Wat is het verschil tussen Delta en Iceberg, en waarom telt de catalogus steeds meer dan het tabelformaat?",
-      "why": "Uit de ideeënlijst: open formaten bepalen of andere tools (zoals Fabric of een agent buiten Databricks) bij je Unity Catalog-tabellen kunnen.",
+      "id": "toegang-op-attributen",
+      "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
+      "question": "Hoe regel je toegang tot gevoelige kolommen op basis van classificatie en tags in plaats van per tabel, en wat betekent dat voor zorgdata?",
+      "why": "Uit je ideeënlijst; tags uit Unity Catalog reizen nu mee naar andere tools, dus de classificatie wordt belangrijker.",
       "topics": [
-        "open_source_tools",
-        "data_architecture_modeling",
-        "metadata_lineage_catalogs"
+        "data_governance_privacy",
+        "metadata_lineage_catalogs",
+        "ai_in_healthcare"
       ],
-      "area": "new_tech"
+      "area": "data_engineering"
+    },
+    {
+      "id": "lokvogels-tegen-afdwalende-agents",
+      "title": "Lokvogels (honeytokens): een agent stoppen die buiten zijn taak gaat",
+      "question": "Hoe werkt een honeytoken als noodrem voor een AI-agent, waar zet je hem neer in een dataproject, en wat vangt het wel en niet af?",
+      "why": "Trend 'Agents krijgen vaste controles': Anthropic testte lokvogels als weigertekst die een agent direct stopt.",
+      "topics": [
+        "veilige_agents",
+        "ai_agents_rag"
+      ],
+      "area": "context_agents"
+    },
+    {
+      "id": "claude-ship-voor-dbt-pull-requests",
+      "title": "Claude Ship: pull requests laten reviewen en repareren volgens je eigen regels",
+      "question": "Wat doen Code Review, PR Steward en Claude Approvals, hoe leg je je eigen regels vast, en wat laat je bij een dbt-project bewust aan een mens over?",
+      "why": "Anthropic introduceerde Claude Ship in november; past bij je release pipeline en de trend naar vaste controles rond agents.",
+      "topics": [
+        "claude_ai_development",
+        "cicd_data_deployment"
+      ],
+      "area": "claude"
     }
   ],
   "history": [
@@ -212,65 +211,6 @@
         "data_governance_privacy"
       ],
       "area": "context_agents"
-    },
-    {
-      "id": "documenten-laten-redeneren",
-      "title": "Verder dan zoeken: een agent laten rekenen en redeneren met documenten",
-      "question": "Waarom gaat gewoon tekst ophalen mis bij tabellen en herziene cijfers in documenten, en wat helpen context per blok en rekenen in code?",
-      "why": "Databricks en NVIDIA lieten op 17 december zien dat Genie veel beter scoort op rekenvragen over documenten met context per blok en rekenen in Python.",
-      "topics": [
-        "ai_agents_rag",
-        "ai_on_data_platform",
-        "ai_context_engineering"
-      ],
-      "area": "context_agents"
-    },
-    {
-      "id": "synthetische-data-voor-experimenten",
-      "title": "Synthetische data om veilig te experimenteren met AI",
-      "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en waar zitten de valkuilen zoals het lekken van echte gegevens?",
-      "why": "Staat al lang op je ideeënlijst en is nodig voor elke proef in de zorg, omdat je nooit met echte patiëntdata mag experimenteren.",
-      "topics": [
-        "data_governance_privacy",
-        "ai_in_healthcare",
-        "ai_research_data"
-      ],
-      "area": "new_tech"
-    },
-    {
-      "id": "bundels-uitrollen-naar-vaste-kopie",
-      "title": "Bundels veilig uitrollen: elke versie in een eigen, vaste kopie",
-      "question": "Wat gaat er mis als een nieuwe uitrol de bestanden van een lopende job overschrijft, en hoe lost de stand immutable van Declarative Automation Bundles dat op?",
-      "why": "Databricks bracht deze week immutable uitrollen in Public Preview, en in fase 5 van Dataflow rol je zelf je eerste job met een bundel uit.",
-      "topics": [
-        "cicd_data_deployment",
-        "databricks_data_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "dbt-state-alleen-bouwen-wat-veranderd-is",
-      "title": "dbt State: alleen opnieuw bouwen wat echt veranderd is",
-      "question": "Hoe bepaalt dbt State welke modellen het kan overslaan of klonen, en hoe voer je dat stap voor stap in als je dbt vanuit een Databricks-job draait?",
-      "why": "Je gaf de checklist van Joel Labes over dbt State een duim omhoog als praktisch, en het past bij de eerste DAB-job in fase 5 van Dataflow; gisteren aangeboden en nog niet geschreven.",
-      "topics": [
-        "dbt_analytics_engineering",
-        "cicd_data_deployment",
-        "databricks_data_engineering"
-      ],
-      "area": "data_engineering"
-    },
-    {
-      "id": "unity-ontology-voor-agents",
-      "title": "Unity Ontology: agents je bedrijfsbegrippen laten opzoeken en aanvullen",
-      "question": "Hoe leg je begrippen vast in Unity Ontology, hoe haalt een agent ze via MCP op, en hoe houdt een mens grip op wat de agent zelf voorstelt?",
-      "why": "Past bij de trend dat context voor AI-agents in het dataplatform zelf komt: sinds deze week kunnen ook agents buiten Databricks de ontologie lezen en concepten voorstellen.",
-      "topics": [
-        "ai_context_engineering",
-        "ai_on_data_platform",
-        "metadata_lineage_catalogs"
-      ],
-      "area": "ai_op_data"
     },
     {
       "id": "tekst-als-modellen-in-dbt",
@@ -759,6 +699,63 @@
         "databricks_data_engineering"
       ],
       "area": "data_engineering"
+    },
+    {
+      "id": "sandbox-rond-claude-code",
+      "title": "Een sandbox rond Claude Code: welke paden en commando's scherm je af?",
+      "question": "Hoe zet je met deny-regels, hooks en de sandbox vaste grenzen om Claude Code heen, en welke grenzen zijn zinvol bij een dbt- en Databricks-project?",
+      "why": "Trend 'Agents krijgen vaste controles': Anthropic zegt dat regels in de opzet horen en niet in de prompt, en in week 52 kwam sandbox.filesystem.ask erbij.",
+      "topics": [
+        "veilige_agents",
+        "claude_ai_development"
+      ],
+      "area": "claude"
+    },
+    {
+      "id": "kolom-lineage-impactanalyse",
+      "title": "Kolom-lineage: vooraf zien wat breekt, en een agent dat laten nagaan",
+      "question": "Hoe zie je met lineage in Unity Catalog en dbt vooraf welke modellen en rapporten breken als je een kolom wijzigt, en hoe geef je die lineage als context aan een AI-agent?",
+      "why": "Steeds meer agentcontext komt in het dataplatform zelf te staan (trend van deze maand), en lineage is daar een stuk van dat je al hebt.",
+      "topics": [
+        "metadata_lineage_catalogs",
+        "ai_context_engineering"
+      ],
+      "area": "context_agents"
+    },
+    {
+      "id": "model-kiezen-met-eigen-testset",
+      "title": "Benchmark of eigen test: een model kiezen voor AI op je eigen data",
+      "question": "Waarom zegt een benchmarkscore weinig over hoe een model het doet op jouw tabellen, en hoe maak je een kleine eigen testset om een model te kiezen voor bijvoorbeeld een AI-functie op Gold-data?",
+      "why": "Husain liet deze maand zien hoe benchmarkscores misleiden, terwijl er net nieuwe Claude-modellen uitkwamen en AI-functies in batch algemeen beschikbaar werden.",
+      "topics": [
+        "ai_on_data_platform",
+        "ai_evaluation_observability"
+      ],
+      "area": "ai_op_data"
+    },
+    {
+      "id": "datacontracten",
+      "title": "Datacontracten tussen bron en model: afspraken die je kunt testen",
+      "question": "Wat zijn datacontracten, welk probleem lossen ze op, en hoe verschillen ze van dbt model contracts en tests?",
+      "why": "Uit de ideeënlijst en nog nooit aangeboden; past bij betrouwbare Silver- en Gold-data als invoer voor AI.",
+      "topics": [
+        "data_quality_observability",
+        "dbt_analytics_engineering",
+        "data_architecture_modeling"
+      ],
+      "area": "data_engineering"
+    },
+    {
+      "id": "open-tabelformaten",
+      "title": "Delta, Iceberg en het open lakehouse: waarom de catalogus het verschil maakt",
+      "question": "Wat is het verschil tussen Delta en Iceberg, en waarom telt de catalogus steeds meer dan het tabelformaat?",
+      "why": "Uit de ideeënlijst: open formaten bepalen of andere tools (zoals Fabric of een agent buiten Databricks) bij je Unity Catalog-tabellen kunnen.",
+      "topics": [
+        "open_source_tools",
+        "data_architecture_modeling",
+        "metadata_lineage_catalogs"
+      ],
+      "area": "new_tech"
     }
   ]
 }
