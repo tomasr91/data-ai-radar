@@ -1,0 +1,91 @@
+{
+ "format_version": 2,
+ "article_id": "5ad9c8e16bd3",
+ "url": "https://huggingface.co/blog/agentic-resource-discovery",
+ "headline": "Agents zoeken zelf de juiste open data op, met een kaartje per variabele",
+ "summary": "Hugging Face brengt ARD 1.0 uit, een standaard waarmee agents tijdens het werk tools en data zoeken. Banyan beschrijft zo ruim 125.000 openbare variabelen in OKF-kaartjes.",
+ "story": [
+  "Hugging Face heeft versie 1.0 uitgebracht van Agentic Resource Discovery (ARD), een standaard waarmee een agent tijdens het werk zelf zoekt naar MCP-servers, Agent Skills, Spaces en datasets. Je zet die dus niet meer vooraf vast in een configuratiebestand. Daarbij hoort Banyan: een zoekdienst die ruim 125.000 openbare variabelen beschrijft, van onder meer de US Census, SEC EDGAR, Eurostat, de Wereldbank en nationale statistiekbureaus.",
+  "Het werkt in drie stappen. Elk item in een catalogus is een AI Catalog-entry (ai-catalog.json) met een vaste identifier. Domeinen kunnen eigen velden toevoegen via JSON-LD, zonder de kernstandaard te veranderen. En een catalogus (registry) biedt een zoekingang (POST /search) en kan een vraag doorzetten naar andere catalogi, waarbij zichtbaar blijft waar een antwoord vandaan komt.",
+  "De data zelf beschrijft Banyan in het Open Knowledge Format (OKF): per variabele een Markdown-bestand met frontmatter. Daarin staat wat de variabele meet, in welke eenheid, welke valkuilen er zijn en hoe je hem opvraagt. Het voorbeeld in het artikel is de SEC-variabele voor R&D-kosten, met een URL-sjabloon naar data.sec.gov en waarschuwingen over het aanvullen van bedrijfsnummers tot tien cijfers en boekjaren die niet gelijk lopen met het kalenderjaar. Banyan bewaart alleen die beschrijvingen; de actuele cijfers haalt de agent bij de uitgever zelf.",
+  "De auteurs maten het effect op 18 vragen over openbare data die meerdere stappen vragen, met vijf runs per model. Met discovery daalde de gemiddelde wachttijd van 130,8 naar 45,9 seconden en de kosten van 4,30 naar 2,15 cent per vraag. De nauwkeurigheid bleef volgens hen gelijk of werd beter. Welke modellen ze testten en waarmee precies vergeleken is, staat er niet bij.",
+  "Het interessante voor jou is het OKF-kaartje: het is dezelfde soort context die je een agent op je eigen data wilt geven, zoals eenheid, valkuilen en hoe je iets opvraagt. Voor Dataflow is dit een voorbeeld van hoe je in fase 7 de beschrijvingen van je KNMI- en CBS-tabellen zo vastlegt dat je eigen agent de juiste tabel vindt. De Banyan-MCP-server is openbaar en werkt zonder API-sleutel."
+ ],
+ "key_facts": [
+  "ARD 1.0 en Banyan gepubliceerd op de blog van Hugging Face op 30 december 2026, door shaun smith en Ramanathan V Guha.",
+  "ARD laat agents tijdens het werk MCP-servers, Agent Skills, Spaces en datasets zoeken.",
+  "ARD 1.0 bestaat uit drie onderdelen: één itemmodel op basis van AI Catalog (ai-catalog.json, urn:air-identifiers, trustManifests), open vocabulaires via JSON-LD (zoals okf:-velden) en federatie tussen registries met een POST /search-ingang en herkomstvermelding.",
+  "OKF beschrijft een variabele als Markdown met frontmatter: wat hij meet, eenheden, beperkingen, herkomst en hoe je hem opvraagt.",
+  "Banyan beschrijft ruim 125.000 openbare variabelen, onder meer US Census (48.299), nationale statistiekbureaus (20.623), Data Commons (15.097), SEC EDGAR (8.000+), Eurostat (7.559) en World Bank (1.498); de cijfers zelf komen live bij de uitgever vandaan.",
+  "Meting op 18 meerstapsvragen met vijf runs per model: wachttijd gemiddeld van 130,8 s naar 45,9 s, tokens van 41,2k naar 18,3k, kosten van 4,30 naar 2,15 cent per vraag; de nauwkeurigheid bleef gelijk of verbeterde.",
+  "De Banyan-MCP-server staat op https://huggingface-banyan-search.hf.space/mcp en vraagt geen API-sleutel; het OKF-corpus is te synchroniseren via de bucket huggingface/banyan-okf."
+ ],
+ "personal_relevance": "OKF laat zien hoe je per tabel of kolom beschrijft wat een agent moet weten, en dat is precies de contextlaag die je voor je eigen data-agent bouwt.",
+ "experiment": "Schrijf voor twee openbare KNMI- of CBS-tabellen uit je Dataflow-project een OKF-achtig Markdown-kaartje (wat het meet, eenheid, valkuilen, hoe je het opvraagt). Vraag Claude Code daarna een vraag over die data te beantwoorden met en zonder de kaartjes en vergelijk hoeveel stappen het nodig heeft.",
+ "limitations": [
+  "De meting is van de makers zelf; welke modellen getest zijn en wat de precieze vergelijking was, staat niet in het artikel.",
+  "Banyan gaat over openbare data; voor data in je eigen platform moet je zelf een catalogus of beschrijvingen maken.",
+  "De auteurs noemen 125.000 variabelen zelf nog maar een klein deel van de open data in de wereld."
+ ],
+ "availability_status": "beschikbaar",
+ "official_docs": [
+  {
+   "label": "Blog: Agentic Resource Discovery 1.0 and Banyan",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery"
+  }
+ ],
+ "topics": [
+  "ai_agents_rag",
+  "ai_context_engineering",
+  "open_source_tools"
+ ],
+ "quality": {
+  "depth": 0.8,
+  "practicality": 0.5,
+  "novelty": 0.7
+ },
+ "development_key": "hf-agentic-resource-discovery",
+ "date_note": "",
+ "exceptional": false,
+ "article_type": "nieuws",
+ "soort": "aankondiging",
+ "fit": {
+  "score": 0.6,
+  "why": "Gaat over context voor agents per veld, zoals je duim bij synoniemen en regels per veld, maar op openbare data in plaats van je eigen stack."
+ },
+ "labels": [
+  "agent-context-laag",
+  "agent-tooling",
+  "open-data-discovery"
+ ],
+ "project_ref": {
+  "fase": 7,
+  "quote": "in fase 7 de beschrijvingen van je KNMI- en CBS-tabellen zo vastlegt",
+  "why": "In fase 7 geeft de eigen agent Unity Catalog- en dbt-beschrijvingen als context; OKF is een concreet voorbeeld van zo'n beschrijving."
+ },
+ "terms": [
+  {
+   "term": "MCP-servers",
+   "explanation": "Programma's die via het Model Context Protocol tools en databronnen aanbieden aan een AI-assistent, zoals een stekker die op veel apparaten past."
+  },
+  {
+   "term": "Agent Skills",
+   "explanation": "Een open standaard voor skills: een map met een SKILL.md en hulpbestanden, die verschillende AI-assistenten kunnen lezen."
+  },
+  {
+   "term": "JSON-LD",
+   "explanation": "Een manier om in JSON aan te geven wat velden betekenen, met een verwijzing naar een gedeelde woordenlijst. Zo kunnen anderen eigen velden toevoegen zonder verwarring."
+  },
+  {
+   "term": "frontmatter",
+   "explanation": "Een paar regels met instellingen bovenaan een bestand, zoals de naam en beschrijving van een skill."
+  },
+  {
+   "term": "registry",
+   "explanation": "Een catalogus die bijhoudt welke tools of databronnen er zijn en waar je ze vindt, zodat een agent erin kan zoeken."
+  }
+ ],
+ "processed_by": "Claude (geplande taak)",
+ "processed_at": "2027-01-01T06:34:17Z",
+ "prompt_version": "taak-v2"
+}
