@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T05:15:02.420479Z",
+ "generated_at": "2027-01-01T06:34:59.687928Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
- "last_article_added_at": "2026-12-28T03:31:16Z",
+ "last_article_added_at": "2027-01-01T06:34:17Z",
  "last_successful_update": "2027-01-01T03:13:10.100986Z",
  "groups": [
   {
@@ -466,7 +466,7 @@
   "4bdffd3c0319",
   "cdd3a17ed9ed",
   "85e47d5fa0c8",
-  "99c9ff9d2194"
+  "5ad9c8e16bd3"
  ],
  "articles": [
   {
@@ -1030,6 +1030,115 @@
     "fase": 6,
     "quote": "Voor Dataflow past dit bij fase 6: daar onderzoek je hoe je Claude Code veilig inzet",
     "why": "Fase 6 gaat over Claude Code veilig inzetten; dit artikel geeft de concrete instellingen."
+   }
+  },
+  {
+   "id": "5ad9c8e16bd3",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery",
+   "source_id": "huggingface_blog",
+   "published_at": "2026-12-30T00:00:00Z",
+   "fetched_at": "2027-01-01T03:13:13.431654Z",
+   "summary": "Hugging Face brengt ARD 1.0 uit, een standaard waarmee agents tijdens het werk tools en data zoeken. Banyan beschrijft zo ruim 125.000 openbare variabelen in OKF-kaartjes.",
+   "personal_relevance": "OKF laat zien hoe je per tabel of kolom beschrijft wat een agent moet weten, en dat is precies de contextlaag die je voor je eigen data-agent bouwt.",
+   "experiment": "Schrijf voor twee openbare KNMI- of CBS-tabellen uit je Dataflow-project een OKF-achtig Markdown-kaartje (wat het meet, eenheid, valkuilen, hoe je het opvraagt). Vraag Claude Code daarna een vraag over die data te beantwoorden met en zonder de kaartjes en vergelijk hoeveel stappen het nodig heeft.",
+   "limitations": [
+    "De meting is van de makers zelf; welke modellen getest zijn en wat de precieze vergelijking was, staat niet in het artikel.",
+    "Banyan gaat over openbare data; voor data in je eigen platform moet je zelf een catalogus of beschrijvingen maken.",
+    "De auteurs noemen 125.000 variabelen zelf nog maar een klein deel van de open data in de wereld."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Blog: Agentic Resource Discovery 1.0 and Banyan",
+     "url": "https://huggingface.co/blog/agentic-resource-discovery"
+    }
+   ],
+   "topics": [
+    "ai_agents_rag",
+    "ai_context_engineering",
+    "open_source_tools"
+   ],
+   "groups": [
+    "agents",
+    "ai_context",
+    "overig"
+   ],
+   "relevance_score": 97,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.89,
+    "source": 0.51,
+    "quality": 0.67,
+    "feedback": 0.03,
+    "fit": 0.1,
+    "project": 0.05
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2027-01-01T06:34:17Z",
+   "reading_minutes": 4,
+   "format_version": 2,
+   "headline": "Agents zoeken zelf de juiste open data op, met een kaartje per variabele",
+   "story": [
+    "Hugging Face heeft versie 1.0 uitgebracht van Agentic Resource Discovery (ARD), een standaard waarmee een agent tijdens het werk zelf zoekt naar MCP-servers, Agent Skills, Spaces en datasets. Je zet die dus niet meer vooraf vast in een configuratiebestand. Daarbij hoort Banyan: een zoekdienst die ruim 125.000 openbare variabelen beschrijft, van onder meer de US Census, SEC EDGAR, Eurostat, de Wereldbank en nationale statistiekbureaus.",
+    "Het werkt in drie stappen. Elk item in een catalogus is een AI Catalog-entry (ai-catalog.json) met een vaste identifier. Domeinen kunnen eigen velden toevoegen via JSON-LD, zonder de kernstandaard te veranderen. En een catalogus (registry) biedt een zoekingang (POST /search) en kan een vraag doorzetten naar andere catalogi, waarbij zichtbaar blijft waar een antwoord vandaan komt.",
+    "De data zelf beschrijft Banyan in het Open Knowledge Format (OKF): per variabele een Markdown-bestand met frontmatter. Daarin staat wat de variabele meet, in welke eenheid, welke valkuilen er zijn en hoe je hem opvraagt. Het voorbeeld in het artikel is de SEC-variabele voor R&D-kosten, met een URL-sjabloon naar data.sec.gov en waarschuwingen over het aanvullen van bedrijfsnummers tot tien cijfers en boekjaren die niet gelijk lopen met het kalenderjaar. Banyan bewaart alleen die beschrijvingen; de actuele cijfers haalt de agent bij de uitgever zelf.",
+    "De auteurs maten het effect op 18 vragen over openbare data die meerdere stappen vragen, met vijf runs per model. Met discovery daalde de gemiddelde wachttijd van 130,8 naar 45,9 seconden en de kosten van 4,30 naar 2,15 cent per vraag. De nauwkeurigheid bleef volgens hen gelijk of werd beter. Welke modellen ze testten en waarmee precies vergeleken is, staat er niet bij.",
+    "Het interessante voor jou is het OKF-kaartje: het is dezelfde soort context die je een agent op je eigen data wilt geven, zoals eenheid, valkuilen en hoe je iets opvraagt. Voor Dataflow is dit een voorbeeld van hoe je in fase 7 de beschrijvingen van je KNMI- en CBS-tabellen zo vastlegt dat je eigen agent de juiste tabel vindt. De Banyan-MCP-server is openbaar en werkt zonder API-sleutel."
+   ],
+   "key_facts": [
+    "ARD 1.0 en Banyan gepubliceerd op de blog van Hugging Face op 30 december 2026, door shaun smith en Ramanathan V Guha.",
+    "ARD laat agents tijdens het werk MCP-servers, Agent Skills, Spaces en datasets zoeken.",
+    "ARD 1.0 bestaat uit drie onderdelen: één itemmodel op basis van AI Catalog (ai-catalog.json, urn:air-identifiers, trustManifests), open vocabulaires via JSON-LD (zoals okf:-velden) en federatie tussen registries met een POST /search-ingang en herkomstvermelding.",
+    "OKF beschrijft een variabele als Markdown met frontmatter: wat hij meet, eenheden, beperkingen, herkomst en hoe je hem opvraagt.",
+    "Banyan beschrijft ruim 125.000 openbare variabelen, onder meer US Census (48.299), nationale statistiekbureaus (20.623), Data Commons (15.097), SEC EDGAR (8.000+), Eurostat (7.559) en World Bank (1.498); de cijfers zelf komen live bij de uitgever vandaan.",
+    "Meting op 18 meerstapsvragen met vijf runs per model: wachttijd gemiddeld van 130,8 s naar 45,9 s, tokens van 41,2k naar 18,3k, kosten van 4,30 naar 2,15 cent per vraag; de nauwkeurigheid bleef gelijk of verbeterde.",
+    "De Banyan-MCP-server staat op https://huggingface-banyan-search.hf.space/mcp en vraagt geen API-sleutel; het OKF-corpus is te synchroniseren via de bucket huggingface/banyan-okf."
+   ],
+   "article_type": "nieuws",
+   "terms": [
+    {
+     "term": "MCP-servers",
+     "explanation": "Programma's die via het Model Context Protocol tools en databronnen aanbieden aan een AI-assistent, zoals een stekker die op veel apparaten past."
+    },
+    {
+     "term": "Agent Skills",
+     "explanation": "Een open standaard voor skills: een map met een SKILL.md en hulpbestanden, die verschillende AI-assistenten kunnen lezen."
+    },
+    {
+     "term": "JSON-LD",
+     "explanation": "Een manier om in JSON aan te geven wat velden betekenen, met een verwijzing naar een gedeelde woordenlijst. Zo kunnen anderen eigen velden toevoegen zonder verwarring."
+    },
+    {
+     "term": "frontmatter",
+     "explanation": "Een paar regels met instellingen bovenaan een bestand, zoals de naam en beschrijving van een skill."
+    },
+    {
+     "term": "registry",
+     "explanation": "Een catalogus die bijhoudt welke tools of databronnen er zijn en waar je ze vindt, zodat een agent erin kan zoeken."
+    }
+   ],
+   "soort": "aankondiging",
+   "fit": {
+    "score": 0.6,
+    "why": "Gaat over context voor agents per veld, zoals je duim bij synoniemen en regels per veld, maar op openbare data in plaats van je eigen stack."
+   },
+   "labels": [
+    "agent-context-laag",
+    "agent-tooling",
+    "open-data-discovery"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "ai_context_engineering",
+    "pts": 3
+   },
+   "project_ref": {
+    "fase": 7,
+    "quote": "in fase 7 de beschrijvingen van je KNMI- en CBS-tabellen zo vastlegt",
+    "why": "In fase 7 geeft de eigen agent Unity Catalog- en dbt-beschrijvingen als context; OKF is een concreet voorbeeld van zo'n beschrijving."
    }
   },
   {
@@ -2408,7 +2517,7 @@
    "relevance_score": 91,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.5,
+    "recency": 0.49,
     "source": 0.51,
     "quality": 0.52,
     "feedback": 0.03,
@@ -2934,7 +3043,7 @@
    "relevance_score": 90,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.41,
+    "recency": 0.4,
     "source": 1.0,
     "quality": 0.63,
     "feedback": 0.01,
@@ -3532,7 +3641,7 @@
    "relevance_score": 88,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.41,
+    "recency": 0.4,
     "source": 0.8,
     "quality": 0.62,
     "feedback": 0.04,
@@ -5421,7 +5530,7 @@
    "relevance_score": 84,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.11,
+    "recency": 0.1,
     "source": 0.85,
     "quality": 0.6,
     "feedback": 0.03,
@@ -6089,7 +6198,7 @@
    "relevance_score": 82,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.24,
+    "recency": 0.23,
     "source": 0.51,
     "quality": 0.67,
     "feedback": -0.02,
@@ -13141,6 +13250,11 @@
    "refs": [
     {
      "kind": "a",
+     "id": "5ad9c8e16bd3",
+     "title": "Agents zoeken zelf de juiste open data op, met een kaartje per variabele"
+    },
+    {
+     "kind": "a",
      "id": "32dcf119bfc3",
      "title": "Skills van leveranciers installeer je nu als object in je eigen catalogus"
     },
@@ -14473,6 +14587,11 @@
    "explanation": "Een paar regels met instellingen bovenaan een bestand, zoals de naam en beschrijving van een skill.",
    "refs": [
     {
+     "kind": "a",
+     "id": "5ad9c8e16bd3",
+     "title": "Agents zoeken zelf de juiste open data op, met een kaartje per variabele"
+    },
+    {
      "kind": "v",
      "id": "claude-code-skills-hooks-subagents",
      "title": "Skills, hooks en subagents: welke uitbreiding van Claude Code kies je?"
@@ -14914,6 +15033,17 @@
    ]
   },
   {
+   "term": "JSON-LD",
+   "explanation": "Een manier om in JSON aan te geven wat velden betekenen, met een verwijzing naar een gedeelde woordenlijst. Zo kunnen anderen eigen velden toevoegen zonder verwarring.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "5ad9c8e16bd3",
+     "title": "Agents zoeken zelf de juiste open data op, met een kaartje per variabele"
+    }
+   ]
+  },
+  {
    "term": "JSONL",
    "explanation": "Een tekstbestand met op elke regel één los JSON-object. Handig voor grote lijsten verzoeken die je regel voor regel verwerkt.",
    "refs": [
@@ -15250,6 +15380,11 @@
    "term": "MCP-servers",
    "explanation": "Programma's die via het Model Context Protocol tools en databronnen aanbieden aan een AI-assistent, zoals een stekker die op veel apparaten past.",
    "refs": [
+    {
+     "kind": "a",
+     "id": "5ad9c8e16bd3",
+     "title": "Agents zoeken zelf de juiste open data op, met een kaartje per variabele"
+    },
     {
      "kind": "a",
      "id": "411c59930323",
@@ -15933,6 +16068,17 @@
      "kind": "a",
      "id": "eefc79c854c3",
      "title": "Direct Lake controleert je sleutels niet: doe dat zelf in het lakehouse"
+    }
+   ]
+  },
+  {
+   "term": "registry",
+   "explanation": "Een catalogus die bijhoudt welke tools of databronnen er zijn en waar je ze vindt, zodat een agent erin kan zoeken.",
+   "refs": [
+    {
+     "kind": "a",
+     "id": "5ad9c8e16bd3",
+     "title": "Agents zoeken zelf de juiste open data op, met een kaartje per variabele"
     }
    ]
   },
@@ -17285,18 +17431,30 @@
      "inspiratie": 1
     }
    },
-   "uitleggen": {
-    "status": "deels",
-    "summary": "Geen artikel uitgelegd: 2 overgeslagen (1 zonder openen) en 2 waren niet bereikbaar en blijven op de werklijst.",
-    "finished_at": "2027-01-01T03:19:39Z",
+   "inhalen": {
+    "status": "ok",
+    "summary": "Uitleggen ingehaald: 1 artikel uitgelegd en 1 overgeslagen, dus de werklijst is leeg en alle nachttaken zijn klaar.",
+    "finished_at": "2027-01-01T06:34:40Z",
     "problems": [
-     "De tool add_repo bestond niet in deze sessie ('No such tool available: mcp__claude-code-remote__add_repo'); de privé-repository stond al gekloond, dus de Dataflow-stap lukte wel.",
-     "WebFetch weigerde 'DEW 2027 - Trends & Predictions' (dataengineeringweekly.com, PROVENANCE_REQUIRED); WebSearch vond het artikel niet. Blijft op de werklijst.",
-     "WebFetch weigerde 'Agentic Resource Discovery 1.0 and Banyan' (huggingface.co, PROVENANCE_REQUIRED); WebSearch gaf alleen een ouder ARD-artikel van juni 2026. Blijft op de werklijst."
+     "add_repo was niet beschikbaar in deze sessie; de repository stond al in bereik en kon direct gekloond en gepusht worden."
     ],
     "counts": {
-     "uitgelegd": 0,
-     "overgeslagen": 2
+     "ingehaald": 1,
+     "uitgelegd": 1,
+     "overgeslagen": 1
+    }
+   },
+   "uitleggen": {
+    "status": "ok",
+    "summary": "Ingehaald: 1 artikel vol uitgelegd (ARD 1.0 en Banyan van Hugging Face) en 1 overgeslagen als dubbel; de werklijst is nu leeg.",
+    "finished_at": "2027-01-01T06:34:33Z",
+    "problems": [
+     "De eerdere run van 04:12 kon deze twee artikelen niet openen; nu lukte het via een zoekresultaat.",
+     "De DEW-pagina bleek alleen een audiotoelichting bij eerdere stukken, zonder eigen tekst."
+    ],
+    "counts": {
+     "uitgelegd": 1,
+     "overgeslagen": 1
     }
    },
    "overzicht": {
@@ -17494,26 +17652,26 @@
   "fetched_items": 1016,
   "unique_after_dedupe": 952,
   "merged_duplicates": 72,
-  "shown": 67,
+  "shown": 68,
   "decisions": {
-   "included": 129,
+   "included": 130,
    "excluded": 417,
    "no_topic": 204,
-   "below_threshold": 137,
+   "below_threshold": 136,
    "kort_vervallen": 27,
    "source_cap": 33,
    "area_cap": 5
   },
   "processing": {
-   "enriched": 67
+   "enriched": 68
   },
   "without_date": 0,
   "per_group": {
    "ai_context": 27,
    "claude": 15,
    "dbt": 5,
+   "agents": 8,
    "overig": 7,
-   "agents": 7,
    "architectuur": 5,
    "kwaliteit": 1
   },
@@ -17522,6 +17680,7 @@
    "claude_code_releases": 4,
    "dbt_developer_blog": 4,
    "claude_blog": 11,
+   "huggingface_blog": 2,
    "databricks_blog": 16,
    "dbt_labs_blog": 2,
    "data_engineering_weekly": 1,
@@ -17533,7 +17692,6 @@
    "simon_willison": 1,
    "langchain_blog": 4,
    "chris_webb": 1,
-   "huggingface_blog": 1,
    "hamel_husain": 1,
    "powerbi_blog": 1,
    "dbt_core_releases": 1
@@ -17579,9 +17737,9 @@
    "api_key_present": false,
    "processed": 0,
    "failed": [],
-   "skipped_no_key": 198
+   "skipped_no_key": 197
   },
-  "queue_size": 2,
+  "queue_size": 0,
   "invalid_enrichment": [],
   "invalid_deepdives": [],
   "invalid_inspiratie": [],
@@ -17752,26 +17910,6 @@
     ]
    },
    {
-    "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
-    "relevance_score": 80,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
-    "relevance_score": 80,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "Publishing metric views to Power BI is generally available",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#publishing-metric-views-to-power-bi-is-generally-available",
@@ -17923,6 +18061,26 @@
     ]
    },
    {
+    "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
+    "relevance_score": 79,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Apply AI guardrails across Unity Catalog catalogs and schemas (Beta)",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#apply-ai-guardrails-across-unity-catalog-catalogs-and-schemas-beta",
+    "relevance_score": 79,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
     "title": "Upcoming charges for Unity Gateway trace writes",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-charges-for-unity-gateway-trace-writes",
@@ -17993,16 +18151,6 @@
     "title": "Lakehouse//RT captures table lineage (Public Preview)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehousert-captures-table-lineage-public-preview",
-    "relevance_score": 78,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
-    "title": "Lakehouse Real-Time (Public Preview)",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehouse-real-time-public-preview",
     "relevance_score": 78,
     "decision": "excluded",
     "excluded_by": [
@@ -18154,6 +18302,16 @@
     "title": "Genie Migrate can validate migrated data (Beta)",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-migrate-can-validate-migrated-data-beta",
+    "relevance_score": 77,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Analyze files in volumes with Genie Agents is generally available",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#analyze-files-in-volumes-with-genie-agents-is-generally-available",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
