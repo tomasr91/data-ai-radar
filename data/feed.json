@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T03:20:15.881892Z",
+ "generated_at": "2027-01-01T04:14:48.059115Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2026-12-28T03:31:16Z",
@@ -4009,129 +4009,6 @@
    }
   },
   {
-   "id": "eefc79c854c3",
-   "title": "Blank rows and missing keys in Direct Lake",
-   "url": "https://www.sqlbi.com/articles/blank-rows-and-missing-keys-in-direct-lake/",
-   "source_id": "sqlbi",
-   "published_at": "2026-12-14T20:00:43Z",
-   "fetched_at": "2026-12-16T03:13:17.034203Z",
-   "summary": "SQLBI laat zien waarom een Direct Lake-model een lege rij in slicers toont, ook bij schone data, en waarom dubbele of lege sleutels pas bij de eerste query fout gaan. De oplossing: controleer de sleutels na elke load in het lakehouse.",
-   "personal_relevance": "Als je Gold-tabellen via Direct Lake in Power BI gebruikt, moeten de sleutelcontroles in je pipeline zitten, want het model doet ze niet meer.",
-   "experiment": "Maak in DuckDB of een Databricks-notebook een kleine verzonnen fact- en dimensietabel met één wees, één lege sleutel en één dubbele dimensiesleutel. Draai de drie controles en zet daarna de wezen op een Unknown-lid -1.",
-   "limitations": [
-    "Het artikel meet geen snelheid; 'Assume referential integrity' heet alleen een keuze voor snelheid en consistent gedrag.",
-    "De testen zijn gedaan met Direct Lake op OneLake; andere varianten worden niet apart besproken.",
-    "De Microsoft-documentatie over de optie wordt genoemd maar niet gelinkt."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "SQLBI: Blank rows and missing keys in Direct Lake",
-     "url": "https://www.sqlbi.com/articles/blank-rows-and-missing-keys-in-direct-lake/"
-    }
-   ],
-   "topics": [
-    "powerbi_semantic_models",
-    "data_architecture_modeling",
-    "data_quality_observability"
-   ],
-   "groups": [
-    "overig",
-    "architectuur",
-    "kwaliteit"
-   ],
-   "relevance_score": 87,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.42,
-    "source": 0.8,
-    "quality": 0.72,
-    "feedback": 0.01,
-    "fit": 0.1
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-16T06:50:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Direct Lake controleert je sleutels niet: doe dat zelf in het lakehouse",
-   "story": [
-    "Marco Russo en Alberto Ferrari (SQLBI) leggen uit waarom een kolom aan de één-kant van een relatie in Direct Lake een lege waarde laat zien in slicers en in VALUES, ook als de data klopt. En wat er gebeurt als de sleutels in de lake echt niet kloppen.",
-    "Het verschil zit in het verversen. In Import-modus controleert Power BI de sleutels tijdens de refresh. Direct Lake doet alleen framing: het neemt de metadata van de Delta-tabellen over en kijkt niet naar de sleutels. OneLake dwingt zelf ook geen referentiële integriteit af. Een dubbele of lege sleutel aan de één-kant komt dus gewoon door. Pas de eerste query die de relatie gebruikt, geeft een fout; andere query's blijven werken. Met de optie om het model vanzelf bij te werken na wijzigingen in de lake kan een rapport zo ineens kapotgaan, zonder dat iemand op verversen drukte.",
-    "Sleutels in de fact-tabel die geen klant hebben, of die leeg zijn, geven geen fout. Ze komen samen in één lege groep. Met 'Assume referential integrity' verdwijnt de lege rij uit VALUES en de slicers, maar de feitenrijen blijven meetellen: de totalen veranderen niet. De bekende truc om VALUES met DISTINCT te vergelijken om foute data te vinden, werkt in Direct Lake daarom niet: VALUES geeft de lege rij ook bij schone data, zolang die optie uit staat.",
-    "Het advies van SQLBI: los het op in de lake, niet in het model. Draai na elke load en vóór de framing drie controles: fact-sleutels zonder match, lege fact-sleutels, en dubbele of lege sleutels in de dimensie. Geef wezen een Unknown-lid (bijvoorbeeld sleutel -1); dan blijven de totalen gelijk en verschijnt er geen lege groep. Wie Silver en Gold met dbt bouwt, kan zulke controles als tests vlak vóór de semantische laag zetten, zodat Direct Lake alleen gecontroleerde tabellen leest."
-   ],
-   "key_facts": [
-    "Artikel van Marco Russo en Alberto Ferrari (SQLBI), 14 december 2026.",
-    "Import-modus controleert sleutels bij de refresh; Direct Lake doet alleen framing (metadata kopiëren) en controleert geen sleutels. OneLake dwingt geen referentiële integriteit af.",
-    "Dubbele of lege sleutels aan de één-kant geven pas een fout bij de eerste query die de relatie gebruikt, ook met 'Assume referential integrity' aan.",
-    "Met schone data gaf VALUES(Customer[CustomerKey]) 104.991 rijen tegen 104.990 voor DISTINCT (Contoso V2, 100k).",
-    "'Assume referential integrity' (relyOnReferentialIntegrity) haalt de lege rij uit VALUES en slicers, maar laat de totalen gelijk.",
-    "Advies: sleutels na elke load en vóór de framing controleren in de lake, en wezen en lege sleutels naar een Unknown-lid (-1) zetten."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "De drie sleutelcontroles die SQLBI aanraadt, op een kleine fact-tabel verkoop en dimensie klant. Elke rij boven nul is iets om vóór de framing op te lossen.",
-    "language": "sql",
-    "code": "SELECT 'fact-sleutel zonder klant' AS controle, COUNT(*) AS rijen\nFROM verkoop v LEFT JOIN klant k ON v.klant_key = k.klant_key\nWHERE v.klant_key IS NOT NULL AND k.klant_key IS NULL\nUNION ALL\nSELECT 'lege fact-sleutel', COUNT(*) FROM verkoop WHERE klant_key IS NULL\nUNION ALL\nSELECT 'dubbele of lege klant-sleutel', COUNT(*) FROM (\n  SELECT klant_key FROM klant GROUP BY klant_key\n  HAVING COUNT(*) > 1 OR klant_key IS NULL) d",
-    "result": {
-     "columns": [
-      "controle",
-      "rijen"
-     ],
-     "rows": [
-      [
-       "fact-sleutel zonder klant",
-       1
-      ],
-      [
-       "lege fact-sleutel",
-       1
-      ],
-      [
-       "dubbele of lege klant-sleutel",
-       0
-      ]
-     ]
-    },
-    "note": "Nagebouwd naar de drie controles in het artikel; de exacte SQL van SQLBI staat in het artikel."
-   },
-   "terms": [
-    {
-     "term": "Direct Lake",
-     "explanation": "Een verbindingsmodus in Power BI die de Delta-bestanden in OneLake direct leest, zonder de data eerst te importeren en zonder bij elke klik een query naar de bron."
-    },
-    {
-     "term": "framing",
-     "explanation": "De stap waarin een Direct Lake-model vastlegt welke versie van de Delta-tabellen het leest. Er wordt alleen metadata overgenomen, de data zelf wordt niet gecontroleerd."
-    },
-    {
-     "term": "referentiële integriteit",
-     "explanation": "De regel dat elke sleutel in een fact-tabel ook echt bestaat in de bijbehorende dimensie, en dat sleutels in de dimensie uniek en niet leeg zijn."
-    },
-    {
-     "term": "Unknown-lid",
-     "explanation": "Een vaste rij in een dimensie, vaak met sleutel -1, waar je feiten zonder geldige sleutel aan koppelt. Zo tellen ze mee zonder lege groep."
-    }
-   ],
-   "soort": "praktisch",
-   "fit": {
-    "score": 0.6,
-    "why": "Praktisch stuk met code over Direct Lake, zoals je duimen voor praktische artikelen; Power BI krijgt minder duimen dan dbt."
-   },
-   "labels": [
-    "direct-lake",
-    "referentiele-integriteit",
-    "table-constraints"
-   ],
-   "fb_why": {
-    "by": "topic",
-    "name": "data_architecture_modeling",
-    "pts": 1
-   }
-  },
-  {
    "id": "038fb1c26b17",
    "title": "Beyond retrieval: Improving document reasoning with Databricks and NVIDIA",
    "url": "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
@@ -4508,6 +4385,129 @@
     "fase": 2,
     "quote": "handig om je fase 2 nog eens langs te lopen",
     "why": "Fase 2 gaat over tags en beschrijvingen in Unity Catalog; die kunnen via catalog labels meereizen."
+   }
+  },
+  {
+   "id": "eefc79c854c3",
+   "title": "Blank rows and missing keys in Direct Lake",
+   "url": "https://www.sqlbi.com/articles/blank-rows-and-missing-keys-in-direct-lake/",
+   "source_id": "sqlbi",
+   "published_at": "2026-12-14T20:00:43Z",
+   "fetched_at": "2026-12-16T03:13:17.034203Z",
+   "summary": "SQLBI laat zien waarom een Direct Lake-model een lege rij in slicers toont, ook bij schone data, en waarom dubbele of lege sleutels pas bij de eerste query fout gaan. De oplossing: controleer de sleutels na elke load in het lakehouse.",
+   "personal_relevance": "Als je Gold-tabellen via Direct Lake in Power BI gebruikt, moeten de sleutelcontroles in je pipeline zitten, want het model doet ze niet meer.",
+   "experiment": "Maak in DuckDB of een Databricks-notebook een kleine verzonnen fact- en dimensietabel met één wees, één lege sleutel en één dubbele dimensiesleutel. Draai de drie controles en zet daarna de wezen op een Unknown-lid -1.",
+   "limitations": [
+    "Het artikel meet geen snelheid; 'Assume referential integrity' heet alleen een keuze voor snelheid en consistent gedrag.",
+    "De testen zijn gedaan met Direct Lake op OneLake; andere varianten worden niet apart besproken.",
+    "De Microsoft-documentatie over de optie wordt genoemd maar niet gelinkt."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "SQLBI: Blank rows and missing keys in Direct Lake",
+     "url": "https://www.sqlbi.com/articles/blank-rows-and-missing-keys-in-direct-lake/"
+    }
+   ],
+   "topics": [
+    "powerbi_semantic_models",
+    "data_architecture_modeling",
+    "data_quality_observability"
+   ],
+   "groups": [
+    "overig",
+    "architectuur",
+    "kwaliteit"
+   ],
+   "relevance_score": 86,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.42,
+    "source": 0.8,
+    "quality": 0.72,
+    "feedback": 0.01,
+    "fit": 0.1
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-16T06:50:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Direct Lake controleert je sleutels niet: doe dat zelf in het lakehouse",
+   "story": [
+    "Marco Russo en Alberto Ferrari (SQLBI) leggen uit waarom een kolom aan de één-kant van een relatie in Direct Lake een lege waarde laat zien in slicers en in VALUES, ook als de data klopt. En wat er gebeurt als de sleutels in de lake echt niet kloppen.",
+    "Het verschil zit in het verversen. In Import-modus controleert Power BI de sleutels tijdens de refresh. Direct Lake doet alleen framing: het neemt de metadata van de Delta-tabellen over en kijkt niet naar de sleutels. OneLake dwingt zelf ook geen referentiële integriteit af. Een dubbele of lege sleutel aan de één-kant komt dus gewoon door. Pas de eerste query die de relatie gebruikt, geeft een fout; andere query's blijven werken. Met de optie om het model vanzelf bij te werken na wijzigingen in de lake kan een rapport zo ineens kapotgaan, zonder dat iemand op verversen drukte.",
+    "Sleutels in de fact-tabel die geen klant hebben, of die leeg zijn, geven geen fout. Ze komen samen in één lege groep. Met 'Assume referential integrity' verdwijnt de lege rij uit VALUES en de slicers, maar de feitenrijen blijven meetellen: de totalen veranderen niet. De bekende truc om VALUES met DISTINCT te vergelijken om foute data te vinden, werkt in Direct Lake daarom niet: VALUES geeft de lege rij ook bij schone data, zolang die optie uit staat.",
+    "Het advies van SQLBI: los het op in de lake, niet in het model. Draai na elke load en vóór de framing drie controles: fact-sleutels zonder match, lege fact-sleutels, en dubbele of lege sleutels in de dimensie. Geef wezen een Unknown-lid (bijvoorbeeld sleutel -1); dan blijven de totalen gelijk en verschijnt er geen lege groep. Wie Silver en Gold met dbt bouwt, kan zulke controles als tests vlak vóór de semantische laag zetten, zodat Direct Lake alleen gecontroleerde tabellen leest."
+   ],
+   "key_facts": [
+    "Artikel van Marco Russo en Alberto Ferrari (SQLBI), 14 december 2026.",
+    "Import-modus controleert sleutels bij de refresh; Direct Lake doet alleen framing (metadata kopiëren) en controleert geen sleutels. OneLake dwingt geen referentiële integriteit af.",
+    "Dubbele of lege sleutels aan de één-kant geven pas een fout bij de eerste query die de relatie gebruikt, ook met 'Assume referential integrity' aan.",
+    "Met schone data gaf VALUES(Customer[CustomerKey]) 104.991 rijen tegen 104.990 voor DISTINCT (Contoso V2, 100k).",
+    "'Assume referential integrity' (relyOnReferentialIntegrity) haalt de lege rij uit VALUES en slicers, maar laat de totalen gelijk.",
+    "Advies: sleutels na elke load en vóór de framing controleren in de lake, en wezen en lege sleutels naar een Unknown-lid (-1) zetten."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "De drie sleutelcontroles die SQLBI aanraadt, op een kleine fact-tabel verkoop en dimensie klant. Elke rij boven nul is iets om vóór de framing op te lossen.",
+    "language": "sql",
+    "code": "SELECT 'fact-sleutel zonder klant' AS controle, COUNT(*) AS rijen\nFROM verkoop v LEFT JOIN klant k ON v.klant_key = k.klant_key\nWHERE v.klant_key IS NOT NULL AND k.klant_key IS NULL\nUNION ALL\nSELECT 'lege fact-sleutel', COUNT(*) FROM verkoop WHERE klant_key IS NULL\nUNION ALL\nSELECT 'dubbele of lege klant-sleutel', COUNT(*) FROM (\n  SELECT klant_key FROM klant GROUP BY klant_key\n  HAVING COUNT(*) > 1 OR klant_key IS NULL) d",
+    "result": {
+     "columns": [
+      "controle",
+      "rijen"
+     ],
+     "rows": [
+      [
+       "fact-sleutel zonder klant",
+       1
+      ],
+      [
+       "lege fact-sleutel",
+       1
+      ],
+      [
+       "dubbele of lege klant-sleutel",
+       0
+      ]
+     ]
+    },
+    "note": "Nagebouwd naar de drie controles in het artikel; de exacte SQL van SQLBI staat in het artikel."
+   },
+   "terms": [
+    {
+     "term": "Direct Lake",
+     "explanation": "Een verbindingsmodus in Power BI die de Delta-bestanden in OneLake direct leest, zonder de data eerst te importeren en zonder bij elke klik een query naar de bron."
+    },
+    {
+     "term": "framing",
+     "explanation": "De stap waarin een Direct Lake-model vastlegt welke versie van de Delta-tabellen het leest. Er wordt alleen metadata overgenomen, de data zelf wordt niet gecontroleerd."
+    },
+    {
+     "term": "referentiële integriteit",
+     "explanation": "De regel dat elke sleutel in een fact-tabel ook echt bestaat in de bijbehorende dimensie, en dat sleutels in de dimensie uniek en niet leeg zijn."
+    },
+    {
+     "term": "Unknown-lid",
+     "explanation": "Een vaste rij in een dimensie, vaak met sleutel -1, waar je feiten zonder geldige sleutel aan koppelt. Zo tellen ze mee zonder lege groep."
+    }
+   ],
+   "soort": "praktisch",
+   "fit": {
+    "score": 0.6,
+    "why": "Praktisch stuk met code over Direct Lake, zoals je duimen voor praktische artikelen; Power BI krijgt minder duimen dan dbt."
+   },
+   "labels": [
+    "direct-lake",
+    "referentiele-integriteit",
+    "table-constraints"
+   ],
+   "fb_why": {
+    "by": "topic",
+    "name": "data_architecture_modeling",
+    "pts": 1
    }
   },
   {
@@ -5182,7 +5182,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.61,
+    "recency": 0.6,
     "source": 0.68,
     "quality": 0.55,
     "feedback": 0.01,
@@ -7493,7 +7493,7 @@
    "relevance_score": 77,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.14,
+    "recency": 0.13,
     "source": 0.51,
     "quality": 0.53,
     "feedback": 0.04,
@@ -12469,63 +12469,65 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2026-12-31T04:20:00Z",
+  "generated_at": "2027-01-01T04:25:00Z",
   "options": [
    {
-    "id": "genie-ruimte-op-gold-inrichten",
-    "title": "Een Genie-agent op je Gold-laag inrichten: instructies, voorbeelden en toetsen",
-    "question": "Welke context geef je een Genie-agent mee (metric views, SQL-expressies, voorbeeldquery's, instructies, benchmarks) zodat hij op Gold-tabellen betrouwbaar antwoordt, en hoe meet je dat?",
-    "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Databricks noemt deze onderdelen als bron van nauwkeurigheid, en Genie Agents lezen nu ook documenten uit volumes.",
+    "id": "documenten-lezen-met-context-per-blok",
+    "title": "Een agent die documenten echt leest: context per blok en rekenen in code",
+    "question": "Waarom mist een agent die alleen tekststukken ophaalt vaak het antwoord in rapporten en tabellen, en hoe helpen context per blok, domeininstructies en rekenen in Python?",
+    "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Databricks en NVIDIA lieten op 17 december zien hoe Genie zo van 67,8 naar 79,0 procent goed ging op rekenvragen over rapporten.",
     "topics": [
      "ai_on_data_platform",
-     "ai_context_engineering"
+     "ai_agents_rag"
     ],
     "area": "ai_op_data"
    },
    {
-    "id": "datakwaliteit-monitoren",
-    "title": "Datakwaliteit bewaken zonder alles met de hand te testen",
-    "question": "Hoe vind je kwaliteitsproblemen die je niet met een vaste dbt-test had voorzien, en wat biedt Databricks zelf voor monitoring en afwijkingsdetectie?",
-    "why": "Uit je ideeënlijst en nog nooit aangeboden; past bij het stuk over Direct Lake dat ontbrekende sleutels niet zelf controleert.",
+    "id": "klaar-pas-als-controles-slagen",
+    "title": "Claude Code pas laten stoppen als je controles slagen",
+    "question": "Hoe zorg je met acceptatietests vooraf, een deny-regel, een Stop-hook en een check in CI dat Claude Code pas 'klaar' zegt als het werk echt af is, bijvoorbeeld als dbt build slaagt?",
+    "why": "Trend 'Agents krijgen vaste controles': Lydia Hallie van Anthropic schreef op 16 december dat regels in de opzet horen, niet in de prompt.",
     "topics": [
-     "data_quality_observability",
+     "claude_ai_development",
+     "veilige_agents",
+     "cicd_data_deployment"
+    ],
+    "area": "claude"
+   },
+   {
+    "id": "onveranderlijke-uitrol-van-bundels",
+    "title": "Een uitrol die een lopende job niet raakt: de stand immutable bij bundels",
+    "question": "Wat gebeurt er met een draaiende job als je een nieuwe versie van je bundle uitrolt, en hoe helpt de stand immutable (Public Preview) om dat veilig te doen?",
+    "why": "Nieuw in de release notes van week 51, en handig nu je in Dataflow je eerste ingestion-job met een bundle uitrolt.",
+    "topics": [
+     "cicd_data_deployment",
      "databricks_data_engineering"
     ],
     "area": "data_engineering"
    },
    {
-    "id": "toegang-op-attributen",
-    "title": "Toegang regelen met tags en attributen (ABAC) in Unity Catalog",
-    "question": "Hoe regel je toegang tot gevoelige kolommen op basis van classificatie en tags in plaats van per tabel, en wat betekent dat voor zorgdata?",
-    "why": "Uit je ideeënlijst; tags uit Unity Catalog reizen nu mee naar andere tools, dus de classificatie wordt belangrijker.",
+    "id": "van-chatbot-naar-doorwerkende-agent",
+    "title": "Van chatbot naar een agent die zelf doorwerkt: tests, tools en rechten",
+    "question": "Wat verandert er als je een vraag-antwoordassistent ombouwt tot een agent die zelf doelen volgt, en hoe regel je tests, het opzoeken van tools en rechten per vrager?",
+    "why": "LangChain beschreef op 14 december vijf patronen uit de ombouw van LangSmith Chat; bruikbaar voor een data-assistent op je eigen platform.",
     "topics": [
-     "data_governance_privacy",
-     "metadata_lineage_catalogs",
-     "ai_in_healthcare"
-    ],
-    "area": "data_engineering"
-   },
-   {
-    "id": "lokvogels-tegen-afdwalende-agents",
-    "title": "Lokvogels (honeytokens): een agent stoppen die buiten zijn taak gaat",
-    "question": "Hoe werkt een honeytoken als noodrem voor een AI-agent, waar zet je hem neer in een dataproject, en wat vangt het wel en niet af?",
-    "why": "Trend 'Agents krijgen vaste controles': Anthropic testte lokvogels als weigertekst die een agent direct stopt.",
-    "topics": [
-     "veilige_agents",
-     "ai_agents_rag"
+     "ai_agents_rag",
+     "ai_evaluation_observability",
+     "veilige_agents"
     ],
     "area": "context_agents"
    },
    {
-    "id": "claude-ship-voor-dbt-pull-requests",
-    "title": "Claude Ship: pull requests laten reviewen en repareren volgens je eigen regels",
-    "question": "Wat doen Code Review, PR Steward en Claude Approvals, hoe leg je je eigen regels vast, en wat laat je bij een dbt-project bewust aan een mens over?",
-    "why": "Anthropic introduceerde Claude Ship in november; past bij je release pipeline en de trend naar vaste controles rond agents.",
+    "id": "synthetische-data-voor-experimenten",
+    "title": "Synthetische data om veilig te experimenteren",
+    "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en wanneer is die goed genoeg voor een proef?",
+    "why": "Staat al lang op je ideeënlijst en is nog nooit aangeboden; elke proef met AI op zorgdata begint met data die je veilig mag gebruiken.",
     "topics": [
-     "claude_ai_development",
-     "cicd_data_deployment"
+     "data_governance_privacy",
+     "ai_in_healthcare",
+     "ai_research_data"
     ],
-    "area": "claude"
+    "area": "new_tech"
    }
   ]
  },
