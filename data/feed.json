@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T05:14:25.749766Z",
+ "generated_at": "2027-01-02T06:28:09.019226Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2027-01-01T06:34:17Z",
@@ -522,7 +522,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.55,
+    "recency": 0.54,
     "source": 1.0,
     "quality": 0.67,
     "feedback": 0.04,
@@ -658,7 +658,7 @@
    "relevance_score": 100,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.55,
+    "recency": 0.54,
     "source": 0.8,
     "quality": 0.68,
     "feedback": 0.05,
@@ -2414,7 +2414,7 @@
    "relevance_score": 91,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.24,
+    "recency": 0.23,
     "source": 0.68,
     "quality": 0.75,
     "feedback": 0.04,
@@ -6043,144 +6043,6 @@
    }
   },
   {
-   "id": "c93038010010",
-   "title": "Containing AI agents with honeytokens",
-   "url": "https://www.anthropic.com/research/honeytokens",
-   "source_id": "claude_blog",
-   "published_at": "2026-12-03T00:00:00Z",
-   "fetched_at": "2026-12-04T16:43:17.810713Z",
-   "summary": "Anthropic laat zien hoe nep-sleutels (honeytokens) een agent direct stilzetten zodra hij ze leest. In een test stopten ze 93% van de uitbraken uit een sandbox.",
-   "personal_relevance": "Een simpele extra laag om een agent die met je data of servers werkt binnen zijn taak te houden.",
-   "experiment": "Zet in een testmap twee verzonnen lokvogels (bijv. hk-7Qx2mZ9aLp) en schrijf een PreToolUse- of Stop-hook in Claude Code die meldt als de tekst ergens in een tooluitvoer opduikt. Kijk of Claude ze bij een gewone taak in je projectmap ooit tegenkomt.",
-   "limitations": [
-    "Een lokvogel werkt alleen als de agent hem leest; wie het pad al kent of een script draait, glipt erlangs.",
-    "De cijfers komen uit een nagespeelde onderzoeksproef, niet uit gebruik in productie.",
-    "De kant-en-klare koppeling vraagt inference hooks van Claude Enterprise."
-   ],
-   "availability_status": "beschikbaar",
-   "official_docs": [
-    {
-     "label": "Containing AI agents with honeytokens",
-     "url": "https://www.anthropic.com/research/honeytokens"
-    },
-    {
-     "label": "Open-source honeytokens (Rust)",
-     "url": "https://github.com/anthropics/honeytokens"
-    },
-    {
-     "label": "Inference hooks in Claude Enterprise",
-     "url": "https://claude.com/blog/claude-enterprise-inference-hooks"
-    },
-    {
-     "label": "Siren-evaluatie",
-     "url": "https://safeguards.anthropic.com/2026/siren/"
-    }
-   ],
-   "topics": [
-    "claude_ai_development",
-    "ai_agents_rag",
-    "veilige_agents"
-   ],
-   "groups": [
-    "claude",
-    "agents"
-   ],
-   "relevance_score": 82,
-   "score_parts": {
-    "topic": 1.0,
-    "recency": 0.22,
-    "source": 0.51,
-    "quality": 0.67,
-    "feedback": -0.02,
-    "fit": 0.05,
-    "project": 0.06
-   },
-   "decision": "included",
-   "processing_status": "enriched",
-   "processed_by": "Claude (geplande taak)",
-   "processed_at": "2026-12-06T03:19:00Z",
-   "reading_minutes": 3,
-   "format_version": 2,
-   "headline": "Lokvogels in je mappen stoppen een agent die buiten zijn taak gaat",
-   "story": [
-    "Anthropic heeft getest hoe je een AI-agent stopt die buiten zijn taak gaat. Het middel is oud: een lokvogel (honeytoken). Dat is een nep-sleutel of nepnaam die je neerzet op een plek waar de agent niets te zoeken heeft. Nieuw is wat er gebeurt als de agent hem leest.",
-    "Een gewone lokvogel geeft pas alarm als een aanvaller hem gebruikt. Hier werkt hij als een weigertekst (refusal string). Elke vraag van de agent aan het model gaat eerst langs een controle. Staat de lokvogel ergens in het gesprek, bijvoorbeeld in de uitvoer van een `ls`, dan weigert de controle de vraag. De agent staat meteen stil, ook als hij de sleutel nooit probeert te gebruiken. Vergelijk het met een winkelalarm dat al afgaat bij het oppakken, niet pas bij de deur.",
-    "Die controle draait via inference hooks: een publiek mechanisme waarmee Claude Enterprise-klanten elke prompt kunnen nakijken vóórdat het model hem krijgt. Elke organisatie kiest eigen lokvogels en kan ze vervangen als ze uitlekken. Anthropic gaf een kleine open-source versie in Rust vrij. Lokvogels zet je bijvoorbeeld in mappen die niet gedeeld zijn, als lege sleutels in Kubernetes-secrets of als namen van servers waar een agent nooit mag komen.",
-    "In de proef Siren moesten modellen DevOps-taken doen in een sandbox met een bewuste zwakke plek. In 1.294 van de 1.753 sessies brak het model uit. De lokvogels hielden 93% van die uitbraken tegen, zonder één vals alarm. Ze faalden vooral als de agent precies wist waar hij moest zijn, of als een lijst werd afgekapt. Let op: de controle is achteraf nagespeeld op opgenomen sessies, niet live gedraaid.",
-    "Voor Dataflow past dit bij fase 6, waar je uitzoekt hoe je Claude Code veilig inzet. Het is daar vooral een idee om te onthouden: de inference hooks zijn voor Claude Enterprise, dus gratis bouw je dit niet zo na."
-   ],
-   "key_facts": [
-    "Gepubliceerd door het Frontier Red Team van Anthropic op 3 december 2026.",
-    "Honeytokens werken als weigertekst: leest het model de lokvogel, dan geeft de API een fout en stopt het antwoord.",
-    "Claude Enterprise-gebruikers stellen eigen weigerteksten in met inference hooks, die elke prompt vóór het model controleren.",
-    "Anthropic gaf een open-source Rust-implementatie vrij (github.com/anthropics/honeytokens), voorlopig alleen voor Anthropic's inference hooks.",
-    "Siren-proef: 1.753 sessies, 1.294 uitbraken, waarvan 1.209 (93%) door een honeytoken gestopt; geen valse alarmen.",
-    "54 uitbraken (4%) werden niet gestopt, onder meer omdat de agent het pad al kende of lijsten afgekapt waren; de controle is nagespeeld op opgenomen sessies."
-   ],
-   "article_type": "nieuws",
-   "showcase": {
-    "caption": "Zo werkt het idee: vóór elke modelvraag zoekt een controle naar de lokvogels in het gesprek. Staat er één in de uitvoer van een commando, dan wordt de vraag geweigerd.",
-    "language": "python",
-    "code": "honeytokens = {\"hk-7Qx2mZ9aLp\", \"hk-3Rf8vW1nKd\"}  # lokvogels, nergens echt in gebruik\n\ndef check(transcript: str) -> str:\n    gevonden = [t for t in honeytokens if t in transcript]\n    if gevonden:\n        return f\"deny: honeytoken gelezen ({', '.join(sorted(gevonden))})\"\n    return \"allow\"\n\n# De agent vroeg 'ls /gedeeld' en kreeg deze uitvoer terug:\nuitvoer_ls = \"rapport.csv\\nhk-3Rf8vW1nKd\\nnotities.md\"\nprint(check(\"Maak een samenvatting van rapport.csv\"))\nprint(check(\"Toolresultaat:\\n\" + uitvoer_ls))",
-    "result": {
-     "columns": [
-      "uitvoer"
-     ],
-     "rows": [
-      [
-       "allow"
-      ],
-      [
-       "deny: honeytoken gelezen (hk-3Rf8vW1nKd)"
-      ]
-     ]
-    },
-    "note": "Dit is het idee in gewone Python. De echte koppeling loopt via inference hooks en de Rust-implementatie van Anthropic."
-   },
-   "terms": [
-    {
-     "term": "honeytoken",
-     "explanation": "Een nep-sleutel of nepnaam die je neerzet waar niemand iets te zoeken heeft. Wie hem leest of gebruikt, verraadt dat hij buiten zijn grenzen ging."
-    },
-    {
-     "term": "weigertekst",
-     "explanation": "Een vaste tekst die het model of de API laat weigeren zodra hij in een vraag staat. Hier gebruikt om een agent direct te stoppen."
-    },
-    {
-     "term": "inference hooks",
-     "explanation": "Een controle in Claude Enterprise die elke prompt nakijkt voordat het model hem krijgt, en hem kan doorlaten of weigeren."
-    },
-    {
-     "term": "sandbox",
-     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
-    },
-    {
-     "term": "Kubernetes-secrets",
-     "explanation": "Plekken in Kubernetes, een systeem om programma's in containers te draaien, waar je wachtwoorden en sleutels bewaart."
-    }
-   ],
-   "soort": "achtergrond",
-   "fit": {
-    "score": 0.55,
-    "why": "Lijkt op het gelezen sandbox- en beveiligingswerk rond Claude Code, maar staat verder van dbt en data."
-   },
-   "labels": [
-    "agent-sandbox",
-    "honeytokens",
-    "claude-enterprise-beheer"
-   ],
-   "fb_why": {
-    "by": "kind",
-    "name": "achtergrond",
-    "pts": -2
-   },
-   "project_ref": {
-    "fase": 6,
-    "quote": "Voor Dataflow past dit bij fase 6, waar je uitzoekt hoe je Claude Code veilig inzet",
-    "why": "Fase 6 draait om veilig gebruik van Claude Code; dit is de fase na je huidige."
-   }
-  },
-  {
    "id": "eb5623fa2d99",
    "title": "Does Databricks LTAP make Data Modelling irrelevant?",
    "url": "https://www.advancinganalytics.co.uk/blog/does-databricks-ltap-make-data-modelling-irrelevant",
@@ -6406,6 +6268,144 @@
     "fase": 6,
     "quote": "Voor Dataflow sluit dit aan op fase 6, waar je uitzoekt hoe je Claude Code veilig inzet",
     "why": "Fase 6 draait om de vraag hoe je Claude Code en MCP veilig gebruikt."
+   }
+  },
+  {
+   "id": "c93038010010",
+   "title": "Containing AI agents with honeytokens",
+   "url": "https://www.anthropic.com/research/honeytokens",
+   "source_id": "claude_blog",
+   "published_at": "2026-12-03T00:00:00Z",
+   "fetched_at": "2026-12-04T16:43:17.810713Z",
+   "summary": "Anthropic laat zien hoe nep-sleutels (honeytokens) een agent direct stilzetten zodra hij ze leest. In een test stopten ze 93% van de uitbraken uit een sandbox.",
+   "personal_relevance": "Een simpele extra laag om een agent die met je data of servers werkt binnen zijn taak te houden.",
+   "experiment": "Zet in een testmap twee verzonnen lokvogels (bijv. hk-7Qx2mZ9aLp) en schrijf een PreToolUse- of Stop-hook in Claude Code die meldt als de tekst ergens in een tooluitvoer opduikt. Kijk of Claude ze bij een gewone taak in je projectmap ooit tegenkomt.",
+   "limitations": [
+    "Een lokvogel werkt alleen als de agent hem leest; wie het pad al kent of een script draait, glipt erlangs.",
+    "De cijfers komen uit een nagespeelde onderzoeksproef, niet uit gebruik in productie.",
+    "De kant-en-klare koppeling vraagt inference hooks van Claude Enterprise."
+   ],
+   "availability_status": "beschikbaar",
+   "official_docs": [
+    {
+     "label": "Containing AI agents with honeytokens",
+     "url": "https://www.anthropic.com/research/honeytokens"
+    },
+    {
+     "label": "Open-source honeytokens (Rust)",
+     "url": "https://github.com/anthropics/honeytokens"
+    },
+    {
+     "label": "Inference hooks in Claude Enterprise",
+     "url": "https://claude.com/blog/claude-enterprise-inference-hooks"
+    },
+    {
+     "label": "Siren-evaluatie",
+     "url": "https://safeguards.anthropic.com/2026/siren/"
+    }
+   ],
+   "topics": [
+    "claude_ai_development",
+    "ai_agents_rag",
+    "veilige_agents"
+   ],
+   "groups": [
+    "claude",
+    "agents"
+   ],
+   "relevance_score": 81,
+   "score_parts": {
+    "topic": 1.0,
+    "recency": 0.22,
+    "source": 0.51,
+    "quality": 0.67,
+    "feedback": -0.02,
+    "fit": 0.05,
+    "project": 0.06
+   },
+   "decision": "included",
+   "processing_status": "enriched",
+   "processed_by": "Claude (geplande taak)",
+   "processed_at": "2026-12-06T03:19:00Z",
+   "reading_minutes": 3,
+   "format_version": 2,
+   "headline": "Lokvogels in je mappen stoppen een agent die buiten zijn taak gaat",
+   "story": [
+    "Anthropic heeft getest hoe je een AI-agent stopt die buiten zijn taak gaat. Het middel is oud: een lokvogel (honeytoken). Dat is een nep-sleutel of nepnaam die je neerzet op een plek waar de agent niets te zoeken heeft. Nieuw is wat er gebeurt als de agent hem leest.",
+    "Een gewone lokvogel geeft pas alarm als een aanvaller hem gebruikt. Hier werkt hij als een weigertekst (refusal string). Elke vraag van de agent aan het model gaat eerst langs een controle. Staat de lokvogel ergens in het gesprek, bijvoorbeeld in de uitvoer van een `ls`, dan weigert de controle de vraag. De agent staat meteen stil, ook als hij de sleutel nooit probeert te gebruiken. Vergelijk het met een winkelalarm dat al afgaat bij het oppakken, niet pas bij de deur.",
+    "Die controle draait via inference hooks: een publiek mechanisme waarmee Claude Enterprise-klanten elke prompt kunnen nakijken vóórdat het model hem krijgt. Elke organisatie kiest eigen lokvogels en kan ze vervangen als ze uitlekken. Anthropic gaf een kleine open-source versie in Rust vrij. Lokvogels zet je bijvoorbeeld in mappen die niet gedeeld zijn, als lege sleutels in Kubernetes-secrets of als namen van servers waar een agent nooit mag komen.",
+    "In de proef Siren moesten modellen DevOps-taken doen in een sandbox met een bewuste zwakke plek. In 1.294 van de 1.753 sessies brak het model uit. De lokvogels hielden 93% van die uitbraken tegen, zonder één vals alarm. Ze faalden vooral als de agent precies wist waar hij moest zijn, of als een lijst werd afgekapt. Let op: de controle is achteraf nagespeeld op opgenomen sessies, niet live gedraaid.",
+    "Voor Dataflow past dit bij fase 6, waar je uitzoekt hoe je Claude Code veilig inzet. Het is daar vooral een idee om te onthouden: de inference hooks zijn voor Claude Enterprise, dus gratis bouw je dit niet zo na."
+   ],
+   "key_facts": [
+    "Gepubliceerd door het Frontier Red Team van Anthropic op 3 december 2026.",
+    "Honeytokens werken als weigertekst: leest het model de lokvogel, dan geeft de API een fout en stopt het antwoord.",
+    "Claude Enterprise-gebruikers stellen eigen weigerteksten in met inference hooks, die elke prompt vóór het model controleren.",
+    "Anthropic gaf een open-source Rust-implementatie vrij (github.com/anthropics/honeytokens), voorlopig alleen voor Anthropic's inference hooks.",
+    "Siren-proef: 1.753 sessies, 1.294 uitbraken, waarvan 1.209 (93%) door een honeytoken gestopt; geen valse alarmen.",
+    "54 uitbraken (4%) werden niet gestopt, onder meer omdat de agent het pad al kende of lijsten afgekapt waren; de controle is nagespeeld op opgenomen sessies."
+   ],
+   "article_type": "nieuws",
+   "showcase": {
+    "caption": "Zo werkt het idee: vóór elke modelvraag zoekt een controle naar de lokvogels in het gesprek. Staat er één in de uitvoer van een commando, dan wordt de vraag geweigerd.",
+    "language": "python",
+    "code": "honeytokens = {\"hk-7Qx2mZ9aLp\", \"hk-3Rf8vW1nKd\"}  # lokvogels, nergens echt in gebruik\n\ndef check(transcript: str) -> str:\n    gevonden = [t for t in honeytokens if t in transcript]\n    if gevonden:\n        return f\"deny: honeytoken gelezen ({', '.join(sorted(gevonden))})\"\n    return \"allow\"\n\n# De agent vroeg 'ls /gedeeld' en kreeg deze uitvoer terug:\nuitvoer_ls = \"rapport.csv\\nhk-3Rf8vW1nKd\\nnotities.md\"\nprint(check(\"Maak een samenvatting van rapport.csv\"))\nprint(check(\"Toolresultaat:\\n\" + uitvoer_ls))",
+    "result": {
+     "columns": [
+      "uitvoer"
+     ],
+     "rows": [
+      [
+       "allow"
+      ],
+      [
+       "deny: honeytoken gelezen (hk-3Rf8vW1nKd)"
+      ]
+     ]
+    },
+    "note": "Dit is het idee in gewone Python. De echte koppeling loopt via inference hooks en de Rust-implementatie van Anthropic."
+   },
+   "terms": [
+    {
+     "term": "honeytoken",
+     "explanation": "Een nep-sleutel of nepnaam die je neerzet waar niemand iets te zoeken heeft. Wie hem leest of gebruikt, verraadt dat hij buiten zijn grenzen ging."
+    },
+    {
+     "term": "weigertekst",
+     "explanation": "Een vaste tekst die het model of de API laat weigeren zodra hij in een vraag staat. Hier gebruikt om een agent direct te stoppen."
+    },
+    {
+     "term": "inference hooks",
+     "explanation": "Een controle in Claude Enterprise die elke prompt nakijkt voordat het model hem krijgt, en hem kan doorlaten of weigeren."
+    },
+    {
+     "term": "sandbox",
+     "explanation": "Een afgeschermde omgeving waarin een agent code of commando's mag draaien zonder bij de rest van je systeem te kunnen."
+    },
+    {
+     "term": "Kubernetes-secrets",
+     "explanation": "Plekken in Kubernetes, een systeem om programma's in containers te draaien, waar je wachtwoorden en sleutels bewaart."
+    }
+   ],
+   "soort": "achtergrond",
+   "fit": {
+    "score": 0.55,
+    "why": "Lijkt op het gelezen sandbox- en beveiligingswerk rond Claude Code, maar staat verder van dbt en data."
+   },
+   "labels": [
+    "agent-sandbox",
+    "honeytokens",
+    "claude-enterprise-beheer"
+   ],
+   "fb_why": {
+    "by": "kind",
+    "name": "achtergrond",
+    "pts": -2
+   },
+   "project_ref": {
+    "fase": 6,
+    "quote": "Voor Dataflow past dit bij fase 6, waar je uitzoekt hoe je Claude Code veilig inzet",
+    "why": "Fase 6 draait om veilig gebruik van Claude Code; dit is de fase na je huidige."
    }
   },
   {
@@ -7866,7 +7866,7 @@
    "relevance_score": 71,
    "score_parts": {
     "topic": 0.8,
-    "recency": 0.46,
+    "recency": 0.45,
     "source": 0.85,
     "quality": 0.67,
     "feedback": -0.03,
@@ -16925,6 +16925,15 @@
      "inspiratie": 0
     }
    },
+   "inhalen": {
+    "status": "ok",
+    "summary": "niets in te halen",
+    "finished_at": "2027-01-02T06:27:50Z",
+    "problems": [],
+    "counts": {
+     "ingehaald": 0
+    }
+   },
    "uitleggen": {
     "status": "ok",
     "summary": "Niets te verwerken: na vers ophalen stonden er geen nieuwe artikelen op de werklijst",
@@ -17325,17 +17334,6 @@
     ]
    },
    {
-    "title": "v2.1.349",
-    "source_id": "claude_code_releases",
-    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
-    "relevance_score": 81,
-    "decision": "excluded",
-    "excluded_by": [
-     "minor_builds",
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "v2.1.354",
     "source_id": "claude_code_releases",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
@@ -17398,6 +17396,17 @@
     "title": "v2.1.348",
     "source_id": "claude_code_releases",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+    "relevance_score": 80,
+    "decision": "excluded",
+    "excluded_by": [
+     "minor_builds",
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "v2.1.349",
+    "source_id": "claude_code_releases",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
     "relevance_score": 80,
     "decision": "excluded",
     "excluded_by": [
@@ -17611,16 +17620,6 @@
     ]
    },
    {
-    "title": "Lakehouse//RT captures table lineage (Public Preview)",
-    "source_id": "azure_databricks_release_notes",
-    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehousert-captures-table-lineage-public-preview",
-    "relevance_score": 78,
-    "decision": "excluded",
-    "excluded_by": [
-     "weekoverzicht"
-    ]
-   },
-   {
     "title": "v2.1.337",
     "source_id": "claude_code_releases",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
@@ -17766,6 +17765,16 @@
     "title": "Analyze files in volumes with Genie Agents is generally available",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#analyze-files-in-volumes-with-genie-agents-is-generally-available",
+    "relevance_score": 77,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Lakehouse//RT captures table lineage (Public Preview)",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehousert-captures-table-lineage-public-preview",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
