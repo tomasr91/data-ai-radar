@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T03:23:08.471093Z",
+ "generated_at": "2027-01-02T04:14:13.359057Z",
  "mode": "live",
  "mode_note": "Opnieuw samengesteld uit de laatste keer ophalen.",
  "last_article_added_at": "2027-01-01T06:34:17Z",
@@ -1067,7 +1067,7 @@
    "relevance_score": 96,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.86,
+    "recency": 0.85,
     "source": 0.51,
     "quality": 0.67,
     "feedback": 0.03,
@@ -1310,7 +1310,7 @@
    "relevance_score": 94,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.78,
+    "recency": 0.77,
     "source": 0.8,
     "quality": 0.63,
     "feedback": 0.04,
@@ -4925,7 +4925,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.29,
+    "recency": 0.28,
     "source": 0.85,
     "quality": 0.67,
     "feedback": 0.02,
@@ -5291,7 +5291,7 @@
    "relevance_score": 85,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.58,
+    "recency": 0.57,
     "source": 0.68,
     "quality": 0.55,
     "feedback": 0.01,
@@ -5847,7 +5847,7 @@
    "relevance_score": 83,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.14,
+    "recency": 0.13,
     "source": 0.68,
     "quality": 0.7,
     "feedback": 0.01,
@@ -7639,7 +7639,7 @@
    "relevance_score": 74,
    "score_parts": {
     "topic": 1.0,
-    "recency": 0.78,
+    "recency": 0.77,
     "source": 1.0,
     "quality": 0.62,
     "feedback": -0.04,
@@ -12199,18 +12199,53 @@
   }
  ],
  "deepdive_options": {
-  "generated_at": "2027-01-01T04:25:00Z",
+  "generated_at": "2027-01-02T04:13:40Z",
   "options": [
    {
-    "id": "documenten-lezen-met-context-per-blok",
-    "title": "Een agent die documenten echt leest: context per blok en rekenen in code",
-    "question": "Waarom mist een agent die alleen tekststukken ophaalt vaak het antwoord in rapporten en tabellen, en hoe helpen context per blok, domeininstructies en rekenen in Python?",
-    "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': Databricks en NVIDIA lieten op 17 december zien hoe Genie zo van 67,8 naar 79,0 procent goed ging op rekenvragen over rapporten.",
+    "id": "tekst-als-model-in-je-dag",
+    "title": "Tekst als dbt-model: gesprekken en documenten opknippen, labelen en doorzoeken",
+    "question": "Hoe zet je ongestructureerde tekst als gewone modellen in je dbt-DAG, met chunken, labelen en zoeken, zodat een agent kan laten zien op welke bron zijn antwoord steunt?",
+    "why": "Trend 'Context voor AI-agents komt in het dataplatform zelf': dbt Labs liet op 18 december zien hoe ze klantgesprekken met het pakket dbt_context_engineering in de DAG zetten, met groundedness-tests.",
     "topics": [
      "ai_on_data_platform",
+     "dbt_analytics_engineering",
      "ai_agents_rag"
     ],
     "area": "ai_op_data"
+   },
+   {
+    "id": "kpi-drempels-als-acceptatietest",
+    "title": "KPI's als poort: drempels die publiceren of een agent tegenhouden",
+    "question": "Hoe maak je van een KPI en zijn drempel een uitvoerbare controle die tegenhoudt dat foute cijfers worden gepubliceerd of dat een agent erop handelt, en hoe verhoudt dat zich tot gewone dbt-tests?",
+    "why": "Ananth Packkildurai voorspelde op 18 december dat dashboards in 2027 uitvoerbare acceptatietests worden; dat raakt je kerninteresse in goede analytics als basis voor AI.",
+    "topics": [
+     "ai_on_data_platform",
+     "data_quality_observability",
+     "dbt_analytics_engineering"
+    ],
+    "area": "ai_op_data"
+   },
+   {
+    "id": "traces-lezen-voor-je-een-score-gelooft",
+    "title": "Eerst traces lezen, dan pas een score geloven",
+    "question": "Waarom misleiden benchmarkscores en gemiddelden zo vaak, en hoe lees je zelf traces en bouw je een kleine foutanalyse op je eigen taken?",
+    "why": "Hamel Husain en Antaripa Saha lieten op 17 december zien hoe beoordelaars en dubbele documenten scores van bekende benchmarks vertekenen.",
+    "topics": [
+     "ai_evaluation_observability",
+     "ai_agents_rag"
+    ],
+    "area": "context_agents"
+   },
+   {
+    "id": "precies-een-keer-verwerken-bij-streaming",
+    "title": "Precies één keer verwerken: wat exactly-once betekent bij het inladen van data",
+    "question": "Wat betekenen at-least-once en exactly-once bij streaming ingestion, waarom kan een bericht dubbel of helemaal niet aankomen, en hoe vang je dat op in Databricks en in je bronze-laag?",
+    "why": "Databricks bracht in week 52 persistente streams voor Zerobus Ingest in bèta, die elk bericht precies één keer verwerken; ingestion is nog beginnerskennis voor je.",
+    "topics": [
+     "data_ingestion",
+     "databricks_data_engineering"
+    ],
+    "area": "data_engineering"
    },
    {
     "id": "klaar-pas-als-controles-slagen",
@@ -12223,41 +12258,6 @@
      "cicd_data_deployment"
     ],
     "area": "claude"
-   },
-   {
-    "id": "onveranderlijke-uitrol-van-bundels",
-    "title": "Een uitrol die een lopende job niet raakt: de stand immutable bij bundels",
-    "question": "Wat gebeurt er met een draaiende job als je een nieuwe versie van je bundle uitrolt, en hoe helpt de stand immutable (Public Preview) om dat veilig te doen?",
-    "why": "Nieuw in de release notes van week 51, en handig nu je in Dataflow je eerste ingestion-job met een bundle uitrolt.",
-    "topics": [
-     "cicd_data_deployment",
-     "databricks_data_engineering"
-    ],
-    "area": "data_engineering"
-   },
-   {
-    "id": "van-chatbot-naar-doorwerkende-agent",
-    "title": "Van chatbot naar een agent die zelf doorwerkt: tests, tools en rechten",
-    "question": "Wat verandert er als je een vraag-antwoordassistent ombouwt tot een agent die zelf doelen volgt, en hoe regel je tests, het opzoeken van tools en rechten per vrager?",
-    "why": "LangChain beschreef op 14 december vijf patronen uit de ombouw van LangSmith Chat; bruikbaar voor een data-assistent op je eigen platform.",
-    "topics": [
-     "ai_agents_rag",
-     "ai_evaluation_observability",
-     "veilige_agents"
-    ],
-    "area": "context_agents"
-   },
-   {
-    "id": "synthetische-data-voor-experimenten",
-    "title": "Synthetische data om veilig te experimenteren",
-    "question": "Hoe maak je realistische nepdata om AI-ideeën te testen zonder patiëntgegevens, en wanneer is die goed genoeg voor een proef?",
-    "why": "Staat al lang op je ideeënlijst en is nog nooit aangeboden; elke proef met AI op zorgdata begint met data die je veilig mag gebruiken.",
-    "topics": [
-     "data_governance_privacy",
-     "ai_in_healthcare",
-     "ai_research_data"
-    ],
-    "area": "new_tech"
    }
   ]
  },
@@ -17371,16 +17371,6 @@
     ]
    },
    {
-    "title": "dbt v1.12.8",
-    "source_id": "dbt_core_releases",
-    "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.12.8",
-    "relevance_score": 80,
-    "decision": "excluded",
-    "excluded_by": [
-     "minor_builds"
-    ]
-   },
-   {
     "title": "v2.1.348",
     "source_id": "claude_code_releases",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
@@ -17495,6 +17485,16 @@
     "excluded_by": [
      "connector_releases",
      "weekoverzicht"
+    ]
+   },
+   {
+    "title": "dbt v1.12.8",
+    "source_id": "dbt_core_releases",
+    "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.12.8",
+    "relevance_score": 79,
+    "decision": "excluded",
+    "excluded_by": [
+     "minor_builds"
     ]
    },
    {
@@ -17643,16 +17643,6 @@
     "excluded_by": []
    },
    {
-    "title": "2026 in LLMs: The year of tools in a loop",
-    "source_id": "simon_willison",
-    "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
-    "relevance_score": 78,
-    "decision": "excluded",
-    "excluded_by": [
-     "funding_acquisitions"
-    ]
-   },
-   {
     "title": "Claude projects are now in beta on Team and Enterprise plans",
     "source_id": "claude_blog",
     "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
@@ -17752,6 +17742,16 @@
     "title": "Analyze files in volumes with Genie Agents is generally available",
     "source_id": "azure_databricks_release_notes",
     "url": "https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#analyze-files-in-volumes-with-genie-agents-is-generally-available",
+    "relevance_score": 77,
+    "decision": "excluded",
+    "excluded_by": [
+     "weekoverzicht"
+    ]
+   },
+   {
+    "title": "Lakehouse Real-Time (Public Preview)",
+    "source_id": "azure_databricks_release_notes",
+    "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehouse-real-time-public-preview",
     "relevance_score": 77,
     "decision": "excluded",
     "excluded_by": [
